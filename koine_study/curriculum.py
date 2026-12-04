@@ -196,6 +196,10 @@ def render_texture(raw, tint="", size=IMAGE_SIZE, crop=None):
             img = square
     elif h > w and h % w == 0:  # animated textures are a vertical strip of frames
         img = img.crop((0, 0, w, w))
+    if not crop:
+        box = img.getbbox()  # trim empty margins so thin sprites (torch) fill the card
+        if box:
+            img = img.crop(box)
     if tint:
         tint = tint.lstrip("#")
         rgb = tuple(int(tint[i:i + 2], 16) for i in (0, 2, 4))
@@ -204,10 +208,7 @@ def render_texture(raw, tint="", size=IMAGE_SIZE, crop=None):
             for y in range(img.height):
                 r, g, b, a = px[x, y]
                 px[x, y] = (r * rgb[0] // 255, g * rgb[1] // 255, b * rgb[2] // 255, a)
-    img = img.resize((size, size), Image.NEAREST)
-    out = io.BytesIO()
-    img.save(out, format="PNG")
-    return out.getvalue()
+    return _finish(img, size)
 
 
 # Humanoid skins whose standard layout lets us draw the whole body from the
