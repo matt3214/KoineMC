@@ -81,6 +81,8 @@ python -m resource_pack.koine_pack fetch --jar ~/.minecraft/versions/1.21.10/1.2
 python -m resource_pack.koine_pack diff --version 1.21.10
 
 # 3. Translate work/todo.json (key -> English) into work/todo.grc.json (key -> Greek)
+#    To import a full translator output made from this version's English instead:
+#    python -m resource_pack.koine_pack merge --todo res/versions/1.21.10/en_us.json --translated output/el_koine.json
 
 # 4. Merge into translations/grc.json (rejects translations that drop %s placeholders)
 python -m resource_pack.koine_pack merge
