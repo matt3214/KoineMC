@@ -8,7 +8,10 @@ order to learn them. Columns:
   greek      lexical form with article (a locked term override wins)
   genitive   genitive singular (plural for plural nouns), shown on the back
   texture    texture path inside the jar, e.g. block/stone or item/bread;
-             several candidates may be separated by "|" (first found wins)
+             several candidates may be separated by "|" (first found wins).
+             A suffix @x,y,w,h crops a region, e.g. a mob's face from its
+             skin (entity/pig/pig@8,8,8,8) for versions before 1.21.5,
+             whose spawn eggs are all the same shape
   tint       optional hex colour for textures the game tints (grass, water)
   ref        a New Testament or LXX reference where the word occurs
   note       short gloss shown on the back
@@ -109,18 +112,28 @@ def find_jar(explicit=None):
     jars = []
     for home in homes:
         jars += [Path(p) for p in glob.glob(str(home / "versions/*/*.jar"))]
-    # vanilla client jars are named after their version folder
-    jars = [j for j in jars if j.stem == j.parent.name]
+    # vanilla client jars are named after their version folder; folders with
+    # only a .json (e.g. a snapshot never launched) have no jar and are skipped
+    jars = [j for j in jars if j.stem == j.parent.name and j.stat().st_size > 0]
     return max(jars, key=lambda j: j.stat().st_mtime) if jars else None
 
 
-def render_texture(raw, tint="", size=IMAGE_SIZE):
-    """PNG bytes for one texture: first animation frame, tinted, scaled up crisply."""
+def render_texture(raw, tint="", size=IMAGE_SIZE, crop=None):
+    """PNG bytes for one texture: first animation frame (or a cropped region),
+    tinted, padded to a square, scaled up crisply."""
     from PIL import Image
 
     img = Image.open(io.BytesIO(raw)).convert("RGBA")
     w, h = img.size
-    if h > w and h % w == 0:  # animated textures are a vertical strip of frames
+    if crop:
+        x, y, cw, ch = crop
+        img = img.crop((x, y, x + cw, y + ch))
+        side = max(cw, ch)
+        if cw != ch:
+            square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+            square.paste(img, ((side - cw) // 2, (side - ch) // 2))
+            img = square
+    elif h > w and h % w == 0:  # animated textures are a vertical strip of frames
         img = img.crop((0, 0, w, w))
     if tint:
         tint = tint.lstrip("#")
@@ -145,10 +158,12 @@ def extract_images(words, jar, out_dir):
         names = set(z.namelist())
         for w in words:
             for tex in w.textures:
+                tex, _, region = tex.partition("@")
+                crop = tuple(int(n) for n in region.split(",")) if region else None
                 member = f"assets/minecraft/textures/{tex}.png"
                 if member in names:
                     path = out_dir / w.image_name
-                    path.write_bytes(render_texture(z.read(member), w.tint))
+                    path.write_bytes(render_texture(z.read(member), w.tint, crop=crop))
                     found[w.english] = path
                     break
     return found

@@ -29,6 +29,7 @@ def fake_jar(tmp_path):
         z.writestr("assets/minecraft/textures/block/torch.png", _png(16, 64))  # animated strip
         z.writestr("assets/minecraft/textures/item/bread.png", _png(16, 16))
         z.writestr("assets/minecraft/textures/item/sheep_spawn_egg.png", _png(16, 16))
+        z.writestr("assets/minecraft/textures/entity/pig/pig.png", _png(64, 64))  # 1.21.4 style
     return jar
 
 
@@ -65,14 +66,14 @@ def test_decks_cli_with_jar(tmp_path, fake_jar):
     with zipfile.ZipFile(out) as z:
         z.extract("collection.anki2", tmp_path)
         media = [n for n in z.namelist() if n.isdigit()]
-    assert len(media) == 4
+    assert len(media) == 5
     con = sqlite3.connect(tmp_path / "collection.anki2")
     notes = con.execute("select count(*) from notes").fetchone()[0]
     cards = con.execute("select count(*) from cards").fetchone()[0]
     decks = con.execute("select decks from col").fetchone()[0]
     con.close()
     assert notes == 50
-    assert cards == 54  # one reading card each, plus a picture card for 4 with images
+    assert cards == 55  # one reading card each, plus a picture card for 5 with images
     assert "KoineMC::01 Blocks" in decks and "KoineMC::05 Treasures" in decks
 
 
@@ -85,8 +86,18 @@ def test_decks_cli_without_images(tmp_path):
 def test_find_jar_picks_vanilla_version(tmp_path, monkeypatch):
     v = tmp_path / ".minecraft/versions/1.21.11"
     v.mkdir(parents=True)
-    (v / "1.21.11.jar").write_bytes(b"")
-    (v / "optifine-extra.jar").write_bytes(b"")
+    (v / "1.21.11.jar").write_bytes(b"PK")
+    (v / "optifine-extra.jar").write_bytes(b"PK")
+    snap = tmp_path / ".minecraft/versions/25w05a"   # json only, no jar
+    snap.mkdir()
+    (snap / "25w05a.json").write_text("{}")
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     monkeypatch.delenv("APPDATA", raising=False)
     assert curriculum.find_jar() == v / "1.21.11.jar"
+
+
+def test_crop_pads_non_square_face():
+    out = Image.open(io.BytesIO(curriculum.render_texture(_png(64, 32), crop=(3, 3, 4, 6), size=12)))
+    assert out.size == (12, 12)
+    assert out.getpixel((0, 6))[3] == 0      # transparent padding at the side
+    assert out.getpixel((6, 6))[3] == 255

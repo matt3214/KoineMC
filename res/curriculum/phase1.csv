@@ -19,16 +19,16 @@ Food,milk,τὸ γάλα,γάλακτος,item/milk_bucket,,1 Cor 3:2,
 Food,egg,τὸ ᾠόν,ᾠοῦ,item/egg,,Luke 11:12,
 Food,meat,τὸ κρέας,κρέως,item/beef,,Rom 14:21,
 Food,sugar cane,ὁ κάλαμος,καλάμου,item/sugar_cane,,Matt 11:7,reed
-Mobs,sheep,τὸ πρόβατον,προβάτου,item/sheep_spawn_egg,,John 10:11,
-Mobs,cow,ὁ βοῦς,βοός,item/cow_spawn_egg,,1 Cor 9:9,
-Mobs,pig,ὁ χοῖρος,χοίρου,item/pig_spawn_egg,,Matt 8:31,
-Mobs,chicken,ἡ ὄρνις,ὄρνιθος,item/chicken_spawn_egg,,Matt 23:37,hen
+Mobs,sheep,τὸ πρόβατον,προβάτου,"item/sheep_spawn_egg|entity/sheep/sheep@8,8,6,6",,John 10:11,
+Mobs,cow,ὁ βοῦς,βοός,"item/cow_spawn_egg|entity/cow/cow@6,6,8,8",,1 Cor 9:9,
+Mobs,pig,ὁ χοῖρος,χοίρου,"item/pig_spawn_egg|entity/pig/pig@8,8,8,8",,Matt 8:31,
+Mobs,chicken,ἡ ὄρνις,ὄρνιθος,"item/chicken_spawn_egg|entity/chicken@3,3,4,6",,Matt 23:37,hen
 Mobs,horse,ὁ ἵππος,ἵππου,item/horse_spawn_egg,,Rev 6:2,
 Mobs,donkey,ὁ ὄνος,ὄνου,item/donkey_spawn_egg,,Matt 21:2,
-Mobs,wolf,ὁ λύκος,λύκου,item/wolf_spawn_egg,,Matt 10:16,
+Mobs,wolf,ὁ λύκος,λύκου,"item/wolf_spawn_egg|entity/wolf/wolf@4,4,6,6",,Matt 10:16,
 Mobs,fox,ἡ ἀλώπηξ,ἀλώπεκος,item/fox_spawn_egg,,Luke 13:32,
-Mobs,zombie,ὁ νεκρός,νεκροῦ,item/zombie_spawn_egg,,Luke 7:15,"""the dead man"""
-Mobs,skeleton,ὁ σκελετός,σκελετοῦ,item/skeleton_spawn_egg,,,classical: a dried body
+Mobs,zombie,ὁ νεκρός,νεκροῦ,"item/zombie_spawn_egg|entity/zombie/zombie@8,8,8,8",,Luke 7:15,"""the dead man"""
+Mobs,skeleton,ὁ σκελετός,σκελετοῦ,"item/skeleton_spawn_egg|entity/skeleton/skeleton@8,8,8,8",,,classical: a dried body
 Tools and armor,sword,ἡ μάχαιρα,μαχαίρης,item/iron_sword,,Eph 6:17,
 Tools and armor,axe,ἡ ἀξίνη,ἀξίνης,item/iron_axe,,Matt 3:10,
 Tools and armor,bow,τὸ τόξον,τόξου,item/bow,,Rev 6:2,
