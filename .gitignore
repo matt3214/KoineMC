@@ -161,5 +161,7 @@ cython_debug/
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 
-# koine_translate working state (checkpoint, failures, batch inputs)
+# Resource pack build (Mojang assets and generated packs stay local)
+res/versions/
 work/
+dist/
