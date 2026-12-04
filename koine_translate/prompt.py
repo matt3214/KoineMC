@@ -1,0 +1,108 @@
+"""Build the model request for one chunk and parse the model's reply."""
+from __future__ import annotations
+
+import json
+
+from .grouping import Chunk
+
+INSTRUCTIONS = """\
+You translate the text of the video game Minecraft into Koine Greek, the Greek of
+the New Testament and the Septuagint, for a learner who wants to live inside the
+language while playing.
+
+Rules:
+- Write Koine (or, when Koine lacks a word, Attic/Classical) Greek. Never Modern
+  Greek: no "να", "θα", "γιά", modern particles, or monotonic spelling.
+- Use full polytonic orthography: breathings on every initial vowel and rho,
+  accents, iota subscripts.
+- Prefer New Testament and LXX vocabulary. Coin compounds or descriptive phrases
+  for modern concepts rather than transliterating, unless a proper noun
+  (Minecraft, Realms, Java) should stay as is.
+- Item and block names are short noun phrases in the nominative ("Σανίδες δρυός").
+  Buttons are short imperatives or nouns. Messages are natural sentences.
+- Keep every format token exactly: %s, %d, %1$s, %2$s, %%, § codes and line
+  breaks. Bare %s tokens must stay in the same order; if Greek word order needs
+  them reordered, that is not allowed, so rephrase instead.
+- Keep it as brief as the English. Do not add explanations.
+- Return one entry for every key you are given, with the key unchanged.
+
+Examples:
+"block.minecraft.oak_planks": "Oak Planks" -> "Σανίδες δρυός"
+"gui.done": "Done" -> "Ἐτελέσθη"
+"gui.chatReport.send": "Send Report" -> "Ἀπόστειλον τὴν ἀγγελίαν"
+"advancements.adventure.adventuring_time.description": "Discover every biome" -> "Εὗρε πάντας τοὺς τόπους"
+"advancement.advancementNotFound": "Unknown advancement: %s" -> "Ἄγνωστος προκοπή: %s"
+"entity.minecraft.sheep": "Sheep" -> "Πρόβατον"
+"""
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "translations": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"key": {"type": "string"}, "greek": {"type": "string"}},
+                "required": ["key", "greek"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["translations"],
+    "additionalProperties": False,
+}
+
+
+def user_message(chunk: Chunk, glossary: list[tuple[str, str]], feedback: dict[str, str] | None = None) -> str:
+    parts = [f"Section: {chunk.group}"]
+    if glossary:
+        lines = "\n".join(f"{t} = {g}" for t, g in glossary)
+        parts.append("Glossary. Use these renderings when the English term appears:\n" + lines)
+    if feedback:
+        lines = "\n".join(f"{k}: {why}" for k, why in feedback.items())
+        parts.append("A previous attempt at some of these was rejected. Fix these problems:\n" + lines)
+    parts.append("Translate these entries (JSON of key -> English):\n" + json.dumps(chunk.entries, ensure_ascii=False, indent=1))
+    return "\n\n".join(parts)
+
+
+def request_body(
+    chunk: Chunk,
+    glossary: list[tuple[str, str]],
+    model: str,
+    reasoning_effort: str | None = None,
+    feedback: dict[str, str] | None = None,
+) -> dict:
+    """Body for ``POST /v1/responses``, usable directly or as a Batch API line."""
+    body: dict = {
+        "model": model,
+        "instructions": INSTRUCTIONS,
+        "input": user_message(chunk, glossary, feedback),
+        "text": {"format": {"type": "json_schema", "name": "koine_translations", "schema": SCHEMA, "strict": True}},
+        # The instructions are identical across chunks, so let the API cache them.
+        "prompt_cache_key": "koinemc-translate-v1",
+    }
+    if reasoning_effort:
+        body["reasoning"] = {"effort": reasoning_effort}
+    return body
+
+
+def output_text(response: dict) -> str:
+    """Pull the assistant text out of a Responses API object (dict form)."""
+    if response.get("output_text"):
+        return response["output_text"]
+    texts = []
+    for item in response.get("output", []):
+        if item.get("type") == "message":
+            for part in item.get("content", []):
+                if part.get("type") == "output_text":
+                    texts.append(part.get("text", ""))
+                elif part.get("type") == "refusal":
+                    raise ValueError(f"model refused: {part.get('refusal')}")
+    if not texts:
+        raise ValueError(f"no output text (status={response.get('status')})")
+    return "".join(texts)
+
+
+def parse(text: str) -> dict[str, str]:
+    data = json.loads(text)
+    return {row["key"]: row["greek"] for row in data["translations"]}
