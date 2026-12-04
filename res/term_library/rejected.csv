@@ -1,0 +1,31 @@
+term,reason
+narrator,no article; ὁ ἀναγνώστης reads better
+disabled,ἀναπηρία is Modern 'disability'
+tadpole,βρόχος means a noose
+copper block,λίθος is stone; block is the deck's word
+iron ingot,ἄρσην means male; locked in res/overrides.csv
+gold ingot,ἄρσην means male; locked in res/overrides.csv
+copper ingot,'silver of copper'; locked in res/overrides.csv
+commands,τὰ ἐντολά is not a form; locked in res/overrides.csv
+blocks,conflicts with the deck's word for block
+scale,κλίμακα is a Modern nominative
+success,εὐδοκία means goodwill
+offline,Modern phrase
+report,a verb given for a noun
+raw beef,'a raw ox'
+raw chicken,ὄρνις is a live bird
+cooked chicken,ὄρνις is a live bird
+generate,a noun given for a verb
+joining,a noun with the wrong sense
+select,Modern sense
+finished,τελείωσε is Modern
+items,ἀντικείμενα is Modern 'objects'
+ok,εὖ is 'well'; let the model choose
+ambient,Modern sense
+start,missing article
+type,Modern sense
+function,Modern sense
+elder guardian spawn egg,spawn egg phrasing is awkward
+frog spawn egg,spawn egg phrasing is awkward
+ghast spawn egg,spawn egg phrasing is awkward
+guardian spawn egg,spawn egg phrasing is awkward

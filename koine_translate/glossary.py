@@ -7,11 +7,23 @@ from pathlib import Path
 
 DEFAULT_PATH = Path("res/term_library/term_library_unique.csv")
 AUDIT_PATH = Path("res/term_library/audit.csv")
+REJECTED_PATH = Path("res/term_library/rejected.csv")  # hand-rejected generated terms
 _STOP = {"to", "of", "and", "the", "with", "in", "for", "was", "by", "from", "a", "an", "on", "is", "minecraft"}
 
 
+def _singular(w: str) -> str:
+    """Crude English singular so "players" finds the glossary term "player"."""
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 4 and w.endswith(("ches", "shes", "sses", "xes")):
+        return w[:-2]
+    if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):
+        return w[:-1]
+    return w
+
+
 def _words(text: str) -> set[str]:
-    return set(re.findall(r"[a-z]+", text.lower().replace("_", " "))) - _STOP
+    return {_singular(w) for w in re.findall(r"[a-z]+", text.lower().replace("_", " "))} - _STOP
 
 
 def load(path: Path = DEFAULT_PATH) -> list[tuple[str, str]]:
@@ -23,7 +35,11 @@ def load(path: Path = DEFAULT_PATH) -> list[tuple[str, str]]:
                 term, greek = (row.get("term") or "").strip(), (row.get("translation") or "").strip()
                 if term and greek:
                     rows.append((term.lower().replace("_", " "), greek))
-    rows = [r for r in rows if r[0] not in _flagged_terms() and not _modern(r[1])]
+    # The generated term library is uneven, so only rows the audit graded OK
+    # are used; the deck's locked terms are merged in below and always win.
+    rejected = _rejected()
+    rows = [r for r in rows
+            if r[0] not in _flagged_terms(keep_only_ok=True) and r[0] not in rejected and not _modern(r[1])]
     try:  # provided by the review-sheet work; optional until it lands
         from koine_study.overrides import merged_glossary  # type: ignore
 
@@ -31,6 +47,13 @@ def load(path: Path = DEFAULT_PATH) -> list[tuple[str, str]]:
     except ImportError:
         pass
     return rows
+
+
+def _rejected() -> set[str]:
+    if not REJECTED_PATH.exists():
+        return set()
+    with REJECTED_PATH.open(encoding="utf-8", newline="") as f:
+        return {(row.get("term") or "").strip().lower() for row in csv.DictReader(f)}
 
 
 def _modern(greek: str) -> bool:
@@ -46,7 +69,7 @@ def _modern(greek: str) -> bool:
                for i in check(greek))
 
 
-def _flagged_terms(path: Path | None = None) -> set[str]:
+def _flagged_terms(path: Path | None = None, keep_only_ok: bool = False) -> set[str]:
     """Terms the glossary audit graded FIX (Modern Greek), so they are not fed to the model."""
     path = path or AUDIT_PATH
     if not path.exists():
@@ -59,7 +82,7 @@ def _flagged_terms(path: Path | None = None) -> set[str]:
         return {
             (row.get("term") or "").strip().lower().replace("_", " ")
             for row in reader
-            if (row.get(grade_col) or "").strip().upper() == "FIX"
+            if (row.get(grade_col) or "").strip().upper() in ({"FIX", "CHECK"} if keep_only_ok else {"FIX"})
         }
 
 
