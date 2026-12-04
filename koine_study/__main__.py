@@ -59,6 +59,7 @@ def cmd_anki(a):
 def cmd_lock(a):
     ov = load_overrides(a.overrides)
     greek = nfc(a.greek_text)
+    ov.from_curriculum.discard((a.kind, a.match if a.kind == "key" else a.match.lower()))
     if a.kind == "key":
         ov.keys[a.match] = greek
         ov.notes[("key", a.match)] = a.note

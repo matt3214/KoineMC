@@ -122,3 +122,27 @@ def test_every_verse_emphasises_the_word_in_both_languages():
 def test_emphasise_whole_words_only_and_escapes():
     assert curriculum.emphasise("ἄρτος ἄρτοι <x>", ["ἄρτος"]) == "<b>ἄρτος</b> ἄρτοι &lt;x&gt;"
     assert curriculum.emphasise("the Morning Star", ["morning star"], True) == "the <b>Morning Star</b>"
+
+
+def test_deck_words_are_the_game_words():
+    """Every curriculum word is locked in-game exactly as the deck shows it."""
+    from koine_study.overrides import apply_key_overrides, load_overrides
+    ov = load_overrides(ROOT / "missing.csv", curriculum_dir=ROOT / "res/curriculum")
+    words = curriculum.load_curriculum(ROOT / "res/curriculum/phase1.csv", ov)
+    machine_output = {w.key: "whatever the model wrote" for w in words}
+    in_game = apply_key_overrides(machine_output, ov)
+    for w in words:
+        assert w.key, w.english
+        assert in_game[w.key] == w.game, w.english
+        assert ov.term_lemma(w.english) == w.greek
+    assert in_game["item.minecraft.iron_sword"] == "Μάχαιρα σιδηρᾶ"
+    assert in_game["block.minecraft.stone"] == "Λίθος"
+
+
+def test_game_labels_pass_the_koine_checker():
+    koine_check = pytest.importorskip("koine_check")
+    from koine_study.overrides import load_overrides
+    ov = load_overrides(ROOT / "missing.csv", curriculum_dir=ROOT / "res/curriculum")
+    for w in curriculum.load_curriculum(ROOT / "res/curriculum/phase1.csv", ov):
+        hard = [i for i in koine_check.check(w.game) if i.code not in ("CHECK_WORD", "LATIN")]
+        assert not hard, (w.english, w.game, hard)

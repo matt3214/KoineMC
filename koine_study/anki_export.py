@@ -76,7 +76,7 @@ def collect_cards(glossary_rows, ov, english=None, greek=None, max_words=4):
             "term:" + term.lower())
 
     if english and greek is not None:
-        greek = apply_key_overrides(greek, ov)
+        greek = apply_key_overrides(greek, ov, keys=english)
         for key, en in english.items():
             if not isinstance(en, str) or not GAME_NAME_RE.match(key):
                 continue

@@ -5,8 +5,11 @@ order to learn them. Columns:
 
   unit       deck name; units are numbered in the order they first appear
   english    the in-game thing
+  key        its lang key, e.g. item.minecraft.iron_sword
   greek      lexical form with article (a locked term override wins)
   genitive   genitive singular (plural for plural nouns), shown on the back
+  game       the in-game Greek label when it differs from the bare lemma,
+             e.g. Μάχαιρα σιδηρᾶ for Iron Sword (blank: lemma minus article)
   texture    texture path inside the jar, e.g. block/stone or item/bread;
              several candidates may be separated by "|" (first found wins).
              A suffix @x,y,w,h crops a region, e.g. a mob's face from its
@@ -19,6 +22,9 @@ order to learn them. Columns:
   verse_en   the English of that verse (Berean Standard Bible, public domain)
   bold_gr    the word form(s) in verse_gr to emphasise, space separated
   bold_en    the word or phrase in verse_en to emphasise
+
+Every row is also a locked override (see overrides.py), so the translator and
+resource pack show exactly the words the deck teaches.
 
 Mojang's textures can't be redistributed, so nothing is committed: pictures
 are read from the client jar on your computer when you build the deck.
@@ -35,7 +41,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .common import nfc
-from .overrides import load_overrides
+from .overrides import game_label, load_overrides
 
 DEFAULT_CURRICULUM = Path("res/curriculum/phase1.csv")
 MODEL_ID = 1733290302  # bumped when the card layout changed
@@ -54,6 +60,7 @@ line-height:1.5;margin:14px auto 4px;max-width:34em}
 .vgr b,.ven b{text-decoration:underline;text-underline-offset:3px}
 img{image-rendering:pixelated;image-rendering:crisp-edges;width:160px;height:160px;margin:8px auto}"""
 
+GAME = '{{#Game}}<div class="meta">in game: <span lang="grc">{{Game}}</span></div>{{/Game}}'
 VERSE = ('{{#VerseGreek}}<div class="vgr" lang="grc">{{VerseGreek}}</div>'
          '<div class="ven">{{VerseEnglish}}</div>{{/VerseGreek}}'
          '{{#Reference}}<div class="meta">{{Reference}}</div>{{/Reference}}')
@@ -62,14 +69,14 @@ VERSE = ('{{#VerseGreek}}<div class="vgr" lang="grc">{{VerseGreek}}</div>'
 PIC_FRONT = '{{#Image}}<div>{{Image}}</div><div class="meta">Τί ἐστιν;</div>{{/Image}}'
 PIC_BACK = ('{{FrontSide}}<hr id="answer"><div class="gr" lang="grc">{{Greek}}</div>'
             '<div class="gen" lang="grc">{{Genitive}}</div><div class="en">{{English}}</div>'
-            + VERSE)
+            + GAME + VERSE)
 # Card 2: read the Greek, then see the picture and English.
 READ_FRONT = '<div class="gr" lang="grc">{{Greek}}</div>'
 READ_BACK = ('{{FrontSide}}<div class="gen" lang="grc">{{Genitive}}</div><hr id="answer">'
              '{{#Image}}<div>{{Image}}</div>{{/Image}}<div class="en">{{English}}</div>'
-             '{{#Note}}<div class="meta">{{Note}}</div>{{/Note}}' + VERSE)
+             '{{#Note}}<div class="meta">{{Note}}</div>{{/Note}}' + GAME + VERSE)
 FIELDS = ["Greek", "Genitive", "English", "Image", "Reference", "Note", "Id",
-          "VerseGreek", "VerseEnglish"]
+          "VerseGreek", "VerseEnglish", "Game"]
 
 
 @dataclass
@@ -87,6 +94,8 @@ class Word:
     verse_en: str = ""
     bold_gr: str = ""
     bold_en: str = ""
+    key: str = ""
+    game: str = ""
     locked: bool = False
 
     @property
@@ -119,7 +128,10 @@ def load_curriculum(path=DEFAULT_CURRICULUM, overrides=None):
                 verse_gr=nfc((row.get("verse_gr") or "").strip()),
                 verse_en=(row.get("verse_en") or "").strip(),
                 bold_gr=nfc((row.get("bold_gr") or "").strip()),
-                bold_en=(row.get("bold_en") or "").strip(), locked=bool(lemma)))
+                bold_en=(row.get("bold_en") or "").strip(),
+                key=(row.get("key") or "").strip(),
+                locked=("term", english.lower()) not in ov.from_curriculum))
+            words[-1].game = ov.keys.get(words[-1].key, "")
     return words
 
 
@@ -226,7 +238,8 @@ def write_decks(words, images, path):
             model=model,
             fields=[w.greek, w.genitive, w.english, img, w.ref, w.note, w.id,
                     emphasise(w.verse_gr, w.bold_gr.split()),
-                    emphasise(w.verse_en, [w.bold_en], ignore_case=True)],
+                    emphasise(w.verse_en, [w.bold_en], ignore_case=True),
+                    w.game if w.game and w.game != game_label(w.greek) else ""],
             tags=tags, guid=genanki.guid_for("koinemc", w.id)))
     pkg = genanki.Package([decks[k] for k in sorted(decks)])
     pkg.media_files = [str(p) for p in images.values()]

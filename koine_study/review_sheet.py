@@ -21,7 +21,7 @@ FLAG_LABELS = OrderedDict([
 
 def build_rows(english, greek, ov):
     """One row per English key, in lang-file order, with review flags."""
-    greek = apply_key_overrides(greek, ov)
+    greek = apply_key_overrides(greek, ov, keys=english)
     rows = []
     for key, en in english.items():
         if not isinstance(en, str):
