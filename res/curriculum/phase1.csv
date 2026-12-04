@@ -23,10 +23,10 @@ Mobs,sheep,τὸ πρόβατον,προβάτου,"item/sheep_spawn_egg|entity/
 Mobs,cow,ὁ βοῦς,βοός,"item/cow_spawn_egg|entity/cow/cow@6,6,8,8",,1 Cor 9:9,
 Mobs,pig,ὁ χοῖρος,χοίρου,"item/pig_spawn_egg|entity/pig/pig@8,8,8,8",,Matt 8:31,
 Mobs,chicken,ἡ ὄρνις,ὄρνιθος,"item/chicken_spawn_egg|entity/chicken@3,3,4,6",,Matt 23:37,hen
-Mobs,horse,ὁ ἵππος,ἵππου,item/horse_spawn_egg,,Rev 6:2,
-Mobs,donkey,ὁ ὄνος,ὄνου,item/donkey_spawn_egg,,Matt 21:2,
+Mobs,horse,ὁ ἵππος,ἵππου,"item/horse_spawn_egg|entity/horse/horse_chestnut@0,20,7,5",,Rev 6:2,
+Mobs,donkey,ὁ ὄνος,ὄνου,"item/donkey_spawn_egg|entity/horse/donkey@0,20,7,5",,Matt 21:2,
 Mobs,wolf,ὁ λύκος,λύκου,"item/wolf_spawn_egg|entity/wolf/wolf@4,4,6,6",,Matt 10:16,
-Mobs,fox,ἡ ἀλώπηξ,ἀλώπεκος,item/fox_spawn_egg,,Luke 13:32,
+Mobs,fox,ἡ ἀλώπηξ,ἀλώπεκος,"item/fox_spawn_egg|entity/fox/fox@7,11,8,6",,Luke 13:32,
 Mobs,zombie,ὁ νεκρός,νεκροῦ,"item/zombie_spawn_egg|entity/zombie/zombie@8,8,8,8",,Luke 7:15,"""the dead man"""
 Mobs,skeleton,ὁ σκελετός,σκελετοῦ,"item/skeleton_spawn_egg|entity/skeleton/skeleton@8,8,8,8",,,classical: a dried body
 Tools and armor,sword,ἡ μάχαιρα,μαχαίρης,item/iron_sword,,Eph 6:17,
