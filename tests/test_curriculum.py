@@ -236,3 +236,8 @@ def test_blocks_render_as_cubes_and_zombies_as_bodies(tmp_path):
     zombie = Image.open(imgs["zombie"])                    # body chosen over spawn egg
     assert zombie.getpixel((80, 80))[:3] == (60, 140, 60)
     assert zombie.getpixel((2, 80))[3] == 0                # padded: taller than wide
+
+
+def test_text_critical_marks_are_stripped_from_verses():
+    for w in curriculum.load_curriculum(ROOT / "res/curriculum", Overrides()):
+        assert not curriculum.SIGLA_RE.search(w.verse_gr), w.english

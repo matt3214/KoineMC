@@ -49,6 +49,7 @@ from pathlib import Path
 from .common import nfc
 from .overrides import game_label, load_overrides
 
+SIGLA_RE = re.compile("[\u2E00-\u2E05]")  # SBLGNT text-critical marks
 DEFAULT_CURRICULUM = Path("res/curriculum")  # every *.csv in it, phase1 first
 MODEL_ID = 1733290302  # bumped when the card layout changed
 DECK_BASE_ID = 1733290400  # unit n gets DECK_BASE_ID + n
@@ -141,7 +142,7 @@ def _read_curriculum(path, ov, words, units):
                 textures=[t.strip() for t in (row.get("texture") or "").split("|") if t.strip()],
                 tint=(row.get("tint") or "").strip(), ref=(row.get("ref") or "").strip(),
                 note=(row.get("note") or "").strip(),
-                verse_gr=nfc((row.get("verse_gr") or "").strip()),
+                verse_gr=SIGLA_RE.sub("", nfc((row.get("verse_gr") or "").strip())),
                 verse_en=(row.get("verse_en") or "").strip(),
                 bold_gr=nfc((row.get("bold_gr") or "").strip()),
                 bold_en=(row.get("bold_en") or "").strip(),
