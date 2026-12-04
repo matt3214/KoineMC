@@ -62,19 +62,19 @@ Make sure to include accent marks and other diacritical marks! Modern Greek is n
 Remember that the context of all of these is the videogame Minecraft. There are terms related to GUI and also terms relating to ingame items.
 Input and Output Format:
 You will complete the line I send you, such as in the following examples. The text you complete is to be wrapped in ampersands as follows.  Newlines will be escaped.
-Examples:
+Examples (DRAFT Koine: Matthew to verify, see res/prompt_examples_review.md):
 ---
 "gui.chatReport.send", "Send Report", &&&"Ἀποστολὴ Ἀναφορᾶς"&&&
 ---
-"accessibility.onboarding.screen.narrator", "Press enter to enable the narrator", &&&"Πάτησε τον πλήκτρο Enter για να ενεργοποιήσεις τον αφηγητή."&&&
+"accessibility.onboarding.screen.narrator", "Press enter to enable the narrator", &&&"Πίεσον τὸ Enter ἵνα ἄρξηται ὁ ἀναγινώσκων."&&&
 ---
-"advancement.advancementNotFound", "Unknown advancement: %s", &&&"Ἀγνωστη προκοπή: %s"&&&
+"advancement.advancementNotFound", "Unknown advancement: %s", &&&"Ἄγνωστος προκοπή: %s"&&&
 ---
-"addServer.add", "Done", &&&"Ἔτελειώθη"&&&
+"addServer.add", "Done", &&&"Ἕτοιμον"&&&
 ---
-"accessibility.onboarding.screen.title", "Welcome to Minecraft!\n\nWould you like to enable the Narrator or visit the Accessibility Settings?", &&&"Καλῶς ὑποδέχεσαι εἰς τὸ Minecraft!\n\nΘὰ ἤθελες νὰ ἐνεργοποιήσῃς τὸν ἀφηγητή ἢ νὰ ἐπισκευθῇς τὶς ἐπιλογὲς προσβασιμότητας;"&&&
+"accessibility.onboarding.screen.title", "Welcome to Minecraft!\n\nWould you like to enable the Narrator or visit the Accessibility Settings?", &&&"Καλῶς ἐποίησας παραγενόμενος εἰς τὸ Minecraft!\n\nΘέλεις ἵνα ὁ ἀναγινώσκων ἀναγινώσκῃ σοι, ἢ ἐπισκέψασθαι τὰς διατάξεις τῆς προσαγωγῆς;"&&&
 ---
-"advancements.adventure.adventuring_time.description", "Discover every biome",&&&"Ἀνακαλύψατε πᾶσαν τὴν βιότοπον."&&&
+"advancements.adventure.adventuring_time.description", "Discover every biome", &&&"Εὑρὲ πάντα τὰ κλίματα."&&&
 ---
 REMEMBER THAT THIS IS KOINE GREEK, INCLUDE DIACRITICALS!
 {extras}

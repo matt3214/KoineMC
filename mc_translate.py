@@ -11,6 +11,7 @@ openai.api_key = os.getenv('OPENAI_API_KEY')
 
 def translate_line(line,previous=[None]):
   
+  # DRAFT Koine few-shot example: Matthew to verify (see res/prompt_examples_review.md)
   messages=[
     {
       "role": "system",
@@ -18,7 +19,7 @@ def translate_line(line,previous=[None]):
     },
     {
       "role": "user",
-      "content": "Please translate the following from the key value pair.\nPlease reply with two things, the translation of the value, and an explanation for the translation in English, for example, if I gave you:\n{\"key\":\"accessibility.onboarding.screen.narrator\", \"text\":\"Press enter to enable the narrator\"}\n\nYou would reply with:\n{\"translation\":\"Πίεσον εἰσάγω γιὰ νὰ ἐνεργοποιήσῃς τὸν ἀφηγητή.\",\n \"explanation\":\"Πίεσον = Press | εἰσάγω = introduce, bring in | γιὰ νὰ = in order to | ἐνεργοποιήσῃς = enable, activate | τὸν ἀφηγητή = the narrator\"}"
+      "content": "Please translate the following from the key value pair.\nPlease reply with two things, the translation of the value, and an explanation for the translation in English, for example, if I gave you:\n{\"key\":\"accessibility.onboarding.screen.narrator\", \"text\":\"Press enter to enable the narrator\"}\n\nYou would reply with:\n{\"translation\":\"Πίεσον τὸ Enter ἵνα ἄρξηται ὁ ἀναγινώσκων.\",\n \"explanation\":\"Πίεσον = press (aor. imv. of πιέζω, cf. Luke 6:38) | τὸ Enter = the Enter key, left untranslated | ἵνα ἄρξηται = so that ... may begin | ὁ ἀναγινώσκων = the one reading aloud (Rev 1:3), for narrator\"}"
     },
     {
       "role": "user",

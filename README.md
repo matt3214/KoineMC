@@ -66,3 +66,14 @@ The goal is to create a translation that meets the following criteria:
 ## The Algorithm(s)
 
 
+
+# Keeping the Greek Koine
+
+GPT models drift into Modern Greek (για να, θα, monotonic spelling, μπλοκ). Three tools guard against that. They need only the Python standard library.
+
+- `koine_check.py` lints Greek text for Modern tells: missing breathings, missing accents, monotonic spelling, Modern particles (για, να, θα, δεν, στο...), Modern suffixes (-ση, -ότητα, neuter -ο, -ιά), and loanword spellings (initial μπ, ντ, γκ). Run on all of SBLGNT John it raises only 4 hard false positives (unaccented Semitic names).
+  `python koine_check.py "some Greek"` or `python koine_check.py --json out.json`
+- `lexicon.py` loads the public-domain Dodson NT lexicon (`res/lexicon/dodson.tsv`, converted from the [biblicalhumanities Beta Code](https://github.com/biblicalhumanities/Dodson-Greek-Lexicon)) for lemma, stem and gender lookups.
+- `glossary_audit.py` grades every row of the term library as FIX, CHECK or OK and writes `res/term_library/audit.csv`, with Logeion links for words outside the NT.
+
+The few-shot examples in the prompts are Koine drafts awaiting review: see `res/prompt_examples_review.md`.

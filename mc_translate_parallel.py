@@ -11,6 +11,7 @@ openai.api_key = os.getenv('OPENAI_API_KEY')
 
 def translate_line(line,previous=[None]):
   
+  # DRAFT Koine few-shot example: Matthew to verify (see res/prompt_examples_review.md)
   messages=[
     {
       "role": "system",
@@ -18,7 +19,7 @@ def translate_line(line,previous=[None]):
     },
     {
       "role": "user",
-      "content": "Please translate the following from the key value pair.\nPlease reply with a json object containing the translation of the value and an explanation for the translation in English, for example, if I gave you:\n{\"key\":\"accessibility.onboarding.screen.narrator\", \"text\":\"Press enter to enable the narrator\"}\n\nYou might reply with:\n{\"translation\":\"Πίεσον εἰσάγω γιὰ νὰ ἐνεργοποιήσῃς τὸν ἀφηγητή.\",\n \"explanation\":\"Πίεσον: Press; εἰσάγω: enter; γιὰ νὰ: in order to; ἐνεργοποιήσῃς: enable, activate; τὸν ἀφηγητή: the narrator\"}\nThe json response should always have both objects, and always use double quotes to open and close strings."
+      "content": "Please translate the following from the key value pair.\nPlease reply with a json object containing the translation of the value and an explanation for the translation in English, for example, if I gave you:\n{\"key\":\"accessibility.onboarding.screen.narrator\", \"text\":\"Press enter to enable the narrator\"}\n\nYou might reply with:\n{\"translation\":\"Πίεσον τὸ Enter ἵνα ἄρξηται ὁ ἀναγινώσκων.\",\n \"explanation\":\"Πίεσον: press (aor. imv. of πιέζω); τὸ Enter: the Enter key; ἵνα ἄρξηται: so that ... may begin; ὁ ἀναγινώσκων: the one reading aloud (Rev 1:3), for narrator\"}\nThe json response should always have both objects, and always use double quotes to open and close strings."
     },
     {
       "role": "user",
