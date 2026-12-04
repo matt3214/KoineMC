@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 DEFAULT_PATH = Path("res/term_library/term_library_unique.csv")
+AUDIT_PATH = Path("res/term_library/audit.csv")
 _STOP = {"to", "of", "and", "the", "with", "in", "for", "was", "by", "from", "a", "an", "on", "is", "minecraft"}
 
 
@@ -22,6 +23,7 @@ def load(path: Path = DEFAULT_PATH) -> list[tuple[str, str]]:
                 term, greek = (row.get("term") or "").strip(), (row.get("translation") or "").strip()
                 if term and greek:
                     rows.append((term.lower().replace("_", " "), greek))
+    rows = [r for r in rows if r[0] not in _flagged_terms()]
     try:  # provided by the review-sheet work; optional until it lands
         from koine_study.overrides import merged_glossary  # type: ignore
 
@@ -29,6 +31,23 @@ def load(path: Path = DEFAULT_PATH) -> list[tuple[str, str]]:
     except ImportError:
         pass
     return rows
+
+
+def _flagged_terms(path: Path | None = None) -> set[str]:
+    """Terms the glossary audit graded FIX (Modern Greek), so they are not fed to the model."""
+    path = path or AUDIT_PATH
+    if not path.exists():
+        return set()
+    with path.open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        grade_col = next((c for c in reader.fieldnames or [] if c.lower() in {"grade", "verdict", "status"}), None)
+        if not grade_col:
+            return set()
+        return {
+            (row.get("term") or "").strip().lower().replace("_", " ")
+            for row in reader
+            if (row.get(grade_col) or "").strip().upper() == "FIX"
+        }
 
 
 def relevant(terms: list[tuple[str, str]], entries: dict[str, str], limit: int = 40) -> list[tuple[str, str]]:

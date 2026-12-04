@@ -48,4 +48,18 @@ def problems(source: str, translation: str) -> list[str]:
     bare_out = [t for t in _FORMAT.findall(translation) if "$" not in t and t != "%%"]
     if not missing and not extra and bare_src != bare_out:
         issues.append(f"bare specifiers reordered {bare_src} -> {bare_out}")
+    issues.extend(greek_problems(translation))
     return issues
+
+
+def greek_problems(translation: str) -> list[str]:
+    """Modern-Greek and orthography problems, if the Koine checker is available.
+
+    ``koine_check.check`` (from the Koine-quality work) returns issues with a
+    ``code``; CHECK_WORD is advisory, every other code is a real problem.
+    """
+    try:
+        from koine_check import check  # type: ignore
+    except ImportError:
+        return []
+    return [f"greek {i.code}: {i.word} ({i.message})" for i in check(translation) if i.code != "CHECK_WORD"]

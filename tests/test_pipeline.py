@@ -215,3 +215,25 @@ def test_batch_dry_run_writes_valid_jsonl(tmp_path):
     lines = [json.loads(l) for l in files[0].read_text(encoding="utf-8").splitlines()]
     assert all(l["url"] == "/v1/responses" and l["method"] == "POST" for l in lines)
     assert len({l["custom_id"] for l in lines}) == len(lines)
+
+
+def test_audit_fix_rows_are_not_used(tmp_path, monkeypatch):
+    from koine_translate import glossary
+    gl = tmp_path / "g.csv"
+    gl.write_text("term,translation\nserver,διακομιστής\nsheep,πρόβατον\n", encoding="utf-8")
+    audit = tmp_path / "audit.csv"
+    audit.write_text("term,translation,grade\nserver,διακομιστής,FIX\nsheep,πρόβατον,OK\n", encoding="utf-8")
+    monkeypatch.setattr(glossary, "AUDIT_PATH", audit)
+    assert [t for t, _ in glossary.load(gl)] == ["sheep"]
+
+
+def test_koine_checker_rejections_are_used_when_present(monkeypatch):
+    import sys
+    from types import ModuleType
+    from koine_translate.placeholders import problems
+    mod = ModuleType("koine_check")
+    Issue = lambda code, word, message: SimpleNamespace(code=code, word=word, message=message)
+    mod.check = lambda text: [Issue("MODERN_PARTICLE", "να", "modern")] if "να" in text.split() else [Issue("CHECK_WORD", "x", "?")]
+    monkeypatch.setitem(sys.modules, "koine_check", mod)
+    assert problems("Done", "Ἐτελέσθη") == []
+    assert problems("To enable", "για να") == ["greek MODERN_PARTICLE: να (modern)"]
