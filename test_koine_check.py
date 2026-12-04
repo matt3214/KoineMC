@@ -9,7 +9,7 @@ def codes(text):
 
 def test_old_modern_examples_are_flagged():
     assert "MODERN_WORD" in codes("Πίεσον εἰσάγω γιὰ νὰ ἐνεργοποιήσῃς τὸν ἀφηγητή.")
-    assert {"MONOTONIC", "BREATHING", "MODERN_WORD"} <= codes(
+    assert {"BREATHING", "MODERN_WORD"} <= codes(
         "Πάτησε τον πλήκτρο Enter για να ενεργοποιήσεις τον αφηγητή.")
     assert "MODERN_WORD" in codes("Θὰ ἤθελες νὰ ἐνεργοποιήσῃς τὸν ἀφηγητή;")
     assert "NO_ACCENT" in codes("Ἀγνωστη προκοπή: %s")
@@ -70,6 +70,7 @@ def test_monotonic_needs_evidence():
     # valid polytonic labels that happen to carry only acutes
     assert "MONOTONIC" not in codes("Σανίδες δρυός")
     assert "MONOTONIC" not in codes("Ξύλον δρυός")
-    # monotonic tells: an unaccented article, or an oxytone acute before another word
-    assert "MONOTONIC" in codes("δράκος του τέλους")
+    # unaccented του/τον occur in ancient texts too, so they alone are not evidence
+    assert "MONOTONIC" not in codes("δράκος του τέλους")
+    # an oxytone acute before another word is
     assert "MONOTONIC" in codes("η καρδιά μου")

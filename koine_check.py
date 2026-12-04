@@ -143,16 +143,8 @@ def _final_syllable_acute(word: str) -> bool:
     return False
 
 
-# Articles that polytonic always accents (τοῦ, τῶν, τὸν...); unaccented they are monotonic spelling.
-ARTICLES_ALWAYS_ACCENTED = {"του", "των", "της", "τη", "την", "τον", "το", "τα", "τους", "τοις", "ταις", "τω"}
-
-
 def _acute_before_word(clean: str) -> bool:
     tokens = list(WORD_RE.finditer(clean))
-    for t in tokens:
-        w = t.group()
-        if w.lower() in ARTICLES_ALWAYS_ACCENTED:  # exact match: no accent at all
-            return True
     for a, b in zip(tokens, tokens[1:]):
         if clean[a.end():b.start()].strip():
             continue  # punctuation between: an acute is correct there
