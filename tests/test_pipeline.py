@@ -262,7 +262,7 @@ def test_constructions_block_grouped_per_chunk():
     ctx = fake_ctx()
     block = chunk_block(ctx, {"a": "%1$s was slain by %2$s", "b": "%1$s was shot by %2$s", "c": "Done"})
     assert block.count("[S27] passive agent") == 1
-    assert "fits: a (passive agent); b" in block
+    assert "fits: a, b" in block
     assert chunk_block(ctx, {"c": "Done"}) == ""
     assert chunk_block(ctx, {"a": "changed English"}) == ""  # stale match ignored
     assert chunk_block(None, {"a": "x"}) == ""
@@ -297,37 +297,71 @@ def test_constructions_reach_prompt_and_are_stored(tmp_path, monkeypatch):
     assert side == {"death.attack.mob": ["S27"]}
 
 
-class FakeChat:
-    def __init__(self, fail_first=False):
-        self.calls, self.fail_first = [], fail_first
-        self.completions = self
+class FakeJev:
+    """Answers each noul question: S27 is likely for 'by' lines, everything else unlikely."""
 
-    def create(self, **kw):
-        self.calls.append(kw)
-        if self.fail_first and len(self.calls) == 1:
-            raise RuntimeError("timeout")
-        lines = json.loads(kw["messages"][1]["content"].split("\n", 1)[1])
-        rows = [{"key": k, "ids": ["S27", "Z99"] if " by " in v else [], "why": "agent" if " by " in v else "x"} for k, v in lines.items()]
-        msg = SimpleNamespace(content=json.dumps({"lines": rows}))
-        return SimpleNamespace(choices=[SimpleNamespace(message=msg)])
+    def __init__(self, fail_key=None):
+        self.calls, self.fail_key, self.failed = [], fail_key, False
+
+    def decide(self, model, state, qs):
+        self.calls.append((model, state, qs))
+        if state["lang_key"] == self.fail_key and not self.failed:
+            self.failed = True
+            raise RuntimeError("HTTP 500")
+        by = " by " in state["english"]
+        answers = {cid: {"type": "noul", "noul": (0.83 if by and cid == "S27" else 0.6 if by and cid == "C1" else 0.02)} for cid in qs}
+        return {"model": "typesafe/jev-1.14-20261014", "answers": answers}
 
 
-def test_cx_match_examines_resumes_and_filters_ids(tmp_path):
+def test_cx_match_with_jev_resumes_thresholds_and_evaluates(tmp_path):
     from koine_translate import cx_match
+    book_rows = [{"id": "S27", "name": "ὑπό + gen", "meaning": "by X", "short_examples": [{"greek": "ὑπὸ αὐτοῦ", "english": "by him"}]},
+                 {"id": "C1", "name": "μέν … δέ", "meaning": "some …, others …", "short_examples": []}]
     book = tmp_path / "book.json"
-    book.write_text(json.dumps([{"id": "S27", "name": "ὑπό + gen", "meaning": "by X", "short_examples": [{"greek": "ὑπὸ αὐτοῦ", "english": "by him"}]}]), encoding="utf-8")
+    book.write_text(json.dumps(book_rows), encoding="utf-8")
     out = tmp_path / "m.json"
-    client = SimpleNamespace(chat=FakeChat(fail_first=True))
-    argv = ["--source", str(FIXTURE), "--book", str(book), "--out", str(out), "--model", "m", "--batch", "4"]
-    cx_match.main(argv, client=client)
-    first = json.loads(out.read_text(encoding="utf-8"))
-    assert 0 < len(first) < len(SOURCE)  # first call failed, rest saved
-    assert "S27: ὑπό + gen | by X | e.g. ὑπὸ αὐτοῦ = by him" in client.chat.calls[0]["messages"][0]["content"]
-    cx_match.main(argv, client=client)
+    jev = FakeJev(fail_key="death.attack.mob")
+    argv = ["--source", str(FIXTURE), "--book", str(book), "--out", str(out), "--workers", "2"]
+    cx_match.main(argv, client=jev)
+    m = json.loads(out.read_text(encoding="utf-8"))
+    assert "death.attack.mob" not in m  # failed, stays pending
+    assert m["gui.done"]["model"] == "skipped: short label"  # 1 word: no API call
+    assert all(state["lang_key"] != "gui.done" for _, state, _ in jev.calls)
+    _, state, qs = jev.calls[0]
+    assert set(qs) == {"S27", "C1"} and qs["S27"]["type"] == "noul"
+    assert "ὑπό + gen (in English: by X). Example: ὑπὸ αὐτοῦ = by him" in qs["S27"]["instructions"]
+    assert set(qs["S27"]["criteria"]) == {"true", "false"}
+
+    cx_match.main(argv, client=jev)  # resume picks up the failed line
     m = json.loads(out.read_text(encoding="utf-8"))
     assert set(m) == set(SOURCE)
-    assert m["gui.done"] == {"en": "Done", "ids": [], "why": "", "model": "m"}
-    assert m["death.attack.mob"]["ids"] == ["S27"] and m["death.attack.mob"]["why"] == "agent"  # Z99 dropped
-    n = len(client.chat.calls)
-    cx_match.main(argv, client=client)  # nothing pending
-    assert len(client.chat.calls) == n
+    assert m["death.attack.mob"]["ids"] == ["S27", "C1"]
+    assert m["death.attack.mob"]["p"] == {"S27": 0.83, "C1": 0.6}
+    assert m["death.attack.mob"]["model"] == "typesafe/jev-1.14-20261014"
+
+    cx_match.main(argv + ["--rethreshold", "--threshold", "0.7"])
+    assert json.loads(out.read_text(encoding="utf-8"))["death.attack.mob"]["ids"] == ["S27"]
+
+    gold = tmp_path / "gold.csv"
+    gold.write_text("key,english,ids\ndeath.attack.mob,x,S27\naccessibility.onboarding.screen.title,x,\n", encoding="utf-8")
+    rows = {r["threshold"]: r for r in cx_match.evaluate(json.loads(out.read_text(encoding="utf-8")), cx_match.read_gold(gold))}
+    assert rows[0.5]["tp"] == 1 and rows[0.5]["fp"] == 1 and rows[0.5]["precision"] == 0.5
+    assert rows[0.7]["precision"] == 1.0 and rows[0.7]["recall"] == 1.0
+    assert rows[0.9]["recall"] == 0.0
+
+
+def test_question_groups_stay_under_size_limit():
+    from koine_translate import cx_match
+    qs = {f"C{i}": {"type": "noul", "instructions": "x" * 900, "criteria": {"true": "y", "false": "n"}} for i in range(100)}
+    groups = cx_match.split_questions(qs, limit=30_000)
+    assert len(groups) > 1 and sum(map(len, groups)) == 100
+    assert all(len(json.dumps(g).encode()) < 31_000 for g in groups)
+
+
+def test_gold_template_skips_labels(tmp_path):
+    from koine_translate import cx_match
+    out = tmp_path / "g.csv"
+    n = cx_match.write_gold_template(SOURCE, out, 100, min_words=3)
+    import csv
+    keys = [r["key"] for r in csv.DictReader(out.open(encoding="utf-8", newline=""))]
+    assert n == len(keys) and "gui.done" not in keys and "death.attack.mob" in keys

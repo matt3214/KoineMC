@@ -1,11 +1,11 @@
 """Construction-grammar hints from *Koine at a Glance*, one block per chunk.
 
-Which constructions fit which line is decided by an LLM pass
+Which constructions fit which line is decided by Jev
 (``python -m koine_translate.cx_match``), saved in
 ``res/constructions/llm_matches.json``. This module turns those matches into
 one prompt block per chunk: each construction is described once (with the
 book's examples, via ``constructions.Constructions.describe``) and the block
-lists which keys it fits and why. Lines with no match add nothing. When the
+lists which keys it fits. Lines with no match add nothing. When the
 matches file or the constructions module is missing, no block is added.
 """
 from __future__ import annotations
@@ -43,7 +43,7 @@ def chunk_block(ctx, entries: dict[str, str]) -> str:
         if not m or m.get("en") != en:
             continue
         for cid in m.get("ids", []):
-            by_id.setdefault(cid, []).append(f"{key} ({m['why']})" if m.get("why") else key)
+            by_id.setdefault(cid, []).append(key)
     if not by_id:
         return ""
     parts = [
@@ -55,7 +55,7 @@ def chunk_block(ctx, entries: dict[str, str]) -> str:
             parts.append(ctx.cx.describe(cid))
         except KeyError:
             continue
-        parts.append("  fits: " + "; ".join(keys))
+        parts.append("  fits: " + ", ".join(keys))
     return "\n".join(parts)
 
 
