@@ -47,6 +47,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .common import nfc
+from . import mob_render
 from .overrides import game_label, load_overrides
 
 SIGLA_RE = re.compile("[\u2E00-\u2E05]")  # SBLGNT text-critical marks
@@ -365,8 +366,9 @@ def cube_faces(z, names, block):
 def extract_images(words, jar, out_dir):
     """Write a PNG per word that has a texture in the jar. Returns {english: path}.
 
-    Full-cube blocks are drawn as 3D blocks from their block model, zombies and
-    skeletons as whole bodies; everything else uses its flat texture.
+    Full-cube blocks are drawn as 3D blocks from their block model; pigs, cows,
+    sheep, chickens and wolves as 3D models (mob_render); zombies and skeletons
+    as whole bodies; everything else uses its flat texture.
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -379,6 +381,17 @@ def extract_images(words, jar, out_dir):
             return z.read(member) if member in names else None
 
         for w in words:
+            mob = mob_render.model_for(w.textures)
+            if mob:
+                for option in mob_render.SKINS[mob]:
+                    raws = [tex(p) for p in option.split("+")]
+                    if all(raws):
+                        out = out_dir / w.image_name
+                        out.write_bytes(mob_render.render_mob(mob, raws))
+                        found[w.english] = out
+                        break
+                if w.english in found:
+                    continue
             # a whole-body skin beats a spawn egg or a cropped face
             cands = sorted(w.textures, key=lambda t: t.partition("@")[0] not in BIPED_SKINS)
             for cand in cands:

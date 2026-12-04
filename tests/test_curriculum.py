@@ -256,3 +256,20 @@ def test_find_jar_prefers_newest_release_across_launchers(tmp_path, monkeypatch)
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     monkeypatch.delenv("APPDATA", raising=False)
     assert curriculum.find_jar() == mmc / "minecraft-1.21.11-client.jar"
+
+
+def test_mob_models_render_from_a_skin():
+    from koine_study import mob_render
+    skin = _png(64, 64, (230, 150, 150, 255))
+    for name in mob_render.MODELS:
+        layers = [skin, skin] if name == "sheep" else [skin]
+        img = Image.open(io.BytesIO(mob_render.render_mob(name, layers, size=64)))
+        assert img.size == (64, 64)
+        assert img.getpixel((0, 0))[3] == 0          # transparent background
+        assert img.getpixel((32, 32))[3] > 0          # a body in the middle
+    assert mob_render.model_for(["item/pig_spawn_egg|x"]) is None
+    assert mob_render.model_for(["item/pig_spawn_egg", "entity/pig/pig@8,8,8,8"]) == "pig"
+    assert mob_render.model_for(["entity/chicken@3,3,4,6"]) == "chicken"
+    assert mob_render.model_for(["item/horse_spawn_egg"]) == "horse"
+    assert mob_render.model_for(["item/donkey_spawn_egg|entity/horse/donkey@0,20,7,5".split("|")[1]]) == "donkey"
+    assert mob_render.model_for(["item/creeper_spawn_egg"]) is None
