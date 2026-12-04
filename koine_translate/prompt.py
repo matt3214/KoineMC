@@ -29,9 +29,9 @@ Rules:
 
 Examples:
 "block.minecraft.oak_planks": "Oak Planks" -> "Σανίδες δρυός"
-"gui.done": "Done" -> "Ἐτελέσθη"
+"gui.done": "Done" -> "Ἕτοιμον"
 "gui.chatReport.send": "Send Report" -> "Ἀπόστειλον τὴν ἀγγελίαν"
-"advancements.adventure.adventuring_time.description": "Discover every biome" -> "Εὗρε πάντας τοὺς τόπους"
+"advancements.adventure.adventuring_time.description": "Discover every biome" -> "Εὑρὲ πάντα τὰ κλίματα"
 "advancement.advancementNotFound": "Unknown advancement: %s" -> "Ἄγνωστος προκοπή: %s"
 "entity.minecraft.sheep": "Sheep" -> "Πρόβατον"
 """
