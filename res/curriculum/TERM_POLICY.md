@@ -68,11 +68,17 @@ The `source` column records which tier the headword reached, and
   checker's monotonic heuristic now accepts acute-only phrases where
   polytonic would add nothing ("Ψαμμίτης λίθος"), and it knows a few
   attested words ending in stressed -ιά (ἀνθρακιά, τροχιά, λαλιά).
-- **Verses.** Each word gets the shortest NT verse (SBLGNT, CC BY 4.0) whose
-  Berean Standard Bible English contains the word, else a Septuagint verse
-  (Rahlfs via the CCAT morphology, CC BY-NC-SA 4.0, English only where
-  the BSB's Hebrew-based verse has the word). Phrases only get a verse when
-  the verse shows the headword in the sense meant.
+- **Verses.** Each word gets the shortest NT verse (SBLGNT, CC BY 4.0) in
+  which it is used in the sense meant (found by matching the Berean Standard
+  Bible's English), else a Septuagint verse (Rahlfs via the CCAT morphology,
+  CC BY-NC-SA 4.0). The English on the card is a literal translation of the
+  Greek as written, with [brackets] for words English needs, drafted by a
+  language model and spot-checked; the word is bold in both. Phrases only get
+  a verse when the verse shows the headword in the sense meant.
+- **Verbs** are given as the present infinitive with their objects marked by
+  indefinites, as in the word index of *Koine at a Glance*: ἐσθίειν τι,
+  πατάσσειν τινά, χρῆσθαί τινι, ἀκούειν τινός. Menu verbs also show the
+  imperative a button would use (παῖζε).
 
 ## How the word list is checked
 

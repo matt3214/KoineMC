@@ -21,9 +21,10 @@ how each Greek word was chosen. Columns:
   ref        a New Testament or LXX reference where the word occurs
   note       short gloss shown on the back
   verse_gr   the Greek of that verse (SBLGNT, CC BY 4.0; LXX for Gen 28:12)
-  verse_en   the English of that verse (Berean Standard Bible, public domain)
+  verse_en   a literal English translation of verse_gr as written, [brackets]
+             for words English needs that the Greek lacks
   bold_gr    the word form(s) in verse_gr to emphasise, space separated
-  bold_en    the word or phrase in verse_en to emphasise
+  bold_en    the word(s) in verse_en to emphasise, "|"-separated
   source     (phase2) where the headword is attested: NT, LXX, Koine corpus,
              classical only, or coinage or unverified
   review     (phase2) "yes" when the rendering still needs Matthew's review
@@ -252,7 +253,7 @@ def write_decks(words, images, path):
             model=model,
             fields=[w.greek, w.genitive, w.english, img, w.ref, w.note, w.id,
                     emphasise(w.verse_gr, w.bold_gr.split()),
-                    emphasise(w.verse_en, [w.bold_en], ignore_case=True),
+                    emphasise(w.verse_en, w.bold_en.split("|"), ignore_case=True),
                     w.game if w.game and w.game != game_label(w.greek) else ""],
             tags=tags, guid=genanki.guid_for("koinemc", w.id)))
     pkg = genanki.Package([decks[k] for k in sorted(decks)])

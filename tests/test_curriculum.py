@@ -116,7 +116,7 @@ def test_every_verse_emphasises_the_word_in_both_languages():
     assert len(with_verse) >= 45
     for w in with_verse:
         assert "<b>" in curriculum.emphasise(w.verse_gr, w.bold_gr.split()), w.english
-        assert "<b>" in curriculum.emphasise(w.verse_en, [w.bold_en], True), w.english
+        assert "<b>" in curriculum.emphasise(w.verse_en, w.bold_en.split("|"), True), w.english
         assert w.ref
 
 
