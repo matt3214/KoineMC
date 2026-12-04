@@ -2,7 +2,7 @@
 
 Layout of the work directory (default ``work/``):
 
-- ``checkpoint.json``  accepted translations: key -> {"en", "greek", "model"}
+- ``checkpoint.json``  accepted translations: key -> {"en", "greek", "model", "constructions"}
 - ``failures.json``    rejected attempts: key -> {"en", "greek", "problems", "attempts"}
 - ``batches.json``     submitted Batch API jobs and the keys each request covers
 
@@ -75,8 +75,8 @@ class State:
         return {k: "; ".join(self.failures[k]["problems"]) for k in keys if k in self.failures}
 
     # -- updates ---------------------------------------------------------
-    def accept(self, key: str, en: str, greek: str, model: str) -> None:
-        self.checkpoint[key] = {"en": en, "greek": greek, "model": model}
+    def accept(self, key: str, en: str, greek: str, model: str, constructions: list[str] | None = None) -> None:
+        self.checkpoint[key] = {"en": en, "greek": greek, "model": model, "constructions": constructions or []}
         self.failures.pop(key, None)
 
     def reject(self, key: str, en: str, greek: str | None, problems: list[str]) -> None:
