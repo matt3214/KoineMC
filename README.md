@@ -93,6 +93,20 @@ python -m resource_pack.koine_pack build --version 1.21.10
 
 Copy the zip into `.minecraft/resourcepacks/`, enable it, then pick Ἑλληνικὴ Κοινή under Options → Language. Strings that are not translated yet show in English.
 
+### The Greek font
+
+Minecraft's own font draws plain Greek letters from an 8px sheet but every letter with a breathing or accent from a cramped 12px sheet, where the marks are 1px wide and sit right on the letter. That is why polytonic text looks muddy in game. `build` therefore swaps in a clearer font:
+
+- `--font ttf` (default): **KoineMC Sans**, a renamed subset of DejaVu Sans (`res/font/koinemc-sans.ttf`, licence in `res/font/LICENSE-koinemc-sans.txt`). It is smooth rather than pixelated and covers Latin, Greek and Greek Extended. Size and position live in `resource_pack/greek_font/ttf.py` (`PROVIDER`).
+- `--font pixel`: an original double-resolution pixel font for Greek and Greek Extended (`resource_pack/greek_font/glyphs.py`, composed by `build.py`). It keeps the Minecraft look, and it is crispest at GUI scale 2 or 4.
+- `--font none`: Minecraft's own font.
+
+To compare them before building, render a preview from your own jar (needs Pillow):
+
+```sh
+python -m resource_pack.greek_font.preview --jar ~/.minecraft/versions/1.21.4/1.21.4.jar --scale 4
+```
+
 `translations/grc.source.json` records the English text each Greek string was made from. When Mojang rewords a string in a later version, `diff` lists it again and `build` leaves the outdated Greek out until it is re-translated.
 
 The translator lives in the `koine_translate` package. It is a resumable batch pipeline:
