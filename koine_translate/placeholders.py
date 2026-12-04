@@ -68,3 +68,36 @@ def greek_problems(translation: str) -> list[str]:
     except ImportError:
         return []
     return [f"greek {i.code}: {i.word} ({i.message})" for i in check(translation) if i.code not in SOFT_CODES]
+
+
+# Minecraft pastes %s text in unchanged, so a mob or item name always arrives in
+# its nominative lang-file form. A preposition or oblique article right before
+# the placeholder ("ὑπὸ %2$s") then puts a nominative where Greek needs another
+# case. Rephrase so the name is a subject or apposition instead
+# ("ἀνεῖλεν αὐτὸν %2$s").
+OBLIQUE_BEFORE = {
+    "υπο", "υπ", "υφ", "απο", "απ", "αφ", "εκ", "εξ", "δια", "δι", "μετα", "μετ", "μεθ", "συν", "εν", "εισ",
+    "προσ", "παρα", "παρ", "επι", "επ", "εφ", "κατα", "κατ", "καθ", "περι", "αντι", "ανευ", "χωρισ", "εωσ",
+    "ενωπιον", "εμπροσθεν", "οπισω", "μεταξυ", "υπερ",
+    "του", "τησ", "των", "τω", "τη", "τοισ", "ταισ", "τον", "την", "τουσ", "τασ",
+}
+_NAME_TOKEN = re.compile(r"(\S+)\s+(%(?:\d+\$)?s)")
+
+
+def _bare(word: str) -> str:
+    import unicodedata
+    d = unicodedata.normalize("NFD", word)
+    return "".join(c for c in d if unicodedata.category(c) != "Mn").lower().replace("ς", "σ").strip("᾽’'ʼ")
+
+
+def name_case_issues(key: str, translation: str) -> list[str]:
+    """Placeholders in name slots (death messages) governed by an oblique word."""
+    if not key.startswith("death."):
+        return []
+    return [f"name case: '{m.group(1)} {m.group(2)}' puts a nominative name after a word that needs another case"
+            for m in _NAME_TOKEN.finditer(translation) if _bare(m.group(1)) in OBLIQUE_BEFORE]
+
+
+def oblique_slots(translation: str) -> list[str]:
+    """Same pattern for any key (used for reporting outside death.*)."""
+    return [f"{m.group(1)} {m.group(2)}" for m in _NAME_TOKEN.finditer(translation) if _bare(m.group(1)) in OBLIQUE_BEFORE]

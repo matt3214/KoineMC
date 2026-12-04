@@ -23,7 +23,7 @@ from pathlib import Path
 from . import constructions_ctx
 from . import glossary as gloss
 from .grouping import Chunk, make_chunks
-from .placeholders import problems
+from .placeholders import name_case_issues, problems
 from .prompt import output_text, parse, request_body
 from .state import State
 
@@ -72,7 +72,7 @@ def apply_reply(state: State, entries: dict[str, str], reply: dict | None, model
             state.reject(key, en, None, ["key missing from reply"])
             bad += 1
             continue
-        issues = problems(en, greek)
+        issues = problems(en, greek) + name_case_issues(key, greek)
         if issues:
             state.reject(key, en, greek, issues)
             bad += 1
