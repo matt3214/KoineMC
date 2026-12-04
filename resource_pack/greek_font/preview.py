@@ -1,4 +1,4 @@
-"""Render vanilla vs KoineMC Greek font side by side (needs Pillow).
+"""Render the vanilla, KoineMC Sans and pixel fonts side by side (needs Pillow).
 
     python -m resource_pack.greek_font.preview --jar ~/.minecraft/versions/1.21.4/1.21.4.jar \
         --scale 4 --out dist/font-preview.png
@@ -17,6 +17,7 @@ import zipfile
 
 from PIL import Image, ImageDraw, ImageFont
 
+from . import ttf
 from .build import build_font
 
 SAMPLES = [
@@ -57,6 +58,20 @@ class Bitmap:
         return int(0.5 + w * k) + 1
 
 
+class TTF:
+    """Rough stand-in for Minecraft's ttf provider (anti-aliased, size in GUI px)."""
+
+    def __init__(self, path, size, shift):
+        self.path, self.size, self.shift, self.cache = path, size, shift, {}
+        self.glyphs = {chr(c) for a, b in ttf.SUBSET_RANGES for c in range(a, b + 1)}
+
+    def draw(self, d, char, x, y, s, color):
+        f = self.cache.get(s) or self.cache.setdefault(s, ImageFont.truetype(self.path, int(self.size * s)))
+        d.text(((x + self.shift[0]) * s, (y + 7 + self.shift[1]) * s - f.getmetrics()[0]),
+               char, font=f, fill=color)
+        return f.getlength(char) / s
+
+
 def draw_text(d, providers, text, x, y, s, rgb):
     for dx, col in ((1, tuple((v & 0xFC) >> 2 for v in rgb)), (0, rgb)):
         cx = x
@@ -90,14 +105,18 @@ def main(argv=None):
     vanilla = vanilla_providers(args.jar)
     png, prov = build_font()
     greek = Bitmap(Image.open(io.BytesIO(png)), prov["chars"], prov["height"], prov["ascent"])
+    t = ttf.PROVIDER
+    smooth = TTF(str(ttf.FONT_FILE), t["size"], t["shift"])
+    columns = [("vanilla", vanilla), ("KoineMC Sans (default)", [smooth] + vanilla),
+               ("double-res pixel (--font pixel)", [greek] + vanilla)]
     s, line = args.scale, 12
     h = (len(SAMPLES) * line + 8) * s
-    img = Image.new("RGB", (2 * 190 * s, h + 14 * s), (40, 40, 52))
+    img = Image.new("RGB", (len(columns) * 190 * s, h + 14 * s), (40, 40, 52))
     d = ImageDraw.Draw(img)
     label = ImageFont.load_default(size=8 * s)
-    d.text((4 * s, 2 * s), "vanilla", font=label, fill=(240, 220, 120))
-    d.text((194 * s, 2 * s), "KoineMC double-res", font=label, fill=(240, 220, 120))
-    for col, providers in enumerate((vanilla, [greek] + vanilla)):
+    for col, (name, _) in enumerate(columns):
+        d.text(((col * 190 + 4) * s, 2 * s), name, font=label, fill=(240, 220, 120))
+    for col, (_, providers) in enumerate(columns):
         for i, (text, rgb) in enumerate(SAMPLES):
             draw_text(d, providers, text, col * 190 + 4, 18 + i * line, s, rgb)
     img.save(args.out)

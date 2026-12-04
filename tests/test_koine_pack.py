@@ -74,9 +74,12 @@ def test_full_cycle_across_versions(tmp_path):
 
     run(tmp_path, "build", "--version", "2.0", "--out", str(tmp_path / "dist"))
     with zipfile.ZipFile(tmp_path / "dist/KoineMC-2.0.zip") as z:
-        assert sorted(z.namelist()) == ["assets/koinemc/textures/font/greek2x.png",
+        assert sorted(z.namelist()) == ["assets/koinemc/font/LICENSE-koinemc-sans.txt",
+                                        "assets/koinemc/font/koinemc-sans.ttf",
                                         "assets/minecraft/font/default.json",
                                         "assets/minecraft/lang/grc.json", "pack.mcmeta"]
+        font = json.loads(z.read("assets/minecraft/font/default.json"))
+        assert font["providers"][1]["type"] == "ttf"
         meta = json.loads(z.read("pack.mcmeta"))
         lang = json.loads(z.read("assets/minecraft/lang/grc.json"))
     assert meta["pack"]["min_format"] == [70, 1]
@@ -96,3 +99,13 @@ def test_build_without_font(tmp_path):
     run(tmp_path, "build", "--version", "1.0", "--out", str(tmp_path / "dist"), "--no-font")
     with zipfile.ZipFile(tmp_path / "dist/KoineMC-1.0.zip") as z:
         assert sorted(z.namelist()) == ["assets/minecraft/lang/grc.json", "pack.mcmeta"]
+
+
+def test_build_with_pixel_font(tmp_path):
+    jar = tmp_path / "v.jar"
+    jar.write_bytes(make_jar("1.0", {"a": "Stone"}, {"resource_major": 69, "resource_minor": 0}))
+    run(tmp_path, "fetch", "--jar", str(jar))
+    run(tmp_path, "build", "--version", "1.0", "--out", str(tmp_path / "dist"), "--font", "pixel")
+    with zipfile.ZipFile(tmp_path / "dist/KoineMC-1.0.zip") as z:
+        assert "assets/koinemc/textures/font/greek2x.png" in z.namelist()
+        assert "assets/koinemc/font/koinemc-sans.ttf" not in z.namelist()

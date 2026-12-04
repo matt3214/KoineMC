@@ -77,3 +77,20 @@ def test_add_to_pack_puts_greek_ahead_of_vanilla(tmp_path):
     kinds = [p.get("id", p.get("file")) for p in font["providers"]]
     assert kinds == ["minecraft:include/space", gf.TEXTURE_ID,
                      "minecraft:include/default", "minecraft:include/unifont"]
+
+
+def test_ttf_font_is_renamed_subset_with_greek():
+    from resource_pack.greek_font import ttf
+    data = ttf.FONT_FILE.read_bytes()
+    assert data[:4] in (b"\x00\x01\x00\x00", b"true")
+    assert "Arev" in ttf.LICENSE_FILE.read_text(encoding="utf-8")
+    try:
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        return
+    font = TTFont(ttf.FONT_FILE)
+    cmap = font.getBestCmap()
+    for ch in "ἀπέθανες ᾯ ῷ ΐ Χώνευσον Az09":
+        assert ch == " " or ord(ch) in cmap, ch
+    family = font["name"].getDebugName(1)
+    assert family == "KoineMC Sans" and "Vera" not in family

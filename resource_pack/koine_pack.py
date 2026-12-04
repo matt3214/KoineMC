@@ -248,10 +248,14 @@ def cmd_build(args) -> None:
     pack_dir = Path(args.out) / name
     write_json(pack_dir / "pack.mcmeta", pack_mcmeta(major, minor, args.version))
     write_json(pack_dir / "assets" / "minecraft" / "lang" / f"{LANG_CODE}.json", lang)
+    font = "none" if args.no_font else args.font
     font_note = "vanilla font"
-    if not args.no_font:
+    if font == "ttf":
+        from .greek_font import ttf
+        font_note = ttf.add_to_pack(pack_dir)
+    elif font == "pixel":
         from .greek_font.build import add_to_pack
-        font_note = f"double-res Greek font ({add_to_pack(pack_dir)} glyphs)"
+        font_note = f"double-res pixel Greek font ({add_to_pack(pack_dir)} glyphs)"
 
     zip_path = Path(args.out) / f"{name}.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -292,8 +296,10 @@ def main(argv=None) -> None:
     b = sub.add_parser("build", help="write the resource pack folder and zip")
     b.add_argument("--version", required=True)
     b.add_argument("--out", default=str(DIST_DIR))
-    b.add_argument("--no-font", action="store_true",
-                   help="leave out the double-res Greek font (use Minecraft's own)")
+    b.add_argument("--font", choices=["ttf", "pixel", "none"], default="ttf",
+                   help="ttf: smooth KoineMC Sans (default); pixel: double-res pixel font; "
+                        "none: Minecraft's own font")
+    b.add_argument("--no-font", action="store_true", help="same as --font none")
     b.set_defaults(func=cmd_build)
 
     args = p.parse_args(argv)
