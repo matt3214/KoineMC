@@ -4,7 +4,7 @@ import csv
 import sys
 from pathlib import Path
 
-from . import anki_export, review_sheet
+from . import anki_export, curriculum, review_sheet
 from .common import (DEFAULT_ENGLISH, DEFAULT_GLOSSARY, DEFAULT_GREEK,
                      DEFAULT_OVERRIDES, load_glossary, load_lang, nfc, write_lang)
 from .overrides import (apply_key_overrides, import_corrections, load_overrides,
@@ -59,6 +59,7 @@ def cmd_anki(a):
 def cmd_lock(a):
     ov = load_overrides(a.overrides)
     greek = nfc(a.greek_text)
+    ov.from_curriculum.discard((a.kind, a.match if a.kind == "key" else a.match.lower()))
     if a.kind == "key":
         ov.keys[a.match] = greek
         ov.notes[("key", a.match)] = a.note
@@ -84,6 +85,26 @@ def cmd_apply(a):
     print(f"applied {len(ov.keys)} locked keys to {a.out or a.greek}")
 
 
+def cmd_decks(a):
+    ov = load_overrides(a.overrides)
+    words = curriculum.load_curriculum(a.curriculum, ov)
+    images = {}
+    jar = None if a.no_images else curriculum.find_jar(a.jar)
+    if jar and jar.exists():
+        images = curriculum.extract_images(words, jar, a.out.parent / "images")
+        print(f"pictures from {jar}: {len(images)} of {len(words)} words")
+    elif not a.no_images:
+        print("no Minecraft jar found (pass --jar); building without pictures", file=sys.stderr)
+    missing = [w.english for w in words if w.textures and w.english not in images]
+    if images and missing:
+        print("  no texture in this jar for: " + ", ".join(missing))
+    n, _ = curriculum.write_decks(words, images, a.out)
+    units = sorted({(w.unit_no, w.unit) for w in words})
+    print(f"wrote {n} words in {len(units)} units to {a.out}")
+    for no, unit in units:
+        print(f"  {no:02d} {unit}: {sum(1 for w in words if w.unit_no == no)}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m koine_study", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -104,6 +125,15 @@ def main(argv=None):
     p.add_argument("--max-words", type=int, default=4)
     p.add_argument("--out", type=Path, default=Path("output/koinemc_vocab.apkg"))
     p.set_defaults(func=cmd_anki)
+
+    p = sub.add_parser("decks", help="unit-by-unit picture decks from the curriculum")
+    p.add_argument("--curriculum", type=Path, default=curriculum.DEFAULT_CURRICULUM)
+    p.add_argument("--overrides", type=Path, default=DEFAULT_OVERRIDES)
+    p.add_argument("--jar", type=Path,
+                   help="Minecraft client jar (default: newest in your .minecraft/versions)")
+    p.add_argument("--no-images", action="store_true")
+    p.add_argument("--out", type=Path, default=Path("output/koinemc_units.apkg"))
+    p.set_defaults(func=cmd_decks)
 
     p = sub.add_parser("lock", help="add or change a locked override")
     p.add_argument("kind", choices=["key", "term"])

@@ -17,7 +17,7 @@ FX = Path(__file__).parent / "fixtures"
 @pytest.fixture
 def data():
     return (load_lang(FX / "en_us.json"), load_lang(FX / "el_koine.json"),
-            load_overrides(FX / "overrides.csv"), load_glossary(FX / "glossary.csv"))
+            load_overrides(FX / "overrides.csv", curriculum_dir=None), load_glossary(FX / "glossary.csv"))
 
 
 def test_key_override_wins(data):
@@ -87,7 +87,7 @@ def test_review_cli_and_correction_loop(tmp_path):
         w.writeheader()
         w.writerows(rows)
     main(["import-corrections", str(corrected), "--overrides", str(ov_path)])
-    ov = load_overrides(ov_path)
+    ov = load_overrides(ov_path, curriculum_dir=None)
     assert ov.keys["item.minecraft.diamond_sword"] == "Μάχαιρα ἀδαμαντίνη"
     assert ov.keys["item.minecraft.bread"] == "Ἄρτος"  # existing lock kept
     assert ov.terms["water"] == ["τὸ ὕδωρ", "ὕδατ"]
@@ -105,7 +105,7 @@ def test_save_round_trip(tmp_path, data):
     ov = data[2]
     import_corrections([{"key": "gui.done", "correction": "Τετέλεσται"}], ov)
     save_overrides(ov, tmp_path / "o.csv")
-    again = load_overrides(tmp_path / "o.csv")
+    again = load_overrides(tmp_path / "o.csv", curriculum_dir=None)
     assert again.keys == ov.keys and again.terms == ov.terms
 
 

@@ -224,8 +224,8 @@ def test_audit_fix_rows_are_not_used(tmp_path, monkeypatch):
     audit = tmp_path / "audit.csv"
     audit.write_text("term,translation,grade\nserver,διακομιστής,FIX\nsheep,πρόβατον,OK\n", encoding="utf-8")
     monkeypatch.setattr(glossary, "AUDIT_PATH", audit)
-    terms = [t for t, _ in glossary.load(gl)]
-    assert "sheep" in terms and "server" not in terms  # locked overrides may add more
+    monkeypatch.chdir(tmp_path)  # keep res/overrides.csv and curriculum locks out of this check
+    assert [t for t, _ in glossary.load(gl)] == ["sheep"]
 
 
 def test_koine_checker_rejections_are_used_when_present(monkeypatch):
