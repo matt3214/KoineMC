@@ -1,0 +1,12 @@
+{
+  "block.minecraft.stone": "Λίθος",
+  "item.minecraft.bread": "Ψωμί",
+  "item.minecraft.diamond_sword": "Ξίφος ἀδαμάντινον",
+  "item.minecraft.water_bucket": "Κάδος ὕδατος",
+  "entity.minecraft.zombie": "Νεκρὸς περιπατῶν",
+  "effect.minecraft.absorption": "Απορρόφηση",
+  "advancement.advancementNotFound": "Ἄγνωστος προκοπή",
+  "gui.done": "Done",
+  "gui.chatReport.send": "Ἀποστολὴ Ἀναφορᾶς",
+  "chat.type.text": "<%s> %s"
+}
