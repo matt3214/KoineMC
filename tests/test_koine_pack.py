@@ -57,18 +57,18 @@ def test_full_cycle_across_versions(tmp_path):
     run(tmp_path, "fetch", "--jar", str(jar1))
     todo = tmp_path / "todo.json"
     run(tmp_path, "diff", "--version", "1.0", "--out", str(todo))
-    assert json.loads(todo.read_text()) == {"a": "Stone", "b": "Hello %s"}
+    assert json.loads(todo.read_text(encoding="utf-8")) == {"a": "Stone", "b": "Hello %s"}
     tr = tmp_path / "todo.grc.json"
     tr.write_text(json.dumps({"a": "λίθος", "b": "χαῖρε"}))  # b drops %s -> rejected
     run(tmp_path, "merge", "--todo", str(todo), "--translated", str(tr))
-    assert json.loads((tmp_path / "t/grc.json").read_text()) == {"a": "λίθος"}
+    assert json.loads((tmp_path / "t/grc.json").read_text(encoding="utf-8")) == {"a": "λίθος"}
 
     # Version 2: 'a' unchanged, 'c' new, 'b' still untranslated.
     jar2 = tmp_path / "v2.jar"
     jar2.write_bytes(make_jar("2.0", {"a": "Stone", "b": "Hello %s", "c": "Dirt"}, {"resource_major": 70, "resource_minor": 1}))
     run(tmp_path, "fetch", "--jar", str(jar2))
     run(tmp_path, "diff", "--version", "2.0", "--out", str(todo))
-    assert json.loads(todo.read_text()) == {"b": "Hello %s", "c": "Dirt"}
+    assert json.loads(todo.read_text(encoding="utf-8")) == {"b": "Hello %s", "c": "Dirt"}
     tr.write_text(json.dumps({"b": "χαῖρε %s", "c": "γῆ"}))
     run(tmp_path, "merge", "--todo", str(todo), "--translated", str(tr))
 
