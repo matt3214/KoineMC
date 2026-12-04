@@ -1,0 +1,5468 @@
+[
+ {
+  "id": "C1",
+  "part": "I",
+  "section": null,
+  "name": "μέν … δέ construction",
+  "per_100k": {
+   "LIT": 1188,
+   "PAP": 123,
+   "LXX": 8,
+   "NT": 107
+  },
+  "short_examples": [
+   {
+    "greek": "τὸ μὲν πλάτος … ὀξὺς δὲ ὤν",
+    "source": "LIT",
+    "english": "in breadth …, but being swift"
+   },
+   {
+    "greek": "ὁ μέν τις … ὁ δ’ οὔ",
+    "source": "LIT",
+    "english": "one …, another not"
+   },
+   {
+    "greek": "ἣν μὲν σοὶ ἣν δὲ Σαβείνῳ στρατηγῷ",
+    "source": "PAP",
+    "english": "one to you, the other to Sabinus the strategos"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἐκάλεσε δὲ τὸ μὲν ξηρὸν γῆν, τὸ δὲ ὑγρὸν ὕδωρ.",
+    "english": "He called the dry part earth, but the wet part water.",
+    "ref": "Philo, Her. 135",
+    "model": true
+   },
+   {
+    "greek": "ἐσχίσθη δὲ τὸ πλῆθος τῆς πόλεως, καὶ οἱ μὲν ἦσαν σὺν τοῖς Ἰουδαίοις οἱ δὲ σὺν τοῖς ἀποστόλοις.",
+    "english": "The people of the city were divided: some sided with the Jews, others with the apostles.",
+    "ref": "ACTS 14:4"
+   },
+   {
+    "greek": "ἥγηται μὲν γὰρ σίδηρον ἄχυρα, χαλκὸν δὲ ὥσπερ ξύλον σαθρόν.",
+    "english": "[God describing the sea monster] For iron he counts as straw, and bronze as rotten wood.",
+    "ref": "JOB 41:19"
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-018",
+  "meaning": "he left, but she stayed · some …, others …"
+ },
+ {
+  "id": "C2",
+  "part": "I",
+  "section": null,
+  "name": "genitive absolute",
+  "per_100k": {
+   "LIT": 616,
+   "PAP": 373,
+   "LXX": 53,
+   "NT": 220
+  },
+  "short_examples": [
+   {
+    "greek": "δυνάμεως γενομένης",
+    "source": "LIT",
+    "english": "when power had come"
+   },
+   {
+    "greek": "ὄντος βασιλέως",
+    "source": "LXX",
+    "english": "while there was a king"
+   },
+   {
+    "greek": "λόγου ὄντος",
+    "source": "PAP",
+    "english": "since there is reason"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "εἰπόντος τοῦ βασιλέως λόγου ταχύτερον ἐγένετο.",
+    "english": "When the king had spoken, it was done faster than words.",
+    "ref": "Ps.-Callisth. 1.13",
+    "model": true
+   },
+   {
+    "greek": "καὶ τοσούτων ὄντων οὐκ ἐσχίσθη τὸ δίκτυον.",
+    "english": "[the net full of fish] And although there were so many, the net was not torn.",
+    "ref": "JOHN 21:11"
+   },
+   {
+    "greek": "καὶ μάχης γενομένης νικηθέντες ἐπολιορκοῦντο.",
+    "english": "And when a battle took place, they were defeated and besieged.",
+    "ref": "PLUT. POMP. 28.1"
+   }
+  ],
+  "options_raw": "participle                active     middle     passive\npres.   34%           21%\naor.    15%       10%     10%\npf.      3%            7%\nsubject         NT αὐτοῦ (37%) λαλοῦντος\n3   preposition + noun, no article",
+  "k_id": "K-006",
+  "meaning": "while he was still talking, … · once that was done, …"
+ },
+ {
+  "id": "C3",
+  "part": "I",
+  "section": null,
+  "name": "preposition + noun, no article",
+  "per_100k": {
+   "LIT": 235,
+   "PAP": 134,
+   "LXX": 370,
+   "NT": 370
+  },
+  "short_examples": [
+   {
+    "greek": "ἐξ ἀρχῆς",
+    "source": "LIT",
+    "english": "from the beginning"
+   },
+   {
+    "greek": "ἐν μέσῳ",
+    "source": "PAP",
+    "english": "in the middle"
+   },
+   {
+    "greek": "πρὸς νότον",
+    "source": "LXX",
+    "english": "to the south"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "νῦν δ’ ἄλλην ὁδὸν ἐξ ἀρχῆς ἐληλύθαμεν.",
+    "english": "But as it is, we have taken a different road from the start.",
+    "ref": "Epict. Diss. 3.19.4",
+    "model": true
+   },
+   {
+    "greek": "οὐκ ἀνηγγέλη ἐξ ἀρχῆς ὑμῖν;",
+    "english": "Has it not been told you from the beginning?",
+    "ref": "ISA 40:21"
+   },
+   {
+    "greek": "ᾔδει γὰρ ἐξ ἀρχῆς ὁ Ἰησοῦς τίνες εἰσὶν οἱ μὴ πιστεύοντες καὶ τίς ἐστιν ὁ παραδώσων αὐτόν.",
+    "english": "For Jesus knew from the beginning who the ones were who did not believe, and who it was who would betray him.",
+    "ref": "JOHN 6:64"
+   }
+  ],
+  "options_raw": "preposition      ἐν 23% · εἰς 16%\ntogether\nLIT ἐξ ἀρχῆς 7%                   κατ’ ἀρχάς 2%            ἐν ἀρχῇ 2%\nPAP ἐν ἡμέραις 4%                 διά χειρός 4%            ἀπό ὥρας 3%\nLXX εἰς πόλεμον 4%                πρός βορρᾶν 3%           εἰς τέλος 2%\nNT  ἐκ νεκρῶν 9%                  κατά σάρκα 4%            ἐν σαρκί 3%\n4   accusative + infinitive (reported speech)",
+  "k_id": "K-365",
+  "meaning": "at home · in the beginning · off to war"
+ },
+ {
+  "id": "C4",
+  "part": "I",
+  "section": null,
+  "name": "accusative + infinitive (reported speech)",
+  "per_100k": {
+   "LIT": 201,
+   "PAP": 80,
+   "LXX": 6,
+   "NT": 49
+  },
+  "short_examples": [
+   {
+    "greek": "δύναμιν εἶναί φασιν",
+    "source": "LIT",
+    "english": "they say it is a power"
+   },
+   {
+    "greek": "λέγουσιν ἔχειν σε",
+    "source": "PAP",
+    "english": "they say you have it"
+   },
+   {
+    "greek": "λέγουσιν αὐτὸν ζῆν",
+    "source": "NT",
+    "english": "they say he is alive"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Πάλιν λέγω, μή τίς με δόξῃ ἄφρονα εἶναι·",
+    "english": "I say it again: let no one think I am a fool.",
+    "ref": "2 Cor 11:16",
+    "model": true
+   },
+   {
+    "greek": "ὁ δὲ ἀγαθὸν ἔφη τοῦτ’ εἶναι.",
+    "english": "[a doctor, told his patient was sweating] But he said that this was good.",
+    "ref": "AESOP, FAB. 305"
+   },
+   {
+    "greek": "τούτων γὰρ ἀμφοτέρων πλείστην χρείαν νομίζουσιν εἶναι.",
+    "english": "For they think there is a very great need for both of these.",
+    "ref": "PSI 4.413"
+   }
+  ],
+  "options_raw": "δοκεῖν\nφασιν                  νομίζοντες\nverb                       36%               15%    7% 6% 4%         other 29%\nλέγουσι      οἶμαι\nὑπελάμβανον 3%\npres. ind. 45% · impf. ind. 14% · pres. ptc. 12%\nNT με λέγετε (36%) εἶναι\ninfinitive       εἶναι 35% · γεγονέναι 11% · ὑπάρχειν 4% · εἰπεῖν 3%\npres. inf. 61% · aor. inf. 18% · pf. inf. 14%",
+  "k_id": "K-130",
+  "meaning": "they say he's a prophet · I think it's true"
+ },
+ {
+  "id": "C5",
+  "part": "I",
+  "section": null,
+  "name": "verb of saying + infinitive",
+  "per_100k": {
+   "LIT": 162,
+   "PAP": 81,
+   "LXX": 6,
+   "NT": 23
+  },
+  "short_examples": [
+   {
+    "greek": "ἔφη εἶναι",
+    "source": "LXX",
+    "english": "he said he was"
+   },
+   {
+    "greek": "ἔφη ἔχειν",
+    "source": "LIT",
+    "english": "he said he had"
+   },
+   {
+    "greek": "οἴεται δεῖν",
+    "source": "PAP",
+    "english": "he thinks it necessary"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Τί ὄφελος, ἀδελφοί μου, ἐὰν πίστιν λέγῃ τις ἔχειν, ἔργα δὲ μὴ ἔχῃ;",
+    "english": "What good is it, my brothers, if someone claims to have faith but has no works?",
+    "ref": "Jas 2:14",
+    "model": true
+   },
+   {
+    "greek": "τοιαύτη ὁδὸς γυναικὸς μοιχαλίδος, ἥ, ὅταν πράξῃ, ἀπονιψαμένη, οὐδέν φησιν πεπραχέναι ἄτοπον.",
+    "english": "Such is the way of an adulterous woman: when she has done it, she washes herself and says she has done nothing wrong.",
+    "ref": "PROV 30:20"
+   },
+   {
+    "greek": "γῆ γὰρ εἶναι νενόμισται.",
+    "english": "[of the Mother of the gods] For she is believed to be the earth.",
+    "ref": "ARTEM. 2.39"
+   }
+  ],
+  "options_raw": "ἔφη                  νομίζων ἡγούμενος\nverb                    35%             10% 10% 9% 5% 5%             other 26%\nλέγεται      οἶμαι ὁμολογῶ\npres. ind. 34% · impf. ind. 21% · pres. ptc. 18%\nLXX ὤμοσεν (34%) … δοῦναι\ninfinitive     pres. inf. 57% · fut. inf. 16% · pf. inf. 14%\n6   feminine article + adjective, noun understood",
+  "k_id": "K-510-01",
+  "meaning": "he said he was the king · she claims to know"
+ },
+ {
+  "id": "C6",
+  "part": "I",
+  "section": null,
+  "name": "feminine article + adjective, noun understood",
+  "per_100k": {
+   "LIT": 121,
+   "PAP": 72,
+   "LXX": 58,
+   "NT": 81
+  },
+  "short_examples": [
+   {
+    "greek": "ἡ τρίτη",
+    "source": "LIT",
+    "english": "the third day"
+   },
+   {
+    "greek": "ἡ πρώτη",
+    "source": "LXX",
+    "english": "the first day"
+   },
+   {
+    "greek": "ἡ δευτέρα",
+    "source": "NT",
+    "english": "the second day"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ τὴν ταχίστην τοῦτο ποίησον.",
+    "english": "And do this the quickest way you can.",
+    "ref": "P.Mich. 1.13",
+    "model": true
+   },
+   {
+    "greek": "τοσούτων ἔσται ἡ κάθετος.",
+    "english": "[in a geometry calculation] The perpendicular will be that long.",
+    "ref": "HERO, STEREOM. 1.33.3"
+   }
+  ],
+  "options_raw": "together\nLIT τήν οἰκείαν 2%\nPAP τήν ταχίστην 6%           τάς ἴσας 5%               τῇ σήμερον 4%\nLXX τήν οἰκουμένην 6%         τῇ ἐπαύριον 6%            ἡ δεξιά 5%\nNT  τῇ ἐρήμῳ 21%              τῇ ἐπαύριον 8%            τῇ … ἐπαύριον 7%",
+  "k_id": "K-190",
+  "meaning": "the next day · the right hand · out in the desert"
+ },
+ {
+  "id": "C7",
+  "part": "I",
+  "section": null,
+  "name": "μὲν οὖν … δέ construction",
+  "per_100k": {
+   "LIT": 127,
+   "PAP": 8,
+   "LXX": 0,
+   "NT": 21
+  },
+  "short_examples": [
+   {
+    "greek": "τούτους μὲν οὖν θρεμμάτων ἐκείνους δὲ κτηνοτρόφων",
+    "source": "LIT",
+    "english": "these, then, of flocks; those of herders"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "τὸ μὲν οὖν πρῶτον εὖ, τὸ δὲ δεύτερον οὐκ ἔχει λόγον.",
+    "english": "Now the first point is well made, but the second makes no sense.",
+    "ref": "Strabo 1.1.7",
+    "model": true
+   },
+   {
+    "greek": "ὁ μὲν οὖν Φῆστος ἀπεκρίθη τηρεῖσθαι τὸν Παῦλον εἰς Καισάρειαν, ἑαυτὸν δὲ μέλλειν ἐν τάχει ἐκπορεύεσθαι.",
+    "english": "So Festus replied that Paul was being kept at Caesarea, and that he himself meant to go there shortly.",
+    "ref": "ACTS 25:4"
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-327",
+  "meaning": "so then, …; but now … · anyway, …; and next …"
+ },
+ {
+  "id": "C8",
+  "part": "I",
+  "section": null,
+  "name": "aorist participle + verb",
+  "per_100k": {
+   "LIT": 75,
+   "PAP": 63,
+   "LXX": 45,
+   "NT": 266
+  },
+  "short_examples": [
+   {
+    "greek": "λαβὼν εἶπεν",
+    "source": "LIT",
+    "english": "he took it and said"
+   },
+   {
+    "greek": "λαβὼν ἔβαλεν",
+    "source": "NT",
+    "english": "he took it and threw it"
+   },
+   {
+    "greek": "λαβὼν ἀλλάσσου",
+    "source": "PAP",
+    "english": "take it and exchange it"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ λαβὼν ἔπιεν.",
+    "english": "Then he took it and drank.",
+    "ref": "Vit. Aesop. G 62",
+    "model": true
+   },
+   {
+    "greek": "καὶ ὁ πρῶτος λαβὼν γυναῖκα ἀπέθανεν ἄτεκνος·",
+    "english": "[the Sadducees’ story of seven brothers] The first took a wife and died childless.",
+    "ref": "LUKE 20:29"
+   },
+   {
+    "greek": "καὶ νῦν δὲ τὰ γράμματα ταῦτα λαβὼν ἐλθὲ πρὸς ἐμέ.",
+    "english": "So now, on receiving this letter, come to me.",
+    "ref": "SB 6.9290"
+   }
+  ],
+  "options_raw": "participle      LIT λαβών (40%) … ἀπῆλθεν          PAP λαβών (36%) … ἄνελθε\nactive    middle        passive\naor.      83%        11%           5%\nverb            aor. ind. 48% · impf. ind. 21% · pres. ind. 13%",
+  "k_id": "K-080",
+  "meaning": "he got up and went · he came and found"
+ },
+ {
+  "id": "C9",
+  "part": "I",
+  "section": null,
+  "name": "ποιεῖσθαι + noun",
+  "per_100k": {
+   "LIT": 71,
+   "PAP": 54,
+   "LXX": 4,
+   "NT": 14
+  },
+  "short_examples": [
+   {
+    "greek": "πορείαν ποιεῖσθαι",
+    "source": "LIT",
+    "english": "to make one's way"
+   },
+   {
+    "greek": "ἐπιμέλειαν ποιεῖσθαι",
+    "source": "PAP",
+    "english": "to take care"
+   },
+   {
+    "greek": "μνήμην ποιεῖσθαι",
+    "source": "NT",
+    "english": "to call to mind"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Καὶ διεπορεύετο κατὰ πόλεις καὶ κώμας διδάσκων καὶ πορείαν ποιούμενος εἰς Ἱεροσόλυμα.",
+    "english": "He went on through towns and villages, teaching and making his way to Jerusalem.",
+    "ref": "Luke 13:22",
+    "model": true
+   },
+   {
+    "greek": "χρὴ δὲ ποιεῖσθαι τὴν ἐγχείρησιν οὕτως.",
+    "english": "One should carry out the procedure as follows.",
+    "ref": "GAL. AA 8.10"
+   }
+  ],
+  "options_raw": "verb            pres. ptc. 15% · pres. inf. 14% · aor. ind. 13%",
+  "k_id": "K-150",
+  "meaning": "make a speech · make war · make a request"
+ },
+ {
+  "id": "C10",
+  "part": "I",
+  "section": null,
+  "name": "verb of seeing + participle",
+  "per_100k": {
+   "LIT": 68,
+   "PAP": 23,
+   "LXX": 21,
+   "NT": 117
+  },
+  "short_examples": [
+   {
+    "greek": "ὁρῶν γινόμενον",
+    "source": "LIT",
+    "english": "seeing [it] happen"
+   },
+   {
+    "greek": "ὁρῶντες ὄντα",
+    "source": "PAP",
+    "english": "seeing that [he] is"
+   },
+   {
+    "greek": "ἰδὼν ἀνεῳγμένας",
+    "source": "NT",
+    "english": "seeing [them] open"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "τοῖς θεοῖς εὔχομαι ἰδεῖν ὑμᾶς ὑγιαίνοντας.",
+    "english": "I pray to the gods that I may see you in good health.",
+    "ref": "P.Muench. 3.1.57",
+    "model": true
+   },
+   {
+    "greek": "ὁ δὲ Αμαν παρῃτεῖτο τὴν βασίλισσαν, ἑώρα γὰρ ἑαυτὸν ἐν κακοῖς ὄντα.",
+    "english": "But Haman pleaded with the queen, for he saw himself in serious trouble.",
+    "ref": "ESTH 7:7"
+   },
+   {
+    "greek": "εὑρήσεις γάρ με εὐγνώμονα ὄντα.",
+    "english": "For you will find me grateful.",
+    "ref": "P.CAIR.ZEN. 3.59516"
+   }
+  ],
+  "options_raw": "θεωρῶν\nὁρῶν                                  θεασάμενος\nverb                                52%                             19%     10% 6% 5%\nεὗρον      καταλαβών\nβλέπω 3%\naor. ind. 19% · pres. ptc. 18% · aor. ptc. 16%\nPAP εὑρίσκεσθαι (57%) … ἀπαιτούμενον\nparticiple                active          middle         passive\npres.     38%                      32%\naor.       3%                 2%          2%\npf.        7%                      16%",
+  "k_id": "K-073",
+  "meaning": "he saw him standing there · they found her sitting"
+ },
+ {
+  "id": "C11",
+  "part": "I",
+  "section": null,
+  "name": "τοῦ + infinitive",
+  "per_100k": {
+   "LIT": 49,
+   "PAP": 23,
+   "LXX": 278,
+   "NT": 57
+  },
+  "short_examples": [
+   {
+    "greek": "τοῦ εἶναι",
+    "source": "LIT",
+    "english": "in order to be"
+   },
+   {
+    "greek": "τοῦ ποιεῖν",
+    "source": "LXX",
+    "english": "to do"
+   },
+   {
+    "greek": "τοῦ ζῆν",
+    "source": "NT",
+    "english": "to live"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ εἰσῆλθεν τοῦ μεῖναι σὺν αὐτοῖς.",
+    "english": "And he went in to stay with them.",
+    "ref": "Luke 24:29",
+    "model": true
+   },
+   {
+    "greek": "καιρὸς γὰρ οὐκ ἔστι τοῦ μέλλειν.",
+    "english": "For this is no time to hesitate.",
+    "ref": "CHARITON 2.11.5"
+   },
+   {
+    "greek": "καὶ οὐκ ἐβούλετο τοῦ ἀποστῆναι.",
+    "english": "But he refused to turn aside.",
+    "ref": "2 KGDMS 2:23"
+   }
+  ],
+  "options_raw": "infinitive       pres. inf. 55% · aor. inf. 41%",
+  "k_id": "K-036",
+  "meaning": "to see · to build · in order to give"
+ },
+ {
+  "id": "C12",
+  "part": "I",
+  "section": null,
+  "name": "ὁ μέν … ὁ δέ construction",
+  "per_100k": {
+   "LIT": 73,
+   "PAP": 4,
+   "LXX": 0,
+   "NT": 8
+  },
+  "short_examples": [
+   {
+    "greek": "ὁ μὲν … ἡ δὲ νήξεται",
+    "source": "LIT",
+    "english": "the one …, the other will swim"
+   },
+   {
+    "greek": "τὸ μέν τι … τὸ δέ τι",
+    "source": "LIT",
+    "english": "partly …, partly"
+   },
+   {
+    "greek": "τὸ μὲν … τὸ δ’ αὖ",
+    "source": "LIT",
+    "english": "the one …, the other in turn"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ πίνουσιν οἱ μὲν θερμὸν, οἱ δὲ ψυχρόν.",
+    "english": "And some drink it hot, others cold.",
+    "ref": "Gal. MM 7.6",
+    "model": true
+   },
+   {
+    "greek": "Ἀκούσαντες δὲ ἀνάστασιν νεκρῶν οἱ μὲν ἐχλεύαζον, οἱ δὲ εἶπαν, Ἀκουσόμεθά σου περὶ τούτου καὶ πάλιν.",
+    "english": "When they heard of the resurrection of the dead, some scoffed, but others said, “We will hear you on this again.”",
+    "ref": "ACTS 17:32"
+   },
+   {
+    "greek": "τῶν γὰρ ἀνθρώπων οἱ μὲν ψυχῆς, οἱ δὲ σώματος γεγόνασι φίλοι.",
+    "english": "For among people, some are friends of the soul, others of the body.",
+    "ref": "PHILO, DEUS 55"
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-177",
+  "meaning": "some …, others … · one went this way, the other that way"
+ },
+ {
+  "id": "C13",
+  "part": "I",
+  "section": null,
+  "name": "οὐ μόνον … ἀλλὰ καί construction",
+  "per_100k": {
+   "LIT": 67,
+   "PAP": 9,
+   "LXX": 1,
+   "NT": 31
+  },
+  "short_examples": [
+   {
+    "greek": "μὴ μόνος ἀλλὰ πρῶτος",
+    "source": "LIT",
+    "english": "not alone but first"
+   },
+   {
+    "greek": "οὐ μόνον … ἀλλὰ πᾶν",
+    "source": "LIT",
+    "english": "not only … but everything"
+   },
+   {
+    "greek": "οὐ μόνον … ἀλλὰ πολύ",
+    "source": "LIT",
+    "english": "not only … but much"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἔχεις οὐ μόνον υἱόν, ἀλλὰ καὶ θυγατέρα.",
+    "english": "You have not only a son but also a daughter.",
+    "ref": "Chariton 8.4.5",
+    "model": true
+   },
+   {
+    "greek": "τὴν δὲ γῆν οὐ μόνον θεῖον, ἀλλὰ καὶ θεὸν ὑπολαμβάνουσιν.",
+    "english": "As for the earth, they regard it not only as divine but also as a god.",
+    "ref": "PLUT. QUAEST. CONV. 5.10"
+   }
+  ],
+  "options_raw": "οὐ\nnegative                                   86%                                14%\nμή\nμόνον\nadverb                                       92%",
+  "k_id": "K-005",
+  "meaning": "not just me, but you too"
+ },
+ {
+  "id": "C14",
+  "part": "I",
+  "section": null,
+  "name": "ὁ δέ + verb",
+  "per_100k": {
+   "LIT": 58,
+   "PAP": 6,
+   "LXX": 18,
+   "NT": 166
+  },
+  "short_examples": [
+   {
+    "greek": "ὁ δέ Λαμάχου",
+    "source": "LIT",
+    "english": "but the [son] of Lamachus"
+   },
+   {
+    "greek": "ὁ δὲ εἶπεν",
+    "source": "LXX",
+    "english": "but he said"
+   },
+   {
+    "greek": "ὁ δὲ ἔφη",
+    "source": "NT",
+    "english": "but he said"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ὁ δὲ εἶπεν οὐχί, δέσποτα.",
+    "english": "But he said, \"No, master.\"",
+    "ref": "Vit. Aesop. G 10",
+    "model": true
+   },
+   {
+    "greek": "ὁ δὲ οὐκ ἐπείσθη.",
+    "english": "But he refused.",
+    "ref": "ESTH 4:4"
+   },
+   {
+    "greek": "οἱ δὲ οὐ προσέσχον αὐτῶι.",
+    "english": "But they ignored him.",
+    "ref": "P.CAIR.ZEN. 3.59375"
+   }
+  ],
+  "options_raw": "ὁ                                              ἡ\narticle                          50%                          37%               11%\nοἱ\nverb                aor. ind. 43% · impf. ind. 34% · pres. ind. 20%\nLXX ὁ δέ εἶπεν (82%) NT ὁ δέ εἶπεν (57%)\ntogether\nLIT οἱ δέ … καλοῦσι 4%           ὁ δέ … ἔφη 2%              ὁ δέ εἶπεν 2%\nPAP ὁ δ’ … ἔφη 6%                ὁ δέ … ἔφη 6%              ὁ δέ … εἵλετο 4%\nLXX ὁ δέ εἶπεν 36%               ἡ δέ εἶπεν 26%             οἱ δέ εἶπαν 15%\nNT  ὁ δέ εἶπεν 25%               ὁ δέ … εἶπεν 13%           οἱ δέ εἶπαν 11%\n15 understatement (οὐκ ὀλίγος)",
+  "k_id": "K-017",
+  "meaning": "but he said … · and she answered"
+ },
+ {
+  "id": "C15",
+  "part": "I",
+  "section": null,
+  "name": "understatement (οὐκ ὀλίγος)",
+  "per_100k": {
+   "LIT": 59,
+   "PAP": 12,
+   "LXX": 2,
+   "NT": 19
+  },
+  "short_examples": [
+   {
+    "greek": "οὐ σμικρά",
+    "source": "LIT",
+    "english": "no small [matter]"
+   },
+   {
+    "greek": "οὐκ ὀλίγος",
+    "source": "LXX",
+    "english": "not a little"
+   },
+   {
+    "greek": "οὐ κενή",
+    "source": "NT",
+    "english": "not in vain"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "οὐ σμικρά τις ἡμῖν ἐστιν ἡ διαφορά.",
+    "english": "For us the difference is no small one.",
+    "ref": "Gal. SMT 1.39",
+    "model": true
+   },
+   {
+    "greek": "Οὐ μακρὰν εἶ ἀπὸ τῆς βασιλείας τοῦ θεοῦ.",
+    "english": "You are not far from the kingdom of God.",
+    "ref": "MARK 12:34"
+   },
+   {
+    "greek": "ἤγαγον δὲ τὸν παῖδα ζῶντα, καὶ παρεκλήθησαν οὐ μετρίως.",
+    "english": "They took the boy home alive and were not a little comforted.",
+    "ref": "ACTS 20:12"
+   }
+  ],
+  "options_raw": "οὐ                                                  οὐχ\nnegative                         49%                            47%                    4%\nοὐκ\nὀλίγον                      πολύ τυχοῦσαν 3%\nadjective                25%            18%         17%    5%            other 29%\nμικρόν            μακράν\nἧττον 3%\ntogether\nLIT οὐ πολύ 10%                  οὐκ ὀλίγον 4%              οὐκ ὀλίγα 4%\nPAP οὐκ ὀλίγον 10%               οὐκ ὀλίγων 6%              οὐκ ὀλίγα 6%\nNT  οὐ μακράν 12%                οὐ κενή 8%                 οὐκ ὀλίγος 8%",
+  "k_id": "K-326",
+  "meaning": "quite a few · no small thing · not far off"
+ },
+ {
+  "id": "C16",
+  "part": "I",
+  "section": null,
+  "name": "χαίρειν greeting",
+  "per_100k": {
+   "LIT": 2,
+   "PAP": 457,
+   "LXX": 0,
+   "NT": 2
+  },
+  "short_examples": [
+   {
+    "greek": "Ζήνωνι χαίρειν",
+    "source": "PAP",
+    "english": "to Zeno, greetings"
+   },
+   {
+    "greek": "ἀδελφῷ χαίρειν",
+    "source": "LIT",
+    "english": "to his brother, greetings"
+   },
+   {
+    "greek": "Φήλικι χαίρειν",
+    "source": "NT",
+    "english": "to Felix, greetings"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Ἀπολλωνίωι χαίρειν καὶ ἔρρωσθαι.",
+    "english": "To Apollonius, greetings and good health.",
+    "ref": "P.Lond. 7.2073",
+    "model": true
+   },
+   {
+    "greek": "ὡς δ’ ἔνιοί φασι, τοῦτο εὑρέθη γεγραμμένον Δημοσθένης Ἀντιπάτρῳ χαίρειν.",
+    "english": "[Demosthenes’ last tablet, before his death] But as some say, this was found written: “Demosthenes to Antipater, greetings.”",
+    "ref": "PS.-PLUT. X ORAT. 8.12"
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-049",
+  "meaning": "Greetings! · Theon to his father: greetings"
+ },
+ {
+  "id": "C17",
+  "part": "I",
+  "section": null,
+  "name": "letter heading",
+  "per_100k": {
+   "LIT": 2,
+   "PAP": 446,
+   "LXX": 1,
+   "NT": 14
+  },
+  "short_examples": [
+   {
+    "greek": "Ἀπολλώνιος Ζήνωνι",
+    "source": "PAP",
+    "english": "Apollonius to Zeno"
+   },
+   {
+    "greek": "Ἀντίοχος Πτολεμαίῳ",
+    "source": "LIT",
+    "english": "Antiochus to Ptolemy"
+   },
+   {
+    "greek": "πρεσβύτερος Γαΐῳ",
+    "source": "NT",
+    "english": "the elder to Gaius"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Ἀρτεμίδωρος Ἀπολλωνίωι ἀδελφῷ πλεῖστα χαίρειν καὶ ὑγιαίνειν ὡς εὔχομαι.",
+    "english": "Artemidorus to Apollonius, his brother: warmest greetings, and I pray you are well.",
+    "ref": "BGU 16.2650",
+    "model": true
+   },
+   {
+    "greek": "λαβοῦσα δὲ γραμματίδιον ἐχάραξεν οὕτως Καλλιρόη Διονυσίῳ εὐεργέτῃ χαίρειν.",
+    "english": "She took a small writing tablet and wrote as follows: “Callirhoe to Dionysius, her benefactor: greetings.”",
+    "ref": "CHARITON 8.4.4"
+   },
+   {
+    "greek": "Ἀπολλώνιος Ζήνωνι χαίρειν ὀρθῶς ἐποίησας συλλαβὼν τὸν ἐκ τοῦ ζυτοπωλίου ταμίαν.",
+    "english": "Apollonius to Zenon: greetings. You did right to arrest the cashier from the beer shop.",
+    "ref": "P.CAIR.ZEN. 2.59202"
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-361",
+  "meaning": "From Paul, to the church in Corinth: …"
+ },
+ {
+  "id": "C18",
+  "part": "I",
+  "section": null,
+  "name": "verb + noun of the same root",
+  "per_100k": {
+   "LIT": 34,
+   "PAP": 25,
+   "LXX": 222,
+   "NT": 95
+  },
+  "short_examples": [
+   {
+    "greek": "λόγος ὃν εἶπεν",
+    "source": "LIT",
+    "english": "the word he spoke"
+   },
+   {
+    "greek": "οἶκος ὃν ᾠκοδόμησεν",
+    "source": "LXX",
+    "english": "the house he built"
+   },
+   {
+    "greek": "μαρτυρία ἣν μαρτυρεῖ",
+    "source": "NT",
+    "english": "the testimony he bears"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ὑμεῖς ἡμαρτήκατε ἁμαρτίαν μεγάλην·",
+    "english": "You have sinned a great sin.",
+    "ref": "Exod 32:30",
+    "model": true
+   },
+   {
+    "greek": "ἐν Φιλαδελφείαι ὠικοδόμηκα οἰκίαν.",
+    "english": "I have built a house in Philadelphia.",
+    "ref": "P.LOND. 7.2061"
+   }
+  ],
+  "options_raw": "verb              aor. ind. 24% · fut. ind. 11% · pres. ptc. 10%",
+  "k_id": "K-056",
+  "meaning": "sing a song · he was terribly afraid"
+ },
+ {
+  "id": "C19",
+  "part": "I",
+  "section": null,
+  "name": "εἰ μή",
+  "per_100k": {
+   "LIT": 45,
+   "PAP": 33,
+   "LXX": 16,
+   "NT": 95
+  },
+  "short_examples": [
+   {
+    "greek": "εἰ μὴ κρατοῦσαι",
+    "source": "LIT",
+    "english": "unless they prevail"
+   },
+   {
+    "greek": "εἰ μὴ διὰ στόματος",
+    "source": "LXX",
+    "english": "except by mouth"
+   },
+   {
+    "greek": "εἰ μὴ Κρίσπον",
+    "source": "NT",
+    "english": "except Crispus"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Οὐκ ἔχομεν βασιλέα εἰ μὴ Καίσαρα.",
+    "english": "We have no king except Caesar.",
+    "ref": "John 19:15",
+    "model": true
+   },
+   {
+    "greek": "εἰ μὴ ἀληθές ἐστι, μὴ εἴπῃς.",
+    "english": "Unless it is true, do not say it.",
+    "ref": "M. ANT. 12.17.1"
+   },
+   {
+    "greek": "εἰ μή, σὺ ἄκουσόν μου·",
+    "english": "[Elihu inviting Job to answer] If not, then you listen to me.",
+    "ref": "JOB 33:33"
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-061",
+  "meaning": "except for him · unless you …"
+ },
+ {
+  "id": "C20",
+  "part": "I",
+  "section": null,
+  "name": "εἰμί + participle",
+  "per_100k": {
+   "LIT": 37,
+   "PAP": 23,
+   "LXX": 70,
+   "NT": 163
+  },
+  "short_examples": [
+   {
+    "greek": "ἦν ἐσχηκώς",
+    "source": "LIT",
+    "english": "he had had"
+   },
+   {
+    "greek": "ἦν γεγονώς",
+    "source": "PAP",
+    "english": "he had become"
+   },
+   {
+    "greek": "ἦν κείμενος",
+    "source": "LXX",
+    "english": "was lying"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ Ορνα ἦν ἀλοῶν πυρούς.",
+    "english": "And Ornan was threshing wheat.",
+    "ref": "1 Chr 21:20",
+    "model": true
+   },
+   {
+    "greek": "Καὶ ἦν διδάσκων τὸ καθ’ ἡμέραν ἐν τῷ ἱερῷ·",
+    "english": "And he was teaching every day in the temple.",
+    "ref": "LUKE 19:47"
+   },
+   {
+    "greek": "ἔτι γάρ φησιν ἦν ἑστηκὼς ἐναντίον κυρίου.",
+    "english": "[Philo quoting Genesis on Abraham] For, it says, he was still standing before the Lord.",
+    "ref": "PHILO, CHER. 18"
+   }
+  ],
+  "options_raw": "verb            impf. ind. 36% · pres. ind. 33% · pres. opt. 11%\nparticiple               active        middle         passive\npres.    28%                    20%\npf.      13%                    39%\n21 noun drawn into its relative clause",
+  "k_id": "K-020",
+  "meaning": "he was preaching · it's written"
+ },
+ {
+  "id": "C21",
+  "part": "I",
+  "section": null,
+  "name": "noun drawn into its relative clause",
+  "per_100k": {
+   "LIT": 32,
+   "PAP": 59,
+   "LXX": 56,
+   "NT": 40
+  },
+  "short_examples": [
+   {
+    "greek": "ὃ ἂν ὑστέρημα",
+    "source": "LXX",
+    "english": "whatever shortfall"
+   },
+   {
+    "greek": "ὅσπερ τρόπος",
+    "source": "LIT",
+    "english": "the very way that"
+   },
+   {
+    "greek": "ὃς ἂν τόπος",
+    "source": "NT",
+    "english": "whatever place"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ ποιήσετε ὃν τρόπον πεποίηκα·",
+    "english": "And you will do the way I have done.",
+    "ref": "Ezek 24:22",
+    "model": true
+   },
+   {
+    "greek": "Ὃν ἐγὼ ἀπεκεφάλισα Ἰωάννην, οὗτος ἠγέρθη.",
+    "english": "[Herod hearing about Jesus] John, whom I beheaded — he has been raised.",
+    "ref": "MARK 6:16"
+   },
+   {
+    "greek": "φέρε ὃν θέλεις τέκτονα.",
+    "english": "[experts look down on the ignorant] Take any carpenter you like.",
+    "ref": "EPICT. DISS. 4.12.14"
+   }
+  ],
+  "options_raw": "noun            LXX ὅν τρόπον (66%)\ntogether\nLIT ὅν … χρόνον 5%                ὅν … τρόπον 5%                ὅν καιρόν 4%\nPAP ὅν τρόπον 4%                  ἧς … ἐπιστολῆς 2%             ἥν αἰτίαν 2%\nLXX ὅν τρόπον 66%                 ᾗ ἡμέρᾳ 10%                   ᾗ … ἡμέρᾳ 10%\nNT  ὅν τρόπον 13%                 ἥν αἰτίαν 11%                 ἧς ἡμέρας 11%",
+  "k_id": "K-156",
+  "meaning": "the way that … · the day when …"
+ },
+ {
+  "id": "C22",
+  "part": "I",
+  "section": null,
+  "name": "ἔχω + adverb",
+  "per_100k": {
+   "LIT": 38,
+   "PAP": 35,
+   "LXX": 1,
+   "NT": 16
+  },
+  "short_examples": [
+   {
+    "greek": "ἐλαφρῶς ἑκτέον",
+    "source": "LIT",
+    "english": "one must keep things light"
+   },
+   {
+    "greek": "ἔχοι ἄν καλῶς",
+    "source": "PAP",
+    "english": "it would be well"
+   },
+   {
+    "greek": "ἔχετε ἑτοίμως",
+    "source": "LXX",
+    "english": "you are ready"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "οὐ γὰρ οὕτως ἔχει.",
+    "english": "For that is not how it is.",
+    "ref": "Gal. Caus. puls. 2.1",
+    "model": true
+   },
+   {
+    "greek": "ἡ δὲ διϊσχυρίζετο οὕτως ἔχειν.",
+    "english": "[Rhoda, saying Peter was at the door] But she kept insisting that it was so.",
+    "ref": "ACTS 12:15"
+   },
+   {
+    "greek": "καλῶς ἔχειν ὑπέλαβον.",
+    "english": "I thought it was a good idea.",
+    "ref": "P.EDFOU. 2.6"
+   }
+  ],
+  "options_raw": "adverb           NT κακῶς (45%) ἔχοντας\nverb             pres. ptc. 36% · pres. ind. 25% · pres. inf. 17%\ntogether\nLIT   οὕτως ἔχει 7%             οὕτως ἔχειν 3%          οὕτως ἐχόντων 3%\nPAP   εὖ … ἔχοι 13%             καλῶς ἔχειν 9%          καλῶς … ἔχοι 9%\nNT    κακῶς ἔχοντας 27%         κακῶς ἔχοντες 14%       ἑτοίμως ἔχω 9%",
+  "k_id": "K-175",
+  "meaning": "she's doing well · that's how it is"
+ },
+ {
+  "id": "C23",
+  "part": "I",
+  "section": null,
+  "name": "ἰδού",
+  "per_100k": {
+   "LIT": 6,
+   "PAP": 7,
+   "LXX": 269,
+   "NT": 182
+  },
+  "short_examples": [
+   {
+    "greek": "ἰδού τούτῳ",
+    "source": "LIT",
+    "english": "look, to this one"
+   },
+   {
+    "greek": "ἰδοὺ ὀστᾶ",
+    "source": "LXX",
+    "english": "look, bones"
+   },
+   {
+    "greek": "ἰδοὺ μυστήριον ὑμῖν",
+    "source": "NT",
+    "english": "look, [I tell] you a mystery"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἰδοὺ κύριος βοηθεῖ μοι·",
+    "english": "Look, the Lord helps me.",
+    "ref": "Isa 50:9",
+    "model": true
+   },
+   {
+    "greek": "ἰδοὺ προείρηκα ὑμῖν.",
+    "english": "See, I have told you in advance.",
+    "ref": "MATT 24:25"
+   },
+   {
+    "greek": "ἰδού, Τύχη, καὶ κρίνομαι.",
+    "english": "[Callirhoe lamenting her misfortunes] Look, Fortune: now I am even on trial!",
+    "ref": "CHARITON 5.5.2"
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-039"
+ },
+ {
+  "id": "C24",
+  "part": "I",
+  "section": null,
+  "name": "ἔρρωσο",
+  "per_100k": {
+   "LIT": 0,
+   "PAP": 236,
+   "LXX": 0,
+   "NT": 1
+  },
+  "short_examples": [
+   {
+    "greek": "ἔρρωσο πάτερ",
+    "source": "LIT",
+    "english": "farewell, father"
+   },
+   {
+    "greek": "ἔρρωσο",
+    "source": "PAP",
+    "english": "farewell"
+   },
+   {
+    "greek": "ἔρρωσθε",
+    "source": "NT",
+    "english": "Farewell."
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἔρρωσο κύριέ μου.",
+    "english": "Farewell, my lord.",
+    "ref": "P.Brem. 65",
+    "model": true
+   },
+   {
+    "greek": "ἔρρωσο, ἀγαθὲ Διονύσιε, καὶ Καλλιρρόης μνημόνευε τῆς σῆς.",
+    "english": "Farewell, good Dionysius, and remember your Callirhoe.",
+    "ref": "CHARITON 8.4.6"
+   },
+   {
+    "greek": "πρὸ πάντων ἔρρωσο.",
+    "english": "[closing a letter] Above all, stay well.",
+    "ref": "P.MIL.VOGL. 6.281"
+   }
+  ],
+  "options_raw": "ἔρρωσο\nverb                                           91%                            7%\nἔρρωσθε",
+  "k_id": "K-057",
+  "meaning": "Goodbye! · Farewell."
+ },
+ {
+  "id": "C25",
+  "part": "I",
+  "section": null,
+  "name": "topic first, taken up by οὗτος",
+  "per_100k": {
+   "LIT": 26,
+   "PAP": 3,
+   "LXX": 18,
+   "NT": 92
+  },
+  "short_examples": [
+   {
+    "greek": "ἡγούμενος οὗτος",
+    "source": "LXX",
+    "english": "the one who leads, he"
+   },
+   {
+    "greek": "ἐκχωρῶν οὗτος",
+    "source": "LIT",
+    "english": "the one who leaves, he"
+   },
+   {
+    "greek": "ὃς … οὗτος",
+    "source": "NT",
+    "english": "whoever …, he"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ὁ δὲ ὑπομείνας εἰς τέλος, οὗτος σωθήσεται.",
+    "english": "But the one who endures to the end, he will be saved.",
+    "ref": "Mark 13:13",
+    "model": true
+   },
+   {
+    "greek": "ἡ ψυχὴ ἡ ἁμαρτάνουσα, αὕτη ἀποθανεῖται.",
+    "english": "The soul that sins, it shall die.",
+    "ref": "EZEK 18:4"
+   },
+   {
+    "greek": "ὅσα ἑκάστῳ συμβαίνει, ταῦτα τῷ ὅλῳ συμφέρει.",
+    "english": "Whatever happens to each one, that benefits the whole.",
+    "ref": "M. ANT. 6.45.1"
+   }
+  ],
+  "options_raw": "τοῦτο                             αὐτῷ\npronoun                                       88%                            6% 5%\nἐκεῖνο\nὅ                              ὅστις 3%\ntopic                               57%                      24%          other 16%\nὅσα",
+  "k_id": "K-213"
+ },
+ {
+  "id": "C26",
+  "part": "I",
+  "section": null,
+  "name": "verb of saying + λέγων",
+  "per_100k": {
+   "LIT": 6,
+   "PAP": 4,
+   "LXX": 141,
+   "NT": 125
+  },
+  "short_examples": [
+   {
+    "greek": "ἐλάλησεν λέγων",
+    "source": "LXX",
+    "english": "he spoke, saying"
+   },
+   {
+    "greek": "ἐλάλησεν … λέγων",
+    "source": "NT",
+    "english": "he spoke …, saying"
+   },
+   {
+    "greek": "εἶπεν … λέγων",
+    "source": "LIT",
+    "english": "he said …, saying"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ ἐλάλησεν κύριος πρός με λέγων·",
+    "english": "And the Lord spoke to me, saying:",
+    "ref": "Ezek 37:11",
+    "model": true
+   },
+   {
+    "greek": "Ἄγγελος δὲ κυρίου ἐλάλησεν πρὸς Φίλιππον λέγων·",
+    "english": "Then an angel of the Lord spoke to Philip, saying:",
+    "ref": "ACTS 8:26"
+   },
+   {
+    "greek": "ἡ δὲ ἱκέτευε λέγουσα.",
+    "english": "But she begged, saying:",
+    "ref": "AESOP, FAB. 356"
+   }
+  ],
+  "options_raw": "verb            aor. ind. 66% · impf. ind. 12% · pres. ind. 11%\nparticiple                active        middle        passive\npres.     99%                    1%\ntogether\nLIT μαρτυρεῖ … λέγων 3%            φησι … λέγων 2%              ἐκάλεσεν … λέγων 2%\nPAP γράφεις … λέγων 9%             ἀπεκρίθη … λέγουσα           ἔφην … λέγων 6%\n9%\nLXX   ἐλάλησεν … λέγων 21% εἶπεν … λέγων 10%    ἀπέστειλεν … λέγων 8%\nNT    ἐλάλησεν … λέγων 6% ἀπέστειλεν … λέγων 5% εἶπεν … λέγων 3%",
+  "k_id": "K-016"
+ },
+ {
+  "id": "C27",
+  "part": "I",
+  "section": null,
+  "name": "ἐρρῶσθαί σε εὔχομαι",
+  "per_100k": {
+   "LIT": 0,
+   "PAP": 140,
+   "LXX": 0,
+   "NT": 0
+  },
+  "short_examples": [
+   {
+    "greek": "ἐρρῶσθαί σε εὔχομαι",
+    "source": "PAP",
+    "english": "I pray you are well"
+   },
+   {
+    "greek": "ἐρρῶσθαί σʼ εὔχομαι",
+    "source": "PAP",
+    "english": "I pray you are well"
+   },
+   {
+    "greek": "ἐρρῶσθαι εὔχομαι",
+    "source": "PAP",
+    "english": "I pray you are well"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἐρρῶσθαί σε εὔχομαι.",
+    "english": "I pray you are well.",
+    "ref": "BGU 11.2058",
+    "model": true
+   }
+  ],
+  "options_raw": "ἐρρῶσθαί\ninfinitive                                 79%                                 20%\nἐρρῶσθαι",
+  "k_id": "K-505-01"
+ },
+ {
+  "id": "C28",
+  "part": "I",
+  "section": null,
+  "name": "unreal condition (εἰ … ἄν)",
+  "per_100k": {
+   "LIT": 16,
+   "PAP": 4,
+   "LXX": 6,
+   "NT": 22
+  },
+  "short_examples": [
+   {
+    "greek": "εἰ μὴ … ἀπώλεσα ἂν ὑμᾶς",
+    "source": "LXX",
+    "english": "had it not been …, I would have destroyed you"
+   },
+   {
+    "greek": "εἰ δὲ μὴ … ἐπεκώλυσεν ἄν σοι",
+    "source": "PAP",
+    "english": "had … not stopped it, … would [have gone] to you"
+   },
+   {
+    "greek": "εἰ ἔτυχε κἂν ἔπραξα",
+    "source": "LIT",
+    "english": "had it so chanced, I might have done [it]"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "εἰ ἀνήγγειλάς μοι, ἐξαπέστειλα ἄν σε.",
+    "english": "If you had told me, I would have sent you on your way.",
+    "ref": "Philo, Fug. 20",
+    "model": true
+   },
+   {
+    "greek": "Κύριε, εἰ ἦς ὧδε, οὐκ ἂν ἀπέθανεν ὁ ἀδελφός μου·",
+    "english": "Lord, if you had been here, my brother would not have died.",
+    "ref": "JOHN 11:21"
+   },
+   {
+    "greek": "εἰ μή τι κακὸν ἦν, οὐκ ἂν ἀπεκρύπτετο.",
+    "english": "If it were not something bad, it would not be kept hidden.",
+    "ref": "PLUT. DE CURIOS. 3"
+   }
+  ],
+  "options_raw": "εἰ\nconjunction                                   91%                             8%\nεἴ\nif verb          impf. ind. 58% · aor. ind. 28% · plpf. ind. 10%\nNT εἰ … ἦσαν (45%) μεμενήκεισαν ἄν\nthen verb        impf. ind. 51% · aor. ind. 43% · plpf. ind. 6%",
+  "k_id": "K-161"
+ },
+ {
+  "id": "C29",
+  "part": "I",
+  "section": null,
+  "name": "καί opening the main clause",
+  "per_100k": {
+   "LIT": 8,
+   "PAP": 4,
+   "LXX": 56,
+   "NT": 18
+  },
+  "short_examples": [
+   {
+    "greek": "ἐὰν ἴδῃς … καὶ ἔσται",
+    "source": "LXX",
+    "english": "if you see …, then it will be"
+   },
+   {
+    "greek": "εἰ ὑπομένομεν καὶ συμβασιλεύσομεν",
+    "source": "NT",
+    "english": "if we endure, we shall also reign with him"
+   },
+   {
+    "greek": "εἰ βούλει καὶ σὺ δύνασαι",
+    "source": "LIT",
+    "english": "if you wish, you too can"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἐὰν ζωογονήσωσιν ἡμᾶς, καὶ ζησόμεθα·",
+    "english": "If they spare our lives, then we will live.",
+    "ref": "4 Kgdms 7:4",
+    "model": true
+   },
+   {
+    "greek": "εἰ ὑπομένομεν καὶ            if we endure, we shall also reign συμβασιλεύσομεν NT           with him εἰ δ’ ἐναντίως ἔχοι          but if it is otherwise, then … you καὶ … ποιήσεις LIT           will do ἐὰν ζωογονήσωσιν ἡμᾶς, καὶ ζησόμεθα·",
+    "english": "If they spare our lives, then we will live.",
+    "ref": "4 KGDMS 7:4"
+   },
+   {
+    "greek": "εἰ δʼ ἄλλως διέγνωσται καί μοι διασαφήσατε.",
+    "english": "But if it has been decided otherwise, then let me know.",
+    "ref": "P.TEBT. 3.1.712"
+   },
+   {
+    "greek": "εἰ γὰρ συναπεθάνομεν, καὶ συζήσομεν·",
+    "english": "For if we have died with him, we will also live with him.",
+    "ref": "2 TIM 2:11"
+   }
+  ],
+  "options_raw": "εἰ                              ὡς        ὅταν\nconjunction                 38%                 23%         10%   10% 6% 4%\nἐάν               ἐπεί    ἡνίκα\nPAP ἐάν (42%) αἵρῃ … καί … ποιήσω     LXX ἐάν (43%) …\nκαθαρισθῇ … καί ἐξαριθμήσεται\nsubordinate      aor. subj. 21% · aor. ind. 21% · pres. ind. 18%\nverb\nmain verb        fut. ind. 31% · pres. ind. 25% · aor. ind. 19%",
+  "k_id": "K-189"
+ },
+ {
+  "id": "C30",
+  "part": "I",
+  "section": null,
+  "name": "οὐ μή + subjunctive",
+  "per_100k": {
+   "LIT": 1,
+   "PAP": 4,
+   "LXX": 125,
+   "NT": 70
+  },
+  "short_examples": [
+   {
+    "greek": "οὐ μὴ δυνηθῇ",
+    "source": "LXX",
+    "english": "he will never be able"
+   },
+   {
+    "greek": "οὐ μὴ ἀποθάνῃ",
+    "source": "NT",
+    "english": "he will never die"
+   },
+   {
+    "greek": "οὐ μὴ ἴδω",
+    "source": "LIT",
+    "english": "I will never see"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "οὐ μὴ ὀκνήσω σοι γράφειν.",
+    "english": "I will never hesitate to write to you.",
+    "ref": "P.Mich. 8.491",
+    "model": true
+   },
+   {
+    "greek": "Ἐὰν ὑμῖν εἴπω οὐ μὴ πιστεύσητε·",
+    "english": "If I tell you, you will never believe.",
+    "ref": "LUKE 22:67"
+   },
+   {
+    "greek": "καὶ οὐ μὴ ἀποθάνωμεν.",
+    "english": "And we will never die.",
+    "ref": "HAB 1:12"
+   }
+  ],
+  "options_raw": "οὐ                         οὐκέτι 3%\nnegative                                         89%                            8%\nοὐδέ\nverb              aor. subj. 81% · fut. ind. 14%",
+  "k_id": "K-013"
+ },
+ {
+  "id": "C31",
+  "part": "I",
+  "section": null,
+  "name": "imperative + καί + future",
+  "per_100k": {
+   "LIT": 5,
+   "PAP": 8,
+   "LXX": 71,
+   "NT": 48
+  },
+  "short_examples": [
+   {
+    "greek": "ποιήσατε καὶ ἔσται",
+    "source": "LXX",
+    "english": "do it, and it will be"
+   },
+   {
+    "greek": "δίδοτε καὶ δοθήσεται",
+    "source": "NT",
+    "english": "give, and it will be given"
+   },
+   {
+    "greek": "γράφε καὶ ποιήσω",
+    "source": "PAP",
+    "english": "write, and I will do it"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Αἰτεῖτε, καὶ δοθήσεται ὑμῖν·",
+    "english": "Ask, and it will be given to you.",
+    "ref": "Matt 7:7",
+    "model": true
+   },
+   {
+    "greek": "πορεύου, καὶ ἔσται κύριος μετὰ σοῦ.",
+    "english": "Go, and the Lord will be with you.",
+    "ref": "1 KGDMS 17:37"
+   },
+   {
+    "greek": "ἀλλ’ ἔριζε καὶ γνώσῃ.",
+    "english": "[the hare to the tortoise] Well then, race me, and you will find out.",
+    "ref": "AESOP, FAB. 420B"
+   }
+  ],
+  "options_raw": "verb              aor. impv. 68% · pres. impv. 31%",
+  "k_id": "K-019"
+ },
+ {
+  "id": "C32",
+  "part": "I",
+  "section": null,
+  "name": "εἰ δὲ μή, otherwise",
+  "per_100k": {
+   "LIT": 6,
+   "PAP": 21,
+   "LXX": 3,
+   "NT": 10
+  },
+  "short_examples": [
+   {
+    "greek": "εἰ δὲ μή",
+    "source": "LIT",
+    "english": "otherwise"
+   },
+   {
+    "greek": "ἐὰν δὲ μή",
+    "source": "PAP",
+    "english": "otherwise"
+   },
+   {
+    "greek": "εἰ δὲ μήγε",
+    "source": "NT",
+    "english": "otherwise"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "εἰ δὲ μή, τελευτήσω ἐγώ.",
+    "english": "Otherwise I will die.",
+    "ref": "Gen 30:1",
+    "model": true
+   },
+   {
+    "greek": "εἰ δὲ μή, οὐχ εὑρήσετε.",
+    "english": "[on seeking good things within, not outside] Otherwise you will not find them.",
+    "ref": "EPICT. DISS. 3.24.112"
+   }
+  ],
+  "options_raw": "εἰ\nconjunction                               92%                               8%\nἐάν",
+  "k_id": "K-047"
+ },
+ {
+  "id": "C33",
+  "part": "I",
+  "section": null,
+  "name": "μή, μήτι in a question",
+  "per_100k": {
+   "LIT": 5,
+   "PAP": 0,
+   "LXX": 30,
+   "NT": 50
+  },
+  "short_examples": [
+   {
+    "greek": "μή τι",
+    "source": "LIT",
+    "english": "surely not anything?"
+   },
+   {
+    "greek": "μὴ πάντες",
+    "source": "NT",
+    "english": "surely not all?"
+   },
+   {
+    "greek": "μὴ ἔστιν",
+    "source": "LXX",
+    "english": "surely it is not …?"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Μὴ καὶ ὑμεῖς πεπλάνησθε;",
+    "english": "Surely you have not been deceived too?",
+    "ref": "John 7:47",
+    "model": true
+   },
+   {
+    "greek": "μὴ ἐφ’ ἡμῖν βασιλεύσεις;",
+    "english": "[Joseph’s brothers to Joseph] Surely you are not going to rule over us?",
+    "ref": "PHILO, SOMN. 2.94"
+   }
+  ],
+  "options_raw": "μή\nnegative                                  91%                               9%\nμήτι\nverb            pres. ind. 46% · fut. ind. 22% · aor. ind. 19%",
+  "k_id": "K-138"
+ },
+ {
+  "id": "C34",
+  "part": "I",
+  "section": null,
+  "name": "ὅτι before direct speech",
+  "per_100k": {
+   "LIT": 2,
+   "PAP": 15,
+   "LXX": 5,
+   "NT": 99
+  },
+  "short_examples": [
+   {
+    "greek": "εἶπεν ὅτι ἐγώ",
+    "source": "PAP",
+    "english": "he said, “I …”"
+   },
+   {
+    "greek": "εἶπεν ὅτι προφήτης",
+    "source": "NT",
+    "english": "he said, “A prophet …”"
+   },
+   {
+    "greek": "λέγει ὅτι κρείττων",
+    "source": "LIT",
+    "english": "says, “Better …”"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "διὰ τοῦτο εἶπεν ὅτι Οὐχὶ πάντες καθαροί ἐστε.",
+    "english": "That is why he said, “Not all of you are clean.”",
+    "ref": "John 13:11",
+    "model": true
+   },
+   {
+    "greek": "γράφεις μοι λέγων ὅτι πέμψον μοι ἀκόνιον.",
+    "english": "You write to me, saying, “Send me a whetstone.”",
+    "ref": "O.DID. 323"
+   }
+  ],
+  "options_raw": "εἶπεν                            ἔφη\nverb                                   74%                         8% 6%\nγέγραπται\naor. ind. 22% · pres. ind. 18% · pres. ptc. 18%",
+  "k_id": "K-101"
+ },
+ {
+  "id": "C35",
+  "part": "I",
+  "section": null,
+  "name": "καὶ ἐγένετο",
+  "per_100k": {
+   "LIT": 0,
+   "PAP": 0,
+   "LXX": 72,
+   "NT": 39
+  },
+  "short_examples": [
+   {
+    "greek": "ἐγένετο ἐν τῷ εἶναι",
+    "source": "LIT",
+    "english": "it happened, while … was"
+   },
+   {
+    "greek": "ἐγένετο μετὰ ταῦτα",
+    "source": "LXX",
+    "english": "it happened after this"
+   },
+   {
+    "greek": "ἐγένετο ὡς ἤκουσεν",
+    "source": "NT",
+    "english": "it happened, when he heard"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ ἐγένετο μεθ᾿ ἡμέρας πολλὰς καὶ εἶπεν κύριος πρός με·",
+    "english": "And it happened after many days that the Lord said to me:",
+    "ref": "Jer 13:6",
+    "model": true
+   },
+   {
+    "greek": "καὶ ἐγένετο ὅτε ἐτέλεσεν ὁ Ἰησοῦς τὰς παραβολὰς ταύτας, μετῆρεν ἐκεῖθεν.",
+    "english": "And it happened, when Jesus had finished these parables, that he went away from there.",
+    "ref": "MATT 13:53"
+   }
+  ],
+  "options_raw": "ἐγένετο\nverb                                       85%                               15%\nἐγενήθη\nἐν                           μετά         ὅτε\ntime                      36%                 19%       17%      7% 5%     other 16%\nὡς               ἡνίκα\ntogether\nLXX    ἐγένετο ἐν … 20%         ἐγένετο ὡς 17%          ἐγένετο μετά … 12%\nNT     ἐγένετο ἐν … 37%         ἐγένετο … ἐν … 28%      ἐγένετο ὅτε 9%",
+  "k_id": "K-038"
+ },
+ {
+  "id": "C36",
+  "part": "I",
+  "section": null,
+  "name": "χρείαν ἔχω",
+  "per_100k": {
+   "LIT": 2,
+   "PAP": 27,
+   "LXX": 1,
+   "NT": 28
+  },
+  "short_examples": [
+   {
+    "greek": "χρείαν ἔχει ὁ φαῦλος",
+    "source": "LIT",
+    "english": "the bad man needs"
+   },
+   {
+    "greek": "χρείαν ἔχει σοφίας",
+    "source": "LXX",
+    "english": "he needs wisdom"
+   },
+   {
+    "greek": "ἔχει χρείαν",
+    "source": "NT",
+    "english": "he needs"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ὅτι Ὁ κύριος αὐτοῦ χρείαν ἔχει.",
+    "english": "\"The Lord needs it.\"",
+    "ref": "Luke 19:31",
+    "model": true
+   },
+   {
+    "greek": "οὔτε γὰρ ὀργάνων οὔτε ὑπηρετῶν ἔχει χρείαν.",
+    "english": "[of vice, the maker of misery] For it needs neither tools nor helpers.",
+    "ref": "PLUT. AN VIT."
+   },
+   {
+    "greek": "χρείαν γὰρ ἔχομεν.",
+    "english": "[asking Zenon to send a mill] For we need it.",
+    "ref": "P.LOND. 7.2059"
+   }
+  ],
+  "options_raw": "verb            pres. ind. 47% · pres. subj. 22% · pres. ptc. 13%",
+  "k_id": "K-055"
+ },
+ {
+  "id": "C37",
+  "part": "I",
+  "section": null,
+  "name": "ὃς μέν … ὃς δέ",
+  "per_100k": {
+   "LIT": 5,
+   "PAP": 2,
+   "LXX": 0,
+   "NT": 12
+  },
+  "short_examples": [
+   {
+    "greek": "ᾧ μὲν ἔδωκεν … ᾧ δὲ δύο",
+    "source": "NT",
+    "english": "to one he gave …, to another two"
+   },
+   {
+    "greek": "ἃ μὲν οὐ … ἃ δ’ ἥκιστα",
+    "source": "LIT",
+    "english": "some not …, others hardly at all"
+   },
+   {
+    "greek": "ὧν μέν ὧν δ’ οὔ",
+    "source": "LIT",
+    "english": "some, but not others"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "τῶν ὄντων ἃ μὲν φύσει ἐστὶν ἃ δὲ νενόμισται.",
+    "english": "Of the things that exist, some are by nature, others by custom.",
+    "ref": "Artem. 4.2",
+    "model": true
+   },
+   {
+    "greek": "Ὃς μὲν κρίνει ἡμέραν παρ’ ἡμέραν, ὃς δὲ κρίνει πᾶσαν ἡμέραν·",
+    "english": "One person values one day above another; another values every day alike.",
+    "ref": "ROM 14:5"
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-323"
+ },
+ {
+  "id": "C38",
+  "part": "I",
+  "section": null,
+  "name": "ἐν (τῷ) ὀνόματι",
+  "per_100k": {
+   "LIT": 1,
+   "PAP": 10,
+   "LXX": 12,
+   "NT": 47
+  },
+  "short_examples": [
+   {
+    "greek": "ἐν ὀνόματι κυρίου",
+    "source": "LXX",
+    "english": "in the name of the Lord"
+   },
+   {
+    "greek": "ἐν ὀνόματι Ἰησοῦ",
+    "source": "NT",
+    "english": "in the name of Jesus"
+   },
+   {
+    "greek": "ἐν ὀνόματι Σαυνιτῶν",
+    "source": "LIT",
+    "english": "in the name of the Samnites"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "εὐλογία κυρίου ἐφ᾿ ὑμᾶς, εὐλογήκαμεν ὑμᾶς ἐν ὀνόματι κυρίου.",
+    "english": "The Lord's blessing be upon you! We bless you in the name of the Lord.",
+    "ref": "Ps 128:8",
+    "model": true
+   },
+   {
+    "greek": "ἐγὼ ἐλήλυθα ἐν τῷ ὀνόματι τοῦ πατρός μου, καὶ οὐ λαμβάνετέ με·",
+    "english": "I have come in the name of my Father, and you do not receive me.",
+    "ref": "JOHN 5:43"
+   },
+   {
+    "greek": "Παραγγέλλω σοι ἐν ὀνόματι Ἰησοῦ Χριστοῦ ἐξελθεῖν ἀπ’ αὐτῆς·",
+    "english": "[Paul to the spirit in a slave girl] I command you in the name of Jesus Christ to come out of her.",
+    "ref": "ACTS 16:18"
+   }
+  ],
+  "options_raw": "preposition      ἐπί 37% · ἐν 37% · εἰς 23% · διά 2%\nLIT ἐν (43%) ὀνόματι Ἰησοῦ LXX ἐν (54%) ὀνόματι κυρίου\nNT ἐν (60%) … ὀνόματί μου\nὀνόματι                           ὀνόματος        ὄνομά 3%\nnoun                           42%                    20%        17%         16%\nὄνομα                 ὀνόματί\nκυρίου                   σου     αὐτοῦ\nof                   20%          14%        8% 7% 6% 4%              other 41%\nμου            Ἰησοῦ θεοῦ\ntogether\nLIT    ἐπί … ὀνόματι κυρίου      ἐν ὀνόματι Ἰησοῦ 9%          ἐν … ὀνόματι Ἰησοῦ 7%\n9%\nPAP    εἰς ὄνομά μου 6%          ἐπ’ ὀνόματός μου 4%\nἐπ’ ὀνόματος\nΣαταβοῦτος 4%\nLXX ἐν ὀνόματι κυρίου 27% ἐν … ὀνόματί σου 14% ἐπί … ὀνόματί μου 12%\nNT  ἐν … ὀνόματί μου 12% ἐν ὀνόματι κυρίου 11% ἐπί … ὀνόματί μου 11%",
+  "k_id": "K-077"
+ },
+ {
+  "id": "C39",
+  "part": "I",
+  "section": null,
+  "name": "χάριν ἔχω",
+  "per_100k": {
+   "LIT": 2,
+   "PAP": 3,
+   "LXX": 0,
+   "NT": 4
+  },
+  "short_examples": [
+   {
+    "greek": "χάριν ἔχειν",
+    "source": "LIT",
+    "english": "to be grateful"
+   },
+   {
+    "greek": "χάριν ἔχω",
+    "source": "NT",
+    "english": "I thank"
+   },
+   {
+    "greek": "χάριν σοι ἔχω",
+    "source": "PAP",
+    "english": "I thank you"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "χάριν σοι ἔχω ἐφʼ αἷς γράφεις ἐπιστολαῖς.",
+    "english": "I thank you for the letters you write.",
+    "ref": "P.Lips. 1.104",
+    "model": true
+   },
+   {
+    "greek": "τοῖς θεοῖς πολλὴν χάριν ἔχω.",
+    "english": "I am very grateful to the gods.",
+    "ref": "P.TEBT. 3.2.946"
+   },
+   {
+    "greek": "ἔχω γὰρ αὐτῇ μείζονα χάριν.",
+    "english": "[Callirhoe, of the goddess Aphrodite] For I am even more grateful to her.",
+    "ref": "CHARITON 3.8.2"
+   }
+  ],
+  "options_raw": "ἔχειν                                ὡμολόγει\nverb                                     72%                             20%     9%\nεἰδέναι\npres. inf. 27% · pres. ind. 23% · pres. ptc. 13%\nαὐτῷ                        σοι          λόγῳ\nthanked              19%        16%             16%       8% 4%        other 37%\nθεοῖς                     μοι",
+  "k_id": "K-601"
+ },
+ {
+  "id": "C40",
+  "part": "I",
+  "section": null,
+  "name": "ἀμὴν λέγω",
+  "per_100k": {
+   "LIT": 0,
+   "PAP": 0,
+   "LXX": 0,
+   "NT": 73
+  },
+  "short_examples": [
+   {
+    "greek": "ἀμὴν λέγω",
+    "source": "NT",
+    "english": "truly I say"
+   },
+   {
+    "greek": "ἀμήν σοι λέγω",
+    "source": "NT",
+    "english": "truly I say to you"
+   },
+   {
+    "greek": "ἀμὴν δὲ λέγω",
+    "source": "NT",
+    "english": "but truly I say"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Ἀμὴν λέγω ὑμῖν, οὐκ οἶδα ὑμᾶς.",
+    "english": "Truly I tell you, I do not know you.",
+    "ref": "Matt 25:12",
+    "model": true
+   },
+   {
+    "greek": "Ἀμὴν λέγω ὑμῖν ὅτι εἷς ἐξ ὑμῶν παραδώσει με.",
+    "english": "Truly I tell you, one of you will betray me.",
+    "ref": "MATT 26:21"
+   }
+  ],
+  "options_raw": "λέγω\nverb                                     75%                                  25%\nἀμήν",
+  "k_id": "K-042"
+ },
+ {
+  "id": "C41",
+  "part": "I",
+  "section": null,
+  "name": "υἱός + genitive (υἱὸς εἰρήνης)",
+  "per_100k": {
+   "LIT": 0,
+   "PAP": 0,
+   "LXX": 10,
+   "NT": 20
+  },
+  "short_examples": [
+   {
+    "greek": "υἱὸς δυνάμεως",
+    "source": "LXX",
+    "english": "a man of strength"
+   },
+   {
+    "greek": "υἱὸς παρακλήσεως",
+    "source": "NT",
+    "english": "son of encouragement"
+   },
+   {
+    "greek": "υἱὸς ἡμερῶν",
+    "source": "LIT",
+    "english": "a man of days (aged …)"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "τὸ δὲ καλὸν σπέρμα, οὗτοί εἰσιν οἱ υἱοὶ τῆς βασιλείας·",
+    "english": "The good seed stands for the people of the kingdom.",
+    "ref": "Matt 13:38",
+    "model": true
+   },
+   {
+    "greek": "καὶ ἐποίησαν οὕτως υἱοὶ τῆς ἀποικίας.",
+    "english": "And the people of the exile did so.",
+    "ref": "2 ESD 10:16"
+   },
+   {
+    "greek": "ὑμεῖς δέ, ἀδελφοί, κατὰ Ἰσαὰκ ἐπαγγελίας τέκνα ἐστέ·",
+    "english": "But you, brothers, like Isaac, are children of promise.",
+    "ref": "GAL 4:28"
+   }
+  ],
+  "options_raw": "υἱοί\nnoun                                        81%                             19%\nτέκνα\nquality         δυνάμεως 13% · ἀπωλείας 6% · φωτός 6% · ἡμερῶν 4%",
+  "k_id": "K-425"
+ },
+ {
+  "id": "C42",
+  "part": "I",
+  "section": null,
+  "name": "καλῶς ποιήσεις",
+  "per_100k": {
+   "LIT": 0,
+   "PAP": 8,
+   "LXX": 0,
+   "NT": 0
+  },
+  "short_examples": [
+   {
+    "greek": "καλῶς ποιήσις πέμψον",
+    "source": "PAP",
+    "english": "please send"
+   },
+   {
+    "greek": "εὖ ποιήσεις διῶξαι",
+    "source": "PAP",
+    "english": "please drive off"
+   },
+   {
+    "greek": "καλῶς ποιήσεις γράψαι",
+    "source": "PAP",
+    "english": "please write"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καλῶς ποιήσεις πέμψεις μοι αὐτάς.",
+    "english": "Please send them to me.",
+    "ref": "P.Oxy. 2.299",
+    "model": true
+   },
+   {
+    "greek": "οἳ ἐμαρτύρησάν σου τῇ ἀγάπῃ ἐνώπιον ἐκκλησίας, οὓς καλῶς ποιήσεις προπέμψας ἀξίως τοῦ θεοῦ.",
+    "english": "[of travelling believers] They have testified to your love before the church; please send them on their way in a manner worthy of God.",
+    "ref": "3 JOHN 6"
+   }
+  ],
+  "options_raw": "καλῶς\nadverb                                         91%                             9%\nεὖ\nποιήσεις                          ποιήσις\nverb                                     78%                          9% 6%\nποιήσῃς\nποιήσαις 3%\nfut. ind. 84% · aor. subj. 12%\nrequest         πέμψον 19% · γράψαι 7% · δοῦναι 7% · ἔρρωσο 6%\naor. inf. 45% · aor. impv. 26% · fut. ind. 10%",
+  "k_id": "K-504-02"
+ },
+ {
+  "id": "C43",
+  "part": "I",
+  "section": null,
+  "name": "μὴ γένοιτο",
+  "per_100k": {
+   "LIT": 1,
+   "PAP": 0,
+   "LXX": 0,
+   "NT": 10
+  },
+  "short_examples": [
+   {
+    "greek": "μὴ γένοιτο εἶπεν",
+    "source": "LIT",
+    "english": "“by no means,” he said"
+   },
+   {
+    "greek": "μὴ γένοιτο",
+    "source": "NT",
+    "english": "by no means!"
+   },
+   {
+    "greek": "μὴ γένοιτο φησίν",
+    "source": "LIT",
+    "english": "“by no means,” he says"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "μὴ γένοιτο, ἀλλὰ νόμον ἱστάνομεν.",
+    "english": "By no means! On the contrary, we uphold the law.",
+    "ref": "Rom 3:31",
+    "model": true
+   },
+   {
+    "greek": "Τί οὖν; ἁμαρτήσωμεν, ὅτι οὐκ ἐσμὲν ὑπὸ νόμον ἀλλὰ ὑπὸ χάριν; μὴ γένοιτο.",
+    "english": "What then? Are we to sin because we are not under law but under grace? By no means!",
+    "ref": "ROM 6:15"
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-046"
+ },
+ {
+  "id": "C44",
+  "part": "I",
+  "section": null,
+  "name": "πόσῳ μᾶλλον",
+  "per_100k": {
+   "LIT": 1,
+   "PAP": 0,
+   "LXX": 0,
+   "NT": 7
+  },
+  "short_examples": [
+   {
+    "greek": "πόσῳ κρεῖττον",
+    "source": "LIT",
+    "english": "how much better"
+   },
+   {
+    "greek": "πόσῳ μᾶλλον",
+    "source": "NT",
+    "english": "how much more"
+   },
+   {
+    "greek": "πόσῳ ἄμεινον",
+    "source": "LIT",
+    "english": "how much better"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "πόσῳ μᾶλλον ὑμεῖς διαφέρετε τῶν πετεινῶν.",
+    "english": "How much more valuable you are than the birds!",
+    "ref": "Luke 12:24",
+    "model": true
+   },
+   {
+    "greek": "πόσῳ μοι κρεῖττον ἦν ἐν τάφῳ κεῖσθαι νεκράν.",
+    "english": "How much better it would have been for me to lie dead in the tomb!",
+    "ref": "CHARITON 1.11.3"
+   },
+   {
+    "greek": "εἰ τὸν οἰκοδεσπότην Βεελζεβοὺλ ἐπεκάλεσαν, πόσῳ μᾶλλον τοὺς οἰκιακοὺς αὐτοῦ.",
+    "english": "If they have called the master of the house Beelzebul, how much more will they slander the members of his household!",
+    "ref": "MATT 10:25"
+   }
+  ],
+  "options_raw": "μᾶλλον                   κρεῖττον   μείζονα\nadjective           27%            17%       10% 10% 4%           other 32%\nμᾶλλον          βέλτιον",
+  "k_id": "K-043"
+ },
+ {
+  "id": "C45",
+  "part": "I",
+  "section": null,
+  "name": "οὐχ ὅτι",
+  "per_100k": {
+   "LIT": 0,
+   "PAP": 0,
+   "LXX": 0,
+   "NT": 6
+  },
+  "short_examples": [
+   {
+    "greek": "οὐχ ὅτι τούτων ἀξιοῦσιν",
+    "source": "LIT",
+    "english": "not that they think [themselves] worthy of these"
+   },
+   {
+    "greek": "οὐχ ὅτι πολυπληθεῖτε παρὰ πάντα",
+    "source": "LXX",
+    "english": "not because you are more numerous than all"
+   },
+   {
+    "greek": "οὐχ ὅτι κυριεύομεν ὑμῶν",
+    "source": "NT",
+    "english": "not that we lord it over you"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "οὐχ ὅτι καθ’ ὑστέρησιν λέγω, ἐγὼ γὰρ ἔμαθον ἐν οἷς εἰμι αὐτάρκης εἶναι·",
+    "english": "Not that I am speaking out of need, for I have learned to be content whatever my circumstances.",
+    "ref": "Phil 4:11",
+    "model": true
+   },
+   {
+    "greek": "οὐχ ὅτι τὸν πατέρα ἑώρακέν τις, εἰ μὴ ὁ ὢν παρὰ τοῦ θεοῦ, οὗτος ἑώρακεν τὸν πατέρα.",
+    "english": "Not that anyone has seen the Father, except the one who is from God; he has seen the Father.",
+    "ref": "JOHN 6:46"
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-052"
+ },
+ {
+  "id": "C46",
+  "part": "I",
+  "section": null,
+  "name": "τί ἐμοὶ καὶ σοί",
+  "per_100k": {
+   "LIT": 0,
+   "PAP": 0,
+   "LXX": 2,
+   "NT": 4
+  },
+  "short_examples": [
+   {
+    "greek": "τί ἐμοὶ καὶ σοί",
+    "source": "LIT",
+    "english": "what have you to do with me?"
+   },
+   {
+    "greek": "τί ἡμῖν καὶ σοί",
+    "source": "NT",
+    "english": "what have you to do with us?"
+   },
+   {
+    "greek": "τί ἐμοὶ καὶ ὑμῖν",
+    "source": "LXX",
+    "english": "what have you to do with me?"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "τί ἐμοὶ καὶ σοί, ὅτι ἦλθες πρός με τοῦ παρατάξασθαι ἐν τῇ γῇ μου;",
+    "english": "What have you to do with me, that you have come to fight against me in my land?",
+    "ref": "Judg (B) 11:12",
+    "model": true
+   },
+   {
+    "greek": "εἰ γὰρ μὴ ἐπιστρέφονταί μου, τί ἐμοὶ καὶ αὐτοῖς;",
+    "english": "[railing against Zeus and the gods] For if they pay no attention to me, what have I to do with them?",
+    "ref": "EPICT. DISS. 1.27.13"
+   }
+  ],
+  "options_raw": "ἐμοί                         εἰρήνῃ πράγματι\npronoun                             70%                        7% 7% 7% 4% 4%\nἀλλοτρίῳ ὁδῷ θεῶι\nσοί\npronoun                                    85%                            15%\nαὐτῷ",
+  "k_id": "K-045"
+ },
+ {
+  "id": "C47",
+  "part": "I",
+  "section": null,
+  "name": "χάρις καὶ εἰρήνη",
+  "per_100k": {
+   "LIT": 0,
+   "PAP": 0,
+   "LXX": 0,
+   "NT": 14
+  },
+  "short_examples": [
+   {
+    "greek": "χάρις ἔλεος εἰρήνη",
+    "source": "NT",
+    "english": "grace, mercy, peace"
+   },
+   {
+    "greek": "χάρις καὶ εἰρήνη",
+    "source": "NT",
+    "english": "grace and peace"
+   },
+   {
+    "greek": "εἰρήνη … ἔλεος",
+    "source": "NT",
+    "english": "peace … mercy"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "χάρις ὑμῖν καὶ εἰρήνη πληθυνθείη.",
+    "english": "May grace and peace be yours in abundance.",
+    "ref": "1 Pet 1:2",
+    "model": true
+   },
+   {
+    "greek": "ἔλεος ὑμῖν καὶ εἰρήνη καὶ ἀγάπη πληθυνθείη.",
+    "english": "May mercy and peace and love be yours in abundance.",
+    "ref": "JUDE 1:2"
+   }
+  ],
+  "options_raw": "χάρις\nnoun                                      83%                              17%\nἔλεος",
+  "k_id": "K-083"
+ },
+ {
+  "id": "C48",
+  "part": "I",
+  "section": null,
+  "name": "ἡ χάρις μεθ’ ὑμῶν",
+  "per_100k": {
+   "LIT": 0,
+   "PAP": 0,
+   "LXX": 0,
+   "NT": 12
+  },
+  "short_examples": [
+   {
+    "greek": "χάρις μετὰ πάντων",
+    "source": "NT",
+    "english": "grace be with all"
+   },
+   {
+    "greek": "χάρις μεθ’ ὑμῶν",
+    "source": "NT",
+    "english": "grace be with you"
+   },
+   {
+    "greek": "χάρις … μετὰ τοῦ πνεύματος",
+    "source": "NT",
+    "english": "grace … be with the spirit"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Ἡ χάρις τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ μεθ’ ὑμῶν.",
+    "english": "The grace of our Lord Jesus Christ be with you.",
+    "ref": "1 Thess 5:28",
+    "model": true
+   },
+   {
+    "greek": "χάρις … μετὰ τοῦ                         grace … be with the spirit πνεύματος NT Ἡ χάρις τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ μεθ’ ὑμῶν.",
+    "english": "[closing a letter] The grace of our Lord Jesus Christ be with you.",
+    "ref": "1 THESS 5:28"
+   }
+  ],
+  "options_raw": "ὑμῶν                                    πνεύματος\nwith                       38%                       38%             19%    5%\nπάντων                αὐτοῦ",
+  "k_id": "K-506-05"
+ },
+ {
+  "id": "C49",
+  "part": "I",
+  "section": null,
+  "name": "οὐχ ὅτι … ἀλλὰ καί",
+  "per_100k": {
+   "LIT": 0,
+   "PAP": 0,
+   "LXX": 0,
+   "NT": 0
+  },
+  "short_examples": [
+   {
+    "greek": "οὐχ ὅτι ὃν … ἀλλὰ καὶ ἄλλον",
+    "source": "PAP",
+    "english": "not only the [place] that …, but another too"
+   },
+   {
+    "greek": "οὐχ ὅτι θεὸς ἀλλ’ οὐδὲ",
+    "source": "LIT",
+    "english": "let alone a god, not even"
+   },
+   {
+    "greek": "οὐχ ὅτι μαχόμενον … ἀλλὰ καὶ μεγάλως",
+    "source": "LIT",
+    "english": "not only not conflicting …, but even strongly …"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "φαίνεται δὲ δὴ καὶ τοῦτο μὲν οὐχ ὅτι μαχόμενον τοῖς ἔμπροσθεν, ἀλλὰ καὶ μεγάλως μαρτυροῦν.",
+    "english": "This too clearly not only does not contradict what came before, but even strongly confirms it.",
+    "ref": "Gal. Mot. musc. 1.6",
+    "model": true
+   },
+   {
+    "greek": "οὐχ ὅτι … ἀλλὰ καὶ                       not only …, but another too ἄλλον PAP οὐχ ὅτι θεὸς ἀλλ’ οὐδὲ LIT               let alone a god, not even φαίνεται δὲ δὴ καὶ τοῦτο μὲν οὐχ ὅτι μαχόμενον τοῖς ἔμπροσθεν, ἀλλὰ καὶ μεγάλως μαρτυροῦν.",
+    "english": "This too clearly not only does not contradict what came before, but even strongly confirms it.",
+    "ref": "GAL. MOT. MUSC. 1.6"
+   },
+   {
+    "greek": "ἔστι δὲ πρῶτος, ὃς οὐχ ὅτι Μωυσῆν ὁσιώτατον τῶν πώποτε γενομένων ἀλλὰ καὶ τὸν ἐπὶ βραχὺ γευσάμενον εὐσεβείας ὤργισεν.",
+    "english": "[the first of four cases decided by oracle] The first is one who angered not only Moses, the holiest man who ever lived, but even anyone who has had a brief taste of piety.",
+    "ref": "PHILO, MOS. 2.192"
+   }
+  ],
+  "options_raw": "οὐ\nnegative                         60%                            40%\nκαί\nCommon style\nPART II\nCommon Style\nNot constructions in the strict sense: the general grammar at work, and\nwords with the patterns their own entries give them. They are the habits that\nmake Greek read as Greek. Each pattern has its frequency, a short example, a\ntypical sentence and, where one word clearly leads (a third of its place or\nmore), that word.\nThe article\nThe article turns any word or phrase into a noun (a participle, adjective, adverb,\nprepositional phrase or infinitive), and whatever stands between the article and its\nnoun describes the noun.",
+  "k_id": "K-504-05"
+ },
+ {
+  "id": "S1",
+  "part": "II",
+  "section": "The article",
+  "name": "article + participle",
+  "per_100k": {
+   "LIT": 1113,
+   "PAP": 771,
+   "LXX": 552,
+   "NT": 1023
+  },
+  "short_examples": [
+   {
+    "greek": "ὁ λέγων",
+    "source": "NT",
+    "english": "the one who speaks"
+   },
+   {
+    "greek": "ὁ ἔχων",
+    "source": "LIT",
+    "english": "the one who has"
+   },
+   {
+    "greek": "ὁ κατοικῶν",
+    "source": "LXX",
+    "english": "the one who lives there"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Ἐγώ εἰμι, ὁ λαλῶν σοι.",
+    "english": "I am he, the one who is speaking to you.",
+    "ref": "John 4:26",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-001",
+  "meaning": "the one who speaks · the people who live here"
+ },
+ {
+  "id": "S2",
+  "part": "II",
+  "section": "The article",
+  "name": "article + prepositional phrase",
+  "per_100k": {
+   "LIT": 929,
+   "PAP": 660,
+   "LXX": 221,
+   "NT": 296
+  },
+  "short_examples": [
+   {
+    "greek": "ἡ κατ’ αὐτῶν",
+    "source": "LIT",
+    "english": "the one against them"
+   },
+   {
+    "greek": "ἡ περὶ τῶν σπερμάτων",
+    "source": "PAP",
+    "english": "the one about the seed"
+   },
+   {
+    "greek": "ἡ ἐν ὑμῖν",
+    "source": "LXX",
+    "english": "the one among you"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἀσπάζεταί σε Νάρδος καὶ Νεικᾶς καὶ οἱ ἐν οἴκωι πάντες.",
+    "english": "Nardus and Nicas and all the people at home send you greetings.",
+    "ref": "BGU 16.2618",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-003",
+  "meaning": "the people in the camp · the man from Nazareth"
+ },
+ {
+  "id": "S3",
+  "part": "II",
+  "section": "The article",
+  "name": "article + adjective",
+  "per_100k": {
+   "LIT": 418,
+   "PAP": 110,
+   "LXX": 322,
+   "NT": 318
+  },
+  "short_examples": [
+   {
+    "greek": "ὁ πολέμιος",
+    "source": "LIT",
+    "english": "the enemy"
+   },
+   {
+    "greek": "ὁ φίλος",
+    "source": "PAP",
+    "english": "the friend"
+   },
+   {
+    "greek": "ὁ πρῶτος",
+    "source": "LXX",
+    "english": "the first"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἀκούσατέ μου, οἱ ἀπειθεῖς·",
+    "english": "Listen to me, you rebels!",
+    "ref": "Num 20:10",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-446",
+  "meaning": "the poor · the wicked · the wise"
+ },
+ {
+  "id": "S4",
+  "part": "II",
+  "section": "The article",
+  "name": "name + article + title",
+  "per_100k": {
+   "LIT": 68,
+   "PAP": 368,
+   "LXX": 222,
+   "NT": 132
+  },
+  "short_examples": [
+   {
+    "greek": "Φίλιππος ὁ ἀδελφός",
+    "source": "LIT",
+    "english": "Philip, his brother"
+   },
+   {
+    "greek": "Δαυιδ ὁ βασιλεύς",
+    "source": "LXX",
+    "english": "David the king"
+   },
+   {
+    "greek": "Πτολεμαῖος ὁ υἱός",
+    "source": "PAP",
+    "english": "Ptolemy, his son"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "οὕτως λέγει Σενναχηριμ ὁ βασιλεὺς Ἀσσυρίων·",
+    "english": "This is what Sennacherib, the king of Assyria, says:",
+    "ref": "2 Chr 32:10",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-211",
+  "meaning": "David, his father · Isaiah the prophet"
+ },
+ {
+  "id": "S5",
+  "part": "II",
+  "section": "The article",
+  "name": "article + infinitive",
+  "per_100k": {
+   "LIT": 116,
+   "PAP": 15,
+   "LXX": 7,
+   "NT": 29
+  },
+  "short_examples": [
+   {
+    "greek": "τὸ εἶναι",
+    "source": "LIT",
+    "english": "being"
+   },
+   {
+    "greek": "τὸ ζῆν",
+    "source": "NT",
+    "english": "living"
+   },
+   {
+    "greek": "τὸ ποιεῖν",
+    "source": "LXX",
+    "english": "doing"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "τὸ γὰρ θέλειν παράκειταί μοι, τὸ δὲ κατεργάζεσθαι τὸ καλὸν οὔ·",
+    "english": "For wanting is within my reach, but doing the good is not.",
+    "ref": "Rom 7:18",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-168",
+  "meaning": "living is … · doing good · being there"
+ },
+ {
+  "id": "S6",
+  "part": "II",
+  "section": "The article",
+  "name": "article + adverb",
+  "per_100k": {
+   "LIT": 90,
+   "PAP": 42,
+   "LXX": 89,
+   "NT": 77
+  },
+  "short_examples": [
+   {
+    "greek": "ἡ κάτω",
+    "source": "LIT",
+    "english": "the lower one"
+   },
+   {
+    "greek": "ἡ ἑξῆς",
+    "source": "PAP",
+    "english": "the next one"
+   },
+   {
+    "greek": "ὁ πλησίον",
+    "source": "LXX",
+    "english": "the neighbour"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Διέλθωμεν εἰς τὸ πέραν.",
+    "english": "Let's go across to the other side.",
+    "ref": "Mark 4:35",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-121",
+  "meaning": "the next morning · the other side · up front"
+ },
+ {
+  "id": "S7",
+  "part": "II",
+  "section": "The article",
+  "name": "one article for two nouns",
+  "per_100k": {
+   "LIT": 82,
+   "PAP": 49,
+   "LXX": 43,
+   "NT": 140
+  },
+  "short_examples": [
+   {
+    "greek": "ὁ θεὸς καὶ πατήρ",
+    "source": "NT",
+    "english": "the God and Father"
+   },
+   {
+    "greek": "ὁ πατὴρ καὶ σωτήρ",
+    "source": "LIT",
+    "english": "the father and saviour"
+   },
+   {
+    "greek": "ὁ βασιλεὺς καὶ Αμαν",
+    "source": "LXX",
+    "english": "the king and Haman"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἀκούομεν γάρ σου τὴν ἀρετὴν καὶ ἀνδραγαθίαν.",
+    "english": "For we hear of your virtue and courage.",
+    "ref": "Ps.-Callisth. 3.26",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-349",
+  "meaning": "the apostles and elders, as one group"
+ },
+ {
+  "id": "S8",
+  "part": "II",
+  "section": "The article",
+  "name": "name + title, no article",
+  "per_100k": {
+   "LIT": 8,
+   "PAP": 475,
+   "LXX": 287,
+   "NT": 22
+  },
+  "short_examples": [
+   {
+    "greek": "Ιεροβοαμ υἱός",
+    "source": "LXX",
+    "english": "Jeroboam, son of [Nebat]"
+   },
+   {
+    "greek": "Πτολεμαῖος βασιλεύς",
+    "source": "LIT",
+    "english": "King Ptolemy"
+   },
+   {
+    "greek": "Ἀπολλώνιος στρατηγός",
+    "source": "PAP",
+    "english": "Apollonius, the governor"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἀσπάζεταί σε Ἡρώδης ἀδελφός.",
+    "english": "Herodes, your brother, sends you greetings.",
+    "ref": "P.Brem. 61",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-514-01",
+  "meaning": "Joram, son of Ahab · Pharaoh, king of Egypt"
+ },
+ {
+  "id": "S9",
+  "part": "II",
+  "section": "The article",
+  "name": "article + adverb + noun",
+  "per_100k": {
+   "LIT": 72,
+   "PAP": 33,
+   "LXX": 7,
+   "NT": 22
+  },
+  "short_examples": [
+   {
+    "greek": "ἡ κάτω γένυς",
+    "source": "LIT",
+    "english": "the lower jaw"
+   },
+   {
+    "greek": "ἡ σήμερον ἡμέρα",
+    "source": "LXX",
+    "english": "this very day"
+   },
+   {
+    "greek": "ἡ ἑξῆς σφραγίς",
+    "source": "PAP",
+    "english": "the next seal"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἡ δὲ ἄνω Ἰερουσαλὴμ ἐλευθέρα ἐστίν, ἥτις ἐστὶν μήτηρ ἡμῶν·",
+    "english": "But the Jerusalem above is free, and she is our mother.",
+    "ref": "Gal 4:26",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-210",
+  "meaning": "the people back then · life these days"
+ },
+ {
+  "id": "S10",
+  "part": "II",
+  "section": "The article",
+  "name": "ὅλος + article + noun",
+  "per_100k": {
+   "LIT": 41,
+   "PAP": 11,
+   "LXX": 29,
+   "NT": 68
+  },
+  "short_examples": [
+   {
+    "greek": "ὅλος ὁ θώραξ",
+    "source": "LIT",
+    "english": "the whole chest"
+   },
+   {
+    "greek": "ὅλος ὁ οἶκος",
+    "source": "LXX",
+    "english": "the whole house"
+   },
+   {
+    "greek": "ὅλος ὁ νόμος",
+    "source": "NT",
+    "english": "the whole law"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ὅταν ὁ ὀφθαλμός σου ἁπλοῦς ᾖ, καὶ ὅλον τὸ σῶμά σου φωτεινόν ἐστιν·",
+    "english": "When your eye is healthy, your whole body is full of light as well.",
+    "ref": "Luke 11:34",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-202",
+  "meaning": "the whole city · all day long"
+ },
+ {
+  "id": "S11",
+  "part": "II",
+  "section": "The article",
+  "name": "διὰ τό + infinitive",
+  "per_100k": {
+   "LIT": 34,
+   "PAP": 36,
+   "LXX": 7,
+   "NT": 20
+  },
+  "short_examples": [
+   {
+    "greek": "διὰ τὸ δοκεῖν",
+    "source": "LIT",
+    "english": "because it seemed"
+   },
+   {
+    "greek": "διὰ τὸ τοὺς παρὰ σοῦ ολιγωρῆσαι",
+    "source": "PAP",
+    "english": "because your people were negligent"
+   },
+   {
+    "greek": "διὰ τὸ εἶναι",
+    "source": "LXX",
+    "english": "because he was"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "οὐκ ἔχετε διὰ τὸ μὴ αἰτεῖσθαι ὑμᾶς·",
+    "english": "You do not have, because you do not ask.",
+    "ref": "Jas 4:2",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-031",
+  "meaning": "because he was sick · since it was late"
+ },
+ {
+  "id": "S12",
+  "part": "II",
+  "section": "The article",
+  "name": "neuter article + genitive (τὰ τοῦ …)",
+  "per_100k": {
+   "LIT": 32,
+   "PAP": 29,
+   "LXX": 5,
+   "NT": 27
+  },
+  "short_examples": [
+   {
+    "greek": "τὸ τῶν ἐν Λιβύῃ",
+    "source": "LIT",
+    "english": "the case of those in Libya"
+   },
+   {
+    "greek": "τὸ Τιμοκράτους",
+    "source": "PAP",
+    "english": "that of Timocrates"
+   },
+   {
+    "greek": "τὸ τῆς πλημμελείας",
+    "source": "LXX",
+    "english": "the guilt offering"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Τὰ Καίσαρος ἀπόδοτε Καίσαρι καὶ τὰ τοῦ θεοῦ τῷ θεῷ.",
+    "english": "Give what is Caesar's to Caesar, and what is God's to God.",
+    "ref": "Mark 12:17",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-347",
+  "meaning": "the things of God · what's Caesar's · my Father's business"
+ },
+ {
+  "id": "S13",
+  "part": "II",
+  "section": "The article",
+  "name": "article + title + name",
+  "per_100k": {
+   "LIT": 17,
+   "PAP": 80,
+   "LXX": 49,
+   "NT": 28
+  },
+  "short_examples": [
+   {
+    "greek": "ὁ βασιλεὺς Δαυιδ",
+    "source": "LXX",
+    "english": "King David"
+   },
+   {
+    "greek": "ὁ βασιλεὺς Φίλιππος",
+    "source": "LIT",
+    "english": "King Philip"
+   },
+   {
+    "greek": "ὁ βασιλεὺς Ἡρῴδης",
+    "source": "NT",
+    "english": "King Herod"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ζήτω ὁ βασιλεὺς Σαλωμων.",
+    "english": "Long live King Solomon!",
+    "ref": "3 Kgdms 1:34",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-212",
+  "meaning": "King Solomon · the prophet Isaiah"
+ },
+ {
+  "id": "S14",
+  "part": "II",
+  "section": "The article",
+  "name": "ἐν τῷ + infinitive",
+  "per_100k": {
+   "LIT": 20,
+   "PAP": 1,
+   "LXX": 95,
+   "NT": 38
+  },
+  "short_examples": [
+   {
+    "greek": "ἐν τῷ εἶναι",
+    "source": "LIT",
+    "english": "while they were"
+   },
+   {
+    "greek": "ἐν τῷ λέγειν",
+    "source": "LXX",
+    "english": "while he was speaking"
+   },
+   {
+    "greek": "ἐν τῷ πορεύεσθαι",
+    "source": "NT",
+    "english": "as he was going"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ ἐγένετο ἐν τῷ ὑπάγειν αὐτοὺς ἐκαθαρίσθησαν.",
+    "english": "And as they were going, they were made clean.",
+    "ref": "Luke 17:14",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-030",
+  "meaning": "while he was speaking · as they were going"
+ },
+ {
+  "id": "S15",
+  "part": "II",
+  "section": "The article",
+  "name": "πᾶς ὁ + participle",
+  "per_100k": {
+   "LIT": 17,
+   "PAP": 22,
+   "LXX": 73,
+   "NT": 99
+  },
+  "short_examples": [
+   {
+    "greek": "πᾶς ὁ λέγων",
+    "source": "NT",
+    "english": "everyone who says"
+   },
+   {
+    "greek": "πᾶς ὁ κατοικῶν",
+    "source": "LXX",
+    "english": "everyone who lives there"
+   },
+   {
+    "greek": "πᾶς ὁ εὑρίσκων",
+    "source": "LIT",
+    "english": "everyone who finds"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ εὐφρανθήτωσαν πάντες οἱ ἐλπίζοντες ἐπὶ σέ·",
+    "english": "And let all who hope in you be glad.",
+    "ref": "Ps 5:12",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-002",
+  "meaning": "everyone who believes · all who live there"
+ },
+ {
+  "id": "S16",
+  "part": "II",
+  "section": "The article",
+  "name": "noun left out the second time",
+  "per_100k": {
+   "LIT": 24,
+   "PAP": 4,
+   "LXX": 8,
+   "NT": 8
+  },
+  "short_examples": [
+   {
+    "greek": "νέος οἶνος … ὁ παχύς",
+    "source": "LIT",
+    "english": "new wine … the thick kind"
+   },
+   {
+    "greek": "ὑγρῷ ξύλῳ … τῷ ξηρῷ",
+    "source": "NT",
+    "english": "green wood … the dry"
+   },
+   {
+    "greek": "θῆλυ ζῶον … τὸ ἄρρεν",
+    "source": "LIT",
+    "english": "a female animal … the male"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἀναδεξάμενος τὴν μείζονα ἀρχὴν οὐκ ὀφείλει τὴν ἐλάττονʼ ἀποφεύγειν.",
+    "english": "Having taken on the greater office, he ought not to shirk the lesser.",
+    "ref": "P.Ryl. 2.77",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-209",
+  "meaning": "the first … and the second · one … the other"
+ },
+ {
+  "id": "S17",
+  "part": "II",
+  "section": "Cases",
+  "name": "partitive genitive (τις, οὐδείς + gen.)",
+  "per_100k": {
+   "LIT": 212,
+   "PAP": 51,
+   "LXX": 32,
+   "NT": 117
+  },
+  "short_examples": [
+   {
+    "greek": "ἄλλων τι",
+    "source": "LIT",
+    "english": "one of the other things"
+   },
+   {
+    "greek": "τι τῶν κατʼ ἄνθρωπον",
+    "source": "PAP",
+    "english": "anything human"
+   },
+   {
+    "greek": "οὐδὲν τούτων",
+    "source": "NT",
+    "english": "none of these things"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Ἀποκριθεὶς δέ τις τῶν νομικῶν λέγει αὐτῷ·",
+    "english": "One of the lawyers answered him.",
+    "ref": "Luke 11:45",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-421",
+  "meaning": "some of them · one of you · none of these"
+ },
+ {
+  "id": "S18",
+  "part": "II",
+  "section": "Cases",
+  "name": "σύν- compound + dative",
+  "per_100k": {
+   "LIT": 105,
+   "PAP": 54,
+   "LXX": 19,
+   "NT": 70
+  },
+  "short_examples": [
+   {
+    "greek": "αὐτῷ συνάψας",
+    "source": "LIT",
+    "english": "having joined up with him"
+   },
+   {
+    "greek": "συνεῖναι ἑαυτοῖς",
+    "source": "PAP",
+    "english": "to live with each other"
+   },
+   {
+    "greek": "συνῳκηκυῖα ἀνδρί",
+    "source": "LXX",
+    "english": "who has lived with a husband"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "οἱ δὲ ἄνδρες οἱ συνοδεύοντες αὐτῷ εἱστήκεισαν ἐνεοί, ἀκούοντες μὲν τῆς φωνῆς μηδένα δὲ θεωροῦντες.",
+    "english": "The men travelling with him stood speechless: they heard the voice but saw no one.",
+    "ref": "Acts 9:7",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-151",
+  "meaning": "come along with · live together with · meet up with"
+ },
+ {
+  "id": "S19",
+  "part": "II",
+  "section": "Cases",
+  "name": "comparative + genitive",
+  "per_100k": {
+   "LIT": 93,
+   "PAP": 17,
+   "LXX": 12,
+   "NT": 51
+  },
+  "short_examples": [
+   {
+    "greek": "τιμιωτέρα τοῦ δοκεῖν",
+    "source": "LIT",
+    "english": "worth more than appearances"
+   },
+   {
+    "greek": "ἧττον ὑμῶν",
+    "source": "LXX",
+    "english": "less than you"
+   },
+   {
+    "greek": "μεῖζον πάντων",
+    "source": "NT",
+    "english": "bigger than all"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "μείζων τούτων ἄλλη ἐντολὴ οὐκ ἔστιν.",
+    "english": "There is no other commandment greater than these.",
+    "ref": "Mark 12:31",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-104",
+  "meaning": "bigger than · more than you · weaker than"
+ },
+ {
+  "id": "S20",
+  "part": "II",
+  "section": "Pronouns",
+  "name": "relative clause as a noun",
+  "per_100k": {
+   "LIT": 121,
+   "PAP": 97,
+   "LXX": 110,
+   "NT": 188
+  },
+  "short_examples": [
+   {
+    "greek": "ὃ ἦν",
+    "source": "LXX",
+    "english": "what was"
+   },
+   {
+    "greek": "ὃς ἔχει",
+    "source": "NT",
+    "english": "whoever has"
+   },
+   {
+    "greek": "ὃς παρασκευάζεται",
+    "source": "LIT",
+    "english": "whoever prepares"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "κρίνατε ὑμεῖς ὅ φημι.",
+    "english": "Judge for yourselves what I say.",
+    "ref": "1 Cor 10:15",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-155",
+  "meaning": "what I say · whoever has ears"
+ },
+ {
+  "id": "S21",
+  "part": "II",
+  "section": "Pronouns",
+  "name": "emphatic αὐτός",
+  "per_100k": {
+   "LIT": 80,
+   "PAP": 32,
+   "LXX": 72,
+   "NT": 78
+  },
+  "short_examples": [
+   {
+    "greek": "αὐτὸς εἶπε",
+    "source": "LIT",
+    "english": "he said it himself"
+   },
+   {
+    "greek": "ἦν αὐτός",
+    "source": "LXX",
+    "english": "it was he himself"
+   },
+   {
+    "greek": "ἔσχε αὐτός",
+    "source": "PAP",
+    "english": "he himself received [it]"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ γὰρ αὐτὸς εἶπεν.",
+    "english": "For he himself said so.",
+    "ref": "Gal. In Hipp. Aph. 3.23",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-171",
+  "meaning": "he did it himself · he's the one who …"
+ },
+ {
+  "id": "S22",
+  "part": "II",
+  "section": "Pronouns",
+  "name": "pronoun + δέ",
+  "per_100k": {
+   "LIT": 66,
+   "PAP": 24,
+   "LXX": 70,
+   "NT": 123
+  },
+  "short_examples": [
+   {
+    "greek": "αὐτὸς δὲ Πειρίθῳ",
+    "source": "LIT",
+    "english": "and he, to Pirithous"
+   },
+   {
+    "greek": "αὐτὸς δὲ μόνος",
+    "source": "LXX",
+    "english": "but he alone"
+   },
+   {
+    "greek": "αὐτὸς δὲ ὑπ’ οὐδενός",
+    "source": "NT",
+    "english": "but he, by no one"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "αὐτὸς δὲ παρέσομαι.",
+    "english": "As for me, I will be there in person.",
+    "ref": "P.Lond. 7.2022",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-111",
+  "meaning": "but you … · as for me, …"
+ },
+ {
+  "id": "S23",
+  "part": "II",
+  "section": "Pronouns",
+  "name": "αὐτός, the very one",
+  "per_100k": {
+   "LIT": 55,
+   "PAP": 30,
+   "LXX": 14,
+   "NT": 38
+  },
+  "short_examples": [
+   {
+    "greek": "αὐτὸς ὁ Ἱπποκράτης",
+    "source": "LIT",
+    "english": "Hippocrates himself"
+   },
+   {
+    "greek": "αὐτὸς ὁ θεός",
+    "source": "LXX",
+    "english": "God himself"
+   },
+   {
+    "greek": "αὐτὸς ὁ πατήρ",
+    "source": "PAP",
+    "english": "the father himself"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "τοῦτο δὲ καὶ αὐτὸς ὁ συγγραφεὺς ἐδήλωσε.",
+    "english": "The author himself also made this clear.",
+    "ref": "Gal. In Hipp. Acut. 4.24",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-301",
+  "meaning": "that very day · Herod himself"
+ },
+ {
+  "id": "S24",
+  "part": "II",
+  "section": "Pronouns",
+  "name": "ἐμός, σός (possessive adjective)",
+  "per_100k": {
+   "LIT": 36,
+   "PAP": 134,
+   "LXX": 35,
+   "NT": 80
+  },
+  "short_examples": [
+   {
+    "greek": "ὁ ἡμέτερος",
+    "source": "LIT",
+    "english": "ours"
+   },
+   {
+    "greek": "ὁ ἡμέτερος λόγος",
+    "source": "LXX",
+    "english": "our word"
+   },
+   {
+    "greek": "ἡ ἐμή",
+    "source": "PAP",
+    "english": "mine"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἔστω σοι τὰ σά.",
+    "english": "Keep what is yours.",
+    "ref": "Gen 33:9",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-309",
+  "meaning": "my words · your mouth · our land"
+ },
+ {
+  "id": "S25",
+  "part": "II",
+  "section": "Pronouns",
+  "name": "καὶ αὐτός",
+  "per_100k": {
+   "LIT": 28,
+   "PAP": 42,
+   "LXX": 54,
+   "NT": 76
+  },
+  "short_examples": [
+   {
+    "greek": "καὶ αὐτός",
+    "source": "LIT",
+    "english": "he too"
+   },
+   {
+    "greek": "καὶ αὐτὸς ἑξήκοντα",
+    "source": "LXX",
+    "english": "and he [was] sixty"
+   },
+   {
+    "greek": "καὶ αὐτὸς ἱλασμός",
+    "source": "NT",
+    "english": "and he [is] the atonement"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἔρρωμαι δὲ καὶ αὐτός.",
+    "english": "And I too am well.",
+    "ref": "P.Cair.Zen. 1.59046",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-059",
+  "meaning": "he too · they also · and he …"
+ },
+ {
+  "id": "S26",
+  "part": "II",
+  "section": "Pronouns",
+  "name": "οὗ … ἐκεῖ, where … there",
+  "per_100k": {
+   "LIT": 0,
+   "PAP": 0,
+   "LXX": 13,
+   "NT": 2
+  },
+  "short_examples": [
+   {
+    "greek": "οὗ εἰσῆλθεν ἐκεῖ",
+    "source": "LXX",
+    "english": "where he went in"
+   },
+   {
+    "greek": "ὅπου ἔχει ἐκεῖ",
+    "source": "NT",
+    "english": "where she has"
+   },
+   {
+    "greek": "οὗ ἐξώσθησαν ἐκεῖ",
+    "source": "LXX",
+    "english": "where they were driven"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ὁ δὲ οὐχ ἑκών, ἀλλὰ ὁ θεὸς παρέδωκεν εἰς τὰς χεῖρας αὐτοῦ, δώσω σοι τόπον, οὗ φεύξεται ἐκεῖ ὁ φονεύσας.",
+    "english": "But if he did not lie in wait for him, and God gave him into his hands, I will give you a place where the killer may flee to.",
+    "ref": "Exod 21:13",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-515-05"
+ },
+ {
+  "id": "S27",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "ὑπό + genitive with a passive",
+  "per_100k": {
+   "LIT": 194,
+   "PAP": 173,
+   "LXX": 17,
+   "NT": 112
+  },
+  "short_examples": [
+   {
+    "greek": "ηὐλογημένον ὑπὸ θεοῦ",
+    "source": "LXX",
+    "english": "blessed by God"
+   },
+   {
+    "greek": "ὑπὸ Δαρείου πεμφθείς",
+    "source": "LIT",
+    "english": "sent by Darius"
+   },
+   {
+    "greek": "ἠλεημένος ὑπὸ κυρίου",
+    "source": "NT",
+    "english": "shown mercy by the Lord"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ ἔσεσθε μισούμενοι ὑπὸ πάντων διὰ τὸ ὄνομά μου·",
+    "english": "And you will be hated by everyone because of my name.",
+    "ref": "Matt 10:22",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-166",
+  "meaning": "written by Moses · killed by the sword"
+ },
+ {
+  "id": "S28",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "compound verb + the same preposition",
+  "per_100k": {
+   "LIT": 107,
+   "PAP": 122,
+   "LXX": 589,
+   "NT": 341
+  },
+  "short_examples": [
+   {
+    "greek": "ἐπιθήσει ἐπ᾿ αὐτό",
+    "source": "LXX",
+    "english": "he shall put on it"
+   },
+   {
+    "greek": "ἐξῆλθεν ἐκ τοῦ πότου",
+    "source": "LIT",
+    "english": "he left the drinking party"
+   },
+   {
+    "greek": "εἰσῆλθεν εἰς οἰκίαν",
+    "source": "NT",
+    "english": "he went into a house"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "πολλοὶ ἐπανίστανται ἐπ᾿ ἐμέ·",
+    "english": "Many are rising up against me.",
+    "ref": "Ps 3:2",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-014",
+  "meaning": "he went out of the city · he came into the house"
+ },
+ {
+  "id": "S29",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "κατά + accusative",
+  "per_100k": {
+   "LIT": 87,
+   "PAP": 58,
+   "LXX": 60,
+   "NT": 140
+  },
+  "short_examples": [
+   {
+    "greek": "κατὰ φύσιν",
+    "source": "LIT",
+    "english": "by nature"
+   },
+   {
+    "greek": "κατὰ δύναμιν",
+    "source": "LXX",
+    "english": "as far as one can"
+   },
+   {
+    "greek": "κατὰ προαίρεσιν",
+    "source": "PAP",
+    "english": "by choice"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "πάντα γὰρ ποιοῦμεν κατὰ δύναμιν.",
+    "english": "For we do everything as best we can.",
+    "ref": "P.Ifao. 2.41",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-108",
+  "meaning": "by nature · as the law says · God's way"
+ },
+ {
+  "id": "S30",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "εἰς + abstract noun",
+  "per_100k": {
+   "LIT": 32,
+   "PAP": 64,
+   "LXX": 151,
+   "NT": 132
+  },
+  "short_examples": [
+   {
+    "greek": "εἰς σωτηρίαν",
+    "source": "LIT",
+    "english": "for safety"
+   },
+   {
+    "greek": "εἰς θυσίαν",
+    "source": "LXX",
+    "english": "for a sacrifice"
+   },
+   {
+    "greek": "εἰς τιμήν",
+    "source": "NT",
+    "english": "for honour"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "εἰ λέγειν ἔχεις εἰς ἀπόδειξιν, ἡδέως ἀκουσόμεθά σου.",
+    "english": "If you have something to say as proof, we will gladly hear you.",
+    "ref": "Gal. Dig. puls. 4.3",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-116",
+  "meaning": "for a sacrifice · it ended in death · it turned out for the best"
+ },
+ {
+  "id": "S31",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "verb of saying + πρός + accusative",
+  "per_100k": {
+   "LIT": 18,
+   "PAP": 4,
+   "LXX": 311,
+   "NT": 137
+  },
+  "short_examples": [
+   {
+    "greek": "εἶπεν πρὸς Μωυσῆν",
+    "source": "LXX",
+    "english": "he said to Moses"
+   },
+   {
+    "greek": "πρὸς αὐτὸν εἶπεν",
+    "source": "LIT",
+    "english": "he said to him"
+   },
+   {
+    "greek": "εἶπεν πρός με",
+    "source": "NT",
+    "english": "he said to me"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ εἶπεν κύριος πρὸς Μωυσῆν·",
+    "english": "And the Lord said to Moses:",
+    "ref": "Deut 31:14",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-383",
+  "meaning": "he said to them · she said to Barnabas"
+ },
+ {
+  "id": "S32",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "κατά + genitive",
+  "per_100k": {
+   "LIT": 33,
+   "PAP": 31,
+   "LXX": 30,
+   "NT": 44
+  },
+  "short_examples": [
+   {
+    "greek": "κατὰ αὐτῶν",
+    "source": "PAP",
+    "english": "against them"
+   },
+   {
+    "greek": "κατὰ πάντων",
+    "source": "LIT",
+    "english": "against everyone"
+   },
+   {
+    "greek": "κατὰ ἀνθρώπου",
+    "source": "LXX",
+    "english": "against a man"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "κατὰ τῶν τοιούτων οὐκ ἔστιν νόμος.",
+    "english": "Against such things there is no law.",
+    "ref": "Gal 5:23",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-176",
+  "meaning": "against him · against Jerusalem"
+ },
+ {
+  "id": "S33",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "μετά + genitive of manner",
+  "per_100k": {
+   "LIT": 33,
+   "PAP": 14,
+   "LXX": 26,
+   "NT": 45
+  },
+  "short_examples": [
+   {
+    "greek": "μετὰ σπουδῆς",
+    "source": "LIT",
+    "english": "in haste"
+   },
+   {
+    "greek": "μετὰ ἀσφαλείας",
+    "source": "LXX",
+    "english": "safely"
+   },
+   {
+    "greek": "μετὰ βίας",
+    "source": "NT",
+    "english": "by force"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ῥηθήσεται γὰρ τὸ δοκοῦν μετὰ παρρησίας.",
+    "english": "For what I think will be said frankly.",
+    "ref": "Polyb. 11.4.9",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-125",
+  "meaning": "with joy · with all speed · gladly"
+ },
+ {
+  "id": "S34",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "ἐν μέσῳ + genitive",
+  "per_100k": {
+   "LIT": 21,
+   "PAP": 12,
+   "LXX": 146,
+   "NT": 37
+  },
+  "short_examples": [
+   {
+    "greek": "μέσον ὑγρότητος",
+    "source": "LIT",
+    "english": "between moisture [and dryness]"
+   },
+   {
+    "greek": "μέσος αὐτῶν",
+    "source": "NT",
+    "english": "among them"
+   },
+   {
+    "greek": "ἐν μέσῳ θαλάσσης",
+    "source": "LXX",
+    "english": "in the middle of the sea"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἐγὼ δὲ ἐν μέσῳ ὑμῶν εἰμι ὡς ὁ διακονῶν.",
+    "english": "But I am among you as the one who serves.",
+    "ref": "Luke 22:27",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-307"
+ },
+ {
+  "id": "S35",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "ἕως + genitive",
+  "per_100k": {
+   "LIT": 7,
+   "PAP": 98,
+   "LXX": 183,
+   "NT": 41
+  },
+  "short_examples": [
+   {
+    "greek": "ἕως Μεχεὶρ",
+    "source": "PAP",
+    "english": "until [the month] Mecheir"
+   },
+   {
+    "greek": "ἕως ἡμέρας",
+    "source": "LIT",
+    "english": "until daybreak"
+   },
+   {
+    "greek": "ἕως ἑσπέρας",
+    "source": "LXX",
+    "english": "until evening"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "διὸ ἐκλήθη ὁ ἀγρὸς ἐκεῖνος Ἀγρὸς Αἵματος ἕως τῆς σήμερον.",
+    "english": "That is why that field has been called the Field of Blood to this day.",
+    "ref": "Matt 27:8",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-028",
+  "meaning": "until today · as far as Jerusalem"
+ },
+ {
+  "id": "S36",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "ἐπὶ πολύ, ἐπὶ πλεῖον",
+  "per_100k": {
+   "LIT": 28,
+   "PAP": 3,
+   "LXX": 2,
+   "NT": 4
+  },
+  "short_examples": [
+   {
+    "greek": "ἐπὶ πλέον",
+    "source": "LIT",
+    "english": "further"
+   },
+   {
+    "greek": "ἐπὶ πολύ",
+    "source": "LXX",
+    "english": "for a long time"
+   },
+   {
+    "greek": "ἐπὶ πλεῖον",
+    "source": "NT",
+    "english": "any longer"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ ἐγένετο ὁ πόλεμος ἐπὶ πολὺ ἀνὰ μέσον τοῦ οἴκου Σαουλ καὶ ἀνὰ μέσον τοῦ οἴκου Δαυιδ·",
+    "english": "And the war between the house of Saul and the house of David went on for a long time.",
+    "ref": "2 Kgdms 3:1",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-518-01",
+  "meaning": "any longer · for a long time · briefly"
+ },
+ {
+  "id": "S37",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "παρά + accusative",
+  "per_100k": {
+   "LIT": 26,
+   "PAP": 5,
+   "LXX": 0,
+   "NT": 6
+  },
+  "short_examples": [
+   {
+    "greek": "παρὰ φύσιν",
+    "source": "LIT",
+    "english": "against nature"
+   },
+   {
+    "greek": "παρὰ δύναμιν",
+    "source": "NT",
+    "english": "beyond their ability"
+   },
+   {
+    "greek": "παρὰ νόμον",
+    "source": "PAP",
+    "english": "against the law"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "τῶν γὰρ παρὰ προσδοκίαν μεγάλων τεύξεται.",
+    "english": "For he will achieve great things beyond expectation.",
+    "ref": "Artem. 1.60",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-109",
+  "meaning": "against nature · against the law · beyond hope"
+ },
+ {
+  "id": "S38",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "ὑπό + genitive of cause",
+  "per_100k": {
+   "LIT": 23,
+   "PAP": 7,
+   "LXX": 1,
+   "NT": 8
+  },
+  "short_examples": [
+   {
+    "greek": "ὑπὸ τύχης γίγνεσθαι",
+    "source": "LIT",
+    "english": "to happen by chance"
+   },
+   {
+    "greek": "τελευτᾷ ὑπὸ πικρίας",
+    "source": "LXX",
+    "english": "dies from bitterness"
+   },
+   {
+    "greek": "παθοῦσα ὑπὸ πολλῶν",
+    "source": "NT",
+    "english": "having suffered at many hands"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ὁ δὲ τελευτᾷ ὑπὸ πικρίας ψυχῆς, οὐ φαγὼν οὐδὲν ἀγαθόν.",
+    "english": "Another dies from bitterness of soul, never having tasted anything good.",
+    "ref": "Job 21:25",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-511-02"
+ },
+ {
+  "id": "S39",
+  "part": "II",
+  "section": "Prepositions",
+  "name": "κατ’ ἰδίαν",
+  "per_100k": {
+   "LIT": 5,
+   "PAP": 0,
+   "LXX": 2,
+   "NT": 14
+  },
+  "short_examples": [
+   {
+    "greek": "κατ’ ἰδίαν",
+    "source": "LIT",
+    "english": "privately"
+   },
+   {
+    "greek": "κατὰ μόνας",
+    "source": "LXX",
+    "english": "alone"
+   },
+   {
+    "greek": "καταμόνας",
+    "source": "LIT",
+    "english": "alone"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "κατ’ ἰδίαν δ’ οὕτως ἑκάτερα σκοπῶμεν.",
+    "english": "So let us look at each of the two on its own.",
+    "ref": "Plut. De vit. aer. 829f",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-311"
+ },
+ {
+  "id": "S40",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "γίνομαι + predicate",
+  "per_100k": {
+   "LIT": 186,
+   "PAP": 61,
+   "LXX": 55,
+   "NT": 145
+  },
+  "short_examples": [
+   {
+    "greek": "μέγας γενέσθαι",
+    "source": "LIT",
+    "english": "to become great"
+   },
+   {
+    "greek": "ἐλεύθερος γενέσθαι",
+    "source": "NT",
+    "english": "to become free"
+   },
+   {
+    "greek": "γενέσθαι οἰκιακός",
+    "source": "PAP",
+    "english": "to become one of the family"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἀλλ’ εἰ καὶ δύνασαι ἐλεύθερος γενέσθαι, μᾶλλον χρῆσαι.",
+    "english": "But if you can actually become free, make the most of it.",
+    "ref": "1 Cor 7:21",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-128",
+  "meaning": "he became famous · it turned out empty · he got free"
+ },
+ {
+  "id": "S41",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "verb of commanding + infinitive",
+  "per_100k": {
+   "LIT": 147,
+   "PAP": 172,
+   "LXX": 20,
+   "NT": 81
+  },
+  "short_examples": [
+   {
+    "greek": "κελεύει ποιεῖσθαι",
+    "source": "LIT",
+    "english": "he tells [them] to make"
+   },
+   {
+    "greek": "ἐκέλευσεν ἄγεσθαι",
+    "source": "NT",
+    "english": "he had [him] brought"
+   },
+   {
+    "greek": "ἀξιῶ εἶναι",
+    "source": "PAP",
+    "english": "I ask that [it] be"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "διὰ τοῦτο ἐγώ σοι ἐντέλλομαι ποιεῖν τὸ ῥῆμα τοῦτο.",
+    "english": "That is why I command you to do this.",
+    "ref": "Deut 15:15",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-072",
+  "meaning": "he told them to go · I'm asking you to come"
+ },
+ {
+  "id": "S42",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "δύναμαι + infinitive",
+  "per_100k": {
+   "LIT": 102,
+   "PAP": 76,
+   "LXX": 40,
+   "NT": 136
+  },
+  "short_examples": [
+   {
+    "greek": "δύναται γενέσθαι",
+    "source": "LIT",
+    "english": "it can happen"
+   },
+   {
+    "greek": "ποιήσασθαι δύναται",
+    "source": "PAP",
+    "english": "he can make it"
+   },
+   {
+    "greek": "δύναται εἰπεῖν",
+    "source": "NT",
+    "english": "he can say"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Ἄλλους ἔσωσεν, ἑαυτὸν οὐ δύναται σῶσαι·",
+    "english": "He saved others; he cannot save himself.",
+    "ref": "Matt 27:42",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-023",
+  "meaning": "he can save · I can't say"
+ },
+ {
+  "id": "S43",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "δεῖ + infinitive",
+  "per_100k": {
+   "LIT": 69,
+   "PAP": 39,
+   "LXX": 4,
+   "NT": 62
+  },
+  "short_examples": [
+   {
+    "greek": "εἶναι δεῖ",
+    "source": "LIT",
+    "english": "it has to be"
+   },
+   {
+    "greek": "δεῖ λέγειν",
+    "source": "PAP",
+    "english": "you have to say"
+   },
+   {
+    "greek": "δεῖ ποιεῖν",
+    "source": "LXX",
+    "english": "you have to do"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "τοῖς κριθεῖσιν ἐμμένειν δεῖ.",
+    "english": "One must stand by what has been decided.",
+    "ref": "Epict. Diss. 2.15.7",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-025",
+  "meaning": "he has to go · it's got to happen"
+ },
+ {
+  "id": "S44",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "ἔχω + noun",
+  "per_100k": {
+   "LIT": 63,
+   "PAP": 22,
+   "LXX": 4,
+   "NT": 121
+  },
+  "short_examples": [
+   {
+    "greek": "ἐπιμέλειαν ἑκτέον",
+    "source": "LIT",
+    "english": "care must be taken"
+   },
+   {
+    "greek": "ἔχει χάριν",
+    "source": "NT",
+    "english": "he is grateful"
+   },
+   {
+    "greek": "ἐλπίδα ἔχει",
+    "source": "LXX",
+    "english": "he has hope"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "πολλὴν χάριν ἔχομεν.",
+    "english": "We are very grateful.",
+    "ref": "P.Cair.Zen. 1.59073",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-107",
+  "meaning": "have power · have a job to do · be afraid"
+ },
+ {
+  "id": "S45",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "μέλλω + infinitive",
+  "per_100k": {
+   "LIT": 47,
+   "PAP": 29,
+   "LXX": 2,
+   "NT": 62
+  },
+  "short_examples": [
+   {
+    "greek": "μέλλων ἔσεσθαι",
+    "source": "LIT",
+    "english": "going to be"
+   },
+   {
+    "greek": "μέλλων τελευτᾶν",
+    "source": "PAP",
+    "english": "about to die"
+   },
+   {
+    "greek": "μέλλων ἔρχεσθαι",
+    "source": "NT",
+    "english": "about to come"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἤκουσαν γὰρ ὅτι ἐκεῖ μέλλει ἀριστᾶν.",
+    "english": "For they had heard that he was going to eat there.",
+    "ref": "Gen 43:25",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-021",
+  "meaning": "he's about to die · it's going to happen"
+ },
+ {
+  "id": "S46",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "ἐάω, κωλύω + infinitive",
+  "per_100k": {
+   "LIT": 40,
+   "PAP": 23,
+   "LXX": 6,
+   "NT": 31
+  },
+  "short_examples": [
+   {
+    "greek": "κωλύει γίνεσθαι",
+    "source": "LIT",
+    "english": "prevents it from happening"
+   },
+   {
+    "greek": "ἐάσας ἔχειν",
+    "source": "PAP",
+    "english": "letting him keep it"
+   },
+   {
+    "greek": "ἀφῆκεν εἰσελθεῖν",
+    "source": "NT",
+    "english": "he let them go in"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ ἐκωλύθη ὁ λαὸς ἔτι προσφέρειν.",
+    "english": "And the people were stopped from bringing any more.",
+    "ref": "Exod 36:6",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-215",
+  "meaning": "let him go · don't stop them from coming"
+ },
+ {
+  "id": "S47",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "θέλω + infinitive",
+  "per_100k": {
+   "LIT": 31,
+   "PAP": 69,
+   "LXX": 12,
+   "NT": 86
+  },
+  "short_examples": [
+   {
+    "greek": "γινώσκειν θέλω",
+    "source": "PAP",
+    "english": "I want to know"
+   },
+   {
+    "greek": "θέλεις ὀνομάζειν",
+    "source": "LIT",
+    "english": "you want to call [it]"
+   },
+   {
+    "greek": "θέλω μαθεῖν",
+    "source": "NT",
+    "english": "I want to learn"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "τίς εἶναι θέλεις, σαυτῷ πρῶτον εἰπέ.",
+    "english": "First tell yourself who you want to be.",
+    "ref": "Epict. Diss. 3.23.1",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-024",
+  "meaning": "he wants to see · they're willing to go"
+ },
+ {
+  "id": "S48",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "ὁ καλούμενος, ὁ λεγόμενος",
+  "per_100k": {
+   "LIT": 32,
+   "PAP": 19,
+   "LXX": 0,
+   "NT": 44
+  },
+  "short_examples": [
+   {
+    "greek": "καλούμενος αὐχήν",
+    "source": "LIT",
+    "english": "called the neck"
+   },
+   {
+    "greek": "καλούμενος Διάβολος",
+    "source": "NT",
+    "english": "called the Devil"
+   },
+   {
+    "greek": "Ταπόσιριν καλουμένην",
+    "source": "PAP",
+    "english": "called Taposiris"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Οἶδα ὅτι Μεσσίας ἔρχεται, ὁ λεγόμενος χριστός·",
+    "english": "I know that the Messiah is coming, the one called Christ.",
+    "ref": "John 4:25",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-186",
+  "meaning": "a man called Simon · a town named Nain"
+ },
+ {
+  "id": "S49",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "καλέομαι + name",
+  "per_100k": {
+   "LIT": 31,
+   "PAP": 2,
+   "LXX": 9,
+   "NT": 25
+  },
+  "short_examples": [
+   {
+    "greek": "καλεῖται θεός",
+    "source": "LIT",
+    "english": "is called God"
+   },
+   {
+    "greek": "καλεῖται Βηθλέεμ",
+    "source": "NT",
+    "english": "is called Bethlehem"
+   },
+   {
+    "greek": "Βελτενοῦρις καλεῖται",
+    "source": "PAP",
+    "english": "is called Beltenouris"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Καὶ διασωθέντες τότε ἐπέγνωμεν ὅτι Μελίτη ἡ νῆσος καλεῖται.",
+    "english": "Once we had reached safety, we learned that the island was called Malta.",
+    "ref": "Acts 28:1",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-310",
+  "meaning": "he was called Peter · named John"
+ },
+ {
+  "id": "S50",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "ποιέω + two accusatives",
+  "per_100k": {
+   "LIT": 27,
+   "PAP": 6,
+   "LXX": 14,
+   "NT": 31
+  },
+  "short_examples": [
+   {
+    "greek": "πόλιν ὑπήκοον ποιεῖν",
+    "source": "LIT",
+    "english": "to make a city subject"
+   },
+   {
+    "greek": "τρίχα λευκὴν ποιῆσαι",
+    "source": "NT",
+    "english": "to make a hair white"
+   },
+   {
+    "greek": "ἀμέριμνόν με ποιῆσαι",
+    "source": "PAP",
+    "english": "to make me free of worry"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Ζεὺς ἄνθρωπον ποιήσας ὀλιγοχρόνιον αὐτὸν ἐποίησεν.",
+    "english": "When Zeus made man, he made him short-lived.",
+    "ref": "Aesop, Fab. 173b",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-185",
+  "meaning": "they made him king · make it clean"
+ },
+ {
+  "id": "S51",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "μή + imperative",
+  "per_100k": {
+   "LIT": 15,
+   "PAP": 28,
+   "LXX": 68,
+   "NT": 129
+  },
+  "short_examples": [
+   {
+    "greek": "μηδεὶς φοβείσθω",
+    "source": "LIT",
+    "english": "let no one be afraid"
+   },
+   {
+    "greek": "μηδεὶς γινωσκέτω",
+    "source": "NT",
+    "english": "let no one know"
+   },
+   {
+    "greek": "μηδεὶς ἐκπορευέσθω",
+    "source": "LXX",
+    "english": "let no one go out"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Μὴ φοβοῦ, μόνον πίστευε.",
+    "english": "Do not be afraid; only believe.",
+    "ref": "Mark 5:36",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-011"
+ },
+ {
+  "id": "S52",
+  "part": "II",
+  "section": "Verbs and what they take",
+  "name": "οὐ + future, prohibition",
+  "per_100k": {
+   "LIT": 2,
+   "PAP": 0,
+   "LXX": 69,
+   "NT": 14
+  },
+  "short_examples": [
+   {
+    "greek": "οὐ ποιήσεις",
+    "source": "LIT",
+    "english": "you shall not do"
+   },
+   {
+    "greek": "οὐ φάγῃ",
+    "source": "LXX",
+    "english": "you shall not eat"
+   },
+   {
+    "greek": "οὐ δώσεις",
+    "source": "NT",
+    "english": "you shall not give"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Οὐκ ἐκπειράσεις κύριον τὸν θεόν σου.",
+    "english": "You shall not put the Lord your God to the test.",
+    "ref": "Luke 4:12",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-181"
+ },
+ {
+  "id": "S53",
+  "part": "II",
+  "section": "Conjunctions and their moods",
+  "name": "εἰ + indicative",
+  "per_100k": {
+   "LIT": 169,
+   "PAP": 154,
+   "LXX": 96,
+   "NT": 267
+  },
+  "short_examples": [
+   {
+    "greek": "εἰ … ἔφυ",
+    "source": "LIT",
+    "english": "if … was born"
+   },
+   {
+    "greek": "εἰ ἔστιν",
+    "source": "LXX",
+    "english": "if that is so"
+   },
+   {
+    "greek": "εἰ ἔχεις",
+    "source": "PAP",
+    "english": "if you've got it"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ εἰ ἔστιν, δὸς τὴν χεῖρά σου.",
+    "english": "If that is so, give me your hand.",
+    "ref": "4 Kgdms 10:15",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-010",
+  "meaning": "if that's so, … · if you've got it, …"
+ },
+ {
+  "id": "S54",
+  "part": "II",
+  "section": "Conjunctions and their moods",
+  "name": "ἐάν + subjunctive",
+  "per_100k": {
+   "LIT": 125,
+   "PAP": 279,
+   "LXX": 194,
+   "NT": 242
+  },
+  "short_examples": [
+   {
+    "greek": "ἐὰν ᾖ",
+    "source": "LXX",
+    "english": "if there is"
+   },
+   {
+    "greek": "ἐὰν γένηται",
+    "source": "LIT",
+    "english": "if it happens"
+   },
+   {
+    "greek": "ἐὰν σχῶ",
+    "source": "PAP",
+    "english": "if I get it"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἔχομεν τὴν πόλιν, ἐὰν ταχύνωμεν.",
+    "english": "The city is ours if we move quickly.",
+    "ref": "Joseph. BJ 3.495",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-009",
+  "meaning": "if you want, … · if it ever happens, …"
+ },
+ {
+  "id": "S55",
+  "part": "II",
+  "section": "Conjunctions and their moods",
+  "name": "ὅταν + subjunctive",
+  "per_100k": {
+   "LIT": 95,
+   "PAP": 17,
+   "LXX": 35,
+   "NT": 103
+  },
+  "short_examples": [
+   {
+    "greek": "ὅταν ᾖ",
+    "source": "LIT",
+    "english": "whenever it is"
+   },
+   {
+    "greek": "ὅταν γένηται",
+    "source": "LXX",
+    "english": "whenever it happens"
+   },
+   {
+    "greek": "ὅταν σχῇς",
+    "source": "PAP",
+    "english": "when you get [it]"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Ὅταν προσεύχησθε, λέγετε·",
+    "english": "When you pray, say:",
+    "ref": "Luke 11:2",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-027",
+  "meaning": "whenever he comes · when it happens"
+ },
+ {
+  "id": "S56",
+  "part": "II",
+  "section": "Conjunctions and their moods",
+  "name": "ἵνα + subjunctive",
+  "per_100k": {
+   "LIT": 53,
+   "PAP": 219,
+   "LXX": 64,
+   "NT": 367
+  },
+  "short_examples": [
+   {
+    "greek": "ἵνα γένηται",
+    "source": "LIT",
+    "english": "so that it happens"
+   },
+   {
+    "greek": "ἵνα σχῇς",
+    "source": "PAP",
+    "english": "so that you get [it]"
+   },
+   {
+    "greek": "ἵνα ᾖ",
+    "source": "LXX",
+    "english": "so that it may be"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "δὸς ἡμῖν ὕδωρ, ἵνα πίωμεν.",
+    "english": "Give us water so that we can drink.",
+    "ref": "Exod 17:2",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-007",
+  "meaning": "so that you'll believe · so we can drink"
+ },
+ {
+  "id": "S57",
+  "part": "II",
+  "section": "Conjunctions and their moods",
+  "name": "ὥστε + infinitive",
+  "per_100k": {
+   "LIT": 71,
+   "PAP": 37,
+   "LXX": 23,
+   "NT": 37
+  },
+  "short_examples": [
+   {
+    "greek": "ὥστε εἶναι",
+    "source": "LIT",
+    "english": "so as to be"
+   },
+   {
+    "greek": "ὥστε γίνεσθαι",
+    "source": "PAP",
+    "english": "so that it happens"
+   },
+   {
+    "greek": "ὥστε δύνασθαι",
+    "source": "NT",
+    "english": "so that they could"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "μὴ γένοιτο ἡμῖν καταλιπεῖν κύριον, ὥστε λατρεύειν θεοῖς ἑτέροις.",
+    "english": "Far be it from us to abandon the Lord so as to serve other gods.",
+    "ref": "Josh (B) 24:16",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-037",
+  "meaning": "so much that everyone was amazed · enough to …"
+ },
+ {
+  "id": "S58",
+  "part": "II",
+  "section": "Conjunctions and their moods",
+  "name": "ὃς ἄν + subjunctive",
+  "per_100k": {
+   "LIT": 35,
+   "PAP": 71,
+   "LXX": 108,
+   "NT": 105
+  },
+  "short_examples": [
+   {
+    "greek": "ὃς ἂν ᾖ",
+    "source": "LIT",
+    "english": "whoever it may be"
+   },
+   {
+    "greek": "ὃ ἂν ἴδῃς",
+    "source": "LXX",
+    "english": "whatever you see"
+   },
+   {
+    "greek": "ὃς ἂν θέλῃ",
+    "source": "NT",
+    "english": "whoever wants"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ὃς ἂν ἀπολειφθῇ, οὐ ζήσεται.",
+    "english": "Whoever is missing will not live.",
+    "ref": "4 Kgdms 10:21",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-063",
+  "meaning": "whoever says … · whatever you promise"
+ },
+ {
+  "id": "S59",
+  "part": "II",
+  "section": "Conjunctions and their moods",
+  "name": "ἐάν + subjunctive, present in the main clause",
+  "per_100k": {
+   "LIT": 33,
+   "PAP": 30,
+   "LXX": 13,
+   "NT": 61
+  },
+  "short_examples": [
+   {
+    "greek": "δίδωσιν ἄνπερ ᾖ",
+    "source": "LIT",
+    "english": "he gives, if there is [any]"
+   },
+   {
+    "greek": "ἐὰν θέλῃς δύνασαι",
+    "source": "NT",
+    "english": "if you are willing, you can"
+   },
+   {
+    "greek": "ἐὰν εὕρω γράφω",
+    "source": "PAP",
+    "english": "if I find [it], I write"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Κύριε, ἐὰν θέλῃς, δύνασαί με καθαρίσαι.",
+    "english": "Lord, if you are willing, you can make me clean.",
+    "ref": "Luke 5:12",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-381",
+  "meaning": "if anyone does this, he is … · whenever …, …"
+ },
+ {
+  "id": "S60",
+  "part": "II",
+  "section": "Conjunctions and their moods",
+  "name": "ὅπως + subjunctive",
+  "per_100k": {
+   "LIT": 22,
+   "PAP": 97,
+   "LXX": 35,
+   "NT": 37
+  },
+  "short_examples": [
+   {
+    "greek": "ὅπως γένῃ",
+    "source": "LXX",
+    "english": "so that you may become"
+   },
+   {
+    "greek": "ὅπως ποιήσηται",
+    "source": "PAP",
+    "english": "so that he may make"
+   },
+   {
+    "greek": "ὅπως ᾖ",
+    "source": "LIT",
+    "english": "so that it may be"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "γέγραφά σοι ὅπως εἰδῇς.",
+    "english": "I've written to you so that you'll know.",
+    "ref": "P.Heid. 6.386",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-065",
+  "meaning": "so they'll see · so that it may come true"
+ },
+ {
+  "id": "S61",
+  "part": "II",
+  "section": "Conjunctions and their moods",
+  "name": "ὥστε + indicative or imperative",
+  "per_100k": {
+   "LIT": 34,
+   "PAP": 9,
+   "LXX": 2,
+   "NT": 21
+  },
+  "short_examples": [
+   {
+    "greek": "ὥστε εἰ γένοιτο",
+    "source": "LIT",
+    "english": "so, if there were"
+   },
+   {
+    "greek": "ὥστε ὁ μὲν νόμος",
+    "source": "NT",
+    "english": "so then, the law"
+   },
+   {
+    "greek": "ὥστε ἔχει",
+    "source": "PAP",
+    "english": "so he has [it]"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ὥστε μηδεὶς καυχάσθω ἐν ἀνθρώποις·",
+    "english": "So then, let no one boast about human beings.",
+    "ref": "1 Cor 3:21",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-090",
+  "meaning": "so then, … · that's why …"
+ },
+ {
+  "id": "S62",
+  "part": "II",
+  "section": "Particles and pairs",
+  "name": "τε … καί construction",
+  "per_100k": {
+   "LIT": 561,
+   "PAP": 96,
+   "LXX": 15,
+   "NT": 78
+  },
+  "short_examples": [
+   {
+    "greek": "οὐρανοῦ τε καὶ γῆς καὶ θαλάσσης",
+    "source": "LIT",
+    "english": "of heaven and earth and sea"
+   },
+   {
+    "greek": "ἑαυτῇ τε καὶ παντὶ τῷ ἐπιφέροντι",
+    "source": "PAP",
+    "english": "both to herself and to any bearer"
+   },
+   {
+    "greek": "Δαυίδ τε καὶ Σαμουὴλ",
+    "source": "NT",
+    "english": "both David and Samuel"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "τότε γὰρ ἐξηχοῦσι πάντες τε καὶ πᾶσαι.",
+    "english": "For then they all sing out, both men and women.",
+    "ref": "Philo, Contempl. 80",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-093",
+  "meaning": "both men and women · both Greeks and foreigners"
+ },
+ {
+  "id": "S63",
+  "part": "II",
+  "section": "Particles and pairs",
+  "name": "οὐ … ἀλλά construction",
+  "per_100k": {
+   "LIT": 277,
+   "PAP": 63,
+   "LXX": 47,
+   "NT": 289
+  },
+  "short_examples": [
+   {
+    "greek": "οὐδείς ἀλλὰ πάντες",
+    "source": "LIT",
+    "english": "no one, but all"
+   },
+   {
+    "greek": "οὐδεὶς … ἀλλʼ ἡμεῖς",
+    "source": "PAP",
+    "english": "no one … but we"
+   },
+   {
+    "greek": "οὐ … ἀλλὰ καθεύδει",
+    "source": "NT",
+    "english": "not … but is sleeping"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Οὐ χρείαν ἔχουσιν οἱ ὑγιαίνοντες ἰατροῦ ἀλλὰ οἱ κακῶς ἔχοντες·",
+    "english": "It is not the healthy who need a doctor, but the sick.",
+    "ref": "Luke 5:31",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-004",
+  "meaning": "not me, but him · not by works, but by faith"
+ },
+ {
+  "id": "S64",
+  "part": "II",
+  "section": "Particles and pairs",
+  "name": "οὐ … οὐδέ construction",
+  "per_100k": {
+   "LIT": 112,
+   "PAP": 46,
+   "LXX": 103,
+   "NT": 89
+  },
+  "short_examples": [
+   {
+    "greek": "οὐδεὶς οὐδ’",
+    "source": "LIT",
+    "english": "no one, not even"
+   },
+   {
+    "greek": "μηδεὶς … μηδὲ ὀφθήτω",
+    "source": "LXX",
+    "english": "let no one … or even be seen"
+   },
+   {
+    "greek": "οὐκ … οὐδὲ τὴν ὥραν",
+    "source": "NT",
+    "english": "not … nor the hour"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ὑμεῖς γὰρ οὐκ εἰσέρχεσθε, οὐδὲ τοὺς εἰσερχομένους ἀφίετε εἰσελθεῖν.",
+    "english": "You don't go in yourselves, and you don't let those who are trying to go in enter either.",
+    "ref": "Matt 23:13",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-149",
+  "meaning": "they don't go in, and they don't let anyone else in either"
+ },
+ {
+  "id": "S65",
+  "part": "II",
+  "section": "Particles and pairs",
+  "name": "οὔτε … οὔτε construction",
+  "per_100k": {
+   "LIT": 101,
+   "PAP": 20,
+   "LXX": 3,
+   "NT": 30
+  },
+  "short_examples": [
+   {
+    "greek": "οὔτε ὑβριστὴν οὔτε",
+    "source": "LIT",
+    "english": "neither insolent nor"
+   },
+   {
+    "greek": "οὔτε κατάραις … οὔτε εὐλογῶν",
+    "source": "LXX",
+    "english": "neither curse … nor bless"
+   },
+   {
+    "greek": "οὔτε γυνὴ … οὔτε ἀνήρ",
+    "source": "NT",
+    "english": "neither woman … nor man"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ὅτι δ’ οὔτ’ ἀναγκάζεται οὔτε κωλύεται, δῆλον.",
+    "english": "It is clear that he is neither forced nor hindered.",
+    "ref": "Philo, Prob. 60",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-094",
+  "meaning": "neither gold nor silver"
+ },
+ {
+  "id": "S66",
+  "part": "II",
+  "section": "Particles and pairs",
+  "name": "καθώς … οὕτως construction",
+  "per_100k": {
+   "LIT": 79,
+   "PAP": 4,
+   "LXX": 36,
+   "NT": 68
+  },
+  "short_examples": [
+   {
+    "greek": "ὥσπερ αἰσθάνεσθαι … οὕτω",
+    "source": "LIT",
+    "english": "just as to perceive …, so …"
+   },
+   {
+    "greek": "ὥσπερ … οὕτως",
+    "source": "LXX",
+    "english": "just as …, so …"
+   },
+   {
+    "greek": "ὡς κέκληκεν … οὕτως",
+    "source": "NT",
+    "english": "as [God] has called …, so …"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ νῦν ὡς λέγετε, οὕτως ἔσται·",
+    "english": "Now then, just as you say, so it will be.",
+    "ref": "Gen 44:10",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-044",
+  "meaning": "just as the Father …, so the Son …"
+ },
+ {
+  "id": "S67",
+  "part": "II",
+  "section": "Particles and pairs",
+  "name": "διὰ τοῦτο",
+  "per_100k": {
+   "LIT": 58,
+   "PAP": 13,
+   "LXX": 65,
+   "NT": 47
+  },
+  "short_examples": [
+   {
+    "greek": "διὰ τοῦτο παροιμίαν",
+    "source": "LIT",
+    "english": "hence [the] proverb"
+   },
+   {
+    "greek": "διὰ τοῦτο ἐκάλεσεν",
+    "source": "LXX",
+    "english": "that's why he called"
+   },
+   {
+    "greek": "διὰ τοῦτο ἔπεμψα",
+    "source": "NT",
+    "english": "that's why I sent"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "διὰ τοῦτο λέγεται.",
+    "english": "That is why it is said.",
+    "ref": "Philo, Mut. 38",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-067",
+  "meaning": "that's why · so"
+ },
+ {
+  "id": "S68",
+  "part": "II",
+  "section": "Particles and pairs",
+  "name": "καθὼς καί / ὥσπερ καί",
+  "per_100k": {
+   "LIT": 54,
+   "PAP": 16,
+   "LXX": 6,
+   "NT": 46
+  },
+  "short_examples": [
+   {
+    "greek": "ὥσπερ καὶ Πλάτων",
+    "source": "LIT",
+    "english": "as Plato also [says]"
+   },
+   {
+    "greek": "ὥσπερ καὶ σύ",
+    "source": "PAP",
+    "english": "just as you [do] too"
+   },
+   {
+    "greek": "καθάπερ καὶ Δαυὶδ",
+    "source": "NT",
+    "english": "just as David [says] too"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ σὺ ἑάλως, ὥσπερ καὶ ἡμεῖς, ἐν ἡμῖν δὲ κατελογίσθης.",
+    "english": "You too have been captured, just as we were, and you are counted among us.",
+    "ref": "Isa 14:10",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-197",
+  "meaning": "just as he did, you do too"
+ },
+ {
+  "id": "S69",
+  "part": "II",
+  "section": "Particles and pairs",
+  "name": "list without καί",
+  "per_100k": {
+   "LIT": 46,
+   "PAP": 48,
+   "LXX": 37,
+   "NT": 44
+  },
+  "short_examples": [
+   {
+    "greek": "ψύξις ἄναυδος ἄφωνος",
+    "source": "LIT",
+    "english": "chill, speechless, mute"
+   },
+   {
+    "greek": "Σημ Χαμ Ιαφεθ",
+    "source": "LXX",
+    "english": "Shem, Ham, Japheth"
+   },
+   {
+    "greek": "Ἑρμίας Βάχχος Θίβρων",
+    "source": "PAP",
+    "english": "Hermias, Bacchus, Thibron"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ ἐξῆλθον Σεδραχ, Μισαχ, Αβδεναγω ἐκ μέσου τοῦ πυρός.",
+    "english": "And Shadrach, Meshach, Abednego came out from the middle of the fire.",
+    "ref": "Dan (Th) 3:93",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-119",
+  "meaning": "gold, silver, bronze, …"
+ },
+ {
+  "id": "S70",
+  "part": "II",
+  "section": "Particles and pairs",
+  "name": "καί … δέ construction",
+  "per_100k": {
+   "LIT": 37,
+   "PAP": 33,
+   "LXX": 2,
+   "NT": 12
+  },
+  "short_examples": [
+   {
+    "greek": "κἀγὼ δὲ αὐτῷ ὅλη",
+    "source": "LIT",
+    "english": "and I too [am] wholly [like] him"
+   },
+   {
+    "greek": "κἀγὼ δέ σοι λέγω",
+    "source": "NT",
+    "english": "and I tell you"
+   },
+   {
+    "greek": "καὶ νυνὶ δὲ λαβέ μοι",
+    "source": "LXX",
+    "english": "and now get me [a harpist]"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ αὐτοὶ δὲ ἐρχόμεθα.",
+    "english": "And we ourselves are coming too.",
+    "ref": "P.Petr. 2.23",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-157",
+  "meaning": "and what's more, … · you too, …"
+ },
+ {
+  "id": "S71",
+  "part": "II",
+  "section": "Particles and pairs",
+  "name": "εἴτε … εἴτε",
+  "per_100k": {
+   "LIT": 18,
+   "PAP": 2,
+   "LXX": 0,
+   "NT": 18
+  },
+  "short_examples": [
+   {
+    "greek": "εἴτε Περσεφόνην εἴτε μᾶλλον",
+    "source": "LIT",
+    "english": "whether Persephone or rather …"
+   },
+   {
+    "greek": "εἴτε βασιλεῖ … εἴτε ἡγεμόσιν",
+    "source": "NT",
+    "english": "whether to the king … or to governors"
+   },
+   {
+    "greek": "εἴτε βούλῃ … εἴτε βούλῃ ἀργύριον",
+    "source": "PAP",
+    "english": "whether you want …, or you want money"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "εἴτε γὰρ ἐξέστημεν, θεῷ· εἴτε σωφρονοῦμεν, ὑμῖν.",
+    "english": "For if we are out of our minds, it is for God; if we are in our right mind, it is for you.",
+    "ref": "2 Cor 5:13",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-095"
+ },
+ {
+  "id": "S72",
+  "part": "II",
+  "section": "Particles and pairs",
+  "name": "τοῦτ’ ἔστιν",
+  "per_100k": {
+   "LIT": 14,
+   "PAP": 1,
+   "LXX": 0,
+   "NT": 12
+  },
+  "short_examples": [
+   {
+    "greek": "τοῦτ’ ἔστιν",
+    "source": "LIT",
+    "english": "that is"
+   },
+   {
+    "greek": "τουτέστιν",
+    "source": "PAP",
+    "english": "that is"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "νῦν δὲ κρείττονος ὀρέγονται, τοῦτ’ ἔστιν ἐπουρανίου.",
+    "english": "But as it is, they long for a better country, that is, a heavenly one.",
+    "ref": "Heb 11:16",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-053"
+ },
+ {
+  "id": "S73",
+  "part": "II",
+  "section": "Agreement and word order",
+  "name": "ὡς / ὥσπερ + noun",
+  "per_100k": {
+   "LIT": 140,
+   "PAP": 36,
+   "LXX": 218,
+   "NT": 193
+  },
+  "short_examples": [
+   {
+    "greek": "ὡς ἄνθρωπος",
+    "source": "LIT",
+    "english": "like a human being"
+   },
+   {
+    "greek": "ὡς ἀνήρ",
+    "source": "LXX",
+    "english": "like a man"
+   },
+   {
+    "greek": "ὡς πατήρ",
+    "source": "PAP",
+    "english": "like a father"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "Ἰδοὺ ἔρχομαι ὡς κλέπτης.",
+    "english": "Look, I am coming like a thief.",
+    "ref": "Rev 16:15",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-103",
+  "meaning": "like a man · as if dead · just like a father"
+ },
+ {
+  "id": "S74",
+  "part": "II",
+  "section": "Agreement and word order",
+  "name": "καί + verb + subject",
+  "per_100k": {
+   "LIT": 16,
+   "PAP": 3,
+   "LXX": 936,
+   "NT": 183
+  },
+  "short_examples": [
+   {
+    "greek": "καὶ εἶπεν κύριος",
+    "source": "LXX",
+    "english": "and the Lord said"
+   },
+   {
+    "greek": "καὶ εἶπεν ἄνθρωπος",
+    "source": "LIT",
+    "english": "and a man said"
+   },
+   {
+    "greek": "καὶ εἶπεν Ζαχαρίας",
+    "source": "NT",
+    "english": "and Zechariah said"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "καὶ εἶπεν Δαυιδ τῷ ἱερεῖ·",
+    "english": "And David said to the priest:",
+    "ref": "1 Kgdms 21:3",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-367",
+  "meaning": "and David said … · and the Lord said …"
+ },
+ {
+  "id": "S75",
+  "part": "II",
+  "section": "Agreement and word order",
+  "name": "μόνος",
+  "per_100k": {
+   "LIT": 52,
+   "PAP": 12,
+   "LXX": 12,
+   "NT": 28
+  },
+  "short_examples": [
+   {
+    "greek": "μόνος οὗτος",
+    "source": "LIT",
+    "english": "this one alone"
+   },
+   {
+    "greek": "θεὸς μόνος",
+    "source": "LXX",
+    "english": "God alone"
+   },
+   {
+    "greek": "αὐτὸς μόνος",
+    "source": "NT",
+    "english": "he alone"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "σωθεὶς δὲ ἐγὼ μόνος ἦλθον τοῦ ἀπαγγεῖλαί σοι.",
+    "english": "I alone escaped, and I have come to tell you.",
+    "ref": "Job 1:15",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-405",
+  "meaning": "only him · this alone"
+ },
+ {
+  "id": "S76",
+  "part": "II",
+  "section": "Agreement and word order",
+  "name": "adjective first, no verb",
+  "per_100k": {
+   "LIT": 38,
+   "PAP": 6,
+   "LXX": 35,
+   "NT": 39
+  },
+  "short_examples": [
+   {
+    "greek": "πιστὸς ὁ λόγος",
+    "source": "LIT",
+    "english": "the word is trustworthy"
+   },
+   {
+    "greek": "μέγας ὁ κύριος",
+    "source": "LXX",
+    "english": "great is the Lord"
+   },
+   {
+    "greek": "πιστὸς ὁ θεός",
+    "source": "NT",
+    "english": "God is faithful"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἀγαθὸς ὁ λόγος κυρίου, ὃν ἐλάλησεν·",
+    "english": "Good is the word of the Lord that he has spoken.",
+    "ref": "4 Kgdms 20:19",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-140",
+  "meaning": "blessed are the poor · the law is good"
+ },
+ {
+  "id": "S77",
+  "part": "II",
+  "section": "Agreement and word order",
+  "name": "ἀνήρ + adjective",
+  "per_100k": {
+   "LIT": 29,
+   "PAP": 8,
+   "LXX": 46,
+   "NT": 29
+  },
+  "short_examples": [
+   {
+    "greek": "ἀνήρ ἀγαθός",
+    "source": "LIT",
+    "english": "a good man"
+   },
+   {
+    "greek": "ἀνὴρ σοφός",
+    "source": "LXX",
+    "english": "a wise man"
+   },
+   {
+    "greek": "ἀνὴρ δίκαιος",
+    "source": "NT",
+    "english": "a righteous man"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἀνὴρ δειλὸς ἐπὶ πόλεμον ἐξῄει.",
+    "english": "A cowardly man was going off to war.",
+    "ref": "Aesop, Fab. 379",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-219",
+  "meaning": "a wise man · a good woman"
+ },
+ {
+  "id": "S78",
+  "part": "II",
+  "section": "Agreement and word order",
+  "name": "adjective for an adverb (πρῶτος, μόνος)",
+  "per_100k": {
+   "LIT": 30,
+   "PAP": 6,
+   "LXX": 13,
+   "NT": 14
+  },
+  "short_examples": [
+   {
+    "greek": "μόνος ἔσχε",
+    "source": "LIT",
+    "english": "he alone had"
+   },
+   {
+    "greek": "μόνος ἦλθον",
+    "source": "LXX",
+    "english": "I came alone"
+   },
+   {
+    "greek": "δύναται μόνος",
+    "source": "PAP",
+    "english": "he alone can"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "οὐ δυνήσομαι μόνος φέρειν ὑμᾶς·",
+    "english": "I cannot carry you all by myself.",
+    "ref": "Deut 1:9",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-187",
+  "meaning": "he went first · he alone · willingly"
+ },
+ {
+  "id": "S79",
+  "part": "II",
+  "section": "Agreement and word order",
+  "name": "singular verb + two subjects",
+  "per_100k": {
+   "LIT": 19,
+   "PAP": 17,
+   "LXX": 80,
+   "NT": 39
+  },
+  "short_examples": [
+   {
+    "greek": "ἦν πόλις καὶ ποταμός",
+    "source": "LIT",
+    "english": "there was a city and a river"
+   },
+   {
+    "greek": "ἦν καρδία καὶ ψυχή",
+    "source": "NT",
+    "english": "there was [one] heart and soul"
+   },
+   {
+    "greek": "ἦν φορὰ καὶ ἀνάβασις",
+    "source": "LIT",
+    "english": "there was a crop and a flood"
+   }
+  ],
+  "sentences": [
+   {
+    "greek": "ἐξῆλθεν δὲ Μωυσῆς καὶ Ααρων ἀπὸ Φαραω·",
+    "english": "Then Moses went out, and Aaron too, from Pharaoh's presence.",
+    "ref": "Exod 8:8",
+    "model": true
+   }
+  ],
+  "options_raw": "",
+  "k_id": "K-444",
+  "meaning": "in came Moses, and Aaron too"
+ }
+]
