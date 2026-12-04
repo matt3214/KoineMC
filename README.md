@@ -77,3 +77,7 @@ GPT models drift into Modern Greek (για να, θα, monotonic spelling, μπ�
 - `glossary_audit.py` grades every row of the term library as FIX, CHECK or OK and writes `res/term_library/audit.csv`, with Logeion links for words outside the NT.
 
 The few-shot examples in the prompts are Koine drafts awaiting review: see `res/prompt_examples_review.md`.
+
+# Construction grammar
+
+`constructions.py` brings in the 49 constructions and 79 style patterns of *Koine at a Glance*: `res/constructions/constructions.json`, extracted from the PDF by `tools/extract_constructions.py` and enriched from the book's source in Cognitive_Lens by `tools/enrich_from_cognitive_lens.py`. `res/constructions/minecraft_map.json` maps recurring English shapes in the lang file to construction ids ("Please …" → C42 καλῶς ποιήσεις, "%1$s was slain by %2$s" → S27 ὑπό + genitive). For each line, `Constructions().prompt_block(key, english)` gives the hints and the book's examples to add to the translation prompt. `python constructions.py en_us.json` shows how many lines each rule reaches (about 1,600 of 7,000 in 1.21.4).

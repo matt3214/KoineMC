@@ -49,3 +49,18 @@ def test_lexicon_lookup():
     assert lex.lookup("ΨΥΧΗ")
     assert not lex.lookup("διακομιστής")
     assert "n" in lex.gender["προβατον"]
+
+
+def test_constructions_select_and_drafts():
+    from constructions import Constructions
+    cx = Constructions()
+    assert len(cx.book) == 128
+    ids = {i for m in cx.select("death.attack.mob", "%1$s was slain by %2$s") for i in m.ids}
+    assert "S27" in ids
+    assert "C42" in cx.prompt_block("gui.x", "Please wait...")
+    assert cx.prompt_block("block.minecraft.stone", "Stone") == ""
+    for r in cx.rules:  # every illustrative draft is free of Modern tells
+        hard = [i for i in check(r["draft"]) if i.code not in ("CHECK_WORD", "LATIN")]
+        assert hard == [], (r["name"], hard)
+        for cid in r["use"]:
+            assert cid in cx.book
