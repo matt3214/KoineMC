@@ -101,3 +101,24 @@ def test_crop_pads_non_square_face():
     assert out.size == (12, 12)
     assert out.getpixel((0, 6))[3] == 0      # transparent padding at the side
     assert out.getpixel((6, 6))[3] == 255
+
+
+def test_picture_card_comes_first_and_english_is_quiet():
+    assert "{{Image}}" in curriculum.PIC_FRONT and "{{English}}" not in curriculum.PIC_FRONT
+    assert "{{Greek}}" in curriculum.PIC_BACK and "{{VerseGreek}}" in curriculum.PIC_BACK
+    assert "text-transform:lowercase" in curriculum.CSS and "color:#8a847a" in curriculum.CSS
+
+
+def test_every_verse_emphasises_the_word_in_both_languages():
+    words = curriculum.load_curriculum(ROOT / "res/curriculum/phase1.csv", Overrides())
+    with_verse = [w for w in words if w.verse_gr]
+    assert len(with_verse) >= 45
+    for w in with_verse:
+        assert "<b>" in curriculum.emphasise(w.verse_gr, w.bold_gr.split()), w.english
+        assert "<b>" in curriculum.emphasise(w.verse_en, [w.bold_en], True), w.english
+        assert w.ref
+
+
+def test_emphasise_whole_words_only_and_escapes():
+    assert curriculum.emphasise("ἄρτος ἄρτοι <x>", ["ἄρτος"]) == "<b>ἄρτος</b> ἄρτοι &lt;x&gt;"
+    assert curriculum.emphasise("the Morning Star", ["morning star"], True) == "the <b>Morning Star</b>"

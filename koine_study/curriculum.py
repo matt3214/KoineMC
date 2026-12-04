@@ -15,6 +15,10 @@ order to learn them. Columns:
   tint       optional hex colour for textures the game tints (grass, water)
   ref        a New Testament or LXX reference where the word occurs
   note       short gloss shown on the back
+  verse_gr   the Greek of that verse (SBLGNT, CC BY 4.0; LXX for Gen 28:12)
+  verse_en   the English of that verse (Berean Standard Bible, public domain)
+  bold_gr    the word form(s) in verse_gr to emphasise, space separated
+  bold_en    the word or phrase in verse_en to emphasise
 
 Mojang's textures can't be redistributed, so nothing is committed: pictures
 are read from the client jar on your computer when you build the deck.
@@ -22,8 +26,10 @@ Without a jar the deck still builds, just without pictures.
 """
 import csv
 import glob
+import html
 import io
 import os
+import re
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,7 +38,7 @@ from .common import nfc
 from .overrides import load_overrides
 
 DEFAULT_CURRICULUM = Path("res/curriculum/phase1.csv")
-MODEL_ID = 1733290301
+MODEL_ID = 1733290302  # bumped when the card layout changed
 DECK_BASE_ID = 1733290400  # unit n gets DECK_BASE_ID + n
 DECK_ROOT = "KoineMC"
 IMAGE_SIZE = 160
@@ -41,21 +47,29 @@ CSS = """.card{font-family:system-ui,sans-serif;font-size:20px;text-align:center
 color:#1d1b18;background:#fbfaf7}.nightMode .card,.card.nightMode{color:#ece8e1;background:#1f1d1a}
 .gr{font-family:"Gentium Plus","SBL Greek","GFS Didot","Noto Serif",serif;font-size:36px}
 .gen{font-family:"Gentium Plus","SBL Greek","GFS Didot","Noto Serif",serif;font-size:20px;color:#8a847a}
-.en{font-size:24px;margin-top:6px}.meta{color:#8a847a;font-size:14px;margin-top:10px}
+.en{font-size:15px;color:#8a847a;text-transform:lowercase;margin-top:6px}.meta{color:#8a847a;font-size:14px;margin-top:10px}
+.vgr{font-family:"Gentium Plus","SBL Greek","GFS Didot","Noto Serif",serif;font-size:19px;
+line-height:1.5;margin:14px auto 4px;max-width:34em}
+.ven{font-size:13px;font-style:italic;color:#8a847a;max-width:40em;margin:0 auto}
+.vgr b,.ven b{text-decoration:underline;text-underline-offset:3px}
 img{image-rendering:pixelated;image-rendering:crisp-edges;width:160px;height:160px;margin:8px auto}"""
 
-# Card 1: read the Greek, then see the picture and English.
-READ_FRONT = '<div class="gr" lang="grc">{{Greek}}</div>'
-READ_BACK = ('{{FrontSide}}<div class="gen" lang="grc">{{Genitive}}</div><hr id="answer">'
-             '{{#Image}}<div>{{Image}}</div>{{/Image}}<div class="en">{{English}}</div>'
-             '{{#Note}}<div class="meta">{{Note}}</div>{{/Note}}'
-             '{{#Reference}}<div class="meta">{{Reference}}</div>{{/Reference}}')
-# Card 2: name the picture in Greek (only generated when there is a picture).
+VERSE = ('{{#VerseGreek}}<div class="vgr" lang="grc">{{VerseGreek}}</div>'
+         '<div class="ven">{{VerseEnglish}}</div>{{/VerseGreek}}'
+         '{{#Reference}}<div class="meta">{{Reference}}</div>{{/Reference}}')
+
+# Card 1: see the picture, recall the Greek (only made when there is a picture).
 PIC_FRONT = '{{#Image}}<div>{{Image}}</div><div class="meta">Τί ἐστιν;</div>{{/Image}}'
 PIC_BACK = ('{{FrontSide}}<hr id="answer"><div class="gr" lang="grc">{{Greek}}</div>'
             '<div class="gen" lang="grc">{{Genitive}}</div><div class="en">{{English}}</div>'
-            '{{#Reference}}<div class="meta">{{Reference}}</div>{{/Reference}}')
-FIELDS = ["Greek", "Genitive", "English", "Image", "Reference", "Note", "Id"]
+            + VERSE)
+# Card 2: read the Greek, then see the picture and English.
+READ_FRONT = '<div class="gr" lang="grc">{{Greek}}</div>'
+READ_BACK = ('{{FrontSide}}<div class="gen" lang="grc">{{Genitive}}</div><hr id="answer">'
+             '{{#Image}}<div>{{Image}}</div>{{/Image}}<div class="en">{{English}}</div>'
+             '{{#Note}}<div class="meta">{{Note}}</div>{{/Note}}' + VERSE)
+FIELDS = ["Greek", "Genitive", "English", "Image", "Reference", "Note", "Id",
+          "VerseGreek", "VerseEnglish"]
 
 
 @dataclass
@@ -69,6 +83,10 @@ class Word:
     tint: str
     ref: str
     note: str
+    verse_gr: str = ""
+    verse_en: str = ""
+    bold_gr: str = ""
+    bold_en: str = ""
     locked: bool = False
 
     @property
@@ -97,8 +115,24 @@ def load_curriculum(path=DEFAULT_CURRICULUM, overrides=None):
                 greek=lemma or greek, genitive=nfc((row.get("genitive") or "").strip()),
                 textures=[t.strip() for t in (row.get("texture") or "").split("|") if t.strip()],
                 tint=(row.get("tint") or "").strip(), ref=(row.get("ref") or "").strip(),
-                note=(row.get("note") or "").strip(), locked=bool(lemma)))
+                note=(row.get("note") or "").strip(),
+                verse_gr=nfc((row.get("verse_gr") or "").strip()),
+                verse_en=(row.get("verse_en") or "").strip(),
+                bold_gr=nfc((row.get("bold_gr") or "").strip()),
+                bold_en=(row.get("bold_en") or "").strip(), locked=bool(lemma)))
     return words
+
+
+def emphasise(text, words, ignore_case=False):
+    """HTML-escape text and wrap each whole-word occurrence of `words` in <b>."""
+    out = html.escape(text, quote=False)
+    words = [w for w in words if w]
+    if not words:
+        return out
+    alts = "|".join(re.escape(html.escape(w, quote=False))
+                    for w in sorted(words, key=len, reverse=True))
+    pattern = re.compile(rf"(?<!\w)({alts})(?!\w)", re.IGNORECASE if ignore_case else 0)
+    return pattern.sub(r"<b>\1</b>", out)
 
 
 def find_jar(explicit=None):
@@ -176,8 +210,8 @@ def write_decks(words, images, path):
     model = genanki.Model(
         MODEL_ID, "KoineMC picture vocab",
         fields=[{"name": f} for f in FIELDS],
-        templates=[{"name": "Read Greek", "qfmt": READ_FRONT, "afmt": READ_BACK},
-                   {"name": "Name the picture", "qfmt": PIC_FRONT, "afmt": PIC_BACK}],
+        templates=[{"name": "Picture to Greek", "qfmt": PIC_FRONT, "afmt": PIC_BACK},
+                   {"name": "Read Greek", "qfmt": READ_FRONT, "afmt": READ_BACK}],
         css=CSS, sort_field_index=0)
     decks = {}
     for w in words:
@@ -189,7 +223,10 @@ def write_decks(words, images, path):
         tags = ["koinemc", "curriculum", "unit" + f"{w.unit_no:02d}",
                 w.unit.lower().replace(" ", "_")] + (["locked"] if w.locked else [])
         deck.add_note(genanki.Note(
-            model=model, fields=[w.greek, w.genitive, w.english, img, w.ref, w.note, w.id],
+            model=model,
+            fields=[w.greek, w.genitive, w.english, img, w.ref, w.note, w.id,
+                    emphasise(w.verse_gr, w.bold_gr.split()),
+                    emphasise(w.verse_en, [w.bold_en], ignore_case=True)],
             tags=tags, guid=genanki.guid_for("koinemc", w.id)))
     pkg = genanki.Package([decks[k] for k in sorted(decks)])
     pkg.media_files = [str(p) for p in images.values()]

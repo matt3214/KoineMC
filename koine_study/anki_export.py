@@ -21,8 +21,8 @@ from .common import (GREEK_WORD_RE, latin_words, missing_breathing, placeholders
 from .overrides import ARTICLES, apply_key_overrides, merged_glossary
 
 # Fixed ids: changing them would make Anki treat the deck as brand new.
-MODEL_ID = 1733290213
-REVERSE_MODEL_ID = 1733290214
+MODEL_ID = 1733290216  # bumped when the card style changed
+REVERSE_MODEL_ID = 1733290217
 DECK_ID = 1733290215
 DECK_NAME = "KoineMC::Minecraft vocabulary"
 
@@ -34,7 +34,7 @@ CATEGORY_TAGS = {"block": "block", "item": "item", "entity": "mob", "effect": "e
 CSS = """.card{font-family:system-ui,sans-serif;font-size:20px;text-align:center;
 color:#1d1b18;background:#fbfaf7}.nightMode .card,.card.nightMode{color:#ece8e1;background:#1f1d1a}
 .gr{font-family:"Gentium Plus","SBL Greek","GFS Didot","Noto Serif",serif;font-size:34px}
-.en{font-size:24px}.meta{color:#8a847a;font-size:13px;margin-top:14px}"""
+.en{font-size:15px;color:#8a847a;text-transform:lowercase}.meta{color:#8a847a;font-size:13px;margin-top:14px}"""
 
 FRONT = '<div class="gr" lang="grc">{{Greek}}</div>'
 BACK = ('{{FrontSide}}<hr id="answer"><div class="en">{{English}}</div>'
