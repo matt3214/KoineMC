@@ -1,4 +1,5 @@
 import io
+import re
 import sqlite3
 import zipfile
 from collections import Counter
@@ -62,7 +63,7 @@ def test_render_texture_crops_animation_and_tints():
 def test_decks_cli_with_jar(tmp_path, fake_jar):
     out = tmp_path / "units.apkg"
     main(["decks", "--jar", str(fake_jar), "--overrides", str(tmp_path / "none.csv"),
-          "--out", str(out)])
+          "--curriculum", str(ROOT / "res/curriculum/phase1.csv"), "--out", str(out)])
     with zipfile.ZipFile(out) as z:
         z.extract("collection.anki2", tmp_path)
         media = [n for n in z.namelist() if n.isdigit()]
@@ -115,7 +116,7 @@ def test_every_verse_emphasises_the_word_in_both_languages():
     assert len(with_verse) >= 45
     for w in with_verse:
         assert "<b>" in curriculum.emphasise(w.verse_gr, w.bold_gr.split()), w.english
-        assert "<b>" in curriculum.emphasise(w.verse_en, [w.bold_en], True), w.english
+        assert "<b>" in curriculum.emphasise(w.verse_en, w.bold_en.split("|"), True), w.english
         assert w.ref
 
 
@@ -146,3 +147,33 @@ def test_game_labels_pass_the_koine_checker():
     for w in curriculum.load_curriculum(ROOT / "res/curriculum/phase1.csv", ov):
         hard = [i for i in koine_check.check(w.game) if i.code not in ("CHECK_WORD", "LATIN")]
         assert not hard, (w.english, w.game, hard)
+
+
+def test_full_curriculum_spans_every_file_with_continuous_units():
+    ov = Overrides()
+    words = curriculum.load_curriculum(ROOT / "res/curriculum", ov)
+    phase1 = curriculum.load_curriculum(ROOT / "res/curriculum/phase1.csv", ov)
+    assert len(words) >= 500
+    assert [w.english for w in words[:len(phase1)]] == [w.english for w in phase1]
+    assert len({w.english.lower() for w in words}) == len(words)
+    numbers = sorted({w.unit_no for w in words})
+    assert numbers == list(range(1, len(numbers) + 1))
+    assert len({w.unit for w in words}) == len(numbers)  # no unit name reused across files
+    for w in words:
+        text = re.sub(r"-\S+", "", w.greek + " " + w.genitive)  # ξύλινος, -η, -ον
+        for word in GREEK_WORD_RE.findall(text):
+            assert not missing_breathing(word), (w.english, word)
+
+
+def test_all_curriculum_words_are_game_words_and_pass_checker():
+    koine_check = pytest.importorskip("koine_check")
+    from koine_study.overrides import apply_key_overrides, load_overrides
+    ov = load_overrides(ROOT / "missing.csv", curriculum_dir=ROOT / "res/curriculum")
+    words = curriculum.load_curriculum(ROOT / "res/curriculum", ov)
+    in_game = apply_key_overrides({w.key: "model output" for w in words if w.key}, ov)
+    for w in words:
+        assert ov.term_lemma(w.english) == w.greek, w.english
+        if w.key:
+            assert in_game[w.key] == w.game, w.english
+            hard = [i for i in koine_check.check(w.game) if i.code not in ("CHECK_WORD", "LATIN")]
+            assert not hard, (w.english, w.game, hard)

@@ -1,7 +1,9 @@
 """Unit-by-unit Anki decks with pictures pulled from your own Minecraft jar.
 
-res/curriculum/phase1.csv lists the words, one unit after another, in the
-order to learn them. Columns:
+res/curriculum/*.csv list the words, one unit after another, in the order to
+learn them: phase1.csv (50 words), then phase2.csv (516 more, in topic units).
+Decks are built from every file in name order. TERM_POLICY.md there explains
+how each Greek word was chosen. Columns:
 
   unit       deck name; units are numbered in the order they first appear
   english    the in-game thing
@@ -19,9 +21,13 @@ order to learn them. Columns:
   ref        a New Testament or LXX reference where the word occurs
   note       short gloss shown on the back
   verse_gr   the Greek of that verse (SBLGNT, CC BY 4.0; LXX for Gen 28:12)
-  verse_en   the English of that verse (Berean Standard Bible, public domain)
+  verse_en   a literal English translation of verse_gr as written, [brackets]
+             for words English needs that the Greek lacks
   bold_gr    the word form(s) in verse_gr to emphasise, space separated
-  bold_en    the word or phrase in verse_en to emphasise
+  bold_en    the word(s) in verse_en to emphasise, "|"-separated
+  source     (phase2) where the headword is attested: NT, LXX, Koine corpus,
+             classical only, or coinage or unverified
+  review     (phase2) "yes" when the rendering still needs Matthew's review
 
 Every row is also a locked override (see overrides.py), so the translator and
 resource pack show exactly the words the deck teaches.
@@ -43,7 +49,7 @@ from pathlib import Path
 from .common import nfc
 from .overrides import game_label, load_overrides
 
-DEFAULT_CURRICULUM = Path("res/curriculum/phase1.csv")
+DEFAULT_CURRICULUM = Path("res/curriculum")  # every *.csv in it, phase1 first
 MODEL_ID = 1733290302  # bumped when the card layout changed
 DECK_BASE_ID = 1733290400  # unit n gets DECK_BASE_ID + n
 DECK_ROOT = "KoineMC"
@@ -108,8 +114,18 @@ class Word:
 
 
 def load_curriculum(path=DEFAULT_CURRICULUM, overrides=None):
+    """Words from one curriculum CSV, or from every CSV in a folder in name
+    order (phase1.csv, phase2.csv, ...); units keep numbering across files."""
     ov = overrides if overrides is not None else load_overrides()
+    path = Path(path)
+    paths = sorted(path.glob("*.csv")) if path.is_dir() else [path]
     words, units = [], {}
+    for p in paths:
+        _read_curriculum(p, ov, words, units)
+    return words
+
+
+def _read_curriculum(path, ov, words, units):
     with open(path, "r", encoding="utf-8-sig", newline="") as fh:
         for row in csv.DictReader(fh):
             english = (row.get("english") or "").strip()
@@ -132,7 +148,6 @@ def load_curriculum(path=DEFAULT_CURRICULUM, overrides=None):
                 key=(row.get("key") or "").strip(),
                 locked=("term", english.lower()) not in ov.from_curriculum))
             words[-1].game = ov.keys.get(words[-1].key, "")
-    return words
 
 
 def emphasise(text, words, ignore_case=False):
@@ -238,7 +253,7 @@ def write_decks(words, images, path):
             model=model,
             fields=[w.greek, w.genitive, w.english, img, w.ref, w.note, w.id,
                     emphasise(w.verse_gr, w.bold_gr.split()),
-                    emphasise(w.verse_en, [w.bold_en], ignore_case=True),
+                    emphasise(w.verse_en, w.bold_en.split("|"), ignore_case=True),
                     w.game if w.game and w.game != game_label(w.greek) else ""],
             tags=tags, guid=genanki.guid_for("koinemc", w.id)))
     pkg = genanki.Package([decks[k] for k in sorted(decks)])

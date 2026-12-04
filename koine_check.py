@@ -70,6 +70,11 @@ MODERN_SUFFIXES = [
 ]
 # Koine words that legitimately end in -ο (other than -το, which the rule skips).
 NEUTER_O_OK = {"αλλο", "εκεινο", "απο", "υπο", "ενεκο", "δευρο"}
+# Attested ancient words whose endings look Modern to the suffix rules
+# (stressed -ιά, -κια): ἀνθρακιά John 18:18, τροχιά Heb 12:13, λαλιά John 4:42,
+# σκιά, ἐσχατιά (LXX, classical), ἀκακία (Dioscorides).
+ATTESTED_OK = {"ανθρακια", "τροχια", "λαλια", "σκια", "εσχατια", "ακακια", "ανθρακιασ", "τροχιασ", "λαλιασ",
+               "σκιασ", "εσχατιασ", "ακακιασ"}
 
 
 ENCLITICS = {"τινος", "τινες", "τινων", "τισιν", "τινας", "ποτε", "πωποτε"}
@@ -151,7 +156,7 @@ def check(text: str) -> list:
                                 f"initial '{b[:2]}' is a Modern loanword spelling (e.g. μπλοκ, γκρίζος)"))
         last_marks = _clusters(unicodedata.normalize("NFD", w))[-1][1]
         for rx, msg in MODERN_SUFFIXES:
-            if IOTA_SUB in last_marks or CIRCUMFLEX in last_marks or b in NEUTER_O_OK:
+            if IOTA_SUB in last_marks or CIRCUMFLEX in last_marks or b in NEUTER_O_OK or b in ATTESTED_OK:
                 break  # δόξῃ, πάσῃ (datives) and χρυσῆ (contracted adj.) are Koine
             if rx.search(b):
                 issues.append(Issue("MODERN_SUFFIX", w, msg))
@@ -161,13 +166,18 @@ def check(text: str) -> list:
             issues.append(Issue("NO_ACCENT", w, "no accent on a long word (e.g. Ἀγνωστη -> Ἄγνωστος)"))
         nfc = unicodedata.normalize("NFC", w).lower()
         accents = sum(1 for c in unicodedata.normalize("NFD", w) if c in (ACUTE, GRAVE, CIRCUMFLEX))
-        if len(b) > 3 and accents == 1 and nfc.endswith(("ιά", "ειά")):  # ἀλήθειά (enclitic) is fine
+        if len(b) > 3 and accents == 1 and nfc.endswith(("ιά", "ειά")) and b not in ATTESTED_OK:  # ἀλήθειά (enclitic) is fine
             issues.append(Issue("MODERN_SUFFIX", w, "stressed -ιά is Modern (καρδιά). Koine: -ία (καρδία)."))
 
     # Monotonic: several Greek words and not one breathing/circumflex/grave/iota subscript.
     if len(greek_words) >= 2:
         marks = set(unicodedata.normalize("NFD", " ".join(greek_words)))
-        if not (marks & POLYTONIC_ONLY):
+        # Acute-only text is fine when polytonic would add nothing: no word
+        # needs a breathing and no oxytone sits before another word (where
+        # polytonic writes a grave). "Ψαμμίτης λίθος" is valid polytonic.
+        needs_marks = any(_clusters(unicodedata.normalize("NFD", w))[0][0] in VOWELS | {"ρ"} for w in greek_words) or any(
+            _clusters(unicodedata.normalize("NFD", w))[-1][1] & {ACUTE} for w in greek_words[:-1])
+        if not (marks & POLYTONIC_ONLY) and needs_marks:
             issues.append(Issue("MONOTONIC", text.strip()[:40],
                                 "no breathings, circumflexes or graves anywhere: looks like Modern monotonic"))
 
