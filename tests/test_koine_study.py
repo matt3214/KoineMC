@@ -158,3 +158,9 @@ def test_anki_skips_modern_greek_glossary_unless_locked(data):
     by_en = {c["english"]: c for c in anki_export.collect_cards(gloss, ov)}
     assert "update" not in by_en and "stone" in by_en
     assert by_en["bread"]["greek"] == "ὁ ἄρτος"
+
+
+def test_pipeline_can_call_without_overrides_arg(monkeypatch):
+    monkeypatch.chdir(FX.parent.parent)  # repo root, uses res/overrides.csv
+    assert dict(merged_glossary([("sword", "τὸ ξίφος")]))["sword"] == "ἡ μάχαιρα"
+    assert apply_key_overrides({"a": "b"})["a"] == "b"

@@ -71,15 +71,25 @@ def save_overrides(ov, path=DEFAULT_OVERRIDES):
             w.writerow(["key", key, ov.keys[key], ov.notes.get(("key", key), "")])
 
 
-def apply_key_overrides(translations, ov):
-    """Return a copy of translations with every locked key forced in."""
+def apply_key_overrides(translations, ov=None):
+    """Return a copy of translations with every locked key forced in.
+
+    ov defaults to res/overrides.csv, so the pipeline can call this bare.
+    """
+    if ov is None:
+        ov = load_overrides()
     out = dict(translations)
     out.update(ov.keys)
     return out
 
 
-def merged_glossary(rows, ov):
-    """Glossary [(english, greek)] where locked terms beat generated ones."""
+def merged_glossary(rows, ov=None):
+    """Glossary [(english, greek)] where locked terms beat generated ones.
+
+    ov defaults to res/overrides.csv, so the pipeline can call this bare.
+    """
+    if ov is None:
+        ov = load_overrides()
     merged = {}
     for term, greek in rows:
         merged.setdefault(term.lower(), (term, greek))
