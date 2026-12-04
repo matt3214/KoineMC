@@ -20,6 +20,7 @@ import sys
 import time
 from pathlib import Path
 
+from . import constructions_ctx
 from . import glossary as gloss
 from .grouping import Chunk, make_chunks
 from .placeholders import problems
@@ -41,20 +42,21 @@ def plan(state: State, source: dict[str, str], args) -> list[Chunk]:
     return make_chunks(todo, size=args.chunk_size, depth=args.depth)
 
 
-def build_body(chunk: Chunk, terms, state: State, args) -> dict:
+def build_body(chunk: Chunk, terms, state: State, args, cx=None) -> dict:
     return request_body(
         chunk,
         gloss.relevant(terms, chunk.entries),
         model=args.model,
         reasoning_effort=args.reasoning_effort,
         feedback=state.feedback_for(chunk.entries) or None,
+        constructions=constructions_ctx.chunk_block(cx, chunk.entries),
     )
 
 
 def apply_reply(state: State, entries: dict[str, str], reply: dict | None, model: str, error: str | None = None) -> tuple[int, int]:
     """Validate a model reply for ``entries`` and record each key. Returns (ok, bad)."""
     ok = bad = 0
-    translations: dict[str, str] = {}
+    translations: dict[str, tuple[str, list]] = {}
     if reply is not None and error is None:
         try:
             translations = parse(output_text(reply))
@@ -65,7 +67,7 @@ def apply_reply(state: State, entries: dict[str, str], reply: dict | None, model
             state.reject(key, en, None, [error])
             bad += 1
             continue
-        greek = translations.get(key)
+        greek, ids = translations.get(key, (None, []))
         if greek is None:
             state.reject(key, en, None, ["key missing from reply"])
             bad += 1
@@ -75,7 +77,7 @@ def apply_reply(state: State, entries: dict[str, str], reply: dict | None, model
             state.reject(key, en, greek, issues)
             bad += 1
         else:
-            state.accept(key, en, greek, model)
+            state.accept(key, en, greek, model, constructions_ctx.clean_ids(ids))
             ok += 1
     return ok, bad
 
@@ -114,10 +116,11 @@ def cmd_run(args, state: State, client=None) -> int:
     client = client or _client()
     source = load_source(args.source, args.only)
     terms = gloss.load(args.glossary)
+    cx = constructions_ctx.load()
     chunks = plan(state, source, args)[: args.limit or None]
     print(f"{len(chunks)} chunks to translate")
     for i, chunk in enumerate(chunks, 1):
-        body = build_body(chunk, terms, state, args)
+        body = build_body(chunk, terms, state, args, cx)
         try:
             resp = client.responses.create(**body)
             ok, bad = apply_reply(state, chunk.entries, resp.model_dump(), args.model)
@@ -131,6 +134,7 @@ def cmd_run(args, state: State, client=None) -> int:
 def cmd_batch_submit(args, state: State, client=None) -> int:
     source = load_source(args.source, args.only)
     terms = gloss.load(args.glossary)
+    cx = constructions_ctx.load()
     chunks = plan(state, source, args)[: args.limit or None]
     if not chunks:
         print("nothing pending")
@@ -143,7 +147,7 @@ def cmd_batch_submit(args, state: State, client=None) -> int:
             "custom_id": custom_id,
             "method": "POST",
             "url": "/v1/responses",
-            "body": build_body(chunk, terms, state, args),
+            "body": build_body(chunk, terms, state, args, cx),
         }, ensure_ascii=False))
     payload = ("\n".join(lines) + "\n").encode("utf-8")
     stamp = time.strftime("%Y%m%d-%H%M%S")
@@ -231,14 +235,30 @@ def cmd_build(args, state: State, client=None) -> int:
         out = apply_key_overrides(out)
     except ImportError:
         pass
-    # Never ship an override or stale entry that breaks a format token.
-    broken = {k: problems(source[k], v) for k, v in out.items() if k in source and problems(source[k], v)}
-    for k in broken:
-        print(f"dropping {k}: {'; '.join(broken[k])}", file=sys.stderr)
-        out.pop(k)
+    # Never ship an entry that breaks a format token. Koine-style findings only
+    # warn here: locked overrides are hand-checked and the checker's heuristics
+    # can flag valid polytonic text.
+    from .placeholders import greek_problems
+
+    for k in list(out):
+        if k not in source:
+            continue
+        broken = problems(source[k], out[k], greek=False)
+        if broken:
+            print(f"dropping {k}: {'; '.join(broken)}", file=sys.stderr)
+            out.pop(k)
+            continue
+        style = greek_problems(out[k])
+        if style:
+            print(f"warning {k}: {'; '.join(style)}", file=sys.stderr)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {len(out)}/{len(source)} entries to {args.output}")
+    # Sidecar for the review sheet / Anki deck: which constructions each line uses.
+    used = {k: state.checkpoint[k].get("constructions") for k in out if state.checkpoint.get(k, {}).get("constructions")}
+    sidecar = args.output.with_name(args.output.stem + ".constructions.json")
+    sidecar.write_text(json.dumps(used, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote construction ids for {len(used)} entries to {sidecar}")
     return 0
 
 
