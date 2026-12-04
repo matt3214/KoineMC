@@ -233,7 +233,7 @@ def test_koine_checker_rejections_are_used_when_present(monkeypatch):
     from koine_translate.placeholders import problems
     mod = ModuleType("koine_check")
     Issue = lambda code, word, message: SimpleNamespace(code=code, word=word, message=message)
-    mod.check = lambda text: [Issue("MODERN_PARTICLE", "να", "modern")] if "να" in text.split() else [Issue("CHECK_WORD", "x", "?")]
+    mod.check = lambda text: [Issue("MODERN_PARTICLE", "να", "modern")] if "να" in text.split() else [Issue("CHECK_WORD", "x", "?"), Issue("LATIN", "Enter", "latin")]
     monkeypatch.setitem(sys.modules, "koine_check", mod)
     assert problems("Done", "Ἐτελέσθη") == []
     assert problems("To enable", "για να") == ["greek MODERN_PARTICLE: να (modern)"]

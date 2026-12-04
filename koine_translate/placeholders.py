@@ -52,14 +52,18 @@ def problems(source: str, translation: str) -> list[str]:
     return issues
 
 
+SOFT_CODES = {"CHECK_WORD", "LATIN"}
+
+
 def greek_problems(translation: str) -> list[str]:
     """Modern-Greek and orthography problems, if the Koine checker is available.
 
     ``koine_check.check`` (from the Koine-quality work) returns issues with a
-    ``code``; CHECK_WORD is advisory, every other code is a real problem.
+    ``code``. CHECK_WORD and LATIN (key names like Enter, F3, Ctrl) are
+    advisory; every other code is a real problem.
     """
     try:
         from koine_check import check  # type: ignore
     except ImportError:
         return []
-    return [f"greek {i.code}: {i.word} ({i.message})" for i in check(translation) if i.code != "CHECK_WORD"]
+    return [f"greek {i.code}: {i.word} ({i.message})" for i in check(translation) if i.code not in SOFT_CODES]
