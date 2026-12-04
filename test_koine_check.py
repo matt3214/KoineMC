@@ -64,3 +64,12 @@ def test_constructions_select_and_drafts():
         assert hard == [], (r["name"], hard)
         for cid in r["use"]:
             assert cid in cx.book
+
+
+def test_monotonic_needs_evidence():
+    # valid polytonic labels that happen to carry only acutes
+    assert "MONOTONIC" not in codes("Σανίδες δρυός")
+    assert "MONOTONIC" not in codes("Ξύλον δρυός")
+    # monotonic tells: an unaccented article, or an oxytone acute before another word
+    assert "MONOTONIC" in codes("δράκος του τέλους")
+    assert "MONOTONIC" in codes("η καρδιά μου")
