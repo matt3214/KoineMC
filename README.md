@@ -66,3 +66,29 @@ The goal is to create a translation that meets the following criteria:
 ## The Algorithm(s)
 
 
+
+# Building the resource pack
+
+`resource_pack/koine_pack.py` turns a translated JSON file into a resource pack that adds **Ἑλληνικὴ Κοινή** to the in-game language menu. It needs only the Python standard library and does not depend on how the translation was made.
+
+```sh
+# 1. English strings + pack format for a version (downloads the client jar from Mojang)
+python -m resource_pack.koine_pack fetch --version latest
+#    or use a jar you already have:
+python -m resource_pack.koine_pack fetch --jar ~/.minecraft/versions/1.21.10/1.21.10.jar
+
+# 2. Write only the keys that are new or whose English changed -> work/todo.json
+python -m resource_pack.koine_pack diff --version 1.21.10
+
+# 3. Translate work/todo.json (key -> English) into work/todo.grc.json (key -> Greek)
+
+# 4. Merge into translations/grc.json (rejects translations that drop %s placeholders)
+python -m resource_pack.koine_pack merge
+
+# 5. Build dist/KoineMC-<version>/ and dist/KoineMC-<version>.zip
+python -m resource_pack.koine_pack build --version 1.21.10
+```
+
+Copy the zip into `.minecraft/resourcepacks/`, enable it, then pick Ἑλληνικὴ Κοινή under Options → Language. Strings that are not translated yet show in English.
+
+`translations/grc.source.json` records the English text each Greek string was made from. When Mojang rewords a string in a later version, `diff` lists it again and `build` leaves the outdated Greek out until it is re-translated.
