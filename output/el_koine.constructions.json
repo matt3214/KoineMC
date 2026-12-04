@@ -8,6 +8,9 @@
   "advancements.adventure.crafters_crafting_crafters.description": [
     "S55"
   ],
+  "advancements.adventure.heart_transplanter.description": [
+    "S34"
+  ],
   "advancements.adventure.hero_of_the_village.description": [
     "S32"
   ],
@@ -29,6 +32,9 @@
   ],
   "advancements.adventure.sleep_in_bed.description": [
     "C31"
+  ],
+  "advancements.adventure.spear_many_mobs.description": [
+    "S32"
   ],
   "advancements.adventure.throw_trident.description": [
     "S32"
@@ -141,6 +147,9 @@
   ],
   "advMode.notAllowed": [
     "S43"
+  ],
+  "advMode.setCommand.disabled": [
+    "C1"
   ],
   "argument.block.property.duplicate": [
     "S42"
@@ -503,14 +512,8 @@
   "commands.advancement.revoke.one.to.one.failure": [
     "S42"
   ],
-  "commands.attribute.base_value.get.success": [
-    "S1"
-  ],
   "commands.attribute.base_value.reset.success": [
-    "S1"
-  ],
-  "commands.attribute.base_value.set.success": [
-    "S1"
+    "C3"
   ],
   "commands.attribute.failed.modifier_already_present": [
     "S1"
@@ -522,12 +525,6 @@
     "S1"
   ],
   "commands.attribute.modifier.remove.success": [
-    "S1"
-  ],
-  "commands.attribute.modifier.value.get.success": [
-    "S1"
-  ],
-  "commands.attribute.value.get.success": [
     "S1"
   ],
   "commands.ban.failed": [
@@ -548,6 +545,9 @@
   "commands.bossbar.set.visible.success.visible": [
     "S40"
   ],
+  "commands.clone.toobig": [
+    "C1"
+  ],
   "commands.damage.invulnerable": [
     "S32"
   ],
@@ -562,6 +562,18 @@
   ],
   "commands.data.modify.expected_list": [
     "S63"
+  ],
+  "commands.data.modify.expected_object": [
+    "S63"
+  ],
+  "commands.data.modify.expected_value": [
+    "S63"
+  ],
+  "commands.datapack.create.io_failure": [
+    "S42"
+  ],
+  "commands.datapack.create.metadata_encode_failure": [
+    "C3"
   ],
   "commands.datapack.disable.failed.feature": [
     "S42",
@@ -582,6 +594,12 @@
   ],
   "commands.defaultgamemode.success": [
     "S40"
+  ],
+  "commands.dialog.show.multiple": [
+    "S27"
+  ],
+  "commands.dialog.show.single": [
+    "S27"
   ],
   "commands.difficulty.query": [
     "S76"
@@ -635,6 +653,9 @@
   "commands.enchant.success.single": [
     "S28"
   ],
+  "commands.execute.blocks.toobig": [
+    "C1"
+  ],
   "commands.execute.function.instantiationFailure": [
     "S42"
   ],
@@ -648,8 +669,17 @@
     "S42",
     "S37"
   ],
+  "commands.fetchprofile.failed_to_serialize": [
+    "C3"
+  ],
+  "commands.fill.toobig": [
+    "C1"
+  ],
+  "commands.fillbiome.toobig": [
+    "C1"
+  ],
   "commands.forceload.toobig": [
-    "S19"
+    "C1"
   ],
   "commands.function.scheduled.no_functions": [
     "S42"
@@ -722,6 +752,9 @@
   "commands.playsound.success.single": [
     "S50"
   ],
+  "commands.profile_fetch.failed_to_serialize": [
+    "C3"
+  ],
   "commands.publish.alreadyPublished": [
     "C20"
   ],
@@ -740,6 +773,9 @@
   ],
   "commands.recipe.take.failed": [
     "S42"
+  ],
+  "commands.recipe.take.success.multiple": [
+    "C3"
   ],
   "commands.ride.already_riding": [
     "C20"
@@ -796,6 +832,10 @@
   "commands.setworldspawn.failure.not_overworld": [
     "S42"
   ],
+  "commands.spectate.cannot_spectate": [
+    "S42",
+    "S27"
+  ],
   "commands.spectate.self": [
     "S42"
   ],
@@ -811,6 +851,9 @@
     "S19"
   ],
   "commands.summon.failed": [
+    "S42"
+  ],
+  "commands.summon.failed.peaceful": [
     "S42"
   ],
   "commands.summon.failed.uuid": [
@@ -862,6 +905,18 @@
     "S43",
     "S24"
   ],
+  "commands.test.clear.error.no_tests": [
+    "S42"
+  ],
+  "commands.test.error.no_test_containing_pos": [
+    "S42"
+  ],
+  "commands.test.error.too_large": [
+    "S43"
+  ],
+  "commands.test.reset.error.no_tests": [
+    "S42"
+  ],
   "commands.tick.sprint.report": [
     "S72"
   ],
@@ -887,6 +942,15 @@
   ],
   "commands.trigger.failed.unprimed": [
     "S42"
+  ],
+  "commands.version.stable.no": [
+    "S76"
+  ],
+  "commands.version.stable.yes": [
+    "S76"
+  ],
+  "commands.waypoint.modify.color": [
+    "S40"
   ],
   "commands.weather.set.clear": [
     "S50"
@@ -927,7 +991,8 @@
     "C42"
   ],
   "createWorld.customize.presets.list": [
-    "C32"
+    "C32",
+    "S24"
   ],
   "createWorld.customize.presets.share": [
     "S24",
@@ -1067,13 +1132,26 @@
   "debug.crash.message": [
     "C19"
   ],
+  "debug.crash.message.rebindable": [
+    "C19",
+    "S45"
+  ],
   "debug.crash.warning": [
     "C3"
   ],
   "debug.creative_spectator.error": [
     "S42"
   ],
+  "debug.entry.currently.inF3": [
+    "S78"
+  ],
+  "debug.entry.currently.inOverlay": [
+    "S78"
+  ],
   "debug.gamemodes.error": [
+    "S42"
+  ],
+  "debug.options.warning": [
     "S42"
   ],
   "debug.pause.help": [
@@ -1118,6 +1196,9 @@
     "S24",
     "S40"
   ],
+  "gamerule.allowFireTicksAwayFromPlayer.description": [
+    "S42"
+  ],
   "gamerule.blockExplosionDropDecay": [
     "S17"
   ],
@@ -1125,6 +1206,9 @@
     "S55",
     "S17",
     "S27"
+  ],
+  "gamerule.commandModificationBlockLimit.description": [
+    "S42"
   ],
   "gamerule.doMobSpawning.description": [
     "S17"
@@ -1138,7 +1222,13 @@
   "gamerule.globalSoundEvents.description": [
     "S55"
   ],
+  "gamerule.locatorBar.description": [
+    "S55"
+  ],
   "gamerule.maxCommandForkCount.description": [
+    "S42"
+  ],
+  "gamerule.minecraft.fire_spread_radius_around_player.description": [
     "S42"
   ],
   "gamerule.mobExplosionDropDecay": [
@@ -1335,9 +1425,6 @@
   "item.modifiers.body": [
     "S55"
   ],
-  "item.modifiers.chest": [
-    "S55"
-  ],
   "item.modifiers.feet": [
     "S55"
   ],
@@ -1400,8 +1487,7 @@
     "S42"
   ],
   "mco.brokenworld.nonowner.error": [
-    "C42",
-    "C3"
+    "C42"
   ],
   "mco.brokenworld.reset": [
     "C3"
@@ -1452,11 +1538,15 @@
   ],
   "mco.configure.world.close.question.line1": [
     "S24",
-    "S45",
-    "S40"
+    "S42",
+    "S46"
+  ],
+  "mco.configure.world.close.question.title": [
+    "S43"
   ],
   "mco.configure.world.delete.question.line1": [
-    "S24"
+    "S24",
+    "S45"
   ],
   "mco.configure.world.edit.subscreen.adventuremap": [
     "S17",
@@ -1475,9 +1565,10 @@
   ],
   "mco.configure.world.leave.question.line1": [
     "S54",
-    "C30",
-    "S42",
-    "C19"
+    "S42"
+  ],
+  "mco.configure.world.name.validation.whitespace": [
+    "S43"
   ],
   "mco.configure.world.players.error": [
     "S17"
@@ -1487,7 +1578,8 @@
     "S45"
   ],
   "mco.configure.world.resourcepack.question": [
-    "C36"
+    "C36",
+    "S44"
   ],
   "mco.configure.world.resourcepack.question.line1": [
     "C36",
@@ -1498,6 +1590,9 @@
   ],
   "mco.configure.world.restore.question.line1": [
     "S24"
+  ],
+  "mco.configure.world.settings.expired": [
+    "S42"
   ],
   "mco.configure.world.slot.switch.question.line1": [
     "S24",
@@ -1520,7 +1615,6 @@
     "S43"
   ],
   "mco.create.world.subtitle": [
-    "S20",
     "S24"
   ],
   "mco.download.confirmation.line1": [
@@ -1544,6 +1638,9 @@
   ],
   "mco.errorMessage.6006": [
     "C20"
+  ],
+  "mco.errorMessage.realmsService.configurationError": [
+    "S14"
   ],
   "mco.errorMessage.realmsService.unknownCompatibility": [
     "S42"
@@ -1644,10 +1741,12 @@
   "mco.terms.sentence.1": [
     "S18"
   ],
+  "mco.trial.message.line1": [
+    "S24"
+  ],
   "mco.upload.close.failure": [
-    "S42",
     "S24",
-    "C42"
+    "S42"
   ],
   "mco.upload.hardcore": [
     "S42"
@@ -1655,8 +1754,23 @@
   "mco.upload.select.world.subtitle": [
     "C42"
   ],
-  "multiplayer.disconnect.authservers_down": [
-    "C42"
+  "menu.custom_options.tooltip": [
+    "S27"
+  ],
+  "menu.custom_screen_info.contents": [
+    "S27",
+    "S51",
+    "S54",
+    "S46",
+    "S42"
+  ],
+  "multiplayer.codeOfConduct.check": [
+    "S51"
+  ],
+  "multiplayer.confirm_command.signature_required": [
+    "S24",
+    "C38",
+    "S42"
   ],
   "multiplayer.disconnect.banned": [
     "S27"
@@ -1673,6 +1787,12 @@
   ],
   "multiplayer.disconnect.banned.reason": [
     "S27"
+  ],
+  "multiplayer.disconnect.banned.reason.default": [
+    "S27"
+  ],
+  "multiplayer.disconnect.code_of_conduct": [
+    "S43"
   ],
   "multiplayer.disconnect.expired_public_key": [
     "S24"
@@ -1760,6 +1880,12 @@
   "multiplayerWarning.check": [
     "S51"
   ],
+  "narration.slider.usage.focused.keyboard_cannot_change_value": [
+    "C31"
+  ],
+  "narration.slider.usage.hovered": [
+    "S50"
+  ],
   "narration.suggestion": [
     "S17"
   ],
@@ -1786,14 +1912,18 @@
     "C2",
     "S42"
   ],
-  "options.accessibility.narrator_hotkey.mac.tooltip": [
-    "S42"
-  ],
-  "options.accessibility.narrator_hotkey.tooltip": [
-    "S42"
+  "options.allowCursorChanges.tooltip": [
+    "S55"
   ],
   "options.allowServerListing.tooltip": [
     "S24"
+  ],
+  "options.chat.drafts.tooltip": [
+    "S42",
+    "S55"
+  ],
+  "options.chunkFade.tooltip": [
+    "S55"
   ],
   "options.darkMojangStudiosBackgroundColor.tooltip": [
     "S50"
@@ -1811,14 +1941,22 @@
     "S54"
   ],
   "options.hideLightningFlashes.tooltip": [
-    "S46",
-    "C1"
+    "S46"
   ],
   "options.inactivityFpsLimit.afk.tooltip": [
     "S36",
     "S55"
   ],
   "options.inactivityFpsLimit.minimized.tooltip": [
+    "S55"
+  ],
+  "options.maxAnisotropy.tooltip": [
+    "C1"
+  ],
+  "options.musicToast.pauseMenu.tooltip": [
+    "S14"
+  ],
+  "options.musicToast.pauseMenuAndToast.tooltip": [
     "S55"
   ],
   "options.prioritizeChunkUpdates.byPlayer.tooltip": [
@@ -1830,6 +1968,9 @@
   ],
   "options.rotateWithMinecart.tooltip": [
     "S24"
+  ],
+  "options.showNowPlayingToast.tooltip": [
+    "S55"
   ],
   "options.telemetry.button.tooltip": [
     "C13"
@@ -1846,8 +1987,15 @@
     "C20",
     "S42"
   ],
+  "pack.incompatible.confirm.unknown": [
+    "S71",
+    "S42"
+  ],
   "painting.minecraft.courbet.title": [
     "C16"
+  ],
+  "parsing.bool.invalid": [
+    "S71"
   ],
   "particle.invalidOptions": [
     "S42"
@@ -1964,7 +2112,8 @@
     "S42"
   ],
   "selectWorld.locked": [
-    "S27"
+    "S27",
+    "C20"
   ],
   "selectWorld.recreate.customized.text": [
     "S42",
@@ -2011,6 +2160,9 @@
   "structure_block.save_success": [
     "C20"
   ],
+  "subtitles.block.dried_ghast.ambient_water": [
+    "S40"
+  ],
   "subtitles.block.respawn_anchor.charge": [
     "C20"
   ],
@@ -2025,6 +2177,12 @@
   ],
   "subtitles.entity.bee.pollinate": [
     "S33"
+  ],
+  "subtitles.entity.copper_golem.item_no_drop": [
+    "S42"
+  ],
+  "subtitles.entity.copper_golem.no_item_no_get": [
+    "S42"
   ],
   "subtitles.entity.glow_item_frame.remove_item": [
     "S40"
@@ -2131,6 +2289,63 @@
   "telemetry.event.world_unloaded.description": [
     "S56",
     "S55"
+  ],
+  "test_block.mode_info.start": [
+    "S72"
+  ],
+  "test_instance_block.error.no_test": [
+    "S42",
+    "S11"
+  ],
+  "test_instance_block.error.no_test_structure": [
+    "S42",
+    "S11"
+  ],
+  "test_instance_block.error.unable_to_save": [
+    "S42"
+  ],
+  "test.error.block_property_mismatch": [
+    "S43"
+  ],
+  "test.error.block_property_missing": [
+    "S43"
+  ],
+  "test.error.expected_block": [
+    "S63"
+  ],
+  "test.error.expected_container_contents": [
+    "S43"
+  ],
+  "test.error.expected_container_contents_single": [
+    "S43"
+  ],
+  "test.error.expected_empty_container": [
+    "S43"
+  ],
+  "test.error.expected_entity_data": [
+    "S43"
+  ],
+  "test.error.expected_entity_having": [
+    "S43"
+  ],
+  "test.error.expected_entity_holding": [
+    "S43"
+  ],
+  "test.error.invalid_block_type": [
+    "C3"
+  ],
+  "test.error.sequence.condition_already_triggered": [
+    "C3"
+  ],
+  "test.error.sequence.invalid_tick": [
+    "C3"
+  ],
+  "test.error.timeout.no_result": [
+    "S65",
+    "C3"
+  ],
+  "test.error.timeout.no_sequences_finished": [
+    "C3"
   ],
   "title.32bit.deprecation": [
     "S42",
