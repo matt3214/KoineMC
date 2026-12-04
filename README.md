@@ -67,6 +67,32 @@ The goal is to create a translation that meets the following criteria:
 
 
 
+The translator lives in the `koine_translate` package. It is a resumable batch pipeline:
+
+1. **Group.** Entries are grouped by key prefix (`block.minecraft`, `gui.abuseReport`, ...). Large sections are split and small sections from the same family are packed together, about 50 entries per request (about 230 requests for the full 1.21 file).
+2. **Prompt.** Each request carries the translation rules, polytonic Koine examples, and the glossary terms from `res/term_library/term_library_unique.csv` that actually appear in that chunk. The model must answer in a strict JSON schema (`{"translations": [{"key", "greek"}]}`).
+3. **Validate.** Every translation is checked for format tokens: `%s`, `%1$s`, `%%`, `§` codes and line breaks must all survive, and bare `%s` must stay in order. Rejected entries are retried with the reason attached, up to `--max-attempts` (default 3).
+4. **Checkpoint.** Accepted translations go to `work/checkpoint.json` after every chunk or batch. Any run can be stopped and restarted, and entries whose English changes in a new Minecraft version are retranslated automatically.
+5. **Build.** `build` writes `output/el_koine.json`, a flat key -> Greek file in Minecraft's lang format. If `koine_study.overrides` is present, locked human corrections are applied last.
+
+### Running it
+
+```bash
+pip install -r requirements.txt
+echo "OPENAI_API_KEY=sk-..." > .env
+# put Minecraft's en_us.json at res/lang/en_us.json (or pass --source)
+
+python -m koine_translate status
+python -m koine_translate run --only block.minecraft --limit 2   # try a couple of chunks first
+python -m koine_translate batch-submit --dry-run                  # inspect the JSONL without uploading
+python -m koine_translate batch-submit                            # queue everything (Batch API, half price)
+python -m koine_translate batch-collect                           # later; repeat until all batches are done
+python -m koine_translate batch-submit                            # requeue anything that failed validation
+python -m koine_translate build
+```
+
+The model is set with `--model` (default `gpt-6.2-astra`) and `--reasoning-effort`. Run `pytest` to test the pipeline without any API calls.
+
 # Study tools (`koine_study`)
 
 Once the translator has written a Greek lang file (default `output/el_koine.json`, same shape as `en_us.json`), these commands turn it into study material. Run them from the repo root.
