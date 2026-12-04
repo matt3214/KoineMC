@@ -168,3 +168,18 @@ python -m koine_study anki --format tsv --out output/koinemc_vocab.txt
 Cards show Greek on the front and English on the back, tagged by source (glossary, block, item, mob, effect, biome, enchantment) and `locked`. They come from the term library (locked terms win) and short in-game names from the translated file. Unlocked entries that look like Modern Greek or still contain English are left out. Note ids are stable, so importing a newer deck updates your existing cards and keeps their review history.
 
 Tests: `python -m pytest tests`
+
+# Keeping the Greek Koine
+
+GPT models drift into Modern Greek (για να, θα, monotonic spelling, μπλοκ). Three tools guard against that. They need only the Python standard library.
+
+- `koine_check.py` lints Greek text for Modern tells: missing breathings, missing accents, monotonic spelling, Modern particles (για, να, θα, δεν, στο...), Modern suffixes (-ση, -ότητα, neuter -ο, -ιά), and loanword spellings (initial μπ, ντ, γκ). Run on all of SBLGNT John it raises only 4 hard false positives (unaccented Semitic names).
+  `python koine_check.py "some Greek"` or `python koine_check.py --json out.json`
+- `lexicon.py` loads the public-domain Dodson NT lexicon (`res/lexicon/dodson.tsv`, converted from the [biblicalhumanities Beta Code](https://github.com/biblicalhumanities/Dodson-Greek-Lexicon)) for lemma, stem and gender lookups.
+- `glossary_audit.py` grades every row of the term library as FIX, CHECK or OK and writes `res/term_library/audit.csv`, with Logeion links for words outside the NT.
+
+Earlier few-shot drafts and their reasoning: `res/prompt_examples_review.md`. The live examples are in `koine_translate/prompt.py`.
+
+# Construction grammar
+
+`constructions.py` brings in the 49 constructions and 79 style patterns of *Koine at a Glance*: `res/constructions/constructions.json`, extracted from the PDF by `tools/extract_constructions.py` and enriched from the book's source in Cognitive_Lens by `tools/enrich_from_cognitive_lens.py`. `res/constructions/minecraft_map.json` maps recurring English shapes in the lang file to construction ids ("Please …" → C42 καλῶς ποιήσεις, "%1$s was slain by %2$s" → S27 ὑπό + genitive). For each line, `Constructions().prompt_block(key, english)` gives the hints and the book's examples to add to the translation prompt. `python constructions.py en_us.json` shows how many lines each rule reaches (about 1,600 of 7,000 in 1.21.4).

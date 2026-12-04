@@ -1,0 +1,519 @@
+verdict,term,translation,lexicon,issues,logeion
+FIX,activity,ἡ δραστηριότητα,δραστηριότητα=--,[MODERN_SUFFIX] δραστηριότητα: Modern -ότητα. Koine: -ότης (gen. -ότητος).,https://logeion.uchicago.edu/%CE%B4%CF%81%CE%B1%CF%83%CF%84%CE%B7%CF%81%CE%B9%CF%8C%CF%84%CE%B7%CF%84%CE%B1
+FIX,address,διεύθυνση,διεύθυνση=--,[MODERN_SUFFIX] διεύθυνση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B5%CF%8D%CE%B8%CF%85%CE%BD%CF%83%CE%B7
+FIX,back to realms list,πίσω εἰς τὴν λίσταν τῶν βασιλείων,"πίσω=-- | λίσταν=-- | βασιλείων=NT~ βασιλεία (kingship, sovereignty, authority, rule, kingdom)","[MODERN_WORD] πίσω: Modern 'back'. Koine: ὀπίσω (with breathing), or ἐπάνελθε / ἐπιστροφή for 'go back'.",https://logeion.uchicago.edu/%CF%80%CE%AF%CF%83%CF%89 https://logeion.uchicago.edu/%CE%BB%CE%AF%CF%83%CF%84%CE%B1%CE%BD
+FIX,back to server list,πίσω εἰς τὴν λίσταν τῶν διακομιστῶν,πίσω=-- | λίσταν=-- | διακομιστῶν=--,"[MODERN_WORD] πίσω: Modern 'back'. Koine: ὀπίσω (with breathing), or ἐπάνελθε / ἐπιστροφή for 'go back'.",https://logeion.uchicago.edu/%CF%80%CE%AF%CF%83%CF%89 https://logeion.uchicago.edu/%CE%BB%CE%AF%CF%83%CF%84%CE%B1%CE%BD https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BA%CE%BF%CE%BC%CE%B9%CF%83%CF%84%E1%BF%B6%CE%BD
+FIX,back to title screen,πίσω εἰς τὴν οθόνην τοῦ τίτλου,"πίσω=-- | οθόνην=NT~ ὀθόνη (a linen cloth, sheet) | τίτλου=NT~ τίτλος (a title, inscription)","[MODERN_WORD] πίσω: Modern 'back'. Koine: ὀπίσω (with breathing), or ἐπάνελθε / ἐπιστροφή for 'go back'.; [BREATHING] οθόνην: word-initial vowel or ρ without a breathing mark",https://logeion.uchicago.edu/%CF%80%CE%AF%CF%83%CF%89
+FIX,back to world list,πίσω εἰς τὴν λίσταν τῶν κόσμων,πίσω=-- | λίσταν=-- | κόσμων=--,"[MODERN_WORD] πίσω: Modern 'back'. Koine: ὀπίσω (with breathing), or ἐπάνελθε / ἐπιστροφή for 'go back'.",https://logeion.uchicago.edu/%CF%80%CE%AF%CF%83%CF%89 https://logeion.uchicago.edu/%CE%BB%CE%AF%CF%83%CF%84%CE%B1%CE%BD https://logeion.uchicago.edu/%CE%BA%CF%8C%CF%83%CE%BC%CF%89%CE%BD
+FIX,backup,ἡ αντιγραφή ασφαλείας,"αντιγραφή=-- | ασφαλείας=NT~ ἀσφάλεια (safety, security, reliability)",[BREATHING] αντιγραφή: word-initial vowel or ρ without a breathing mark; [BREATHING] ασφαλείας: word-initial vowel or ρ without a breathing mark,https://logeion.uchicago.edu/%CE%B1%CE%BD%CF%84%CE%B9%CE%B3%CF%81%CE%B1%CF%86%CE%AE
+FIX,block display,ἡ ἐμφάνιση μπλοκ,"ἐμφάνιση=NT~ ἐμφανίζω (I make visible, report against, appear before) | μπλοκ=--","[MODERN_SUFFIX] ἐμφάνιση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).; [MODERN_SPELLING] μπλοκ: initial 'μπ' is a Modern loanword spelling (e.g. μπλοκ, γκρίζος)",https://logeion.uchicago.edu/%CE%BC%CF%80%CE%BB%CE%BF%CE%BA
+FIX,bucket of axolotl,ὁ πίθος τοῦ αξολότλ,πίθος=-- | αξολότλ=--,[BREATHING] αξολότλ: word-initial vowel or ρ without a breathing mark,https://logeion.uchicago.edu/%CF%80%CE%AF%CE%B8%CE%BF%CF%82 https://logeion.uchicago.edu/%CE%B1%CE%BE%CE%BF%CE%BB%CF%8C%CF%84%CE%BB
+FIX,character limit,ὁ ὅριο χαρακτήρων,ὅριο=-- | χαρακτήρων=NT~ χαρακτήρ (an exact reproduction),"[MODERN_SUFFIX] ὅριο: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).",https://logeion.uchicago.edu/%E1%BD%85%CF%81%CE%B9%CE%BF
+FIX,cocoa beans,τὰ κόκκοι τοῦ κακάο,"κόκκοι=NT~ κόκκος (a kernel, grain) | κακάο=--","[MODERN_SUFFIX] κακάο: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).",https://logeion.uchicago.edu/%CE%BA%CE%B1%CE%BA%CE%AC%CE%BF
+FIX,confirm,ἡ επιβεβαίωση,επιβεβαίωση=--,[BREATHING] επιβεβαίωση: word-initial vowel or ρ without a breathing mark; [MODERN_SUFFIX] επιβεβαίωση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CE%B5%CF%80%CE%B9%CE%B2%CE%B5%CE%B2%CE%B1%CE%AF%CF%89%CF%83%CE%B7
+FIX,cookie,τὸ μπισκότο,μπισκότο=--,"[MODERN_SPELLING] μπισκότο: initial 'μπ' is a Modern loanword spelling (e.g. μπλοκ, γκρίζος)",https://logeion.uchicago.edu/%CE%BC%CF%80%CE%B9%CF%83%CE%BA%CF%8C%CF%84%CE%BF
+FIX,cow,ἡ βοῦς,βοῦς=NT βοῦς (an ox),[GENDER] ἡ βοῦς: Dodson (NT usage) lists βοῦς as masculine,
+FIX,creeper,ὁ ἐρπετόν,"ἐρπετόν=NT ἑρπετόν (a creeping creature, reptile)",[GENDER] ὁ ἐρπετόν: Dodson (NT usage) lists ἐρπετόν as neuter,
+FIX,debug,ἡ αποσφαλμάτωση,αποσφαλμάτωση=--,[BREATHING] αποσφαλμάτωση: word-initial vowel or ρ without a breathing mark; [MODERN_SUFFIX] αποσφαλμάτωση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CE%B1%CF%80%CE%BF%CF%83%CF%86%CE%B1%CE%BB%CE%BC%CE%AC%CF%84%CF%89%CF%83%CE%B7
+FIX,depth,ἡ βάθος,"βάθος=NT βάθος (depth, a depth, a deep)",[GENDER] ἡ βάθος: Dodson (NT usage) lists βάθος as neuter,
+FIX,diamond hoe,ἡ ἄροτρον τοῦ διαμαντιοῦ,ἄροτρον=NT ἄροτρον (a plow) | διαμαντιοῦ=--,[GENDER] ἡ ἄροτρον: Dodson (NT usage) lists ἄροτρον as neuter,https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BC%CE%B1%CE%BD%CF%84%CE%B9%CE%BF%E1%BF%A6
+FIX,distance,ἡ ἀπόσταση,"ἀπόσταση=NT~ ἀποστασία (defection, apostasy)",[MODERN_SUFFIX] ἀπόσταση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,
+FIX,done,τετελεσμένο,τετελεσμένο=--,"[MODERN_SUFFIX] τετελεσμένο: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).",https://logeion.uchicago.edu/%CF%84%CE%B5%CF%84%CE%B5%CE%BB%CE%B5%CF%83%CE%BC%CE%AD%CE%BD%CE%BF
+FIX,download,ἡ λήψη,λήψη=--,[MODERN_SUFFIX] λήψη: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CE%BB%CE%AE%CF%88%CE%B7
+FIX,edit box,τὸ κουτί επεξεργασίας,κουτί=-- | επεξεργασίας=--,[BREATHING] επεξεργασίας: word-initial vowel or ρ without a breathing mark,https://logeion.uchicago.edu/%CE%BA%CE%BF%CF%85%CF%84%CE%AF https://logeion.uchicago.edu/%CE%B5%CF%80%CE%B5%CE%BE%CE%B5%CF%81%CE%B3%CE%B1%CF%83%CE%AF%CE%B1%CF%82
+FIX,enabled,ενεργοποιημένο,ενεργοποιημένο=--,"[BREATHING] ενεργοποιημένο: word-initial vowel or ρ without a breathing mark; [MODERN_SUFFIX] ενεργοποιημένο: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).",https://logeion.uchicago.edu/%CE%B5%CE%BD%CE%B5%CF%81%CE%B3%CE%BF%CF%80%CE%BF%CE%B9%CE%B7%CE%BC%CE%AD%CE%BD%CE%BF
+FIX,ender dragon,δράκος του τέλους,δράκος=-- | τέλους=--,"[MONOTONIC] δράκος του τέλους: no breathings, circumflexes or graves anywhere: looks like Modern monotonic",https://logeion.uchicago.edu/%CE%B4%CF%81%CE%AC%CE%BA%CE%BF%CF%82 https://logeion.uchicago.edu/%CF%84%CE%AD%CE%BB%CE%BF%CF%85%CF%82
+FIX,execute,ἡ ἐκτέλεση,"ἐκτέλεση=NT~ ἐκτελέω (I complete, perform)",[MODERN_SUFFIX] ἐκτέλεση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,
+FIX,falling block,τὸ πίπτον μπλοκ,πίπτον=-- | μπλοκ=--,"[MODERN_SPELLING] μπλοκ: initial 'μπ' is a Modern loanword spelling (e.g. μπλοκ, γκρίζος)",https://logeion.uchicago.edu/%CF%80%CE%AF%CF%80%CF%84%CE%BF%CE%BD https://logeion.uchicago.edu/%CE%BC%CF%80%CE%BB%CE%BF%CE%BA
+FIX,feather falling,ἡ πτώση πτεροῦ,πτώση=-- | πτεροῦ=--,[MODERN_SUFFIX] πτώση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CF%80%CF%84%CF%8E%CF%83%CE%B7 https://logeion.uchicago.edu/%CF%80%CF%84%CE%B5%CF%81%CE%BF%E1%BF%A6
+FIX,fish,ἡ ἰχθύς,ἰχθύς=NT ἰχθύς (a fish),[GENDER] ἡ ἰχθύς: Dodson (NT usage) lists ἰχθύς as masculine,
+FIX,fish rod,ἡ ἄγκιστρον,ἄγκιστρον=NT ἄγκιστρον (a fish-hook),[GENDER] ἡ ἄγκιστρον: Dodson (NT usage) lists ἄγκιστρον as neuter,
+FIX,goat horn,ὁ κέρας τῆς αἰγός,κέρας=NT κέρας (a horn) | αἰγός=--,[GENDER] ὁ κέρας: Dodson (NT usage) lists κέρας as neuter,https://logeion.uchicago.edu/%CE%B1%E1%BC%B0%CE%B3%CF%8C%CF%82
+FIX,gray dye,ὁ γκρίζος βαφή,γκρίζος=-- | βαφή=--,"[MODERN_SPELLING] γκρίζος: initial 'γκ' is a Modern loanword spelling (e.g. μπλοκ, γκρίζος)",https://logeion.uchicago.edu/%CE%B3%CE%BA%CF%81%CE%AF%CE%B6%CE%BF%CF%82 https://logeion.uchicago.edu/%CE%B2%CE%B1%CF%86%CE%AE
+FIX,heart pottery shard,ἡ καρδιά τοῦ οστράκου τῆς κεραμικῆς,"καρδιά=NT καρδία (the heart, inner life, intention) | οστράκου=-- | κεραμικῆς=NT~ κεραμικός (of clay, made by a potter)",[MODERN_SUFFIX] καρδιά: stressed -ιά is Modern (καρδιά). Koine: -ία (καρδία).; [BREATHING] οστράκου: word-initial vowel or ρ without a breathing mark,https://logeion.uchicago.edu/%CE%BF%CF%83%CF%84%CF%81%CE%AC%CE%BA%CE%BF%CF%85
+FIX,heart pottery sherd,ἡ καρδιά τοῦ οστράκου τῆς κεραμικῆς,"καρδιά=NT καρδία (the heart, inner life, intention) | οστράκου=-- | κεραμικῆς=NT~ κεραμικός (of clay, made by a potter)",[MODERN_SUFFIX] καρδιά: stressed -ιά is Modern (καρδιά). Koine: -ία (καρδία).; [BREATHING] οστράκου: word-initial vowel or ρ without a breathing mark,https://logeion.uchicago.edu/%CE%BF%CF%83%CF%84%CF%81%CE%AC%CE%BA%CE%BF%CF%85
+FIX,heartbreak pottery shard,ἡ καρδιά τοῦ οστράκου τῆς κεραμικῆς τῆς συνθλίψεως,"καρδιά=NT καρδία (the heart, inner life, intention) | οστράκου=-- | κεραμικῆς=NT~ κεραμικός (of clay, made by a potter) | συνθλίψεως=--",[MODERN_SUFFIX] καρδιά: stressed -ιά is Modern (καρδιά). Koine: -ία (καρδία).; [BREATHING] οστράκου: word-initial vowel or ρ without a breathing mark,https://logeion.uchicago.edu/%CE%BF%CF%83%CF%84%CF%81%CE%AC%CE%BA%CE%BF%CF%85 https://logeion.uchicago.edu/%CF%83%CF%85%CE%BD%CE%B8%CE%BB%CE%AF%CF%88%CE%B5%CF%89%CF%82
+FIX,heartbreak pottery sherd,ἡ καρδιά τοῦ οστράκου τῆς κεραμικῆς τῆς συνθλίψεως,"καρδιά=NT καρδία (the heart, inner life, intention) | οστράκου=-- | κεραμικῆς=NT~ κεραμικός (of clay, made by a potter) | συνθλίψεως=--",[MODERN_SUFFIX] καρδιά: stressed -ιά is Modern (καρδιά). Koine: -ία (καρδία).; [BREATHING] οστράκου: word-initial vowel or ρ without a breathing mark,https://logeion.uchicago.edu/%CE%BF%CF%83%CF%84%CF%81%CE%AC%CE%BA%CE%BF%CF%85 https://logeion.uchicago.edu/%CF%83%CF%85%CE%BD%CE%B8%CE%BB%CE%AF%CF%88%CE%B5%CF%89%CF%82
+FIX,hoglin,ὁ ὕς,"ὕς=NT ὗς (a hog, boar, or sow)",[GENDER] ὁ ὕς: Dodson (NT usage) lists ὕς as feminine,
+FIX,honey block,μπλοκ μελιού,μπλοκ=-- | μελιού=--,"[MODERN_SPELLING] μπλοκ: initial 'μπ' is a Modern loanword spelling (e.g. μπλοκ, γκρίζος); [MONOTONIC] μπλοκ μελιού: no breathings, circumflexes or graves anywhere: looks like Modern monotonic",https://logeion.uchicago.edu/%CE%BC%CF%80%CE%BB%CE%BF%CE%BA https://logeion.uchicago.edu/%CE%BC%CE%B5%CE%BB%CE%B9%CE%BF%CF%8D
+FIX,howl pottery shard,ἡ ὠρυγή τοῦ οστράκου τῆς κεραμικῆς,"ὠρυγή=-- | οστράκου=-- | κεραμικῆς=NT~ κεραμικός (of clay, made by a potter)",[BREATHING] οστράκου: word-initial vowel or ρ without a breathing mark,https://logeion.uchicago.edu/%E1%BD%A0%CF%81%CF%85%CE%B3%CE%AE https://logeion.uchicago.edu/%CE%BF%CF%83%CF%84%CF%81%CE%AC%CE%BA%CE%BF%CF%85
+FIX,howl pottery sherd,ἡ ὠρυγή τοῦ οστράκου τῆς κεραμικῆς,"ὠρυγή=-- | οστράκου=-- | κεραμικῆς=NT~ κεραμικός (of clay, made by a potter)",[BREATHING] οστράκου: word-initial vowel or ρ without a breathing mark,https://logeion.uchicago.edu/%E1%BD%A0%CF%81%CF%85%CE%B3%CE%AE https://logeion.uchicago.edu/%CE%BF%CF%83%CF%84%CF%81%CE%AC%CE%BA%CE%BF%CF%85
+FIX,iron golem,σίδερο γολέμ,σίδερο=-- | γολέμ=--,"[MODERN_SUFFIX] σίδερο: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).; [MONOTONIC] σίδερο γολέμ: no breathings, circumflexes or graves anywhere: looks like Modern monotonic",https://logeion.uchicago.edu/%CF%83%CE%AF%CE%B4%CE%B5%CF%81%CE%BF https://logeion.uchicago.edu/%CE%B3%CE%BF%CE%BB%CE%AD%CE%BC
+FIX,item,τὸ ἀντικείμενο,"ἀντικείμενο=NT~ ἀντίκειμαι (I resist, oppose)","[MODERN_SUFFIX] ἀντικείμενο: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).",
+FIX,item display,ἡ ἐμφάνιση ἀντικειμένου,"ἐμφάνιση=NT~ ἐμφανίζω (I make visible, report against, appear before) | ἀντικειμένου=--",[MODERN_SUFFIX] ἐμφάνιση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%E1%BC%80%CE%BD%CF%84%CE%B9%CE%BA%CE%B5%CE%B9%CE%BC%CE%AD%CE%BD%CE%BF%CF%85
+FIX,jukebox,μουσικό κουτί,"μουσικό=NT~ μουσικός (skilled in music, a musician) | κουτί=--","[MODERN_SUFFIX] μουσικό: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).; [MONOTONIC] μουσικό κουτί: no breathings, circumflexes or graves anywhere: looks like Modern monotonic",https://logeion.uchicago.edu/%CE%BA%CE%BF%CF%85%CF%84%CE%AF
+FIX,jungle boat,ὁ πλοῖον τῆς ζούγκλας,"πλοῖον=NT πλοῖον (a ship, vessel) | ζούγκλας=--",[GENDER] ὁ πλοῖον: Dodson (NT usage) lists πλοῖον as neuter,https://logeion.uchicago.edu/%CE%B6%CE%BF%CF%8D%CE%B3%CE%BA%CE%BB%CE%B1%CF%82
+FIX,jungle chest boat,ὁ πλοῖον τῆς ζούγκλας μετὰ κιβωτίου,"πλοῖον=NT πλοῖον (a ship, vessel) | ζούγκλας=-- | κιβωτίου=NT~ κιβωτός (an ark)",[GENDER] ὁ πλοῖον: Dodson (NT usage) lists πλοῖον as neuter,https://logeion.uchicago.edu/%CE%B6%CE%BF%CF%8D%CE%B3%CE%BA%CE%BB%CE%B1%CF%82
+FIX,lapis lazuli,ὁ λάπις λαζούλι,λάπις=-- | λαζούλι=--,"[MODERN_SUFFIX] λαζούλι: Modern diminutive. Koine diminutives: -ιον, -άριον.",https://logeion.uchicago.edu/%CE%BB%CE%AC%CF%80%CE%B9%CF%82 https://logeion.uchicago.edu/%CE%BB%CE%B1%CE%B6%CE%BF%CF%8D%CE%BB%CE%B9
+FIX,leather boots,δερμάτινες μπότες,"δερμάτινες=NT~ δερμάτινος (made of hide, leathern) | μπότες=--","[MODERN_SPELLING] μπότες: initial 'μπ' is a Modern loanword spelling (e.g. μπλοκ, γκρίζος); [MONOTONIC] δερμάτινες μπότες: no breathings, circumflexes or graves anywhere: looks like Modern monotonic",https://logeion.uchicago.edu/%CE%BC%CF%80%CF%8C%CF%84%CE%B5%CF%82
+FIX,llama spit,ὁ πτύον λάμας,πτύον=NT πτύον (a simple wooden pitchfork) | λάμας=--,[GENDER] ὁ πτύον: Dodson (NT usage) lists πτύον as neuter,https://logeion.uchicago.edu/%CE%BB%CE%AC%CE%BC%CE%B1%CF%82
+FIX,loading,ἡ φόρτωση,φόρτωση=--,[MODERN_SUFFIX] φόρτωση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CF%86%CF%8C%CF%81%CF%84%CF%89%CF%83%CE%B7
+FIX,minecart with command block,ἡ ἀμαξίδιον μεταλλείου μετὰ τοῦ μπλοκ ἐντολῶν,"ἀμαξίδιον=-- | μεταλλείου=-- | μπλοκ=-- | ἐντολῶν=NT~ ἐντολή (an ordinance, injunction, command)","[MODERN_SPELLING] μπλοκ: initial 'μπ' is a Modern loanword spelling (e.g. μπλοκ, γκρίζος)",https://logeion.uchicago.edu/%E1%BC%80%CE%BC%CE%B1%CE%BE%CE%AF%CE%B4%CE%B9%CE%BF%CE%BD https://logeion.uchicago.edu/%CE%BC%CE%B5%CF%84%CE%B1%CE%BB%CE%BB%CE%B5%CE%AF%CE%BF%CF%85 https://logeion.uchicago.edu/%CE%BC%CF%80%CE%BB%CE%BF%CE%BA
+FIX,modify,ἡ τροποποίηση,τροποποίηση=--,[MODERN_SUFFIX] τροποποίηση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CF%84%CF%81%CE%BF%CF%80%CE%BF%CF%80%CE%BF%CE%AF%CE%B7%CF%83%CE%B7
+FIX,netherite upgrade,ἡ ἀναβάθμιση νεθερίτη,"ἀναβάθμιση=NT~ ἀναβαθμός (a step, a flight of steps) | νεθερίτη=--",[MODERN_SUFFIX] ἀναβάθμιση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CE%BD%CE%B5%CE%B8%CE%B5%CF%81%CE%AF%CF%84%CE%B7
+FIX,object,τὸ ἀντικείμενο,"ἀντικείμενο=NT~ ἀντίκειμαι (I resist, oppose)","[MODERN_SUFFIX] ἀντικείμενο: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).",
+FIX,optimize,ὁ βελτιστοποίηση,βελτιστοποίηση=--,[MODERN_SUFFIX] βελτιστοποίηση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CE%B2%CE%B5%CE%BB%CF%84%CE%B9%CF%83%CF%84%CE%BF%CF%80%CE%BF%CE%AF%CE%B7%CF%83%CE%B7
+FIX,overlap,ἡ ἐπικάλυψη,"ἐπικάλυψη=NT~ ἐπικαλέω (I call by an additional name, appeal to)",[MODERN_SUFFIX] ἐπικάλυψη: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,
+FIX,painting,ἡ ζωγραφιά,ζωγραφιά=--,[MODERN_SUFFIX] ζωγραφιά: stressed -ιά is Modern (καρδιά). Koine: -ία (καρδία).,https://logeion.uchicago.edu/%CE%B6%CF%89%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%AC
+FIX,pig,ὁ ὗς,"ὗς=NT ὗς (a hog, boar, or sow)",[GENDER] ὁ ὗς: Dodson (NT usage) lists ὗς as feminine,
+FIX,piglin brute,ὁ ὗς ὁ ἄγριος,"ὗς=NT ὗς (a hog, boar, or sow) | ἄγριος=NT ἄγριος (wild, fierce)",[GENDER] ὁ ὗς: Dodson (NT usage) lists ὗς as feminine,
+FIX,powder snow,σκόνη χιονιού,σκόνη=-- | χιονιού=--,"[MONOTONIC] σκόνη χιονιού: no breathings, circumflexes or graves anywhere: looks like Modern monotonic",https://logeion.uchicago.edu/%CF%83%CE%BA%CF%8C%CE%BD%CE%B7 https://logeion.uchicago.edu/%CF%87%CE%B9%CE%BF%CE%BD%CE%B9%CE%BF%CF%8D
+FIX,privacy,ἡ ἰδιωτικότητα,ἰδιωτικότητα=--,[MODERN_SUFFIX] ἰδιωτικότητα: Modern -ότητα. Koine: -ότης (gen. -ότητος).,https://logeion.uchicago.edu/%E1%BC%B0%CE%B4%CE%B9%CF%89%CF%84%CE%B9%CE%BA%CF%8C%CF%84%CE%B7%CF%84%CE%B1
+FIX,punch,ὁ πληγή,"πληγή=NT πληγή (a blow, stripe, wound)",[GENDER] ὁ πληγή: Dodson (NT usage) lists πληγή as feminine,
+FIX,query,ἡ ἐρώτηση,ἐρώτηση=--,[MODERN_SUFFIX] ἐρώτηση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%E1%BC%90%CF%81%CF%8E%CF%84%CE%B7%CF%83%CE%B7
+FIX,quick charge,ἡ ταχεῖα φόρτιση,"ταχεῖα=-- | φόρτιση=NT~ φορτίζω (I load, burden)",[MODERN_SUFFIX] φόρτιση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CF%84%CE%B1%CF%87%CE%B5%E1%BF%96%CE%B1
+FIX,recipe book,τὸ βιβλίο συνταγῶν,βιβλίο=NT~ βιβλίον (a papyrus roll) | συνταγῶν=--,"[MODERN_SUFFIX] βιβλίο: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).",https://logeion.uchicago.edu/%CF%83%CF%85%CE%BD%CF%84%CE%B1%CE%B3%E1%BF%B6%CE%BD
+FIX,recipebook,τὸ βιβλίο συνταγών,βιβλίο=NT~ βιβλίον (a papyrus roll) | συνταγών=--,"[MODERN_SUFFIX] βιβλίο: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).",https://logeion.uchicago.edu/%CF%83%CF%85%CE%BD%CF%84%CE%B1%CE%B3%CF%8E%CE%BD
+FIX,reload,ἡ ἀναφόρτωση,ἀναφόρτωση=--,[MODERN_SUFFIX] ἀναφόρτωση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%E1%BC%80%CE%BD%CE%B1%CF%86%CF%8C%CF%81%CF%84%CF%89%CF%83%CE%B7
+FIX,remove,ἡ αφαίρεση,"αφαίρεση=NT~ ἀφαιρέω (I take away, smite off)",[BREATHING] αφαίρεση: word-initial vowel or ρ without a breathing mark; [MODERN_SUFFIX] αφαίρεση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,
+FIX,resource pack,πακέτο πόρων,πακέτο=-- | πόρων=--,"[MONOTONIC] πακέτο πόρων: no breathings, circumflexes or graves anywhere: looks like Modern monotonic",https://logeion.uchicago.edu/%CF%80%CE%B1%CE%BA%CE%AD%CF%84%CE%BF https://logeion.uchicago.edu/%CF%80%CF%8C%CF%81%CF%89%CE%BD
+FIX,restore,ἡ ἀποκατάσταση,"ἀποκατάσταση=NT~ ἀποκατάστασις (restitution, reestablishment, restoration)",[MODERN_SUFFIX] ἀποκατάσταση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,
+FIX,restoring,ἡ ἀποκατάσταση,"ἀποκατάσταση=NT~ ἀποκατάστασις (restitution, reestablishment, restoration)",[MODERN_SUFFIX] ἀποκατάσταση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,
+FIX,scanning,ἡ σάρωση,σάρωση=--,[MODERN_SUFFIX] σάρωση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CF%83%CE%AC%CF%81%CF%89%CF%83%CE%B7
+FIX,screen,ἡ οθόνη,"οθόνη=NT ὀθόνη (a linen cloth, sheet)",[BREATHING] οθόνη: word-initial vowel or ρ without a breathing mark,
+FIX,search hint,ἀναζήτηση...,"ἀναζήτηση=NT~ ἀναζητέω (I seek out, search for)",[MODERN_SUFFIX] ἀναζήτηση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,
+FIX,settings,τὰ ρυθμίσματα,ρυθμίσματα=--,[BREATHING] ρυθμίσματα: word-initial vowel or ρ without a breathing mark,https://logeion.uchicago.edu/%CF%81%CF%85%CE%B8%CE%BC%CE%AF%CF%83%CE%BC%CE%B1%CF%84%CE%B1
+FIX,sheep,ἡ πρόβατον,πρόβατον=NT πρόβατον (a sheep),[GENDER] ἡ πρόβατον: Dodson (NT usage) lists πρόβατον as neuter,
+FIX,shield,ὁ ἀσπίς,ἀσπίς=NT ἀσπίς (an asp),[GENDER] ὁ ἀσπίς: Dodson (NT usage) lists ἀσπίς as feminine,
+FIX,showing all,δεικνύων πάντα,"δεικνύων=NT~ δείκνυμι (I point out, show) | πάντα=--","[MONOTONIC] δεικνύων πάντα: no breathings, circumflexes or graves anywhere: looks like Modern monotonic",https://logeion.uchicago.edu/%CF%80%CE%AC%CE%BD%CF%84%CE%B1
+FIX,showing craftable,δεικνύων κατασκευάσιμα,"δεικνύων=NT~ δείκνυμι (I point out, show) | κατασκευάσιμα=--","[MONOTONIC] δεικνύων κατασκευάσιμα: no breathings, circumflexes or graves anywhere: looks like Modern monotonic",https://logeion.uchicago.edu/%CE%BA%CE%B1%CF%84%CE%B1%CF%83%CE%BA%CE%B5%CF%85%CE%AC%CF%83%CE%B9%CE%BC%CE%B1
+FIX,showing smeltable,δεικνύων τηκτά,"δεικνύων=NT~ δείκνυμι (I point out, show) | τηκτά=--","[MONOTONIC] δεικνύων τηκτά: no breathings, circumflexes or graves anywhere: looks like Modern monotonic",https://logeion.uchicago.edu/%CF%84%CE%B7%CE%BA%CF%84%CE%AC
+FIX,showing smokable,δεικνύων καπνιζόμενα,"δεικνύων=NT~ δείκνυμι (I point out, show) | καπνιζόμενα=--","[MONOTONIC] δεικνύων καπνιζόμενα: no breathings, circumflexes or graves anywhere: looks like Modern monotonic",https://logeion.uchicago.edu/%CE%BA%CE%B1%CF%80%CE%BD%CE%B9%CE%B6%CF%8C%CE%BC%CE%B5%CE%BD%CE%B1
+FIX,spyglass,τηλεσκόπιο,τηλεσκόπιο=--,"[MODERN_SUFFIX] τηλεσκόπιο: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).",https://logeion.uchicago.edu/%CF%84%CE%B7%CE%BB%CE%B5%CF%83%CE%BA%CF%8C%CF%80%CE%B9%CE%BF
+FIX,storage,ἡ αποθήκευση,αποθήκευση=--,[BREATHING] αποθήκευση: word-initial vowel or ρ without a breathing mark; [MODERN_SUFFIX] αποθήκευση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CE%B1%CF%80%CE%BF%CE%B8%CE%AE%CE%BA%CE%B5%CF%85%CF%83%CE%B7
+FIX,template,τὸ πρότυπο,πρότυπο=--,"[MODERN_SUFFIX] πρότυπο: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).",https://logeion.uchicago.edu/%CF%80%CF%81%CF%8C%CF%84%CF%85%CF%80%CE%BF
+FIX,thorns,τὰ ἄκανθα,ἄκανθα=NT ἄκανθα (a thorn-bush),[GENDER] τὰ ἄκανθα: Dodson (NT usage) lists ἄκανθα as feminine,
+FIX,title screen,ἡ οθόνη τίτλου,"οθόνη=NT ὀθόνη (a linen cloth, sheet) | τίτλου=NT~ τίτλος (a title, inscription)",[BREATHING] οθόνη: word-initial vowel or ρ without a breathing mark,
+FIX,update,ἡ ενημέρωση,ενημέρωση=--,[BREATHING] ενημέρωση: word-initial vowel or ρ without a breathing mark; [MODERN_SUFFIX] ενημέρωση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CE%B5%CE%BD%CE%B7%CE%BC%CE%AD%CF%81%CF%89%CF%83%CE%B7
+FIX,upgrading,ἡ ἀναβάθμιση,"ἀναβάθμιση=NT~ ἀναβαθμός (a step, a flight of steps)",[MODERN_SUFFIX] ἀναβάθμιση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,
+FIX,upload,ἡ ανέβασμα,ανέβασμα=--,[BREATHING] ανέβασμα: word-initial vowel or ρ without a breathing mark,https://logeion.uchicago.edu/%CE%B1%CE%BD%CE%AD%CE%B2%CE%B1%CF%83%CE%BC%CE%B1
+FIX,version,ἡ ἔκδοση,ἔκδοση=--,[MODERN_SUFFIX] ἔκδοση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%E1%BC%94%CE%BA%CE%B4%CE%BF%CF%83%CE%B7
+FIX,village,χωριό,"χωριό=NT~ χωρίον (a place, piece of land, field)","[MODERN_SUFFIX] χωριό: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).",
+FIX,warning,ἡ προειδοποίηση,προειδοποίηση=--,[MODERN_SUFFIX] προειδοποίηση: Modern -ση/-ψη/-ξη. Koine abstract nouns end -σις/-ψις/-ξις (gen. -εως).,https://logeion.uchicago.edu/%CF%80%CF%81%CE%BF%CE%B5%CE%B9%CE%B4%CE%BF%CF%80%CE%BF%CE%AF%CE%B7%CF%83%CE%B7
+FIX,world border,τὸ ὅριο τοῦ κόσμου,"ὅριο=-- | κόσμου=NT~ κόσμος (the world, universe)","[MODERN_SUFFIX] ὅριο: Modern neuter in -ο. Koine neuters end -ον (βιβλίον, not βιβλίο).",https://logeion.uchicago.edu/%E1%BD%85%CF%81%CE%B9%CE%BF
+CHECK,accessibility,προσβασιμότης,προσβασιμότης=--,,https://logeion.uchicago.edu/%CF%80%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%82
+CHECK,advancement,πρόοδος,πρόοδος=--,,https://logeion.uchicago.edu/%CF%80%CF%81%CF%8C%CE%BF%CE%B4%CE%BF%CF%82
+CHECK,allay,ὁ ἀλλαγή,ἀλλαγή=--,,https://logeion.uchicago.edu/%E1%BC%80%CE%BB%CE%BB%CE%B1%CE%B3%CE%AE
+CHECK,ancient debris,τὰ ἀρχαῖα ἐρείπια,"ἀρχαῖα=NT~ ἀρχαῖος (original, primitive, ancient) | ἐρείπια=--",,https://logeion.uchicago.edu/%E1%BC%90%CF%81%CE%B5%CE%AF%CF%80%CE%B9%CE%B1
+CHECK,animals,τὰ ζῷα,ζῷα=--,,https://logeion.uchicago.edu/%CE%B6%E1%BF%B7%CE%B1
+CHECK,apple,τὸ μῆλον,μῆλον=--,,https://logeion.uchicago.edu/%CE%BC%E1%BF%86%CE%BB%CE%BF%CE%BD
+CHECK,aqua affinity,ἡ ὑδάτινος συγγένεια,"ὑδάτινος=-- | συγγένεια=NT συγγένεια (kindred, family)",,https://logeion.uchicago.edu/%E1%BD%91%CE%B4%CE%AC%CF%84%CE%B9%CE%BD%CE%BF%CF%82
+CHECK,area effect cloud,ἡ νεφέλη τῆς περιοχῆς ἐπίδρασης,νεφέλη=NT νεφέλη (a cloud) | περιοχῆς=NT~ περιοχή (a passage of Scripture) | ἐπίδρασης=--,,https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%AF%CE%B4%CF%81%CE%B1%CF%83%CE%B7%CF%82
+CHECK,armor stand,ὁ στάντ ἀρματωσίας,στάντ=-- | ἀρματωσίας=--,,https://logeion.uchicago.edu/%CF%83%CF%84%CE%AC%CE%BD%CF%84 https://logeion.uchicago.edu/%E1%BC%80%CF%81%CE%BC%CE%B1%CF%84%CF%89%CF%83%CE%AF%CE%B1%CF%82
+CHECK,available,διαθέσιμος,διαθέσιμος=--,,https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%B8%CE%AD%CF%83%CE%B9%CE%BC%CE%BF%CF%82
+CHECK,axolotl,ὁ ἀξολότλ,ἀξολότλ=--,,https://logeion.uchicago.edu/%E1%BC%80%CE%BE%CE%BF%CE%BB%CF%8C%CF%84%CE%BB
+CHECK,baked potato,ἡ ὀπτὴ πατάτα,ὀπτὴ=-- | πατάτα=--,,https://logeion.uchicago.edu/%E1%BD%80%CF%80%CF%84%E1%BD%B4 https://logeion.uchicago.edu/%CF%80%CE%B1%CF%84%CE%AC%CF%84%CE%B1
+CHECK,bamboo raft,ἡ βάρκα τοῦ βαμβού,βάρκα=-- | βαμβού=--,,https://logeion.uchicago.edu/%CE%B2%CE%AC%CF%81%CE%BA%CE%B1 https://logeion.uchicago.edu/%CE%B2%CE%B1%CE%BC%CE%B2%CE%BF%CF%8D
+CHECK,bane of arthropods,ἡ ἀπώλεια τῶν ἀρθροπόδων,"ἀπώλεια=NT ἀπώλεια (destruction, ruin, loss) | ἀρθροπόδων=--",,https://logeion.uchicago.edu/%E1%BC%80%CF%81%CE%B8%CF%81%CE%BF%CF%80%CF%8C%CE%B4%CF%89%CE%BD
+CHECK,barrel,ὁ πίθος,πίθος=--,,https://logeion.uchicago.edu/%CF%80%CE%AF%CE%B8%CE%BF%CF%82
+CHECK,bastion,ὁ βαστίων,βαστίων=--,,https://logeion.uchicago.edu/%CE%B2%CE%B1%CF%83%CF%84%CE%AF%CF%89%CE%BD
+CHECK,bat,ἡ νυκτερίς,νυκτερίς=--,,https://logeion.uchicago.edu/%CE%BD%CF%85%CE%BA%CF%84%CE%B5%CF%81%CE%AF%CF%82
+CHECK,bat spawn egg,τὸ ᾠὸν τῆς γεννήσεως τοῦ νυκτερίδος,"ᾠὸν=NT ᾠόν (an egg) | γεννήσεως=NT~ γέννησις (nativity, birth) | νυκτερίδος=--",,https://logeion.uchicago.edu/%CE%BD%CF%85%CE%BA%CF%84%CE%B5%CF%81%CE%AF%CE%B4%CE%BF%CF%82
+CHECK,bee,ὁ μέλισσα,μέλισσα=--,,https://logeion.uchicago.edu/%CE%BC%CE%AD%CE%BB%CE%B9%CF%83%CF%83%CE%B1
+CHECK,bee spawn egg,τὸ ᾠὸν τῆς γεννήσεως τῆς μέλισσας,"ᾠὸν=NT ᾠόν (an egg) | γεννήσεως=NT~ γέννησις (nativity, birth) | μέλισσας=--",,https://logeion.uchicago.edu/%CE%BC%CE%AD%CE%BB%CE%B9%CF%83%CF%83%CE%B1%CF%82
+CHECK,beehive,ὁ κηρήθρα,κηρήθρα=--,,https://logeion.uchicago.edu/%CE%BA%CE%B7%CF%81%CE%AE%CE%B8%CF%81%CE%B1
+CHECK,beetroot,ἡ παντζάρια,παντζάρια=--,,https://logeion.uchicago.edu/%CF%80%CE%B1%CE%BD%CF%84%CE%B6%CE%AC%CF%81%CE%B9%CE%B1
+CHECK,beetroot seeds,τὰ σπέρματα τῆς παντζαριᾶς,"σπέρματα=NT~ σπέρμα (seed, offspring) | παντζαριᾶς=--",,https://logeion.uchicago.edu/%CF%80%CE%B1%CE%BD%CF%84%CE%B6%CE%B1%CF%81%CE%B9%E1%BE%B6%CF%82
+CHECK,beetroot soup,ἡ σούπα τῆς παντζαριᾶς,σούπα=-- | παντζαριᾶς=--,,https://logeion.uchicago.edu/%CF%83%CE%BF%CF%8D%CF%80%CE%B1 https://logeion.uchicago.edu/%CF%80%CE%B1%CE%BD%CF%84%CE%B6%CE%B1%CF%81%CE%B9%E1%BE%B6%CF%82
+CHECK,biome,βιότοπος,βιότοπος=--,,https://logeion.uchicago.edu/%CE%B2%CE%B9%CF%8C%CF%84%CE%BF%CF%80%CE%BF%CF%82
+CHECK,birch boat,ἡ βάρκα τῆς λεύκης,βάρκα=-- | λεύκης=--,,https://logeion.uchicago.edu/%CE%B2%CE%AC%CF%81%CE%BA%CE%B1 https://logeion.uchicago.edu/%CE%BB%CE%B5%CF%8D%CE%BA%CE%B7%CF%82
+CHECK,black dye,τὸ μέλαν βάμμα,μέλαν=NT μέλαν (ink) | βάμμα=--,,https://logeion.uchicago.edu/%CE%B2%CE%AC%CE%BC%CE%BC%CE%B1
+CHECK,blast protection,ἡ προστασία ἐκρήξεως,"προστασία=NT~ προστάσσω (I instruct, command, appoint) | ἐκρήξεως=--",,https://logeion.uchicago.edu/%E1%BC%90%CE%BA%CF%81%CE%AE%CE%BE%CE%B5%CF%89%CF%82
+CHECK,blaze,ἡ φλόγα,φλόγα=--,,https://logeion.uchicago.edu/%CF%86%CE%BB%CF%8C%CE%B3%CE%B1
+CHECK,blaze powder,ἡ σκόνη τῆς φλόγας,σκόνη=-- | φλόγας=--,,https://logeion.uchicago.edu/%CF%83%CE%BA%CF%8C%CE%BD%CE%B7 https://logeion.uchicago.edu/%CF%86%CE%BB%CF%8C%CE%B3%CE%B1%CF%82
+CHECK,blaze rod,ἡ ῥάβδος τοῦ φλογίζοντος,"ῥάβδος=NT ῥάβδος (a rod, staff) | φλογίζοντος=--",,https://logeion.uchicago.edu/%CF%86%CE%BB%CE%BF%CE%B3%CE%AF%CE%B6%CE%BF%CE%BD%CF%84%CE%BF%CF%82
+CHECK,blocked,ἀποκλεισμένος,ἀποκλεισμένος=--,,https://logeion.uchicago.edu/%E1%BC%80%CF%80%CE%BF%CE%BA%CE%BB%CE%B5%CE%B9%CF%83%CE%BC%CE%AD%CE%BD%CE%BF%CF%82
+CHECK,blue dye,τὸ κυάνεον βάμμα,κυάνεον=-- | βάμμα=--,,https://logeion.uchicago.edu/%CE%BA%CF%85%CE%AC%CE%BD%CE%B5%CE%BF%CE%BD https://logeion.uchicago.edu/%CE%B2%CE%AC%CE%BC%CE%BC%CE%B1
+CHECK,bone,τὸ ὀστοῦν,ὀστοῦν=--,,https://logeion.uchicago.edu/%E1%BD%80%CF%83%CF%84%CE%BF%E1%BF%A6%CE%BD
+CHECK,bone meal,ἡ σκόνη τοῦ ὀστοῦ,σκόνη=-- | ὀστοῦ=--,,https://logeion.uchicago.edu/%CF%83%CE%BA%CF%8C%CE%BD%CE%B7 https://logeion.uchicago.edu/%E1%BD%80%CF%83%CF%84%CE%BF%E1%BF%A6
+CHECK,bookshelf,βιβλιοθήκη,βιβλιοθήκη=--,,https://logeion.uchicago.edu/%CE%B2%CE%B9%CE%B2%CE%BB%CE%B9%CE%BF%CE%B8%CE%AE%CE%BA%CE%B7
+CHECK,bossbar,ἡ ῥάβδος τοῦ ἄρχοντος,"ῥάβδος=NT ῥάβδος (a rod, staff) | ἄρχοντος=--",,https://logeion.uchicago.edu/%E1%BC%84%CF%81%CF%87%CE%BF%CE%BD%CF%84%CE%BF%CF%82
+CHECK,brewing stand,ὁ στάντης τῆς ζύμωσης,στάντης=-- | ζύμωσης=--,,https://logeion.uchicago.edu/%CF%83%CF%84%CE%AC%CE%BD%CF%84%CE%B7%CF%82 https://logeion.uchicago.edu/%CE%B6%CF%8D%CE%BC%CF%89%CF%83%CE%B7%CF%82
+CHECK,brick,ὁ πλίνθος,πλίνθος=--,,https://logeion.uchicago.edu/%CF%80%CE%BB%CE%AF%CE%BD%CE%B8%CE%BF%CF%82
+CHECK,broken,ὁ κλασμένος,κλασμένος=--,,https://logeion.uchicago.edu/%CE%BA%CE%BB%CE%B1%CF%83%CE%BC%CE%AD%CE%BD%CE%BF%CF%82
+CHECK,brown dye,τὸ φαιόν βάμμα,φαιόν=-- | βάμμα=--,,https://logeion.uchicago.edu/%CF%86%CE%B1%CE%B9%CF%8C%CE%BD https://logeion.uchicago.edu/%CE%B2%CE%AC%CE%BC%CE%BC%CE%B1
+CHECK,brush,ἡ βούρτσα,βούρτσα=--,,https://logeion.uchicago.edu/%CE%B2%CE%BF%CF%8D%CF%81%CF%84%CF%83%CE%B1
+CHECK,bucket,ὁ πίθος,πίθος=--,,https://logeion.uchicago.edu/%CF%80%CE%AF%CE%B8%CE%BF%CF%82
+CHECK,bucket of cod,ὁ πίθος τοῦ γάδου,πίθος=-- | γάδου=--,,https://logeion.uchicago.edu/%CF%80%CE%AF%CE%B8%CE%BF%CF%82 https://logeion.uchicago.edu/%CE%B3%CE%AC%CE%B4%CE%BF%CF%85
+CHECK,burned to death,κατεκάη εἰς θάνατον,κατεκάη=-- | θάνατον=NT~ θάνατος (death),,https://logeion.uchicago.edu/%CE%BA%CE%B1%CF%84%CE%B5%CE%BA%CE%AC%CE%B7
+CHECK,button,τὸ κουμπί,κουμπί=--,,https://logeion.uchicago.edu/%CE%BA%CE%BF%CF%85%CE%BC%CF%80%CE%AF
+CHECK,cake,ἡ πάστα,πάστα=--,,https://logeion.uchicago.edu/%CF%80%CE%AC%CF%83%CF%84%CE%B1
+CHECK,call,καλῶ,καλῶ=--,,https://logeion.uchicago.edu/%CE%BA%CE%B1%CE%BB%E1%BF%B6
+CHECK,carrot,ἡ καρότον,καρότον=--,,https://logeion.uchicago.edu/%CE%BA%CE%B1%CF%81%CF%8C%CF%84%CE%BF%CE%BD
+CHECK,carrot on a stick,ἡ καρότον ἐπὶ ῥάβδου,"καρότον=-- | ῥάβδου=NT~ ῥάβδος (a rod, staff)",,https://logeion.uchicago.edu/%CE%BA%CE%B1%CF%81%CF%8C%CF%84%CE%BF%CE%BD
+CHECK,cat,ἡ γάτα,γάτα=--,,https://logeion.uchicago.edu/%CE%B3%CE%AC%CF%84%CE%B1
+CHECK,cat spawn egg,τὸ ᾠὸν τῆς γεννήσεως τῆς γάτας,"ᾠὸν=NT ᾠόν (an egg) | γεννήσεως=NT~ γέννησις (nativity, birth) | γάτας=--",,https://logeion.uchicago.edu/%CE%B3%CE%AC%CF%84%CE%B1%CF%82
+CHECK,cauldron,ὁ λέβης,λέβης=--,,https://logeion.uchicago.edu/%CE%BB%CE%AD%CE%B2%CE%B7%CF%82
+CHECK,cave spider,ὁ σπηλαιώδης ἀράχνη,σπηλαιώδης=-- | ἀράχνη=--,,https://logeion.uchicago.edu/%CF%83%CF%80%CE%B7%CE%BB%CE%B1%CE%B9%CF%8E%CE%B4%CE%B7%CF%82 https://logeion.uchicago.edu/%E1%BC%80%CF%81%CE%AC%CF%87%CE%BD%CE%B7
+CHECK,cave spider spawn egg,τὸ ᾠὸν τῆς γεννήσεως τῆς σπηλαιώδους ἀράχνης,"ᾠὸν=NT ᾠόν (an egg) | γεννήσεως=NT~ γέννησις (nativity, birth) | σπηλαιώδους=-- | ἀράχνης=--",,https://logeion.uchicago.edu/%CF%83%CF%80%CE%B7%CE%BB%CE%B1%CE%B9%CF%8E%CE%B4%CE%BF%CF%85%CF%82 https://logeion.uchicago.edu/%E1%BC%80%CF%81%CE%AC%CF%87%CE%BD%CE%B7%CF%82
+CHECK,chainmail boots,τὰ ὑποδήματα τῆς καδένας,ὑποδήματα=NT~ ὑπόδημα (a sandal) | καδένας=--,,https://logeion.uchicago.edu/%CE%BA%CE%B1%CE%B4%CE%AD%CE%BD%CE%B1%CF%82
+CHECK,chainmail chestplate,ἡ θώρακας τῆς καδένας,θώρακας=-- | καδένας=--,,https://logeion.uchicago.edu/%CE%B8%CF%8E%CF%81%CE%B1%CE%BA%CE%B1%CF%82 https://logeion.uchicago.edu/%CE%BA%CE%B1%CE%B4%CE%AD%CE%BD%CE%B1%CF%82
+CHECK,chainmail helmet,ὁ κράνος τῆς καδένας,κράνος=-- | καδένας=--,,https://logeion.uchicago.edu/%CE%BA%CF%81%CE%AC%CE%BD%CE%BF%CF%82 https://logeion.uchicago.edu/%CE%BA%CE%B1%CE%B4%CE%AD%CE%BD%CE%B1%CF%82
+CHECK,chainmail leggings,τὰ περισκελίδια τῆς καδένας,περισκελίδια=-- | καδένας=--,,https://logeion.uchicago.edu/%CF%80%CE%B5%CF%81%CE%B9%CF%83%CE%BA%CE%B5%CE%BB%CE%AF%CE%B4%CE%B9%CE%B1 https://logeion.uchicago.edu/%CE%BA%CE%B1%CE%B4%CE%AD%CE%BD%CE%B1%CF%82
+CHECK,changes,οἱ ἀλλαγές,ἀλλαγές=--,,https://logeion.uchicago.edu/%E1%BC%80%CE%BB%CE%BB%CE%B1%CE%B3%CE%AD%CF%82
+CHECK,channeling,ὁ καναλισμός,καναλισμός=--,,https://logeion.uchicago.edu/%CE%BA%CE%B1%CE%BD%CE%B1%CE%BB%CE%B9%CF%83%CE%BC%CF%8C%CF%82
+CHECK,cherry boat,ἡ βάρκα τῆς κερασιᾶς,βάρκα=-- | κερασιᾶς=NT~ κέρας (a horn),,https://logeion.uchicago.edu/%CE%B2%CE%AC%CF%81%CE%BA%CE%B1
+CHECK,chest minecart,ὁ ἀμαξίδιον τῆς κιβωτοῦ,ἀμαξίδιον=-- | κιβωτοῦ=NT~ κιβωτός (an ark),,https://logeion.uchicago.edu/%E1%BC%80%CE%BC%CE%B1%CE%BE%CE%AF%CE%B4%CE%B9%CE%BF%CE%BD
+CHECK,chicken spawn egg,τὸ ᾠὸν τῆς γεννήσεως τοῦ ὀρνίθος,"ᾠὸν=NT ᾠόν (an egg) | γεννήσεως=NT~ γέννησις (nativity, birth) | ὀρνίθος=--",,https://logeion.uchicago.edu/%E1%BD%80%CF%81%CE%BD%CE%AF%CE%B8%CE%BF%CF%82
+CHECK,chorus fruit,ὁ καρπὸς τοῦ χοροῦ,"καρπὸς=NT καρπός (fruit, result, gain) | χοροῦ=--",,https://logeion.uchicago.edu/%CF%87%CE%BF%CF%81%CE%BF%E1%BF%A6
+CHECK,clay ball,ὁ σφαῖρος τοῦ πηλοῦ,σφαῖρος=-- | πηλοῦ=--,,https://logeion.uchicago.edu/%CF%83%CF%86%CE%B1%E1%BF%96%CF%81%CE%BF%CF%82 https://logeion.uchicago.edu/%CF%80%CE%B7%CE%BB%CE%BF%E1%BF%A6
+CHECK,clock,ὁ χρονόμετρον,χρονόμετρον=--,,https://logeion.uchicago.edu/%CF%87%CF%81%CE%BF%CE%BD%CF%8C%CE%BC%CE%B5%CF%84%CF%81%CE%BF%CE%BD
+CHECK,clone,τὸ κλώνος,κλώνος=--,,https://logeion.uchicago.edu/%CE%BA%CE%BB%CF%8E%CE%BD%CE%BF%CF%82
+CHECK,cod,ὁ γάδος,γάδος=--,,https://logeion.uchicago.edu/%CE%B3%CE%AC%CE%B4%CE%BF%CF%82
+CHECK,cod spawn egg,τὸ ᾠὸν τῆς γεννήσεως τοῦ γάδου,"ᾠὸν=NT ᾠόν (an egg) | γεννήσεως=NT~ γέννησις (nativity, birth) | γάδου=--",,https://logeion.uchicago.edu/%CE%B3%CE%AC%CE%B4%CE%BF%CF%85
+CHECK,compass,ἡ πυξίς,πυξίς=--,,https://logeion.uchicago.edu/%CF%80%CF%85%CE%BE%CE%AF%CF%82
+CHECK,cooked cod,ὁ ὀπτὸς γάδος,"ὀπτὸς=NT ὀπτός (roasted, broiled) | γάδος=--",,https://logeion.uchicago.edu/%CE%B3%CE%AC%CE%B4%CE%BF%CF%82
+CHECK,cooked mutton,ὁ ὀπτὸς κριός,"ὀπτὸς=NT ὀπτός (roasted, broiled) | κριός=--",,https://logeion.uchicago.edu/%CE%BA%CF%81%CE%B9%CF%8C%CF%82
+CHECK,cooked porkchop,ὁ ὀπτὸς χοιρίς,"ὀπτὸς=NT ὀπτός (roasted, broiled) | χοιρίς=--",,https://logeion.uchicago.edu/%CF%87%CE%BF%CE%B9%CF%81%CE%AF%CF%82
+CHECK,cooked rabbit,ὁ ὀπτὸς λαγός,"ὀπτὸς=NT ὀπτός (roasted, broiled) | λαγός=--",,https://logeion.uchicago.edu/%CE%BB%CE%B1%CE%B3%CF%8C%CF%82
+CHECK,cow spawn egg,τὸ ᾠὸν τῆς γεννήσεως τῆς βοός,"ᾠὸν=NT ᾠόν (an egg) | γεννήσεως=NT~ γέννησις (nativity, birth) | βοός=--",,https://logeion.uchicago.edu/%CE%B2%CE%BF%CF%8C%CF%82
+CHECK,crafted,ὁ κατασκευασμένος,κατασκευασμένος=--,,https://logeion.uchicago.edu/%CE%BA%CE%B1%CF%84%CE%B1%CF%83%CE%BA%CE%B5%CF%85%CE%B1%CF%83%CE%BC%CE%AD%CE%BD%CE%BF%CF%82
+CHECK,crafting,ἡ τεχνουργία,τεχνουργία=--,,https://logeion.uchicago.edu/%CF%84%CE%B5%CF%87%CE%BD%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1
+CHECK,creeper spawn egg,τὸ ᾠὸν τῆς γεννήσεως τοῦ κρίπερ,"ᾠὸν=NT ᾠόν (an egg) | γεννήσεως=NT~ γέννησις (nativity, birth) | κρίπερ=--",,https://logeion.uchicago.edu/%CE%BA%CF%81%CE%AF%CF%80%CE%B5%CF%81
+CHECK,crossbow,ἀρβαλίστης,ἀρβαλίστης=--,,https://logeion.uchicago.edu/%E1%BC%80%CF%81%CE%B2%CE%B1%CE%BB%CE%AF%CF%83%CF%84%CE%B7%CF%82
+CHECK,crying obsidian,ὁ κλαίων ὀβσιδιανός,"κλαίων=NT~ κλαίω (I weep, weep for, mourn) | ὀβσιδιανός=--",,https://logeion.uchicago.edu/%E1%BD%80%CE%B2%CF%83%CE%B9%CE%B4%CE%B9%CE%B1%CE%BD%CF%8C%CF%82
+CHECK,curse of vanishing,ἡ κατάρα τοῦ ἐξαφανισμοῦ,"κατάρα=NT κατάρα (a curse, cursing) | ἐξαφανισμοῦ=--",,https://logeion.uchicago.edu/%E1%BC%90%CE%BE%CE%B1%CF%86%CE%B1%CE%BD%CE%B9%CF%83%CE%BC%CE%BF%E1%BF%A6
+CHECK,cyan dye,τὸ κυανὸν βάμμα,κυανὸν=-- | βάμμα=--,,https://logeion.uchicago.edu/%CE%BA%CF%85%CE%B1%CE%BD%E1%BD%B8%CE%BD https://logeion.uchicago.edu/%CE%B2%CE%AC%CE%BC%CE%BC%CE%B1
+CHECK,damage,ἡ βλάβη,βλάβη=--,,https://logeion.uchicago.edu/%CE%B2%CE%BB%CE%AC%CE%B2%CE%B7
+CHECK,dark oak boat,ἡ βάρκα τῆς σκοτεινῆς δρυός,"βάρκα=-- | σκοτεινῆς=NT~ σκοτεινός (full of darkness, dark) | δρυός=--",,https://logeion.uchicago.edu/%CE%B2%CE%AC%CF%81%CE%BA%CE%B1 https://logeion.uchicago.edu/%CE%B4%CF%81%CF%85%CF%8C%CF%82
+CHECK,data,τὰ δεδομένα,δεδομένα=--,,https://logeion.uchicago.edu/%CE%B4%CE%B5%CE%B4%CE%BF%CE%BC%CE%AD%CE%BD%CE%B1
+CHECK,datapack,τὸ πακέτο δεδομένων,πακέτο=-- | δεδομένων=--,,https://logeion.uchicago.edu/%CF%80%CE%B1%CE%BA%CE%AD%CF%84%CE%BF https://logeion.uchicago.edu/%CE%B4%CE%B5%CE%B4%CE%BF%CE%BC%CE%AD%CE%BD%CF%89%CE%BD
+CHECK,depth strider,ὁ βαθυπορευτής,βαθυπορευτής=--,,https://logeion.uchicago.edu/%CE%B2%CE%B1%CE%B8%CF%85%CF%80%CE%BF%CF%81%CE%B5%CF%85%CF%84%CE%AE%CF%82
+CHECK,description,ἡ περιγραφή,περιγραφή=--,,https://logeion.uchicago.edu/%CF%80%CE%B5%CF%81%CE%B9%CE%B3%CF%81%CE%B1%CF%86%CE%AE
+CHECK,diamond,ὁ διάμαντας,διάμαντας=--,,https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%AC%CE%BC%CE%B1%CE%BD%CF%84%CE%B1%CF%82
+CHECK,diamond armor,ἡ διαμαντένια πανοπλία,διαμαντένια=-- | πανοπλία=NT πανοπλία (complete armor),,https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BC%CE%B1%CE%BD%CF%84%CE%AD%CE%BD%CE%B9%CE%B1
+CHECK,diamond axe,ὁ πέλεκυς τοῦ διαμαντιοῦ,πέλεκυς=-- | διαμαντιοῦ=--,,https://logeion.uchicago.edu/%CF%80%CE%AD%CE%BB%CE%B5%CE%BA%CF%85%CF%82 https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BC%CE%B1%CE%BD%CF%84%CE%B9%CE%BF%E1%BF%A6
+CHECK,diamond boots,τὰ ὑποδήματα τοῦ διαμαντιοῦ,ὑποδήματα=NT~ ὑπόδημα (a sandal) | διαμαντιοῦ=--,,https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BC%CE%B1%CE%BD%CF%84%CE%B9%CE%BF%E1%BF%A6
+CHECK,diamond chestplate,ἡ θώρακας τοῦ διαμαντιοῦ,θώρακας=-- | διαμαντιοῦ=--,,https://logeion.uchicago.edu/%CE%B8%CF%8E%CF%81%CE%B1%CE%BA%CE%B1%CF%82 https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BC%CE%B1%CE%BD%CF%84%CE%B9%CE%BF%E1%BF%A6
+CHECK,diamond helmet,ὁ κράνος τοῦ διαμαντιοῦ,κράνος=-- | διαμαντιοῦ=--,,https://logeion.uchicago.edu/%CE%BA%CF%81%CE%AC%CE%BD%CE%BF%CF%82 https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BC%CE%B1%CE%BD%CF%84%CE%B9%CE%BF%E1%BF%A6
+CHECK,diamond horse armor,ἡ πανοπλία τοῦ ἵππου τοῦ διαμαντιοῦ,πανοπλία=NT πανοπλία (complete armor) | ἵππου=-- | διαμαντιοῦ=--,,https://logeion.uchicago.edu/%E1%BC%B5%CF%80%CF%80%CE%BF%CF%85 https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BC%CE%B1%CE%BD%CF%84%CE%B9%CE%BF%E1%BF%A6
+CHECK,diamond leggings,τὰ περισκελίδια τοῦ διαμαντιοῦ,περισκελίδια=-- | διαμαντιοῦ=--,,https://logeion.uchicago.edu/%CF%80%CE%B5%CF%81%CE%B9%CF%83%CE%BA%CE%B5%CE%BB%CE%AF%CE%B4%CE%B9%CE%B1 https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BC%CE%B1%CE%BD%CF%84%CE%B9%CE%BF%E1%BF%A6
+CHECK,diamond pickaxe,ἡ πίκα τοῦ διαμαντιοῦ,πίκα=-- | διαμαντιοῦ=--,,https://logeion.uchicago.edu/%CF%80%CE%AF%CE%BA%CE%B1 https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BC%CE%B1%CE%BD%CF%84%CE%B9%CE%BF%E1%BF%A6
+CHECK,diamond shovel,ἡ σκαπάνη τοῦ διαμαντιοῦ,σκαπάνη=-- | διαμαντιοῦ=--,,https://logeion.uchicago.edu/%CF%83%CE%BA%CE%B1%CF%80%CE%AC%CE%BD%CE%B7 https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BC%CE%B1%CE%BD%CF%84%CE%B9%CE%BF%E1%BF%A6
+CHECK,diamond sword,ἡ μάχαιρα τοῦ διαμαντιοῦ,μάχαιρα=NT μάχαιρα (a sword) | διαμαντιοῦ=--,,https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BC%CE%B1%CE%BD%CF%84%CE%B9%CE%BF%E1%BF%A6
+CHECK,dispenser,ὁ διανομέας,διανομέας=--,,https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BD%CE%BF%CE%BC%CE%AD%CE%B1%CF%82
+CHECK,dolphin,ὁ δελφίς,δελφίς=--,,https://logeion.uchicago.edu/%CE%B4%CE%B5%CE%BB%CF%86%CE%AF%CF%82
+CHECK,dolphin spawn egg,τὸ ᾠὸν τῆς γεννήσεως τοῦ δελφίνου,"ᾠὸν=NT ᾠόν (an egg) | γεννήσεως=NT~ γέννησις (nativity, birth) | δελφίνου=--",,https://logeion.uchicago.edu/%CE%B4%CE%B5%CE%BB%CF%86%CE%AF%CE%BD%CE%BF%CF%85
+CHECK,donkey spawn egg,τὸ ᾠὸν τῆς γεννήσεως τοῦ ὄνου,"ᾠὸν=NT ᾠόν (an egg) | γεννήσεως=NT~ γέννησις (nativity, birth) | ὄνου=--",,https://logeion.uchicago.edu/%E1%BD%84%CE%BD%CE%BF%CF%85
+CHECK,dragon egg,τὸ ᾠὸν τοῦ δράκοντος,ᾠὸν=NT ᾠόν (an egg) | δράκοντος=--,,https://logeion.uchicago.edu/%CE%B4%CF%81%CE%AC%CE%BA%CE%BF%CE%BD%CF%84%CE%BF%CF%82
+CHECK,dragon fireball,ἡ πυροσφαῖρα δράκοντος,πυροσφαῖρα=-- | δράκοντος=--,,https://logeion.uchicago.edu/%CF%80%CF%85%CF%81%CE%BF%CF%83%CF%86%CE%B1%E1%BF%96%CF%81%CE%B1 https://logeion.uchicago.edu/%CE%B4%CF%81%CE%AC%CE%BA%CE%BF%CE%BD%CF%84%CE%BF%CF%82
+CHECK,dragon's breath,ἡ πνοὴ τοῦ δράκοντος,"πνοὴ=NT πνοή (breath, wind) | δράκοντος=--",,https://logeion.uchicago.edu/%CE%B4%CF%81%CE%AC%CE%BA%CE%BF%CE%BD%CF%84%CE%BF%CF%82
+CHECK,dream,ὁνειρεύομαι,ὁνειρεύομαι=--,,https://logeion.uchicago.edu/%E1%BD%81%CE%BD%CE%B5%CE%B9%CF%81%CE%B5%CF%8D%CE%BF%CE%BC%CE%B1%CE%B9
+CHECK,dried kelp,ὁ ξηρὸς φύκος,"ξηρὸς=NT ξηρός (dry, withered, dry land) | φύκος=--",,https://logeion.uchicago.edu/%CF%86%CF%8D%CE%BA%CE%BF%CF%82
+CHECK,dropped,ὁ πεσών,πεσών=--,,https://logeion.uchicago.edu/%CF%80%CE%B5%CF%83%CF%8E%CE%BD
+CHECK,drowned,ὁ πνιγείς,πνιγείς=--,,https://logeion.uchicago.edu/%CF%80%CE%BD%CE%B9%CE%B3%CE%B5%CE%AF%CF%82
+CHECK,drowned spawn egg,τὸ ᾠὸν τῆς γεννήσεως τοῦ πνιγμένου,"ᾠὸν=NT ᾠόν (an egg) | γεννήσεως=NT~ γέννησις (nativity, birth) | πνιγμένου=--",,https://logeion.uchicago.edu/%CF%80%CE%BD%CE%B9%CE%B3%CE%BC%CE%AD%CE%BD%CE%BF%CF%85
+CHECK,drowning damage,ἡ βλάβη πνιγμοῦ,βλάβη=-- | πνιγμοῦ=--,,https://logeion.uchicago.edu/%CE%B2%CE%BB%CE%AC%CE%B2%CE%B7 https://logeion.uchicago.edu/%CF%80%CE%BD%CE%B9%CE%B3%CE%BC%CE%BF%E1%BF%A6
+CHECK,edit,ἐπεξεργάζομαι,ἐπεξεργάζομαι=--,,https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%B5%CE%BE%CE%B5%CF%81%CE%B3%CE%AC%CE%B6%CE%BF%CE%BC%CE%B1%CE%B9
+CHECK,edit hanging sign message,ἐπεξεργάζομαι τὸ μήνυμα τοῦ κρεμαστοῦ σημείου,"ἐπεξεργάζομαι=-- | μήνυμα=-- | κρεμαστοῦ=-- | σημείου=NT~ σημεῖον (a sign, miracle, indication)",,https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%B5%CE%BE%CE%B5%CF%81%CE%B3%CE%AC%CE%B6%CE%BF%CE%BC%CE%B1%CE%B9 https://logeion.uchicago.edu/%CE%BC%CE%AE%CE%BD%CF%85%CE%BC%CE%B1 https://logeion.uchicago.edu/%CE%BA%CF%81%CE%B5%CE%BC%CE%B1%CF%83%CF%84%CE%BF%E1%BF%A6
+CHECK,effect,τὸ ἐφέ,ἐφέ=--,,https://logeion.uchicago.edu/%E1%BC%90%CF%86%CE%AD
+CHECK,elytra,τὰ ἔλυτρα,ἔλυτρα=--,,https://logeion.uchicago.edu/%E1%BC%94%CE%BB%CF%85%CF%84%CF%81%CE%B1
+CHECK,enchanting table,ἡ τράπεζα τῆς γοητείας,τράπεζα=NT τράπεζα (a table for food or business) | γοητείας=--,,https://logeion.uchicago.edu/%CE%B3%CE%BF%CE%B7%CF%84%CE%B5%CE%AF%CE%B1%CF%82
+CHECK,end city,ἡ πόλις τοῦ τέλους,πόλις=NT πόλις (a city) | τέλους=--,,https://logeion.uchicago.edu/%CF%84%CE%AD%CE%BB%CE%BF%CF%85%CF%82
+CHECK,end crystal,ὁ κρύσταλλος τέλους,κρύσταλλος=NT κρύσταλλος (crystal) | τέλους=--,,https://logeion.uchicago.edu/%CF%84%CE%AD%CE%BB%CE%BF%CF%85%CF%82
+CHECK,end gateway,ἡ πύλη τοῦ τέλους,"πύλη=NT πύλη (a door, gate) | τέλους=--",,https://logeion.uchicago.edu/%CF%84%CE%AD%CE%BB%CE%BF%CF%85%CF%82
+CHECK,end portal,ἡ πύλη τοῦ τέλους,"πύλη=NT πύλη (a door, gate) | τέλους=--",,https://logeion.uchicago.edu/%CF%84%CE%AD%CE%BB%CE%BF%CF%85%CF%82
+CHECK,enderman,ὁ ἄνθρωπος τοῦ ἔνδερ,"ἄνθρωπος=NT ἄνθρωπος (a man, one of the human race) | ἔνδερ=--",,https://logeion.uchicago.edu/%E1%BC%94%CE%BD%CE%B4%CE%B5%CF%81
+CHECK,endermite,ὁ ἔνδερμιτ,ἔνδερμιτ=--,,https://logeion.uchicago.edu/%E1%BC%94%CE%BD%CE%B4%CE%B5%CF%81%CE%BC%CE%B9%CF%84
+CHECK,entities,τὰ ὄντα,ὄντα=--,,https://logeion.uchicago.edu/%E1%BD%84%CE%BD%CF%84%CE%B1
+CHECK,entity,τὸ ὄν,ὄν=--,,https://logeion.uchicago.edu/%E1%BD%84%CE%BD
+CHECK,evoker,ὁ ἐπικαλεστής,ἐπικαλεστής=--,,https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%B9%CE%BA%CE%B1%CE%BB%CE%B5%CF%83%CF%84%CE%AE%CF%82
+CHECK,evoker fangs,τὰ ὀδόντια τοῦ ἐπικαλεστοῦ,ὀδόντια=-- | ἐπικαλεστοῦ=--,,https://logeion.uchicago.edu/%E1%BD%80%CE%B4%CF%8C%CE%BD%CF%84%CE%B9%CE%B1 https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%B9%CE%BA%CE%B1%CE%BB%CE%B5%CF%83%CF%84%CE%BF%E1%BF%A6
+CHECK,experience orb,ὁ σφαῖρος ἐμπειρίας,σφαῖρος=-- | ἐμπειρίας=--,,https://logeion.uchicago.edu/%CF%83%CF%86%CE%B1%E1%BF%96%CF%81%CE%BF%CF%82 https://logeion.uchicago.edu/%E1%BC%90%CE%BC%CF%80%CE%B5%CE%B9%CF%81%CE%AF%CE%B1%CF%82
+CHECK,eye of ender,ὁ ὀφθαλμὸς τοῦ τέλους,ὀφθαλμὸς=NT ὀφθαλμός (the eye) | τέλους=--,,https://logeion.uchicago.edu/%CF%84%CE%AD%CE%BB%CE%BF%CF%85%CF%82
+CHECK,failed,ἀπέτυχε,ἀπέτυχε=--,,https://logeion.uchicago.edu/%E1%BC%80%CF%80%CE%AD%CF%84%CF%85%CF%87%CE%B5
+CHECK,fall damage,ἡ βλάβη πτώσεως,βλάβη=-- | πτώσεως=--,,https://logeion.uchicago.edu/%CE%B2%CE%BB%CE%AC%CE%B2%CE%B7 https://logeion.uchicago.edu/%CF%80%CF%84%CF%8E%CF%83%CE%B5%CF%89%CF%82
+CHECK,falling %s,πίπτον %s,πίπτον=--,,https://logeion.uchicago.edu/%CF%80%CE%AF%CF%80%CF%84%CE%BF%CE%BD
+CHECK,fell out of the world,ἔπεσεν ἔξω τοῦ κόσμου,"ἔπεσεν=-- | κόσμου=NT~ κόσμος (the world, universe)",,https://logeion.uchicago.edu/%E1%BC%94%CF%80%CE%B5%CF%83%CE%B5%CE%BD
+CHECK,fighting,μαχόμενος,μαχόμενος=--,,https://logeion.uchicago.edu/%CE%BC%CE%B1%CF%87%CF%8C%CE%BC%CE%B5%CE%BD%CE%BF%CF%82
+CHECK,fireball,ἡ πυροσφαῖρα,πυροσφαῖρα=--,,https://logeion.uchicago.edu/%CF%80%CF%85%CF%81%CE%BF%CF%83%CF%86%CE%B1%E1%BF%96%CF%81%CE%B1
+CHECK,firework rocket,ὁ πυροτεχνηματικὸς πύραυλος,πυροτεχνηματικὸς=-- | πύραυλος=--,,https://logeion.uchicago.edu/%CF%80%CF%85%CF%81%CE%BF%CF%84%CE%B5%CF%87%CE%BD%CE%B7%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%E1%BD%B8%CF%82 https://logeion.uchicago.edu/%CF%80%CF%8D%CF%81%CE%B1%CF%85%CE%BB%CE%BF%CF%82
+CHECK,fishing bobber,ὁ ἀλιευτικὸς πλωτήρ,ἀλιευτικὸς=-- | πλωτήρ=--,,https://logeion.uchicago.edu/%E1%BC%80%CE%BB%CE%B9%CE%B5%CF%85%CF%84%CE%B9%CE%BA%E1%BD%B8%CF%82 https://logeion.uchicago.edu/%CF%80%CE%BB%CF%89%CF%84%CE%AE%CF%81
+CHECK,fortune,ἡ τύχη,τύχη=--,,https://logeion.uchicago.edu/%CF%84%CF%8D%CF%87%CE%B7
+CHECK,froglights,τὰ φῶτα τῶν βατράχων,φῶτα=-- | βατράχων=NT~ βάτραχος (a frog),,https://logeion.uchicago.edu/%CF%86%E1%BF%B6%CF%84%CE%B1
+CHECK,frost walker,ὁ παγετοῦ περιπατητής,παγετοῦ=-- | περιπατητής=--,,https://logeion.uchicago.edu/%CF%80%CE%B1%CE%B3%CE%B5%CF%84%CE%BF%E1%BF%A6 https://logeion.uchicago.edu/%CF%80%CE%B5%CF%81%CE%B9%CF%80%CE%B1%CF%84%CE%B7%CF%84%CE%AE%CF%82
+CHECK,furnace minecart,ὁ ἀμαξίδιον μετὰ καμίνου,ἀμαξίδιον=-- | καμίνου=NT~ κάμινος (a furnace),,https://logeion.uchicago.edu/%E1%BC%80%CE%BC%CE%B1%CE%BE%CE%AF%CE%B4%CE%B9%CE%BF%CE%BD
+CHECK,general,ὁ γενικός,γενικός=--,,https://logeion.uchicago.edu/%CE%B3%CE%B5%CE%BD%CE%B9%CE%BA%CF%8C%CF%82
+CHECK,giant,ὁ γίγας,γίγας=--,,https://logeion.uchicago.edu/%CE%B3%CE%AF%CE%B3%CE%B1%CF%82
+CHECK,glistering melon slice,ἡ λαμπρὰ κομμάτιον τοῦ πεπονιοῦ,"λαμπρὰ=NT~ λαμπρός (shining, magnificent, bright) | κομμάτιον=-- | πεπονιοῦ=--",,https://logeion.uchicago.edu/%CE%BA%CE%BF%CE%BC%CE%BC%CE%AC%CF%84%CE%B9%CE%BF%CE%BD https://logeion.uchicago.edu/%CF%80%CE%B5%CF%80%CE%BF%CE%BD%CE%B9%CE%BF%E1%BF%A6
+CHECK,globe banner pattern,τὸ σχέδιον τοῦ σημαίου τῆς γῆς,"σχέδιον=-- | σημαίου=NT~ σημαίνω (I signify, indicate) | γῆς=--",,https://logeion.uchicago.edu/%CF%83%CF%87%CE%AD%CE%B4%CE%B9%CE%BF%CE%BD https://logeion.uchicago.edu/%CE%B3%E1%BF%86%CF%82
+CHECK,glow berries,τὰ φωσφορούμενα βάτα,φωσφορούμενα=-- | βάτα=--,,https://logeion.uchicago.edu/%CF%86%CF%89%CF%83%CF%86%CE%BF%CF%81%CE%BF%CF%8D%CE%BC%CE%B5%CE%BD%CE%B1 https://logeion.uchicago.edu/%CE%B2%CE%AC%CF%84%CE%B1
+CHECK,glow ink sac,ὁ φωσφορούμενος σάκκος μελάνος,φωσφορούμενος=-- | σάκκος=NT σάκκος (sack-cloth) | μελάνος=NT~ μέλαν (ink),,https://logeion.uchicago.edu/%CF%86%CF%89%CF%83%CF%86%CE%BF%CF%81%CE%BF%CF%8D%CE%BC%CE%B5%CE%BD%CE%BF%CF%82
+CHECK,glow item frame,ὁ φωτεινὸς κορνίζα ἀντικειμένου,"φωτεινὸς=NT φωτεινός (bright, luminous, full of light) | κορνίζα=-- | ἀντικειμένου=--",,https://logeion.uchicago.edu/%CE%BA%CE%BF%CF%81%CE%BD%CE%AF%CE%B6%CE%B1 https://logeion.uchicago.edu/%E1%BC%80%CE%BD%CF%84%CE%B9%CE%BA%CE%B5%CE%B9%CE%BC%CE%AD%CE%BD%CE%BF%CF%85
+CHECK,glow item frame,ὁ φωσφορούμενος κορνίζα τοῦ ἀντικειμένου,φωσφορούμενος=-- | κορνίζα=-- | ἀντικειμένου=--,,https://logeion.uchicago.edu/%CF%86%CF%89%CF%83%CF%86%CE%BF%CF%81%CE%BF%CF%8D%CE%BC%CE%B5%CE%BD%CE%BF%CF%82 https://logeion.uchicago.edu/%CE%BA%CE%BF%CF%81%CE%BD%CE%AF%CE%B6%CE%B1 https://logeion.uchicago.edu/%E1%BC%80%CE%BD%CF%84%CE%B9%CE%BA%CE%B5%CE%B9%CE%BC%CE%AD%CE%BD%CE%BF%CF%85
+CHECK,glow squid,ὁ φωτεινὸς σουπία,"φωτεινὸς=NT φωτεινός (bright, luminous, full of light) | σουπία=--",,https://logeion.uchicago.edu/%CF%83%CE%BF%CF%85%CF%80%CE%AF%CE%B1
+CHECK,glow squid spawn egg,τὸ ᾠὸν τοῦ φωσφορούμενου τευθύος,ᾠὸν=NT ᾠόν (an egg) | φωσφορούμενου=-- | τευθύος=--,,https://logeion.uchicago.edu/%CF%86%CF%89%CF%83%CF%86%CE%BF%CF%81%CE%BF%CF%8D%CE%BC%CE%B5%CE%BD%CE%BF%CF%85 https://logeion.uchicago.edu/%CF%84%CE%B5%CF%85%CE%B8%CF%8D%CE%BF%CF%82
+CHECK,glowstone dust,ἡ κόνις τοῦ φωσφορούμενου λίθου,κόνις=-- | φωσφορούμενου=-- | λίθου=--,,https://logeion.uchicago.edu/%CE%BA%CF%8C%CE%BD%CE%B9%CF%82 https://logeion.uchicago.edu/%CF%86%CF%89%CF%83%CF%86%CE%BF%CF%81%CE%BF%CF%8D%CE%BC%CE%B5%CE%BD%CE%BF%CF%85 https://logeion.uchicago.edu/%CE%BB%CE%AF%CE%B8%CE%BF%CF%85
+CHECK,goat,ἡ αἴξ,αἴξ=--,,https://logeion.uchicago.edu/%CE%B1%E1%BC%B4%CE%BE
+CHECK,goat spawn egg,τὸ ᾠὸν τῆς αἰγός,ᾠὸν=NT ᾠόν (an egg) | αἰγός=--,,https://logeion.uchicago.edu/%CE%B1%E1%BC%B0%CE%B3%CF%8C%CF%82
+CHECK,gold nugget,ὁ χρυσοῦς ὀβελίσκος,χρυσοῦς=NT χρυσοῦς (golden) | ὀβελίσκος=--,,https://logeion.uchicago.edu/%E1%BD%80%CE%B2%CE%B5%CE%BB%CE%AF%CF%83%CE%BA%CE%BF%CF%82
+CHECK,golden apple,ἡ χρυσῆ μῆλον,χρυσῆ=-- | μῆλον=--,,https://logeion.uchicago.edu/%CF%87%CF%81%CF%85%CF%83%E1%BF%86 https://logeion.uchicago.edu/%CE%BC%E1%BF%86%CE%BB%CE%BF%CE%BD
+CHECK,golden axe,ἡ χρυσῆ πέλεκυς,χρυσῆ=-- | πέλεκυς=--,,https://logeion.uchicago.edu/%CF%87%CF%81%CF%85%CF%83%E1%BF%86 https://logeion.uchicago.edu/%CF%80%CE%AD%CE%BB%CE%B5%CE%BA%CF%85%CF%82
+CHECK,golden boots,τὰ χρυσᾶ ὑποδήματα,χρυσᾶ=-- | ὑποδήματα=NT~ ὑπόδημα (a sandal),,https://logeion.uchicago.edu/%CF%87%CF%81%CF%85%CF%83%E1%BE%B6
+CHECK,golden carrot,ἡ χρυσῆ καρότον,χρυσῆ=-- | καρότον=--,,https://logeion.uchicago.edu/%CF%87%CF%81%CF%85%CF%83%E1%BF%86 https://logeion.uchicago.edu/%CE%BA%CE%B1%CF%81%CF%8C%CF%84%CE%BF%CE%BD
+CHECK,golden chestplate,ἡ χρυσῆ θώραξ,χρυσῆ=-- | θώραξ=NT θώραξ (a breast-plate),,https://logeion.uchicago.edu/%CF%87%CF%81%CF%85%CF%83%E1%BF%86
+CHECK,golden helmet,ὁ χρυσοῦς κράνος,χρυσοῦς=NT χρυσοῦς (golden) | κράνος=--,,https://logeion.uchicago.edu/%CE%BA%CF%81%CE%AC%CE%BD%CE%BF%CF%82
+CHECK,golden hoe,ἡ χρυσῆ ἄροτρον,χρυσῆ=-- | ἄροτρον=NT ἄροτρον (a plow),,https://logeion.uchicago.edu/%CF%87%CF%81%CF%85%CF%83%E1%BF%86
+CHECK,golden horse armor,ἡ χρυσῆ πανοπλία τοῦ ἵππου,χρυσῆ=-- | πανοπλία=NT πανοπλία (complete armor) | ἵππου=--,,https://logeion.uchicago.edu/%CF%87%CF%81%CF%85%CF%83%E1%BF%86 https://logeion.uchicago.edu/%E1%BC%B5%CF%80%CF%80%CE%BF%CF%85
+CHECK,golden leggings,τὰ χρυσᾶ ἀναξυρίδες,χρυσᾶ=-- | ἀναξυρίδες=--,,https://logeion.uchicago.edu/%CF%87%CF%81%CF%85%CF%83%E1%BE%B6 https://logeion.uchicago.edu/%E1%BC%80%CE%BD%CE%B1%CE%BE%CF%85%CF%81%CE%AF%CE%B4%CE%B5%CF%82
+CHECK,golden pickaxe,ἡ χρυσῆ πίκαξ,χρυσῆ=-- | πίκαξ=--,,https://logeion.uchicago.edu/%CF%87%CF%81%CF%85%CF%83%E1%BF%86 https://logeion.uchicago.edu/%CF%80%CE%AF%CE%BA%CE%B1%CE%BE
+CHECK,golden shovel,ἡ χρυσῆ σκαπάνη,χρυσῆ=-- | σκαπάνη=--,,https://logeion.uchicago.edu/%CF%87%CF%81%CF%85%CF%83%E1%BF%86 https://logeion.uchicago.edu/%CF%83%CE%BA%CE%B1%CF%80%CE%AC%CE%BD%CE%B7
+CHECK,golden sword,ἡ χρυσῆ ξίφος,χρυσῆ=-- | ξίφος=--,,https://logeion.uchicago.edu/%CF%87%CF%81%CF%85%CF%83%E1%BF%86 https://logeion.uchicago.edu/%CE%BE%CE%AF%CF%86%CE%BF%CF%82
+CHECK,green dye,ὁ πράσινος βαφή,πράσινος=NT~ πρασιά (a company formed into divisions) | βαφή=--,,https://logeion.uchicago.edu/%CE%B2%CE%B1%CF%86%CE%AE
+CHECK,gunpowder,ἡ πυρίτιδα,πυρίτιδα=--,,https://logeion.uchicago.edu/%CF%80%CF%85%CF%81%CE%AF%CF%84%CE%B9%CE%B4%CE%B1
+CHECK,hidden,κρυμμένος,κρυμμένος=--,,https://logeion.uchicago.edu/%CE%BA%CF%81%CF%85%CE%BC%CE%BC%CE%AD%CE%BD%CE%BF%CF%82
+CHECK,hoglin spawn egg,τὸ ᾠὸν τοῦ συῶν,ᾠὸν=NT ᾠόν (an egg) | συῶν=--,,https://logeion.uchicago.edu/%CF%83%CF%85%E1%BF%B6%CE%BD
+CHECK,honeycomb,ὁ κηρὸς,κηρὸς=--,,https://logeion.uchicago.edu/%CE%BA%CE%B7%CF%81%E1%BD%B8%CF%82
+CHECK,hopper minecart,ὁ ἀμαξίδιον μετὰ τοῦ ἐκβολέως,"ἀμαξίδιον=-- | ἐκβολέως=NT~ ἐκβολή (a throwing out, a jettisoning)",,https://logeion.uchicago.edu/%E1%BC%80%CE%BC%CE%B1%CE%BE%CE%AF%CE%B4%CE%B9%CE%BF%CE%BD
+CHECK,horse spawn egg,τὸ ᾠὸν τοῦ ἵππου,ᾠὸν=NT ᾠόν (an egg) | ἵππου=--,,https://logeion.uchicago.edu/%E1%BC%B5%CF%80%CF%80%CE%BF%CF%85
+CHECK,husk,ὁ κελύφος,κελύφος=--,,https://logeion.uchicago.edu/%CE%BA%CE%B5%CE%BB%CF%8D%CF%86%CE%BF%CF%82
+CHECK,husk spawn egg,τὸ ᾠὸν τοῦ κελύφους,ᾠὸν=NT ᾠόν (an egg) | κελύφους=--,,https://logeion.uchicago.edu/%CE%BA%CE%B5%CE%BB%CF%8D%CF%86%CE%BF%CF%85%CF%82
+CHECK,illusioner,ὁ φαντασιοποιός,φαντασιοποιός=--,,https://logeion.uchicago.edu/%CF%86%CE%B1%CE%BD%CF%84%CE%B1%CF%83%CE%B9%CE%BF%CF%80%CE%BF%CE%B9%CF%8C%CF%82
+CHECK,impaling,ὁ ἐκκεντητής,ἐκκεντητής=--,,https://logeion.uchicago.edu/%E1%BC%90%CE%BA%CE%BA%CE%B5%CE%BD%CF%84%CE%B7%CF%84%CE%AE%CF%82
+CHECK,interaction,ἡ ἐπαφή,ἐπαφή=--,,https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%B1%CF%86%CE%AE
+CHECK,inventory,ὁ κατάλογος,κατάλογος=--,,https://logeion.uchicago.edu/%CE%BA%CE%B1%CF%84%CE%AC%CE%BB%CE%BF%CE%B3%CE%BF%CF%82
+CHECK,iron axe,ἡ σιδηρᾶ πέλεκυς,σιδηρᾶ=NT~ σίδηρος (iron) | πέλεκυς=--,,https://logeion.uchicago.edu/%CF%80%CE%AD%CE%BB%CE%B5%CE%BA%CF%85%CF%82
+CHECK,iron golem spawn egg,τὸ ᾠὸν τοῦ σιδηροῦ γολέμ,ᾠὸν=NT ᾠόν (an egg) | σιδηροῦ=NT~ σίδηρος (iron) | γολέμ=--,,https://logeion.uchicago.edu/%CE%B3%CE%BF%CE%BB%CE%AD%CE%BC
+CHECK,iron helmet,ὁ σιδηροῦς κράνος,σιδηροῦς=NT~ σίδηρος (iron) | κράνος=--,,https://logeion.uchicago.edu/%CE%BA%CF%81%CE%AC%CE%BD%CE%BF%CF%82
+CHECK,iron horse armor,ἡ σιδηρᾶ πανοπλία τοῦ ἵππου,σιδηρᾶ=NT~ σίδηρος (iron) | πανοπλία=NT πανοπλία (complete armor) | ἵππου=--,,https://logeion.uchicago.edu/%E1%BC%B5%CF%80%CF%80%CE%BF%CF%85
+CHECK,iron leggings,τὰ σιδηρᾶ ἀναξυρίδες,σιδηρᾶ=NT~ σίδηρος (iron) | ἀναξυρίδες=--,,https://logeion.uchicago.edu/%E1%BC%80%CE%BD%CE%B1%CE%BE%CF%85%CF%81%CE%AF%CE%B4%CE%B5%CF%82
+CHECK,iron nugget,ὁ σιδηροῦς ὀβελίσκος,σιδηροῦς=NT~ σίδηρος (iron) | ὀβελίσκος=--,,https://logeion.uchicago.edu/%E1%BD%80%CE%B2%CE%B5%CE%BB%CE%AF%CF%83%CE%BA%CE%BF%CF%82
+CHECK,iron pickaxe,ἡ σιδηρᾶ πίκαξ,σιδηρᾶ=NT~ σίδηρος (iron) | πίκαξ=--,,https://logeion.uchicago.edu/%CF%80%CE%AF%CE%BA%CE%B1%CE%BE
+CHECK,iron shovel,ἡ σιδηρᾶ σκαπάνη,σιδηρᾶ=NT~ σίδηρος (iron) | σκαπάνη=--,,https://logeion.uchicago.edu/%CF%83%CE%BA%CE%B1%CF%80%CE%AC%CE%BD%CE%B7
+CHECK,iron sword,ἡ σιδηρᾶ ξίφος,σιδηρᾶ=NT~ σίδηρος (iron) | ξίφος=--,,https://logeion.uchicago.edu/%CE%BE%CE%AF%CF%86%CE%BF%CF%82
+CHECK,item frame,ἡ κορνίζα ἀντικειμένου,κορνίζα=-- | ἀντικειμένου=--,,https://logeion.uchicago.edu/%CE%BA%CE%BF%CF%81%CE%BD%CE%AF%CE%B6%CE%B1 https://logeion.uchicago.edu/%E1%BC%80%CE%BD%CF%84%CE%B9%CE%BA%CE%B5%CE%B9%CE%BC%CE%AD%CE%BD%CE%BF%CF%85
+CHECK,item frame,ἡ κορνίζα τοῦ ἀντικειμένου,κορνίζα=-- | ἀντικειμένου=--,,https://logeion.uchicago.edu/%CE%BA%CE%BF%CF%81%CE%BD%CE%AF%CE%B6%CE%B1 https://logeion.uchicago.edu/%E1%BC%80%CE%BD%CF%84%CE%B9%CE%BA%CE%B5%CE%B9%CE%BC%CE%AD%CE%BD%CE%BF%CF%85
+CHECK,killed,ὁ φονευθείς,φονευθείς=--,,https://logeion.uchicago.edu/%CF%86%CE%BF%CE%BD%CE%B5%CF%85%CE%B8%CE%B5%CE%AF%CF%82
+CHECK,knockback,ὁ ἀναπήδησις,ἀναπήδησις=--,,https://logeion.uchicago.edu/%E1%BC%80%CE%BD%CE%B1%CF%80%CE%AE%CE%B4%CE%B7%CF%83%CE%B9%CF%82
+CHECK,knowledge book,τὸ βιβλίον τῆς γνώσεως,βιβλίον=NT βιβλίον (a papyrus roll) | γνώσεως=--,,https://logeion.uchicago.edu/%CE%B3%CE%BD%CF%8E%CF%83%CE%B5%CF%89%CF%82
+CHECK,lava bucket,ὁ πυρίκαυστος πίθος,πυρίκαυστος=-- | πίθος=--,,https://logeion.uchicago.edu/%CF%80%CF%85%CF%81%CE%AF%CE%BA%CE%B1%CF%85%CF%83%CF%84%CE%BF%CF%82 https://logeion.uchicago.edu/%CF%80%CE%AF%CE%B8%CE%BF%CF%82
+CHECK,leash knot,ὁ δεσμὸς λεύκης,"δεσμὸς=NT δεσμός (a bond, chain) | λεύκης=--",,https://logeion.uchicago.edu/%CE%BB%CE%B5%CF%8D%CE%BA%CE%B7%CF%82
+CHECK,lightning bolt,ὁ κεραυνός,κεραυνός=--,,https://logeion.uchicago.edu/%CE%BA%CE%B5%CF%81%CE%B1%CF%85%CE%BD%CF%8C%CF%82
+CHECK,lightning rod,κεραυνοβόλος,κεραυνοβόλος=--,,https://logeion.uchicago.edu/%CE%BA%CE%B5%CF%81%CE%B1%CF%85%CE%BD%CE%BF%CE%B2%CF%8C%CE%BB%CE%BF%CF%82
+CHECK,list,ἡ λίστα,λίστα=--,,https://logeion.uchicago.edu/%CE%BB%CE%AF%CF%83%CF%84%CE%B1
+CHECK,listings,τὰ καταλόγια,καταλόγια=--,,https://logeion.uchicago.edu/%CE%BA%CE%B1%CF%84%CE%B1%CE%BB%CF%8C%CE%B3%CE%B9%CE%B1
+CHECK,llama,ἡ λάμα,λάμα=--,,https://logeion.uchicago.edu/%CE%BB%CE%AC%CE%BC%CE%B1
+CHECK,locked,κλειδωμένος,κλειδωμένος=--,,https://logeion.uchicago.edu/%CE%BA%CE%BB%CE%B5%CE%B9%CE%B4%CF%89%CE%BC%CE%AD%CE%BD%CE%BF%CF%82
+CHECK,lodestone,ὁ λίθος τοῦ λοδ,λίθος=NT λίθος (a stone) | λοδ=--,,https://logeion.uchicago.edu/%CE%BB%CE%BF%CE%B4
+CHECK,looting,ἡ λεηλασία,λεηλασία=--,,https://logeion.uchicago.edu/%CE%BB%CE%B5%CE%B7%CE%BB%CE%B1%CF%83%CE%AF%CE%B1
+CHECK,luck of the sea,ἡ τύχη τῆς θαλάσσης,"τύχη=-- | θαλάσσης=NT~ θάλασσα (the sea, lake)",,https://logeion.uchicago.edu/%CF%84%CF%8D%CF%87%CE%B7
+CHECK,magma cube,ὁ κύβος μάγματος,κύβος=-- | μάγματος=--,,https://logeion.uchicago.edu/%CE%BA%CF%8D%CE%B2%CE%BF%CF%82 https://logeion.uchicago.edu/%CE%BC%CE%AC%CE%B3%CE%BC%CE%B1%CF%84%CE%BF%CF%82
+CHECK,marker,ὁ σημειωτής,σημειωτής=--,,https://logeion.uchicago.edu/%CF%83%CE%B7%CE%BC%CE%B5%CE%B9%CF%89%CF%84%CE%AE%CF%82
+CHECK,mending,ἡ ἐπισκευή,ἐπισκευή=--,,https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%B9%CF%83%CE%BA%CE%B5%CF%85%CE%AE
+CHECK,menu,τὸ μενού,μενού=--,,https://logeion.uchicago.edu/%CE%BC%CE%B5%CE%BD%CE%BF%CF%8D
+CHECK,minecart,ἡ ἀμαξίδιον μεταλλείου,ἀμαξίδιον=-- | μεταλλείου=--,,https://logeion.uchicago.edu/%E1%BC%80%CE%BC%CE%B1%CE%BE%CE%AF%CE%B4%CE%B9%CE%BF%CE%BD https://logeion.uchicago.edu/%CE%BC%CE%B5%CF%84%CE%B1%CE%BB%CE%BB%CE%B5%CE%AF%CE%BF%CF%85
+CHECK,minecart with chest,ἡ ἀμαξίδιον μεταλλείου μετὰ κιβωτίου,ἀμαξίδιον=-- | μεταλλείου=-- | κιβωτίου=NT~ κιβωτός (an ark),,https://logeion.uchicago.edu/%E1%BC%80%CE%BC%CE%B1%CE%BE%CE%AF%CE%B4%CE%B9%CE%BF%CE%BD https://logeion.uchicago.edu/%CE%BC%CE%B5%CF%84%CE%B1%CE%BB%CE%BB%CE%B5%CE%AF%CE%BF%CF%85
+CHECK,minecart with furnace,ἡ ἀμαξίδιον μεταλλείου μετὰ καμίνου,ἀμαξίδιον=-- | μεταλλείου=-- | καμίνου=NT~ κάμινος (a furnace),,https://logeion.uchicago.edu/%E1%BC%80%CE%BC%CE%B1%CE%BE%CE%AF%CE%B4%CE%B9%CE%BF%CE%BD https://logeion.uchicago.edu/%CE%BC%CE%B5%CF%84%CE%B1%CE%BB%CE%BB%CE%B5%CE%AF%CE%BF%CF%85
+CHECK,minecart with hopper,ἡ ἀμαξίδιον μεταλλείου μετὰ ἐκχωρητή,"ἀμαξίδιον=-- | μεταλλείου=-- | ἐκχωρητή=NT~ ἐκχωρέω (I go out, depart from)",,https://logeion.uchicago.edu/%E1%BC%80%CE%BC%CE%B1%CE%BE%CE%AF%CE%B4%CE%B9%CE%BF%CE%BD https://logeion.uchicago.edu/%CE%BC%CE%B5%CF%84%CE%B1%CE%BB%CE%BB%CE%B5%CE%AF%CE%BF%CF%85
+CHECK,mined,ὁ ἐξορυγμένος,ἐξορυγμένος=--,,https://logeion.uchicago.edu/%E1%BC%90%CE%BE%CE%BF%CF%81%CF%85%CE%B3%CE%BC%CE%AD%CE%BD%CE%BF%CF%82
+CHECK,minutes,τὰ λεπτά,λεπτά=--,,https://logeion.uchicago.edu/%CE%BB%CE%B5%CF%80%CF%84%CE%AC
+CHECK,mooshroom,ὁ βοῦς μύκητος,βοῦς=NT βοῦς (an ox) | μύκητος=--,,https://logeion.uchicago.edu/%CE%BC%CF%8D%CE%BA%CE%B7%CF%84%CE%BF%CF%82
+CHECK,mouse,ὁ μῦς,μῦς=--,,https://logeion.uchicago.edu/%CE%BC%E1%BF%A6%CF%82
+CHECK,mule,ὁ ἡμίονος,ἡμίονος=--,,https://logeion.uchicago.edu/%E1%BC%A1%CE%BC%CE%AF%CE%BF%CE%BD%CE%BF%CF%82
+CHECK,multishot,ἡ πολυβολία,πολυβολία=--,,https://logeion.uchicago.edu/%CF%80%CE%BF%CE%BB%CF%85%CE%B2%CE%BF%CE%BB%CE%AF%CE%B1
+CHECK,nether,ὁ νεθερ,νεθερ=--,,https://logeion.uchicago.edu/%CE%BD%CE%B5%CE%B8%CE%B5%CF%81
+CHECK,nether portal,ἡ πύλη τοῦ νεθερ,"πύλη=NT πύλη (a door, gate) | νεθερ=--",,https://logeion.uchicago.edu/%CE%BD%CE%B5%CE%B8%CE%B5%CF%81
+CHECK,netherite armor,ἡ πανοπλία τοῦ νεθερίτου,πανοπλία=NT πανοπλία (complete armor) | νεθερίτου=--,,https://logeion.uchicago.edu/%CE%BD%CE%B5%CE%B8%CE%B5%CF%81%CE%AF%CF%84%CE%BF%CF%85
+CHECK,netherite hoe,ἡ διαστροφὴ τοῦ νεθερίτου,διαστροφὴ=-- | νεθερίτου=--,,https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CF%83%CF%84%CF%81%CE%BF%CF%86%E1%BD%B4 https://logeion.uchicago.edu/%CE%BD%CE%B5%CE%B8%CE%B5%CF%81%CE%AF%CF%84%CE%BF%CF%85
+CHECK,no effects,οὐδεὶς ἔφεδρος,"οὐδεὶς=NT οὐδείς (no one, none, nothing) | ἔφεδρος=--",,https://logeion.uchicago.edu/%E1%BC%94%CF%86%CE%B5%CE%B4%CF%81%CE%BF%CF%82
+CHECK,numeric,ἀριθμητικός,ἀριθμητικός=--,,https://logeion.uchicago.edu/%E1%BC%80%CF%81%CE%B9%CE%B8%CE%BC%CE%B7%CF%84%CE%B9%CE%BA%CF%8C%CF%82
+CHECK,obsidian,ὁ ὀβσιδιανός,ὀβσιδιανός=--,,https://logeion.uchicago.edu/%E1%BD%80%CE%B2%CF%83%CE%B9%CE%B4%CE%B9%CE%B1%CE%BD%CF%8C%CF%82
+CHECK,ocelot,ὁ ὀσελότ,ὀσελότ=--,,https://logeion.uchicago.edu/%E1%BD%80%CF%83%CE%B5%CE%BB%CF%8C%CF%84
+CHECK,panda,ὁ πάνδα,πάνδα=--,,https://logeion.uchicago.edu/%CF%80%CE%AC%CE%BD%CE%B4%CE%B1
+CHECK,panorama,τὸ πανόραμα,πανόραμα=--,,https://logeion.uchicago.edu/%CF%80%CE%B1%CE%BD%CF%8C%CF%81%CE%B1%CE%BC%CE%B1
+CHECK,parrot,παπαγάλος,παπαγάλος=--,,https://logeion.uchicago.edu/%CF%80%CE%B1%CF%80%CE%B1%CE%B3%CE%AC%CE%BB%CE%BF%CF%82
+CHECK,pickaxe,ἡ πέλεκυς,πέλεκυς=--,,https://logeion.uchicago.edu/%CF%80%CE%AD%CE%BB%CE%B5%CE%BA%CF%85%CF%82
+CHECK,piercing,ὁ διατρητής,διατρητής=--,,https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CF%84%CF%81%CE%B7%CF%84%CE%AE%CF%82
+CHECK,piglin,ὁ πίγλιν,πίγλιν=--,,https://logeion.uchicago.edu/%CF%80%CE%AF%CE%B3%CE%BB%CE%B9%CE%BD
+CHECK,pillager,λεηλάτης,λεηλάτης=--,,https://logeion.uchicago.edu/%CE%BB%CE%B5%CE%B7%CE%BB%CE%AC%CF%84%CE%B7%CF%82
+CHECK,pillager patrols,αἱ ληστῶν περιπολίαι,ληστῶν=-- | περιπολίαι=--,,https://logeion.uchicago.edu/%CE%BB%CE%B7%CF%83%CF%84%E1%BF%B6%CE%BD https://logeion.uchicago.edu/%CF%80%CE%B5%CF%81%CE%B9%CF%80%CE%BF%CE%BB%CE%AF%CE%B1%CE%B9
+CHECK,player,ὁ παίκτης,παίκτης=--,,https://logeion.uchicago.edu/%CF%80%CE%B1%CE%AF%CE%BA%CF%84%CE%B7%CF%82
+CHECK,playtime,ὁ χρόνος παιχνιδιοῦ,"χρόνος=NT χρόνος (time, a particular time, season) | παιχνιδιοῦ=--",,https://logeion.uchicago.edu/%CF%80%CE%B1%CE%B9%CF%87%CE%BD%CE%B9%CE%B4%CE%B9%CE%BF%E1%BF%A6
+CHECK,polar bear,ὁ ἄρκτος,ἄρκτος=--,,https://logeion.uchicago.edu/%E1%BC%84%CF%81%CE%BA%CF%84%CE%BF%CF%82
+CHECK,ponder,στοχάζομαι,στοχάζομαι=--,,https://logeion.uchicago.edu/%CF%83%CF%84%CE%BF%CF%87%CE%AC%CE%B6%CE%BF%CE%BC%CE%B1%CE%B9
+CHECK,pot,ὁ χύτρος,χύτρος=--,,https://logeion.uchicago.edu/%CF%87%CF%8D%CF%84%CF%81%CE%BF%CF%82
+CHECK,proceed,προχωρῶ,προχωρῶ=--,,https://logeion.uchicago.edu/%CF%80%CF%81%CE%BF%CF%87%CF%89%CF%81%E1%BF%B6
+CHECK,projectile protection,ἡ προστασία βέλους,"προστασία=NT~ προστάσσω (I instruct, command, appoint) | βέλους=--",,https://logeion.uchicago.edu/%CE%B2%CE%AD%CE%BB%CE%BF%CF%85%CF%82
+CHECK,prompt,προτροπή,προτροπή=--,,https://logeion.uchicago.edu/%CF%80%CF%81%CE%BF%CF%84%CF%81%CE%BF%CF%80%CE%AE
+CHECK,pufferfish,ὁ τετραόδοντος,τετραόδοντος=--,,https://logeion.uchicago.edu/%CF%84%CE%B5%CF%84%CF%81%CE%B1%CF%8C%CE%B4%CE%BF%CE%BD%CF%84%CE%BF%CF%82
+CHECK,rabbit,ὁ λαγός,λαγός=--,,https://logeion.uchicago.edu/%CE%BB%CE%B1%CE%B3%CF%8C%CF%82
+CHECK,raid,ἐπιδρομή,ἐπιδρομή=--,,https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%B9%CE%B4%CF%81%CE%BF%CE%BC%CE%AE
+CHECK,ravager,ὁ λυμαινόμενος,λυμαινόμενος=--,,https://logeion.uchicago.edu/%CE%BB%CF%85%CE%BC%CE%B1%CE%B9%CE%BD%CF%8C%CE%BC%CE%B5%CE%BD%CE%BF%CF%82
+CHECK,raw cod,ὁ ὠμὸς γάδος,ὠμὸς=NT ὦμος (a shoulder) | γάδος=--,,https://logeion.uchicago.edu/%CE%B3%CE%AC%CE%B4%CE%BF%CF%82
+CHECK,ready to play,ἕτοιμος πρὸς παίζειν,"ἕτοιμος=NT ἕτοιμος (ready, prepared) | παίζειν=--",,https://logeion.uchicago.edu/%CF%80%CE%B1%CE%AF%CE%B6%CE%B5%CE%B9%CE%BD
+CHECK,repair,ἡ ἐπισκευή,ἐπισκευή=--,,https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%B9%CF%83%CE%BA%CE%B5%CF%85%CE%AE
+CHECK,reset,ἡ ἐπαναφορά,ἐπαναφορά=--,,https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%B1%CE%BD%CE%B1%CF%86%CE%BF%CF%81%CE%AC
+CHECK,resource drops,τὰ ῥιπτόμενα πόρων,ῥιπτόμενα=-- | πόρων=--,,https://logeion.uchicago.edu/%E1%BF%A5%CE%B9%CF%80%CF%84%CF%8C%CE%BC%CE%B5%CE%BD%CE%B1 https://logeion.uchicago.edu/%CF%80%CF%8C%CF%81%CF%89%CE%BD
+CHECK,respiration,ἡ ἀναπνοή,ἀναπνοή=--,,https://logeion.uchicago.edu/%E1%BC%80%CE%BD%CE%B1%CF%80%CE%BD%CE%BF%CE%AE
+CHECK,riptide,ὁ ῥοῖχμος,ῥοῖχμος=--,,https://logeion.uchicago.edu/%E1%BF%A5%CE%BF%E1%BF%96%CF%87%CE%BC%CE%BF%CF%82
+CHECK,sculk catalyst,ὁ καταλύτης σκάλκου,"καταλύτης=NT~ κατάλυμα (an inn, lodging-place) | σκάλκου=--",,https://logeion.uchicago.edu/%CF%83%CE%BA%CE%AC%CE%BB%CE%BA%CE%BF%CF%85
+CHECK,sculk sensor,ὁ αἰσθητήρ σκάλκου,αἰσθητήρ=-- | σκάλκου=--,,https://logeion.uchicago.edu/%CE%B1%E1%BC%B0%CF%83%CE%B8%CE%B7%CF%84%CE%AE%CF%81 https://logeion.uchicago.edu/%CF%83%CE%BA%CE%AC%CE%BB%CE%BA%CE%BF%CF%85
+CHECK,seek,ζητῶ,ζητῶ=--,,https://logeion.uchicago.edu/%CE%B6%CE%B7%CF%84%E1%BF%B6
+CHECK,server,διακομιστής,διακομιστής=--,,https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BA%CE%BF%CE%BC%CE%B9%CF%83%CF%84%CE%AE%CF%82
+CHECK,sharpness,ἡ ὀξύτης,ὀξύτης=--,,https://logeion.uchicago.edu/%E1%BD%80%CE%BE%CF%8D%CF%84%CE%B7%CF%82
+CHECK,showing blastable,δεικνύων ἐκρηκτικά,"δεικνύων=NT~ δείκνυμι (I point out, show) | ἐκρηκτικά=--",,https://logeion.uchicago.edu/%E1%BC%90%CE%BA%CF%81%CE%B7%CE%BA%CF%84%CE%B9%CE%BA%CE%AC
+CHECK,shulker,ὁ σκελετός,σκελετός=--,,https://logeion.uchicago.edu/%CF%83%CE%BA%CE%B5%CE%BB%CE%B5%CF%84%CF%8C%CF%82
+CHECK,silk touch,ἡ ἁπαλή ἅφη,"ἁπαλή=-- | ἅφη=NT ἁφή (a band, fastening, a ligament)",,https://logeion.uchicago.edu/%E1%BC%81%CF%80%CE%B1%CE%BB%CE%AE
+CHECK,skeleton,σκελετός,σκελετός=--,,https://logeion.uchicago.edu/%CF%83%CE%BA%CE%B5%CE%BB%CE%B5%CF%84%CF%8C%CF%82
+CHECK,slain,ἀπεκτάνθη,ἀπεκτάνθη=--,,https://logeion.uchicago.edu/%E1%BC%80%CF%80%CE%B5%CE%BA%CF%84%CE%AC%CE%BD%CE%B8%CE%B7
+CHECK,slider,ὁ κυλιόμενος διακόπτης,κυλιόμενος=-- | διακόπτης=--,,https://logeion.uchicago.edu/%CE%BA%CF%85%CE%BB%CE%B9%CF%8C%CE%BC%CE%B5%CE%BD%CE%BF%CF%82 https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%BA%CF%8C%CF%80%CF%84%CE%B7%CF%82
+CHECK,smite,ὁ πληγείς,πληγείς=--,,https://logeion.uchicago.edu/%CF%80%CE%BB%CE%B7%CE%B3%CE%B5%CE%AF%CF%82
+CHECK,sniffer egg,τὸ ᾠὸν τοῦ σνίφερ,ᾠὸν=NT ᾠόν (an egg) | σνίφερ=--,,https://logeion.uchicago.edu/%CF%83%CE%BD%CE%AF%CF%86%CE%B5%CF%81
+CHECK,social interactions,αἱ κοινωνικαὶ διαδράσεις,κοινωνικαὶ=NT~ κοινωνικός (willing to share) | διαδράσεις=--,,https://logeion.uchicago.edu/%CE%B4%CE%B9%CE%B1%CE%B4%CF%81%CE%AC%CF%83%CE%B5%CE%B9%CF%82
+CHECK,social interactions,αἱ κοινωνικαὶ ἐπαφαί,κοινωνικαὶ=NT~ κοινωνικός (willing to share) | ἐπαφαί=--,,https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%B1%CF%86%CE%B1%CE%AF
+CHECK,sonically-charged shriek,ἡ ἠχητικῶς φορτισμένη κραυγή,"ἠχητικῶς=-- | φορτισμένη=-- | κραυγή=NT κραυγή (a shout, clamor, outcry)",,https://logeion.uchicago.edu/%E1%BC%A0%CF%87%CE%B7%CF%84%CE%B9%CE%BA%E1%BF%B6%CF%82 https://logeion.uchicago.edu/%CF%86%CE%BF%CF%81%CF%84%CE%B9%CF%83%CE%BC%CE%AD%CE%BD%CE%B7
+CHECK,soul speed,ἡ ταχύτης ψυχῆς,ταχύτης=-- | ψυχῆς=--,,https://logeion.uchicago.edu/%CF%84%CE%B1%CF%87%CF%8D%CF%84%CE%B7%CF%82 https://logeion.uchicago.edu/%CF%88%CF%85%CF%87%E1%BF%86%CF%82
+CHECK,stalagmite,ὁ σταλαγμίτης,σταλαγμίτης=--,,https://logeion.uchicago.edu/%CF%83%CF%84%CE%B1%CE%BB%CE%B1%CE%B3%CE%BC%CE%AF%CF%84%CE%B7%CF%82
+CHECK,starved to death,ἐπείνασεν εἰς θάνατον,ἐπείνασεν=-- | θάνατον=NT~ θάνατος (death),,https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%B5%CE%AF%CE%BD%CE%B1%CF%83%CE%B5%CE%BD
+CHECK,statistics,αἱ στατιστικαί,στατιστικαί=--,,https://logeion.uchicago.edu/%CF%83%CF%84%CE%B1%CF%84%CE%B9%CF%83%CF%84%CE%B9%CE%BA%CE%B1%CE%AF
+CHECK,steak,ὁ στέακ,στέακ=--,,https://logeion.uchicago.edu/%CF%83%CF%84%CE%AD%CE%B1%CE%BA
+CHECK,strider,ὁ στράιντερ,στράιντερ=--,,https://logeion.uchicago.edu/%CF%83%CF%84%CF%81%CE%AC%CE%B9%CE%BD%CF%84%CE%B5%CF%81
+CHECK,stung to death,ἐκέντησεν εἰς θάνατον,ἐκέντησεν=-- | θάνατον=NT~ θάνατος (death),,https://logeion.uchicago.edu/%E1%BC%90%CE%BA%CE%AD%CE%BD%CF%84%CE%B7%CF%83%CE%B5%CE%BD
+CHECK,sweeping edge,ὁ σάρων ἄκρος,σάρων=-- | ἄκρος=--,,https://logeion.uchicago.edu/%CF%83%CE%AC%CF%81%CF%89%CE%BD https://logeion.uchicago.edu/%E1%BC%84%CE%BA%CF%81%CE%BF%CF%82
+CHECK,sweet berry bush,ἡ γλυκεῖα βάτος βερύκοκου,γλυκεῖα=-- | βάτος=NT βάτος (a thorn bush or bramble) | βερύκοκου=--,,https://logeion.uchicago.edu/%CE%B3%CE%BB%CF%85%CE%BA%CE%B5%E1%BF%96%CE%B1 https://logeion.uchicago.edu/%CE%B2%CE%B5%CF%81%CF%8D%CE%BA%CE%BF%CE%BA%CE%BF%CF%85
+CHECK,tab,ἡ καρτέλα,καρτέλα=--,,https://logeion.uchicago.edu/%CE%BA%CE%B1%CF%81%CF%84%CE%AD%CE%BB%CE%B1
+CHECK,target,στόχος,στόχος=--,,https://logeion.uchicago.edu/%CF%83%CF%84%CF%8C%CF%87%CE%BF%CF%82
+CHECK,teleport,τὸ τηλεμεταφέρω,τηλεμεταφέρω=--,,https://logeion.uchicago.edu/%CF%84%CE%B7%CE%BB%CE%B5%CE%BC%CE%B5%CF%84%CE%B1%CF%86%CE%AD%CF%81%CF%89
+CHECK,text background,ὁ φόντος κειμένου,φόντος=-- | κειμένου=--,,https://logeion.uchicago.edu/%CF%86%CF%8C%CE%BD%CF%84%CE%BF%CF%82 https://logeion.uchicago.edu/%CE%BA%CE%B5%CE%B9%CE%BC%CE%AD%CE%BD%CE%BF%CF%85
+CHECK,the killer bunny,ὁ λαγός ὁ φονεύς,λαγός=-- | φονεύς=NT φονεύς (a murderer),,https://logeion.uchicago.edu/%CE%BB%CE%B1%CE%B3%CF%8C%CF%82
+CHECK,thrown bottle o' enchanting,ἡ βεβλημένη φιάλη τοῦ ἐπαοιδοῦ,βεβλημένη=-- | φιάλη=NT φιάλη (a shallow and flat bowl) | ἐπαοιδοῦ=--,,https://logeion.uchicago.edu/%CE%B2%CE%B5%CE%B2%CE%BB%CE%B7%CE%BC%CE%AD%CE%BD%CE%B7 https://logeion.uchicago.edu/%E1%BC%90%CF%80%CE%B1%CE%BF%CE%B9%CE%B4%CE%BF%E1%BF%A6
+CHECK,thrown egg,τὸ βεβλημένον ᾠόν,βεβλημένον=-- | ᾠόν=NT ᾠόν (an egg),,https://logeion.uchicago.edu/%CE%B2%CE%B5%CE%B2%CE%BB%CE%B7%CE%BC%CE%AD%CE%BD%CE%BF%CE%BD
+CHECK,thrown ender pearl,ἡ βεβλημένη μαργαρίτη τοῦ ἔνδερ,βεβλημένη=-- | μαργαρίτη=NT~ μαργαρίτης (a pearl) | ἔνδερ=--,,https://logeion.uchicago.edu/%CE%B2%CE%B5%CE%B2%CE%BB%CE%B7%CE%BC%CE%AD%CE%BD%CE%B7 https://logeion.uchicago.edu/%E1%BC%94%CE%BD%CE%B4%CE%B5%CF%81
+CHECK,totem,τοτέμ,τοτέμ=--,,https://logeion.uchicago.edu/%CF%84%CE%BF%CF%84%CE%AD%CE%BC
+CHECK,totem of undying,τὸ τότεμ τῆς ἀθανασίας,τότεμ=-- | ἀθανασίας=NT~ ἀθανασία (immortality),,https://logeion.uchicago.edu/%CF%84%CF%8C%CF%84%CE%B5%CE%BC
+CHECK,trident,τρίαινα,τρίαινα=--,,https://logeion.uchicago.edu/%CF%84%CF%81%CE%AF%CE%B1%CE%B9%CE%BD%CE%B1
+CHECK,unbreaking,ἡ ἀνυπέρθραυστος,ἀνυπέρθραυστος=--,,https://logeion.uchicago.edu/%E1%BC%80%CE%BD%CF%85%CF%80%CE%AD%CF%81%CE%B8%CF%81%CE%B1%CF%85%CF%83%CF%84%CE%BF%CF%82
+CHECK,undefined,ἀόριστος,ἀόριστος=--,,https://logeion.uchicago.edu/%E1%BC%80%CF%8C%CF%81%CE%B9%CF%83%CF%84%CE%BF%CF%82
+CHECK,uploaded,ἀνέβηκε,ἀνέβηκε=--,,https://logeion.uchicago.edu/%E1%BC%80%CE%BD%CE%AD%CE%B2%CE%B7%CE%BA%CE%B5
+CHECK,used,ὁ χρησιμοποιημένος,χρησιμοποιημένος=--,,https://logeion.uchicago.edu/%CF%87%CF%81%CE%B7%CF%83%CE%B9%CE%BC%CE%BF%CF%80%CE%BF%CE%B9%CE%B7%CE%BC%CE%AD%CE%BD%CE%BF%CF%82
+CHECK,villager,ὁ κωμίτης,κωμίτης=--,,https://logeion.uchicago.edu/%CE%BA%CF%89%CE%BC%CE%AF%CF%84%CE%B7%CF%82
+CHECK,wandering traders,οἱ πλανώμενοι ἔμποροι,"πλανώμενοι=-- | ἔμποροι=NT~ ἔμπορος (a merchant, trader)",,https://logeion.uchicago.edu/%CF%80%CE%BB%CE%B1%CE%BD%CF%8E%CE%BC%CE%B5%CE%BD%CE%BF%CE%B9
+CHECK,whitelist,ἡ λευκὴ κατάλογος,λευκὴ=-- | κατάλογος=--,,https://logeion.uchicago.edu/%CE%BB%CE%B5%CF%85%CE%BA%E1%BD%B4 https://logeion.uchicago.edu/%CE%BA%CE%B1%CF%84%CE%AC%CE%BB%CE%BF%CE%B3%CE%BF%CF%82
+CHECK,with,τὸ μαρασμός,μαρασμός=--,,https://logeion.uchicago.edu/%CE%BC%CE%B1%CF%81%CE%B1%CF%83%CE%BC%CF%8C%CF%82
+CHECK,wither skeleton,ὁ σκελετὸς τοῦ ξηραίνοντος,σκελετὸς=-- | ξηραίνοντος=--,,https://logeion.uchicago.edu/%CF%83%CE%BA%CE%B5%CE%BB%CE%B5%CF%84%E1%BD%B8%CF%82 https://logeion.uchicago.edu/%CE%BE%CE%B7%CF%81%CE%B1%CE%AF%CE%BD%CE%BF%CE%BD%CF%84%CE%BF%CF%82
+CHECK,wooden planks,τὰ ξύλινα πλακίδια,ξύλινα=NT~ ξύλινος (wooden) | πλακίδια=--,,https://logeion.uchicago.edu/%CF%80%CE%BB%CE%B1%CE%BA%CE%AF%CE%B4%CE%B9%CE%B1
+CHECK,zombie villager,ὁ ζόμπι κάτοικος,"ζόμπι=-- | κάτοικος=NT~ κατοικέω (I dwell in, settle in, inhabit)",,https://logeion.uchicago.edu/%CE%B6%CF%8C%CE%BC%CF%80%CE%B9
+OK,admire,θαυμάζω,"θαυμάζω=NT θαυμάζω (I wonder, admire)",,
+OK,allow,ἐπιτρέπω,"ἐπιτρέπω=NT ἐπιτρέπω (I allow, permit)",,
+OK,ambient,τὸ περιβάλλον,"περιβάλλον=NT~ περιβάλλω (I cast around, clothe)",,
+OK,animal,τὸ ζῷον,ζῷον=NT ζῷον (an animal),,
+OK,arrow,βέλος,"βέλος=NT βέλος (a missile, dart, javelin)",,
+OK,beacon,ὁ διάκριτος,"διάκριτος=NT~ διακρίνω (I distinguish, discern, doubt, hesitate)",,
+OK,bed,κλίνη,"κλίνη=NT κλίνη (a couch, bed, mat, bier)",,
+OK,block,ὁ λίθος,λίθος=NT λίθος (a stone),,
+OK,blocks,τὰ τετράγωνα,τετράγωνα=NT~ τετράγωνος (square),,
+OK,boat,τὸ πλοῖον,"πλοῖον=NT πλοῖον (a ship, vessel)",,
+OK,boat with chest,τὸ πλοῖον μετὰ κιβωτίου,"πλοῖον=NT πλοῖον (a ship, vessel) | κιβωτίου=NT~ κιβωτός (an ark)",,
+OK,book,τὸ βιβλίον,βιβλίον=NT βιβλίον (a papyrus roll),,
+OK,bow,τὸ τόξον,τόξον=NT τόξον (a bow),,
+OK,bowl,ἡ φιάλη,φιάλη=NT φιάλη (a shallow and flat bowl),,
+OK,bread,ὁ ἄρτος,"ἄρτος=NT ἄρτος (bread, a loaf, food)",,
+OK,bundle,ἡ δέσμη,δέσμη=NT δέσμη (a bundle),,
+OK,camel,ὁ κάμηλος,κάμηλος=NT κάμηλος (a camel),,
+OK,charcoal,ὁ ἄνθρακας,ἄνθρακας=NT~ ἀνθρακιά (a heap of burning coals),,
+OK,chat,ἡ συνομιλία,συνομιλία=NT~ συνομιλέω (I talk with),,
+OK,chest,ἡ κιβωτός,κιβωτός=NT κιβωτός (an ark),,
+OK,chicken,ἡ ὄρνις,"ὄρνις=NT ὄρνις (a bird, fowl, hen)",,
+OK,coal,ὁ ἄνθρακας,ἄνθρακας=NT~ ἀνθρακιά (a heap of burning coals),,
+OK,commands,τὰ ἐντολά,"ἐντολά=NT~ ἐντολή (an ordinance, injunction, command)",,
+OK,controls,τὰ ἐλέγχια,"ἐλέγχια=NT~ ἔλεγχος (a proof, persuasion, reproof)",,
+OK,cooked chicken,ὁ ὀπτὸς ὄρνις,"ὀπτὸς=NT ὀπτός (roasted, broiled) | ὄρνις=NT ὄρνις (a bird, fowl, hen)",,
+OK,cooked salmon,ὁ ὀπτὸς σαλμών,"ὀπτὸς=NT ὀπτός (roasted, broiled) | σαλμών=NT Σαλμών (Salmon)",,
+OK,copper block,ὁ χαλκοῦς λίθος,χαλκοῦς=NT χάλκοῦς (made of bronze) | λίθος=NT λίθος (a stone),,
+OK,copper ingot,ὁ ἄργυρος τοῦ χαλκοῦ,ἄργυρος=NT ἄργυρος (silver as a metal) | χαλκοῦ=NT~ χάλκοῦς (made of bronze),,
+OK,curse of binding,ἡ κατάρα τοῦ δεσμοῦ,"κατάρα=NT κατάρα (a curse, cursing) | δεσμοῦ=NT~ δεσμός (a bond, chain)",,
+OK,destroy,καταστρέφω,"καταστρέφω=NT καταστρέφω (I overturn, overthrow)",,
+OK,difficulty,ἡ δυσκολία,δυσκολία=NT~ δύσκολος (difficult),,
+OK,disabled,ἀναπηρία,"ἀναπηρία=NT~ ἀνάπηρος (crippled, maimed)",,
+OK,donkey,ὁ ὄνος,"ὄνος=NT ὄνος (a donkey, an ass)",,
+OK,efficiency,ἡ ἐπάρκεια,"ἐπάρκεια=NT~ ἐπαρκέω (I aid, relieve, do service, render help)",,
+OK,egg,τὸ ᾠὸν,ᾠὸν=NT ᾠόν (an egg),,
+OK,elder guardian,ὁ πρεσβύτερος φύλαξ,"πρεσβύτερος=NT πρεσβύτερος (elder) | φύλαξ=NT φύλαξ (a guard, keeper, sentinel)",,
+OK,elder guardian spawn egg,τὸ ᾠὸν τῆς γεννήσεως τοῦ πρεσβυτέρου φύλακος,"ᾠὸν=NT ᾠόν (an egg) | γεννήσεως=NT~ γέννησις (nativity, birth) | πρεσβυτέρου=NT~ πρεσβύτερος (elder) | φύλακος=NT~ φυλακή (a watching, guard, prison, imprisonment)",,
+OK,emerald,ὁ σμάραγδος,σμάραγδος=NT σμάραγδος (an emerald),,
+OK,enchant,ἡ ἐπιθυμία,"ἐπιθυμία=NT ἐπιθυμία (desire, eagerness for, inordinate desire, lust)",,
+OK,everywhere,πανταχοῦ,πανταχοῦ=NT πανταχοῦ (everywhere),,
+OK,feel,αἰσθάνομαι,αἰσθάνομαι=NT αἰσθάνομαι (I perceive),,
+OK,finished,τελείωσε,τελείωσε=NT~ τελείως (perfectly),,
+OK,fire aspect,ὁ πυρινός ὄψις,"πυρινός=NT πύρινος (fiery, glittering) | ὄψις=NT ὄψις (the features, outward appearance)",,
+OK,fire protection,ἡ πυρὸς προστασία,"πυρὸς=NT πυρός (red, fire-colored) | προστασία=NT~ προστάσσω (I instruct, command, appoint)",,
+OK,flame,ἡ φλόξ,φλόξ=NT φλόξ (a flame),,
+OK,fortress,ὁ φρούριον,"φρούριον=NT~ φρουρέω (I guard, keep)",,
+OK,fox,ἡ ἀλώπηξ,ἀλώπηξ=NT ἀλώπηξ (a fox),,
+OK,frog,ὁ βάτραχος,βάτραχος=NT βάτραχος (a frog),,
+OK,frog spawn egg,τὸ ᾠὸν τοῦ βατράχου,ᾠὸν=NT ᾠόν (an egg) | βατράχου=NT~ βάτραχος (a frog),,
+OK,function,ἡ λειτουργία,"λειτουργία=NT λειτουργία (a charitable gift, public service)",,
+OK,furnace,ἡ κάμινος,κάμινος=NT κάμινος (a furnace),,
+OK,generate,ἡ παραγωγή,"παραγωγή=NT~ παράγω (I pass by, depart, pass away)",,
+OK,ghast,φάντασμα,"φάντασμα=NT φάντασμα (an apparition, ghost, spirit)",,
+OK,ghast spawn egg,τὸ ᾠὸν τοῦ φαντάσματος,"ᾠὸν=NT ᾠόν (an egg) | φαντάσματος=NT~ φάντασμα (an apparition, ghost, spirit)",,
+OK,ghast tear,τὸ δάκρυον τοῦ φαντάσματος,"δάκρυον=NT δάκρυον (a tear) | φαντάσματος=NT~ φάντασμα (an apparition, ghost, spirit)",,
+OK,glass bottle,ἡ φιάλη ὑάλινη,"φιάλη=NT φιάλη (a shallow and flat bowl) | ὑάλινη=NT~ ὑάλινος (glassy, transparent)",,
+OK,gold ingot,ὁ χρυσοῦς ἄρσην,χρυσοῦς=NT χρυσοῦς (golden) | ἄρσην=NT ἄρσην (male),,
+OK,guardian,ὁ φύλαξ,"φύλαξ=NT φύλαξ (a guard, keeper, sentinel)",,
+OK,guardian spawn egg,τὸ ᾠὸν τοῦ φύλακος,"ᾠὸν=NT ᾠόν (an egg) | φύλακος=NT~ φυλακή (a watching, guard, prison, imprisonment)",,
+OK,heart of the sea,ἡ καρδία τῆς θαλάσσης,"καρδία=NT καρδία (the heart, inner life, intention) | θαλάσσης=NT~ θάλασσα (the sea, lake)",,
+OK,high contrast,ὁ ὑψηλὸς ἀντίθεσις,"ὑψηλὸς=NT ὑψηλός (high, lofty) | ἀντίθεσις=NT ἀντίθεσις (opposition)",,
+OK,honey bottle,ἡ φιάλη τοῦ μέλιτος,"φιάλη=NT φιάλη (a shallow and flat bowl) | μέλιτος=NT~ Μελίτη (Melita, Malta)",,
+OK,horse,ὁ ἵππος,ἵππος=NT ἵππος (a horse),,
+OK,hostile,ὁ ἐχθρός,"ἐχθρός=NT ἐχθρός (hated, hostile, an enemy)",,
+OK,infinity,ἡ ἀπειρία,"ἀπειρία=NT~ ἄπειρος (inexperienced, unskillful)",,
+OK,ink sac,ὁ σάκκος μελάνος,σάκκος=NT σάκκος (sack-cloth) | μελάνος=NT~ μέλαν (ink),,
+OK,invalid,ἄκυρος,"ἄκυρος=NT~ ἀκυρόω (I annul, make of no effect, cancel)",,
+OK,iron armor,ἡ σιδηρᾶ πανοπλία,σιδηρᾶ=NT~ σίδηρος (iron) | πανοπλία=NT πανοπλία (complete armor),,
+OK,iron boots,τὰ σιδηρᾶ ὑποδήματα,σιδηρᾶ=NT~ σίδηρος (iron) | ὑποδήματα=NT~ ὑπόδημα (a sandal),,
+OK,iron chestplate,ἡ σιδηρᾶ θώραξ,σιδηρᾶ=NT~ σίδηρος (iron) | θώραξ=NT θώραξ (a breast-plate),,
+OK,iron hoe,ἡ σιδηρᾶ ἄροτρον,σιδηρᾶ=NT~ σίδηρος (iron) | ἄροτρον=NT ἄροτρον (a plow),,
+OK,iron ingot,ὁ σιδηροῦς ἄρσην,σιδηροῦς=NT~ σίδηρος (iron) | ἄρσην=NT ἄρσην (male),,
+OK,iron ingot,ὁ σιδηροῦς ἄρσην,σιδηροῦς=NT~ σίδηρος (iron) | ἄρσην=NT ἄρσην (male),,
+OK,items,τὰ ἀντικείμενα,"ἀντικείμενα=NT~ ἀντίκειμαι (I resist, oppose)",,
+OK,joining,ἡ συμμετοχή,συμμετοχή=NT~ συμμέτοχος (jointly partaking),,
+OK,level,ὁ βαθμός,"βαθμός=NT βαθμός (a step, a stage, a position)",,
+OK,loyalty,ἡ πίστις,"πίστις=NT πίστις (faith, belief, trust)",,
+OK,lure,ὁ δέλεαρ,"δέλεαρ=NT~ δελεάζω (I allure, entice by a bait)",,
+OK,mob,τὸ θηρίον,"θηρίον=NT θηρίον (a wild beast, animal)",,
+OK,mode,ὁ τρόπος,"τρόπος=NT τρόπος (way, manner, character)",,
+OK,monster,τέρας,"τέρας=NT τέρας (a wonder, portent)",,
+OK,music,ἡ μουσική,"μουσική=NT~ μουσικός (skilled in music, a musician)",,
+OK,name,τὸ ὄνομα,"ὄνομα=NT ὄνομα (name, character, reputation)",,
+OK,narrator,ἐρμηνευτής,"ἐρμηνευτής=NT~ ἑρμηνεύω (I translate, interpret)",,
+OK,no,οὐ,,,
+OK,none,οὐδείς,"οὐδείς=NT οὐδείς (no one, none, nothing)",,
+OK,note block,ὁ μουσικὸς λίθος,"μουσικὸς=NT μουσικός (skilled in music, a musician) | λίθος=NT λίθος (a stone)",,
+OK,offline,ἐκτός σύνδεσης,"ἐκτός=NT ἐκτός (without, outside, except, the outside, apart from) | σύνδεσης=NT~ συνδέω (I bind together)",,
+OK,ok,εὖ,"εὖ=NT εὖ (well, well done)",,
+OK,phantom,φάντασμα,"φάντασμα=NT φάντασμα (an apparition, ghost, spirit)",,
+OK,port,ὁ λιμήν,"λιμήν=NT λιμήν (a harbor, port)",,
+OK,potion,τὸ φάρμακον,"φάρμακον=NT~ φάρμακος (a magician, sorcerer)",,
+OK,pottery sherds,τὰ κεραμικὰ συντρίμματα,"κεραμικὰ=NT~ κεραμικός (of clay, made by a potter) | συντρίμματα=NT~ σύντριμμα (crushing, destruction)",,
+OK,power,ἡ δύναμις,"δύναμις=NT δύναμις (might, power, marvelous works)",,
+OK,protection,ἡ προστασία,"προστασία=NT~ προστάσσω (I instruct, command, appoint)",,
+OK,raw beef,ὁ ὠμὸς βοῦς,ὠμὸς=NT ὦμος (a shoulder) | βοῦς=NT βοῦς (an ox),,
+OK,raw chicken,ὁ ὠμὸς ὄρνις,"ὠμὸς=NT ὦμος (a shoulder) | ὄρνις=NT ὄρνις (a bird, fowl, hen)",,
+OK,report,ἀναφέρω,"ἀναφέρω=NT ἀναφέρω (I carry up, lead up, offer up)",,
+OK,salmon,ὁ σάλμων,σάλμων=NT Σαλμών (Salmon),,
+OK,scale,ἡ κλίμακα,κλίμακα=NT~ κλίμα (a territory),,
+OK,seed,ὁ σπόρος,σπόρος=NT σπόρος (seed for sowing),,
+OK,select,ἐπιλέγω,"ἐπιλέγω=NT ἐπιλέγω (I call, choose for myself, am named)",,
+OK,sing,ᾄδω,ᾄδω=NT ᾄδω (I sing),,
+OK,sleep,ὁ ὕπνος,ὕπνος=NT ὕπνος (sleep),,
+OK,sneak,λάθρα,λάθρα=NT λάθρᾳ (secretly),,
+OK,start,ἀρχή,"ἀρχή=NT ἀρχή (ruler, beginning)",,
+OK,stone,ὁ λίθος,λίθος=NT λίθος (a stone),,
+OK,success,ἡ εὐδοκία,"εὐδοκία=NT εὐδοκία (good-will, favor)",,
+OK,swift sneak,ὁ ταχύς λαθραῖος,"ταχύς=NT ταχύς (quick, swift) | λαθραῖος=NT~ λάθρᾳ (secretly)",,
+OK,tadpole,ὁ βρόχος,βρόχος=NT βρόχος (a noose or snare),,
+OK,time,ὁ χρόνος,"χρόνος=NT χρόνος (time, a particular time, season)",,
+OK,tree,τὸ δένδρον,δένδρον=NT δένδρον (a tree),,
+OK,type,ὁ τύπος,"τύπος=NT τύπος (a figure, model, type)",,
+OK,unknown,ἄγνωστος,ἄγνωστος=NT ἄγνωστος (unknown),,
+OK,up,ἄνω,,,
+OK,vines,αἱ ἄμπελοι,ἄμπελοι=NT~ ἄμπελος (a vine),,
+OK,visible,ὁρατός,ὁρατός=NT ὁρατός (visible),,
+OK,warden,ὁ φύλαξ,"φύλαξ=NT φύλαξ (a guard, keeper, sentinel)",,
+OK,wardens,οἱ φύλακες,"φύλακες=NT~ φυλακή (a watching, guard, prison, imprisonment)",,
+OK,weather,ὁ καιρός,"καιρός=NT καιρός (fitting season, opportunity, time)",,
+OK,wither,ὁ ξηραίνων,"ξηραίνων=NT~ ξηραίνω (I dry up, parch, ripen)",,
+OK,world,ὁ κόσμος,"κόσμος=NT κόσμος (the world, universe)",,
+OK,yearn,ἐπιθυμῶ,"ἐπιθυμῶ=NT~ ἐπιθυμέω (I long for, covet, lust after)",,
+OK,yes,ναί,"ναί=NT ναί (yes, certainly, even so)",,
