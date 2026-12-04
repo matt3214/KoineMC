@@ -160,6 +160,80 @@ def _acute_before_word(clean: str) -> bool:
     return False
 
 
+# --- Modern nominatives and article/noun gender ------------------------------
+
+# Modern Greek turned third-declension nouns into -ας nominatives (ὁ ἄνθρακας,
+# ὁ θώρακας, ὁ διάμαντας). After a singular article the -ας form is Modern;
+# ἄνθρακας alone is still the Koine accusative plural (Rom 12:20), so only the
+# article + noun pair is flagged. Λουκᾶς (circumflex) is a real Koine name.
+_SG_ARTICLES = {"ο": "m", "η": "f", "το": "n", "τον": "m", "την": "f", "του": "mn", "τησ": "f", "τω": "mn", "τη": "f"}
+_MODERN_AS_RE = re.compile(r"(κ|γ|χ|ντ|τ)ασ$")
+# Stems that exist only in Modern Greek (διαμάντι, πίκα 'pick').
+MODERN_STEMS = {"διαμαντ": "Modern διαμάντι. Koine: ὁ ἀδάμας, -αντος (adj. ἀδαμάντινος)."}
+_STOP_AFTER_ARTICLE = {"και", "δε", "τε", "εν", "εισ", "εκ", "εξ", "απο", "δια", "επι", "κατα", "μετα", "παρα",
+                       "περι", "προσ", "υπο", "υπερ", "συν", "ο", "η", "το", "οι", "αι", "τα", "του", "τησ", "των",
+                       "τω", "τη", "τοισ", "ταισ", "τον", "την", "τουσ", "τασ"}
+_GENDERS = None
+EXTRA_GENDERS = {"ξιφοσ": "n", "κρανοσ": "n", "πελεκυσ": "m", "σκαπανη": "f", "τοξον": "n", "δορυ": "n",
+                 "ασπισ": "f", "θωραξ": "m", "αξινη": "f", "αμαξα": "f", "κλινη": "f", "τραπεζα": "f"}
+
+
+def _genders() -> dict:
+    """bare noun headword -> genders, from Dodson (NT) plus the deck's own words."""
+    global _GENDERS
+    if _GENDERS is not None:
+        return _GENDERS
+    from pathlib import Path
+    root = Path(__file__).resolve().parent
+    table: dict = {}
+    dodson = root / "res" / "lexicon" / "dodson.tsv"
+    if dodson.exists():
+        with dodson.open(encoding="utf-8") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                if row.get("gender"):
+                    table.setdefault(_bare(row["headword"]), set()).update(row["gender"].replace(",", ""))
+    art = {"ο": "m", "η": "f", "το": "n", "οι": "m", "αι": "f", "τα": "n"}
+    for path in sorted((root / "res" / "curriculum").glob("*.csv")):
+        with path.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                parts = (row.get("greek") or "").split()
+                if len(parts) >= 2 and _bare(parts[0]) in art and "," not in parts[1]:
+                    table.setdefault(_bare(parts[1]), set()).add(art[_bare(parts[0])])
+    for noun, g in EXTRA_GENDERS.items():  # common game nouns that are not NT words
+        table.setdefault(noun, set()).add(g)
+    _GENDERS = table
+    return table
+
+
+def _article_issues(greek_words: list) -> list:
+    issues = []
+    genders = _genders()
+    bares = [_bare(w) for w in greek_words]
+    for i, b in enumerate(bares[:-1]):
+        if b not in _SG_ARTICLES:
+            continue
+        nxt = greek_words[i + 1]
+        nb = bares[i + 1]
+        if b in ("ο", "η") and _MODERN_AS_RE.search(nb) and CIRCUMFLEX not in unicodedata.normalize("NFD", nxt):
+            issues.append(Issue("MODERN_FORM", f"{greek_words[i]} {nxt}",
+                                "Modern -ας nominative (ὁ ἄνθρακας). Koine: ὁ ἄνθραξ, ὁ θώραξ, ὁ ἀδάμας."))
+            continue
+        if b not in ("ο", "η", "το"):
+            continue
+        # The article's noun is the next word, or the one after an adjective (ἡ σιδηρᾶ ξίφος).
+        for j in (i + 1, i + 2):
+            if j >= len(bares) or bares[j] in _STOP_AFTER_ARTICLE:
+                break
+            want = genders.get(bares[j])
+            if want:
+                if _SG_ARTICLES[b] not in want:
+                    names = "/".join({"m": "masculine", "f": "feminine", "n": "neuter"}[g] for g in sorted(want))
+                    issues.append(Issue("GENDER", f"{greek_words[i]} {greek_words[j]}",
+                                        f"{greek_words[j]} is {names}; the article does not agree"))
+                break
+    return issues
+
+
 def check(text: str) -> list:
     """Return a list of Issue for one translated string."""
     issues = []
@@ -177,6 +251,9 @@ def check(text: str) -> list:
         elif b in AMBIGUOUS_WORDS and not (b == "τισ" and ACUTE in unicodedata.normalize("NFD", w)):
             # (τίς with an acute is the interrogative 'who?', always fine)
             issues.append(Issue("CHECK_WORD", w, AMBIGUOUS_WORDS[b]))
+        for stem, msg in MODERN_STEMS.items():
+            if b.startswith(stem):
+                issues.append(Issue("MODERN_WORD", w, msg))
         if b.startswith(MODERN_INITIAL_CLUSTERS):
             issues.append(Issue("MODERN_SPELLING", w,
                                 f"initial '{b[:2]}' is a Modern loanword spelling (e.g. μπλοκ, γκρίζος)"))
@@ -210,6 +287,8 @@ def check(text: str) -> list:
             issues.append(Issue("MONOTONIC", text.strip()[:40],
                                 "acute on a final syllable before another word, and no breathings, "
                                 "circumflexes or graves anywhere: looks like Modern monotonic"))
+
+    issues.extend(_article_issues(greek_words))
 
     latin = [w for w in words if re.search(r"[A-Za-z]", w) and w.lower() != "minecraft"]
     for w in latin:

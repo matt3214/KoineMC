@@ -23,7 +23,7 @@ def load(path: Path = DEFAULT_PATH) -> list[tuple[str, str]]:
                 term, greek = (row.get("term") or "").strip(), (row.get("translation") or "").strip()
                 if term and greek:
                     rows.append((term.lower().replace("_", " "), greek))
-    rows = [r for r in rows if r[0] not in _flagged_terms()]
+    rows = [r for r in rows if r[0] not in _flagged_terms() and not _modern(r[1])]
     try:  # provided by the review-sheet work; optional until it lands
         from koine_study.overrides import merged_glossary  # type: ignore
 
@@ -31,6 +31,19 @@ def load(path: Path = DEFAULT_PATH) -> list[tuple[str, str]]:
     except ImportError:
         pass
     return rows
+
+
+def _modern(greek: str) -> bool:
+    """True when the checker finds a hard error (Modern form, wrong gender) in a glossary term.
+
+    Locked terms (deck words, res/overrides.csv) are merged in afterwards and are never dropped.
+    """
+    try:
+        from koine_check import check
+    except ImportError:
+        return False
+    return any(i.code in {"MODERN_WORD", "MODERN_FORM", "MODERN_SUFFIX", "MODERN_SPELLING", "GENDER", "MONOTONIC"}
+               for i in check(greek))
 
 
 def _flagged_terms(path: Path | None = None) -> set[str]:

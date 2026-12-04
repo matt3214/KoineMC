@@ -27,7 +27,7 @@ def test_koine_passes():
     for text in [
         "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν",
         "οὐκ αὐτὸς εἰς υἱοὺς ῥῆμα Εὐαγγέλιον",
-        "ἡ χρυσῆ θώραξ τῇ δόξῃ",
+        "ὁ χρυσοῦς θώραξ τῇ δόξῃ",
         "Πίεσον τὸ Enter ἵνα ἄρξηται ὁ ἀναγινώσκων.",
         "Ἄγνωστος προκοπή: %s",
         "Εὑρὲ πάντα τὰ κλίματα.",
@@ -74,3 +74,14 @@ def test_monotonic_needs_evidence():
     assert "MONOTONIC" not in codes("δράκος του τέλους")
     # an oxytone acute before another word is
     assert "MONOTONIC" in codes("η καρδιά μου")
+
+
+def test_modern_nominatives_and_gender():
+    codes = lambda t: {i.code for i in check(t)}
+    assert "MODERN_FORM" in codes("ὁ ἄνθρακας")
+    assert "MODERN_FORM" in codes("ἡ θώρακας")
+    assert "MODERN_WORD" in codes("Ξίφος τῶν διαμάντων")
+    assert "GENDER" in codes("ἡ σιδηρᾶ ξίφος")
+    assert "GENDER" in codes("ἡ ἄροτρον")
+    for ok in ("ἄνθρακας πυρὸς σωρεύσεις", "ὁ Λουκᾶς", "ὁ ἀδάμας", "τὸ ξίφος τὸ σιδηροῦν", "ἡ ὁδός"):
+        assert not codes(ok) & {"MODERN_FORM", "GENDER"}, ok

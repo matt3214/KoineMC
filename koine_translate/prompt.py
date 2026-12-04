@@ -18,6 +18,16 @@ Rules:
 - Prefer New Testament and LXX vocabulary. Coin compounds or descriptive phrases
   for modern concepts rather than transliterating, unless a proper noun
   (Minecraft, Realms, Java) should stay as is.
+- Write idiomatic, fluent Koine, the way a native Koine writer would put it,
+  not a word-for-word gloss of the English ("Nothing will happen" -> "οὐδὲν
+  γενήσεται", not "οὐδὲν ποιήσει"). Use the suggested constructions where they
+  read naturally; they are hints, never obligations.
+- Make every article and adjective agree with its noun in gender, number and
+  case (τὸ ξίφος, ὁ θώραξ, ἡ μάχαιρα σιδηρᾶ). Give third-declension nouns their
+  ancient forms: ὁ ἄνθραξ, ὁ θώραξ, ὁ ἀδάμας (gen. ἀδάμαντος), never the Modern
+  ἄνθρακας, θώρακας, διαμάντι.
+- When a glossary term is given, use exactly that word (it matches the
+  learner's flashcards), inflected as the sentence needs.
 - Item and block names are short noun phrases in the nominative ("Σανίδες δρυός").
   Buttons are short imperatives or nouns. Messages are natural sentences.
 - Keep every format token exactly: %s, %d, %1$s, %2$s, %%, § codes and line
