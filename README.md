@@ -66,3 +66,51 @@ The goal is to create a translation that meets the following criteria:
 ## The Algorithm(s)
 
 
+
+# Study tools (`koine_study`)
+
+Once the translator has written a Greek lang file (default `output/el_koine.json`, same shape as `en_us.json`), these commands turn it into study material. Run them from the repo root.
+
+## Locked overrides
+
+`res/overrides.csv` holds translations you have decided on. They win on every re-run.
+
+| kind | match | greek | effect |
+|------|-------|-------|--------|
+| `key` | a lang key, e.g. `item.minecraft.bread` | the full Greek line | replaces whatever the model produced for that key |
+| `term` | an English word, e.g. `sword` | the lemma, optionally followed by `\|`-separated extra forms, e.g. `τὸ ὕδωρ\|ὕδατ` | beats the generated term library in prompts and Anki, and the review sheet flags lines that seem to ignore it |
+
+```bash
+python -m koine_study lock term sword "ἡ μάχαιρα" --note "Eph 6:17"
+python -m koine_study lock key item.minecraft.bread "Ἄρτος"
+python -m koine_study apply                 # force locked keys into output/el_koine.json
+```
+
+From the pipeline, call `koine_study.overrides.apply_key_overrides()` on the final output and `merged_glossary()` wherever the term library feeds a prompt.
+
+## Review sheet
+
+```bash
+python -m koine_study review                # writes output/review/review.html and review.csv
+```
+
+`review.html` shows English and Greek side by side, grouped by section, with a filter box and a "flagged only" switch. Lines are flagged when they are missing, identical to the English, have different `%s` placeholders, start with a vowel but carry no breathing mark (a sign of Modern Greek), still contain Latin letters, or seem to ignore a locked term.
+
+To correct lines, fill in the `correction` column of `review.csv`, then lock them all at once:
+
+```bash
+python -m koine_study import-corrections output/review/review.csv
+```
+
+## Anki deck
+
+```bash
+python -m koine_study anki                  # output/koinemc_vocab.apkg
+python -m koine_study anki --reverse        # also English -> Greek cards
+python -m koine_study anki --glossary-only  # term library only, no translated file needed
+python -m koine_study anki --format tsv --out output/koinemc_vocab.txt
+```
+
+Cards show Greek on the front and English on the back, tagged by source (glossary, block, item, mob, effect, biome, enchantment) and `locked`. They come from the term library (locked terms win) and short in-game names from the translated file. Unlocked entries that look like Modern Greek or still contain English are left out. Note ids are stable, so importing a newer deck updates your existing cards and keeps their review history.
+
+Tests: `python -m pytest tests`
