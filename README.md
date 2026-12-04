@@ -167,4 +167,15 @@ python -m koine_study anki --format tsv --out output/koinemc_vocab.txt
 
 Cards show Greek on the front and English on the back, tagged by source (glossary, block, item, mob, effect, biome, enchantment) and `locked`. They come from the term library (locked terms win) and short in-game names from the translated file. Unlocked entries that look like Modern Greek or still contain English are left out. Note ids are stable, so importing a newer deck updates your existing cards and keeps their review history.
 
+## Picture decks by unit
+
+```bash
+python -m koine_study decks                 # output/koinemc_units.apkg
+python -m koine_study decks --jar ~/.minecraft/versions/1.21.11/1.21.11.jar
+```
+
+`res/curriculum/phase1.csv` holds a starter list of 50 words in five units of ten, in learning order: Blocks, Food, Mobs, Tools and armor, Treasures. Each word has its lexical form, genitive, and a New Testament or LXX reference where one exists. Every unit becomes its own subdeck (`KoineMC::01 Blocks` and so on), and each word gets two cards: read the Greek (picture and English on the back), and name the picture in Greek.
+
+Pictures come from the Minecraft client jar on your computer when you build the deck; Mojang's textures can't be redistributed, so none are committed. Without `--jar` the newest vanilla version in your `.minecraft/versions` folder is used. Mobs use their spawn egg icons, which look like the mob from 1.21.5 on. Without a jar the deck builds with reading cards only.
+
 Tests: `python -m pytest tests`

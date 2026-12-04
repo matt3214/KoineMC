@@ -1,0 +1,184 @@
+"""Unit-by-unit Anki decks with pictures pulled from your own Minecraft jar.
+
+res/curriculum/phase1.csv lists the words, one unit after another, in the
+order to learn them. Columns:
+
+  unit       deck name; units are numbered in the order they first appear
+  english    the in-game thing
+  greek      lexical form with article (a locked term override wins)
+  genitive   genitive singular (plural for plural nouns), shown on the back
+  texture    texture path inside the jar, e.g. block/stone or item/bread;
+             several candidates may be separated by "|" (first found wins)
+  tint       optional hex colour for textures the game tints (grass, water)
+  ref        a New Testament or LXX reference where the word occurs
+  note       short gloss shown on the back
+
+Mojang's textures can't be redistributed, so nothing is committed: pictures
+are read from the client jar on your computer when you build the deck.
+Without a jar the deck still builds, just without pictures.
+"""
+import csv
+import glob
+import io
+import os
+import zipfile
+from dataclasses import dataclass
+from pathlib import Path
+
+from .common import nfc
+from .overrides import load_overrides
+
+DEFAULT_CURRICULUM = Path("res/curriculum/phase1.csv")
+MODEL_ID = 1733290301
+DECK_BASE_ID = 1733290400  # unit n gets DECK_BASE_ID + n
+DECK_ROOT = "KoineMC"
+IMAGE_SIZE = 160
+
+CSS = """.card{font-family:system-ui,sans-serif;font-size:20px;text-align:center;
+color:#1d1b18;background:#fbfaf7}.nightMode .card,.card.nightMode{color:#ece8e1;background:#1f1d1a}
+.gr{font-family:"Gentium Plus","SBL Greek","GFS Didot","Noto Serif",serif;font-size:36px}
+.gen{font-family:"Gentium Plus","SBL Greek","GFS Didot","Noto Serif",serif;font-size:20px;color:#8a847a}
+.en{font-size:24px;margin-top:6px}.meta{color:#8a847a;font-size:14px;margin-top:10px}
+img{image-rendering:pixelated;image-rendering:crisp-edges;width:160px;height:160px;margin:8px auto}"""
+
+# Card 1: read the Greek, then see the picture and English.
+READ_FRONT = '<div class="gr" lang="grc">{{Greek}}</div>'
+READ_BACK = ('{{FrontSide}}<div class="gen" lang="grc">{{Genitive}}</div><hr id="answer">'
+             '{{#Image}}<div>{{Image}}</div>{{/Image}}<div class="en">{{English}}</div>'
+             '{{#Note}}<div class="meta">{{Note}}</div>{{/Note}}'
+             '{{#Reference}}<div class="meta">{{Reference}}</div>{{/Reference}}')
+# Card 2: name the picture in Greek (only generated when there is a picture).
+PIC_FRONT = '{{#Image}}<div>{{Image}}</div><div class="meta">Τί ἐστιν;</div>{{/Image}}'
+PIC_BACK = ('{{FrontSide}}<hr id="answer"><div class="gr" lang="grc">{{Greek}}</div>'
+            '<div class="gen" lang="grc">{{Genitive}}</div><div class="en">{{English}}</div>'
+            '{{#Reference}}<div class="meta">{{Reference}}</div>{{/Reference}}')
+FIELDS = ["Greek", "Genitive", "English", "Image", "Reference", "Note", "Id"]
+
+
+@dataclass
+class Word:
+    unit: str
+    unit_no: int
+    english: str
+    greek: str
+    genitive: str
+    textures: list
+    tint: str
+    ref: str
+    note: str
+    locked: bool = False
+
+    @property
+    def id(self):
+        return "curr:" + self.english.lower()
+
+    @property
+    def image_name(self):
+        return "koinemc_" + self.english.lower().replace(" ", "_") + ".png"
+
+
+def load_curriculum(path=DEFAULT_CURRICULUM, overrides=None):
+    ov = overrides if overrides is not None else load_overrides()
+    words, units = [], {}
+    with open(path, "r", encoding="utf-8-sig", newline="") as fh:
+        for row in csv.DictReader(fh):
+            english = (row.get("english") or "").strip()
+            if not english:
+                continue
+            unit = row["unit"].strip()
+            units.setdefault(unit, len(units) + 1)
+            greek = nfc(row["greek"].strip())
+            lemma = ov.term_lemma(english)
+            words.append(Word(
+                unit=unit, unit_no=units[unit], english=english,
+                greek=lemma or greek, genitive=nfc((row.get("genitive") or "").strip()),
+                textures=[t.strip() for t in (row.get("texture") or "").split("|") if t.strip()],
+                tint=(row.get("tint") or "").strip(), ref=(row.get("ref") or "").strip(),
+                note=(row.get("note") or "").strip(), locked=bool(lemma)))
+    return words
+
+
+def find_jar(explicit=None):
+    """The client jar to read textures from: explicit path, else newest install."""
+    if explicit:
+        return Path(explicit)
+    homes = [Path.home() / ".minecraft",
+             Path.home() / "Library/Application Support/minecraft"]
+    if os.environ.get("APPDATA"):
+        homes.append(Path(os.environ["APPDATA"]) / ".minecraft")
+    jars = []
+    for home in homes:
+        jars += [Path(p) for p in glob.glob(str(home / "versions/*/*.jar"))]
+    # vanilla client jars are named after their version folder
+    jars = [j for j in jars if j.stem == j.parent.name]
+    return max(jars, key=lambda j: j.stat().st_mtime) if jars else None
+
+
+def render_texture(raw, tint="", size=IMAGE_SIZE):
+    """PNG bytes for one texture: first animation frame, tinted, scaled up crisply."""
+    from PIL import Image
+
+    img = Image.open(io.BytesIO(raw)).convert("RGBA")
+    w, h = img.size
+    if h > w and h % w == 0:  # animated textures are a vertical strip of frames
+        img = img.crop((0, 0, w, w))
+    if tint:
+        tint = tint.lstrip("#")
+        rgb = tuple(int(tint[i:i + 2], 16) for i in (0, 2, 4))
+        px = img.load()
+        for x in range(img.width):
+            for y in range(img.height):
+                r, g, b, a = px[x, y]
+                px[x, y] = (r * rgb[0] // 255, g * rgb[1] // 255, b * rgb[2] // 255, a)
+    img = img.resize((size, size), Image.NEAREST)
+    out = io.BytesIO()
+    img.save(out, format="PNG")
+    return out.getvalue()
+
+
+def extract_images(words, jar, out_dir):
+    """Write a PNG per word that has a texture in the jar. Returns {english: path}."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    found = {}
+    with zipfile.ZipFile(jar) as z:
+        names = set(z.namelist())
+        for w in words:
+            for tex in w.textures:
+                member = f"assets/minecraft/textures/{tex}.png"
+                if member in names:
+                    path = out_dir / w.image_name
+                    path.write_bytes(render_texture(z.read(member), w.tint))
+                    found[w.english] = path
+                    break
+    return found
+
+
+def write_decks(words, images, path):
+    """One .apkg holding a subdeck per unit, e.g. KoineMC::01 Blocks."""
+    import genanki
+
+    model = genanki.Model(
+        MODEL_ID, "KoineMC picture vocab",
+        fields=[{"name": f} for f in FIELDS],
+        templates=[{"name": "Read Greek", "qfmt": READ_FRONT, "afmt": READ_BACK},
+                   {"name": "Name the picture", "qfmt": PIC_FRONT, "afmt": PIC_BACK}],
+        css=CSS, sort_field_index=0)
+    decks = {}
+    for w in words:
+        deck = decks.get(w.unit_no)
+        if deck is None:
+            deck = decks[w.unit_no] = genanki.Deck(
+                DECK_BASE_ID + w.unit_no, f"{DECK_ROOT}::{w.unit_no:02d} {w.unit}")
+        img = f'<img src="{w.image_name}">' if w.english in images else ""
+        tags = ["koinemc", "curriculum", "unit" + f"{w.unit_no:02d}",
+                w.unit.lower().replace(" ", "_")] + (["locked"] if w.locked else [])
+        deck.add_note(genanki.Note(
+            model=model, fields=[w.greek, w.genitive, w.english, img, w.ref, w.note, w.id],
+            tags=tags, guid=genanki.guid_for("koinemc", w.id)))
+    pkg = genanki.Package([decks[k] for k in sorted(decks)])
+    pkg.media_files = [str(p) for p in images.values()]
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pkg.write_to_file(str(path))
+    return len(words), len(images)

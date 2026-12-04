@@ -224,6 +224,7 @@ def test_audit_fix_rows_are_not_used(tmp_path, monkeypatch):
     audit = tmp_path / "audit.csv"
     audit.write_text("term,translation,grade\nserver,διακομιστής,FIX\nsheep,πρόβατον,OK\n", encoding="utf-8")
     monkeypatch.setattr(glossary, "AUDIT_PATH", audit)
+    monkeypatch.chdir(tmp_path)  # keep res/overrides.csv locks out of this check
     assert [t for t, _ in glossary.load(gl)] == ["sheep"]
 
 

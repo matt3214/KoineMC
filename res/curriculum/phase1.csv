@@ -1,0 +1,51 @@
+unit,english,greek,genitive,texture,tint,ref,note
+Blocks,stone,ὁ λίθος,λίθου,block/stone,,Matt 4:3,
+Blocks,dirt,ἡ γῆ,γῆς,block/dirt,,Matt 13:5,
+Blocks,log,τὸ ξύλον,ξύλου,block/oak_log,,Acts 5:30,wood; also "tree" or "cross"
+Blocks,planks,ἡ σανίς,σανίδος,block/oak_planks,,Acts 27:44,
+Blocks,sand,ἡ ἄμμος,ἄμμου,block/sand,,Matt 7:26,
+Blocks,clay,ὁ πηλός,πηλοῦ,block/clay,,Rom 9:21,
+Blocks,glass,ἡ ὕαλος,ὑάλου,block/glass,,Rev 21:18,
+Blocks,wool,τὸ ἔριον,ἐρίου,block/white_wool,,Rev 1:14,
+Blocks,ladder,ἡ κλῖμαξ,κλίμακος,block/ladder,,Gen 28:12 LXX,Jacob's ladder
+Blocks,torch,ἡ λαμπάς,λαμπάδος,block/torch,,Matt 25:1,
+Food,bread,ὁ ἄρτος,ἄρτου,item/bread,,John 6:35,
+Food,wheat,ὁ σῖτος,σίτου,item/wheat,,John 12:24,
+Food,seeds,τὸ σπέρμα,σπέρματος,item/wheat_seeds,,Matt 13:24,
+Food,apple,τὸ μῆλον,μήλου,item/apple,,,classical
+Food,fish,ὁ ἰχθύς,ἰχθύος,item/cod,,Matt 7:10,
+Food,honey,τὸ μέλι,μέλιτος,item/honey_bottle,,Mark 1:6,
+Food,milk,τὸ γάλα,γάλακτος,item/milk_bucket,,1 Cor 3:2,
+Food,egg,τὸ ᾠόν,ᾠοῦ,item/egg,,Luke 11:12,
+Food,meat,τὸ κρέας,κρέως,item/beef,,Rom 14:21,
+Food,sugar cane,ὁ κάλαμος,καλάμου,item/sugar_cane,,Matt 11:7,reed
+Mobs,sheep,τὸ πρόβατον,προβάτου,item/sheep_spawn_egg,,John 10:11,
+Mobs,cow,ὁ βοῦς,βοός,item/cow_spawn_egg,,1 Cor 9:9,
+Mobs,pig,ὁ χοῖρος,χοίρου,item/pig_spawn_egg,,Matt 8:31,
+Mobs,chicken,ἡ ὄρνις,ὄρνιθος,item/chicken_spawn_egg,,Matt 23:37,hen
+Mobs,horse,ὁ ἵππος,ἵππου,item/horse_spawn_egg,,Rev 6:2,
+Mobs,donkey,ὁ ὄνος,ὄνου,item/donkey_spawn_egg,,Matt 21:2,
+Mobs,wolf,ὁ λύκος,λύκου,item/wolf_spawn_egg,,Matt 10:16,
+Mobs,fox,ἡ ἀλώπηξ,ἀλώπεκος,item/fox_spawn_egg,,Luke 13:32,
+Mobs,zombie,ὁ νεκρός,νεκροῦ,item/zombie_spawn_egg,,Luke 7:15,"""the dead man"""
+Mobs,skeleton,ὁ σκελετός,σκελετοῦ,item/skeleton_spawn_egg,,,classical: a dried body
+Tools and armor,sword,ἡ μάχαιρα,μαχαίρης,item/iron_sword,,Eph 6:17,
+Tools and armor,axe,ἡ ἀξίνη,ἀξίνης,item/iron_axe,,Matt 3:10,
+Tools and armor,bow,τὸ τόξον,τόξου,item/bow,,Rev 6:2,
+Tools and armor,arrow,τὸ βέλος,βέλους,item/arrow,,Eph 6:16,
+Tools and armor,helmet,ἡ περικεφαλαία,περικεφαλαίας,item/iron_helmet,,Eph 6:17,
+Tools and armor,chestplate,ὁ θώραξ,θώρακος,item/iron_chestplate,,Eph 6:14,breastplate
+Tools and armor,boots,τὰ ὑποδήματα,ὑποδημάτων,item/iron_boots,,Mark 1:7,sandals
+Tools and armor,bucket,τὸ ἄντλημα,ἀντλήματος,item/bucket,,John 4:11,
+Tools and armor,fishing rod,τὸ ἄγκιστρον,ἀγκίστρου,item/fishing_rod,,Matt 17:27,hook
+Tools and armor,book,τὸ βιβλίον,βιβλίου,item/book,,Rev 5:1,scroll
+Treasures,coal,ὁ ἄνθραξ,ἄνθρακος,item/coal,,Rom 12:20,
+Treasures,iron,ὁ σίδηρος,σιδήρου,item/iron_ingot,,Rev 18:12,
+Treasures,gold,ὁ χρυσός,χρυσοῦ,item/gold_ingot,,Matt 2:11,
+Treasures,copper,ὁ χαλκός,χαλκοῦ,item/copper_ingot,,Matt 10:9,bronze
+Treasures,diamond,ὁ ἀδάμας,ἀδάμαντος,item/diamond,,,classical: adamant
+Treasures,emerald,ὁ σμάραγδος,σμαράγδου,item/emerald,,Rev 21:19,
+Treasures,lapis lazuli,ὁ σάπφιρος,σαπφίρου,item/lapis_lazuli,,Rev 21:19,the ancient sapphire was lapis lazuli
+Treasures,amethyst shard,ὁ ἀμέθυστος,ἀμεθύστου,item/amethyst_shard,,Rev 21:20,
+Treasures,ender pearl,ὁ μαργαρίτης,μαργαρίτου,item/ender_pearl,,Matt 13:46,pearl
+Treasures,nether star,ὁ ἀστήρ,ἀστέρος,item/nether_star,,Rev 22:16,star
