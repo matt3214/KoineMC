@@ -73,7 +73,7 @@ NEUTER_O_OK = {"αλλο", "εκεινο", "απο", "υπο", "ενεκο", "δ
 # Attested ancient words whose endings look Modern to the suffix rules
 # (stressed -ιά, -κια): ἀνθρακιά John 18:18, τροχιά Heb 12:13, λαλιά John 4:42,
 # σκιά, ἐσχατιά (LXX, classical), ἀκακία (Dioscorides).
-ATTESTED_OK = {"ανθρακια", "τροχια", "λαλια", "σκια", "εσχατια", "ακακια", "ανθρακιασ", "τροχιασ", "λαλιασ",
+ATTESTED_OK = {"παιδια", "δεξια", "πολια", "φαια", "νεοσσια", "ανθρακια", "τροχια", "λαλια", "σκια", "εσχατια", "ακακια", "ανθρακιασ", "τροχιασ", "λαλιασ",
                "σκιασ", "εσχατιασ", "ακακιασ"}
 
 
@@ -135,17 +135,28 @@ AMBIGUOUS_WORDS = {_bare(k): v for k, v in AMBIGUOUS_WORDS.items()}
 
 
 def _final_syllable_acute(word: str) -> bool:
-    """True when the acute sits on the last vowel group (oxytone)."""
+    """True when the acute sits on the last syllable (oxytone).
+
+    The last syllable's vowel is the last vowel, plus the one before it only
+    when the two form a diphthong (κηρίον: ι-ο are two syllables, so not oxytone).
+    """
     cl = _clusters(unicodedata.normalize("NFD", word))
-    # walk back over trailing consonants and the last vowel group
     i = len(cl) - 1
     while i >= 0 and cl[i][0] not in VOWELS:
         i -= 1
-    while i >= 0 and cl[i][0] in VOWELS:
-        if ACUTE in cl[i][1]:
-            return True
-        i -= 1
+    if i < 0:
+        return False
+    if ACUTE in cl[i][1]:
+        return True
+    if i >= 1 and cl[i - 1][0] + cl[i][0] in {"αι", "ει", "οι", "υι", "αυ", "ευ", "ηυ", "ου"} \
+            and DIAERESIS not in cl[i][1]:
+        return ACUTE in cl[i - 1][1]
     return False
+
+
+_ENCLITIC_FORMS = {"με", "μου", "μοι", "σε", "σου", "σοι", "τισ", "τι", "τινοσ", "τινι", "τινα", "τινεσ", "τινων",
+                   "τισι", "τισιν", "τινασ", "εστιν", "εστι", "εισιν", "εισι", "ειμι", "εσμεν", "εστε", "φημι",
+                   "φησιν", "φησι", "ποτε", "πωσ", "που", "πω", "γε", "τε", "τοι"}
 
 
 def _acute_before_word(clean: str) -> bool:
@@ -154,6 +165,8 @@ def _acute_before_word(clean: str) -> bool:
         if clean[a.end():b.start()].strip():
             continue  # punctuation between: an acute is correct there
         wa, wb = a.group(), b.group()
+        if _bare(wb) in _ENCLITIC_FORMS:
+            continue  # κάλυψόν με: an enclitic keeps the acute
         if any(_is_greek_letter(c) for c in wa) and any(_is_greek_letter(c) for c in wb) \
                 and _final_syllable_acute(wa):
             return True
@@ -175,7 +188,14 @@ _STOP_AFTER_ARTICLE = {"και", "δε", "τε", "εν", "εισ", "εκ", "εξ
                        "τω", "τη", "τοισ", "ταισ", "τον", "την", "τουσ", "τασ"}
 _GENDERS = None
 EXTRA_GENDERS = {"ξιφοσ": "n", "κρανοσ": "n", "πελεκυσ": "m", "σκαπανη": "f", "τοξον": "n", "δορυ": "n",
-                 "ασπισ": "f", "θωραξ": "m", "αξινη": "f", "αμαξα": "f", "κλινη": "f", "τραπεζα": "f"}
+                 "ασπισ": "f", "θωραξ": "m", "αξινη": "f", "αμαξα": "f", "κλινη": "f", "τραπεζα": "f",
+                 # ἡ βοῦς 'cow', ἡ ἵππος 'mare', ἡ κάμηλος, ἡ ὄνος, ἡ ἄρκτος, ἡ ἔλαφος
+                 "βουσ": "mf", "hιπποσ": "mf", "καμηλοσ": "mf", "ονοσ": "mf", "αρκτοσ": "mf", "ελαφοσ": "mf"}
+
+
+def _gkey(word: str) -> str:
+    """Bare form that keeps a rough breathing as 'h', so ὅρος and ὄρος differ."""
+    return ("h" if ROUGH in unicodedata.normalize("NFD", word) else "") + _bare(word)
 
 
 def _genders() -> dict:
@@ -191,16 +211,16 @@ def _genders() -> dict:
         with dodson.open(encoding="utf-8") as f:
             for row in csv.DictReader(f, delimiter="\t"):
                 if row.get("gender"):
-                    table.setdefault(_bare(row["headword"]), set()).update(row["gender"].replace(",", ""))
+                    table.setdefault(_gkey(row["headword"]), set()).update(row["gender"].replace(",", ""))
     art = {"ο": "m", "η": "f", "το": "n", "οι": "m", "αι": "f", "τα": "n"}
     for path in sorted((root / "res" / "curriculum").glob("*.csv")):
         with path.open(encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
                 parts = (row.get("greek") or "").split()
                 if len(parts) >= 2 and _bare(parts[0]) in art and "," not in parts[1]:
-                    table.setdefault(_bare(parts[1]), set()).add(art[_bare(parts[0])])
-    for noun, g in EXTRA_GENDERS.items():  # common game nouns that are not NT words
-        table.setdefault(noun, set()).add(g)
+                    table.setdefault(_gkey(parts[1]), set()).add(art[_bare(parts[0])])
+    for noun, gs in EXTRA_GENDERS.items():  # game nouns not in the NT, and common-gender animals
+        table.setdefault(noun, set()).update(gs)
     _GENDERS = table
     return table
 
@@ -212,6 +232,10 @@ def _article_issues(greek_words: list) -> list:
     for i, b in enumerate(bares[:-1]):
         if b not in _SG_ARTICLES:
             continue
+        if b in ("ο", "η"):
+            marks = set(unicodedata.normalize("NFD", greek_words[i]))
+            if ROUGH not in marks or marks & {ACUTE, GRAVE, CIRCUMFLEX}:
+                continue  # ἤ 'or', ὅ/ὃ relative, not the article
         nxt = greek_words[i + 1]
         nb = bares[i + 1]
         if b in ("ο", "η") and _MODERN_AS_RE.search(nb) and CIRCUMFLEX not in unicodedata.normalize("NFD", nxt):
@@ -224,7 +248,7 @@ def _article_issues(greek_words: list) -> list:
         for j in (i + 1, i + 2):
             if j >= len(bares) or bares[j] in _STOP_AFTER_ARTICLE:
                 break
-            want = genders.get(bares[j])
+            want = genders.get(_gkey(greek_words[j]))
             if want:
                 if _SG_ARTICLES[b] not in want:
                     names = "/".join({"m": "masculine", "f": "feminine", "n": "neuter"}[g] for g in sorted(want))
@@ -242,11 +266,15 @@ def check(text: str) -> list:
     words = WORD_RE.findall(clean)
     greek_words = [w for w in words if any(_is_greek_letter(c) for c in w)]
 
+    after_nom_article = {greek_words[i + 1] for i, w in enumerate(greek_words[:-1])
+                         if _bare(w) == "η" and ROUGH in unicodedata.normalize("NFD", w)}
     for w in greek_words:
         b = _bare(w)
         if _missing_breathing(w):
             issues.append(Issue("BREATHING", w, "word-initial vowel or ρ without a breathing mark"))
-        if b in MODERN_WORDS:
+        if b == "ασ" and ROUGH in unicodedata.normalize("NFD", w):
+            pass  # ἅς / ἃς, the relative pronoun
+        elif b in MODERN_WORDS:
             issues.append(Issue("MODERN_WORD", w, MODERN_WORDS[b]))
         elif b in AMBIGUOUS_WORDS and not (b == "τισ" and ACUTE in unicodedata.normalize("NFD", w)):
             # (τίς with an acute is the interrogative 'who?', always fine)
@@ -262,6 +290,15 @@ def check(text: str) -> list:
             if IOTA_SUB in last_marks or CIRCUMFLEX in last_marks or b in NEUTER_O_OK or b in ATTESTED_OK:
                 break  # δόξῃ, πάσῃ (datives) and χρυσῆ (contracted adj.) are Koine
             if rx.search(b):
+                if rx.pattern.startswith("..[σψξ]") and last_marks & {ACUTE, GRAVE}:
+                    break  # oxytone adjectives (λοξή, λοξὴ) are Koine; Modern -ση nouns never are
+                if "ακι" in rx.pattern and not unicodedata.normalize("NFC", w).lower().endswith(("άκι", "άκια", "ούλα", "ούλι", "ούλα", "άκ")):
+                    if not b.endswith(("ουλα", "ουλι")):
+                        break
+                if rx.pattern == "οτητα$" and w not in after_nom_article:
+                    # also the Koine accusative (τὴν ἰδιότητα), so only advisory
+                    issues.append(Issue("CHECK_WORD", w, msg + " Fine as an accusative."))
+                    break
                 issues.append(Issue("MODERN_SUFFIX", w, msg))
                 break
         nfd_marks = set(unicodedata.normalize("NFD", w))
@@ -281,8 +318,7 @@ def check(text: str) -> list:
         # Acute-only text is fine when polytonic would add nothing: no word
         # needs a breathing and no oxytone sits before another word (where
         # polytonic writes a grave). "Ψαμμίτης λίθος" is valid polytonic.
-        needs_marks = any(_clusters(unicodedata.normalize("NFD", w))[0][0] in VOWELS | {"ρ"} for w in greek_words) or any(
-            _clusters(unicodedata.normalize("NFD", w))[-1][1] & {ACUTE} for w in greek_words[:-1])
+        needs_marks = any(_clusters(unicodedata.normalize("NFD", w))[0][0] in VOWELS | {"ρ"} for w in greek_words)
         if not (marks & POLYTONIC_ONLY) and (needs_marks or _acute_before_word(clean)):
             issues.append(Issue("MONOTONIC", text.strip()[:40],
                                 "acute on a final syllable before another word, and no breathings, "
