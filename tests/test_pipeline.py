@@ -365,3 +365,16 @@ def test_gold_template_skips_labels(tmp_path):
     import csv
     keys = [r["key"] for r in csv.DictReader(out.open(encoding="utf-8", newline=""))]
     assert n == len(keys) and "gui.done" not in keys and "death.attack.mob" in keys
+
+
+def test_build_keeps_style_flags_but_drops_placeholder_breaks(tmp_path, monkeypatch, capsys):
+    import sys
+    from types import ModuleType
+    run(tmp_path, "run", client=FakeClient())
+    mod = ModuleType("koine_check")
+    mod.check = lambda text: [SimpleNamespace(code="MONOTONIC", word="x", message="m")]
+    monkeypatch.setitem(sys.modules, "koine_check", mod)
+    out = tmp_path / "o.json"
+    run(tmp_path, "build", "--output", str(out))
+    assert len(json.loads(out.read_text(encoding="utf-8"))) == len(SOURCE)
+    assert "warning" in capsys.readouterr().err

@@ -27,7 +27,7 @@ def extract(text: str) -> Counter:
     return tokens
 
 
-def problems(source: str, translation: str) -> list[str]:
+def problems(source: str, translation: str, greek: bool = True) -> list[str]:
     """Describe every way ``translation`` fails to preserve ``source``'s tokens.
 
     An empty list means the translation is safe to ship.
@@ -48,7 +48,8 @@ def problems(source: str, translation: str) -> list[str]:
     bare_out = [t for t in _FORMAT.findall(translation) if "$" not in t and t != "%%"]
     if not missing and not extra and bare_src != bare_out:
         issues.append(f"bare specifiers reordered {bare_src} -> {bare_out}")
-    issues.extend(greek_problems(translation))
+    if greek:
+        issues.extend(greek_problems(translation))
     return issues
 
 

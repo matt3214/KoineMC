@@ -235,11 +235,22 @@ def cmd_build(args, state: State, client=None) -> int:
         out = apply_key_overrides(out)
     except ImportError:
         pass
-    # Never ship an override or stale entry that breaks a format token.
-    broken = {k: problems(source[k], v) for k, v in out.items() if k in source and problems(source[k], v)}
-    for k in broken:
-        print(f"dropping {k}: {'; '.join(broken[k])}", file=sys.stderr)
-        out.pop(k)
+    # Never ship an entry that breaks a format token. Koine-style findings only
+    # warn here: locked overrides are hand-checked and the checker's heuristics
+    # can flag valid polytonic text.
+    from .placeholders import greek_problems
+
+    for k in list(out):
+        if k not in source:
+            continue
+        broken = problems(source[k], out[k], greek=False)
+        if broken:
+            print(f"dropping {k}: {'; '.join(broken)}", file=sys.stderr)
+            out.pop(k)
+            continue
+        style = greek_problems(out[k])
+        if style:
+            print(f"warning {k}: {'; '.join(style)}", file=sys.stderr)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {len(out)}/{len(source)} entries to {args.output}")
