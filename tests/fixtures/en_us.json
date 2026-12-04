@@ -1,0 +1,13 @@
+{
+  "block.minecraft.stone": "Stone",
+  "item.minecraft.bread": "Bread",
+  "item.minecraft.diamond_sword": "Diamond Sword",
+  "item.minecraft.water_bucket": "Water Bucket",
+  "entity.minecraft.zombie": "Zombie",
+  "effect.minecraft.absorption": "Absorption",
+  "advancement.advancementNotFound": "Unknown advancement: %s",
+  "gui.done": "Done",
+  "gui.chatReport.send": "Send Report",
+  "chat.type.text": "<%s> %s",
+  "menu.quit": "Quit Game"
+}

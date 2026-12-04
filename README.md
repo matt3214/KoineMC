@@ -94,3 +94,77 @@ python -m resource_pack.koine_pack build --version 1.21.10
 Copy the zip into `.minecraft/resourcepacks/`, enable it, then pick Ἑλληνικὴ Κοινή under Options → Language. Strings that are not translated yet show in English.
 
 `translations/grc.source.json` records the English text each Greek string was made from. When Mojang rewords a string in a later version, `diff` lists it again and `build` leaves the outdated Greek out until it is re-translated.
+
+The translator lives in the `koine_translate` package. It is a resumable batch pipeline:
+
+1. **Group.** Entries are grouped by key prefix (`block.minecraft`, `gui.abuseReport`, ...). Large sections are split and small sections from the same family are packed together, about 50 entries per request (about 230 requests for the full 1.21 file).
+2. **Prompt.** Each request carries the translation rules, polytonic Koine examples, and the glossary terms from `res/term_library/term_library_unique.csv` that actually appear in that chunk. The model must answer in a strict JSON schema (`{"translations": [{"key", "greek"}]}`).
+3. **Validate.** Every translation is checked for format tokens: `%s`, `%1$s`, `%%`, `§` codes and line breaks must all survive, and bare `%s` must stay in order. Rejected entries are retried with the reason attached, up to `--max-attempts` (default 3).
+4. **Checkpoint.** Accepted translations go to `work/checkpoint.json` after every chunk or batch. Any run can be stopped and restarted, and entries whose English changes in a new Minecraft version are retranslated automatically.
+5. **Build.** `build` writes `output/el_koine.json`, a flat key -> Greek file in Minecraft's lang format. If `koine_study.overrides` is present, locked human corrections are applied last.
+
+### Running it
+
+```bash
+pip install -r requirements.txt
+echo "OPENAI_API_KEY=sk-..." > .env
+# put Minecraft's en_us.json at res/lang/en_us.json (or pass --source)
+
+python -m koine_translate status
+python -m koine_translate run --only block.minecraft --limit 2   # try a couple of chunks first
+python -m koine_translate batch-submit --dry-run                  # inspect the JSONL without uploading
+python -m koine_translate batch-submit                            # queue everything (Batch API, half price)
+python -m koine_translate batch-collect                           # later; repeat until all batches are done
+python -m koine_translate batch-submit                            # requeue anything that failed validation
+python -m koine_translate build
+```
+
+The model is set with `--model` (default `gpt-6.2-astra`) and `--reasoning-effort`. Run `pytest` to test the pipeline without any API calls.
+
+# Study tools (`koine_study`)
+
+Once the translator has written a Greek lang file (default `output/el_koine.json`, same shape as `en_us.json`), these commands turn it into study material. Run them from the repo root.
+
+## Locked overrides
+
+`res/overrides.csv` holds translations you have decided on. They win on every re-run.
+
+| kind | match | greek | effect |
+|------|-------|-------|--------|
+| `key` | a lang key, e.g. `item.minecraft.bread` | the full Greek line | replaces whatever the model produced for that key |
+| `term` | an English word, e.g. `sword` | the lemma, optionally followed by `\|`-separated extra forms, e.g. `τὸ ὕδωρ\|ὕδατ` | beats the generated term library in prompts and Anki, and the review sheet flags lines that seem to ignore it |
+
+```bash
+python -m koine_study lock term sword "ἡ μάχαιρα" --note "Eph 6:17"
+python -m koine_study lock key item.minecraft.bread "Ἄρτος"
+python -m koine_study apply                 # force locked keys into output/el_koine.json
+```
+
+From the pipeline, call `koine_study.overrides.apply_key_overrides()` on the final output and `merged_glossary()` wherever the term library feeds a prompt.
+
+## Review sheet
+
+```bash
+python -m koine_study review                # writes output/review/review.html and review.csv
+```
+
+`review.html` shows English and Greek side by side, grouped by section, with a filter box and a "flagged only" switch. Lines are flagged when they are missing, identical to the English, have different `%s` placeholders, start with a vowel but carry no breathing mark (a sign of Modern Greek), still contain Latin letters, or seem to ignore a locked term.
+
+To correct lines, fill in the `correction` column of `review.csv`, then lock them all at once:
+
+```bash
+python -m koine_study import-corrections output/review/review.csv
+```
+
+## Anki deck
+
+```bash
+python -m koine_study anki                  # output/koinemc_vocab.apkg
+python -m koine_study anki --reverse        # also English -> Greek cards
+python -m koine_study anki --glossary-only  # term library only, no translated file needed
+python -m koine_study anki --format tsv --out output/koinemc_vocab.txt
+```
+
+Cards show Greek on the front and English on the back, tagged by source (glossary, block, item, mob, effect, biome, enchantment) and `locked`. They come from the term library (locked terms win) and short in-game names from the translated file. Unlocked entries that look like Modern Greek or still contain English are left out. Note ids are stable, so importing a newer deck updates your existing cards and keeps their review history.
+
+Tests: `python -m pytest tests`
