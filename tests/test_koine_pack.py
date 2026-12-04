@@ -74,7 +74,9 @@ def test_full_cycle_across_versions(tmp_path):
 
     run(tmp_path, "build", "--version", "2.0", "--out", str(tmp_path / "dist"))
     with zipfile.ZipFile(tmp_path / "dist/KoineMC-2.0.zip") as z:
-        assert sorted(z.namelist()) == ["assets/minecraft/lang/grc.json", "pack.mcmeta"]
+        assert sorted(z.namelist()) == ["assets/koinemc/textures/font/greek2x.png",
+                                        "assets/minecraft/font/default.json",
+                                        "assets/minecraft/lang/grc.json", "pack.mcmeta"]
         meta = json.loads(z.read("pack.mcmeta"))
         lang = json.loads(z.read("assets/minecraft/lang/grc.json"))
     assert meta["pack"]["min_format"] == [70, 1]
@@ -85,3 +87,12 @@ def test_build_skips_stale_translation(tmp_path):
     en = {"a": "Stone (new wording)"}
     lang, stale = kp.build_lang(en, {"a": "Stone"}, {"a": "λίθος"})
     assert lang == {} and stale == 1
+
+
+def test_build_without_font(tmp_path):
+    jar = tmp_path / "v.jar"
+    jar.write_bytes(make_jar("1.0", {"a": "Stone"}, {"resource_major": 69, "resource_minor": 0}))
+    run(tmp_path, "fetch", "--jar", str(jar))
+    run(tmp_path, "build", "--version", "1.0", "--out", str(tmp_path / "dist"), "--no-font")
+    with zipfile.ZipFile(tmp_path / "dist/KoineMC-1.0.zip") as z:
+        assert sorted(z.namelist()) == ["assets/minecraft/lang/grc.json", "pack.mcmeta"]

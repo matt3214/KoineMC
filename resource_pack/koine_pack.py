@@ -248,6 +248,10 @@ def cmd_build(args) -> None:
     pack_dir = Path(args.out) / name
     write_json(pack_dir / "pack.mcmeta", pack_mcmeta(major, minor, args.version))
     write_json(pack_dir / "assets" / "minecraft" / "lang" / f"{LANG_CODE}.json", lang)
+    font_note = "vanilla font"
+    if not args.no_font:
+        from .greek_font.build import add_to_pack
+        font_note = f"double-res Greek font ({add_to_pack(pack_dir)} glyphs)"
 
     zip_path = Path(args.out) / f"{name}.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -257,7 +261,7 @@ def cmd_build(args) -> None:
 
     pct = 100 * len(lang) / len(en_us)
     print(f"{name}: {len(lang)}/{len(en_us)} strings in Greek ({pct:.1f}%), "
-          f"{stale} stale skipped, format {major}.{minor}")
+          f"{stale} stale skipped, format {major}.{minor}, {font_note}")
     print(f"Pack folder: {pack_dir}\nPack zip:    {zip_path}")
 
 
@@ -288,6 +292,8 @@ def main(argv=None) -> None:
     b = sub.add_parser("build", help="write the resource pack folder and zip")
     b.add_argument("--version", required=True)
     b.add_argument("--out", default=str(DIST_DIR))
+    b.add_argument("--no-font", action="store_true",
+                   help="leave out the double-res Greek font (use Minecraft's own)")
     b.set_defaults(func=cmd_build)
 
     args = p.parse_args(argv)
