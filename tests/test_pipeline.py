@@ -224,7 +224,8 @@ def test_audit_fix_rows_are_not_used(tmp_path, monkeypatch):
     audit = tmp_path / "audit.csv"
     audit.write_text("term,translation,grade\nserver,διακομιστής,FIX\nsheep,πρόβατον,OK\n", encoding="utf-8")
     monkeypatch.setattr(glossary, "AUDIT_PATH", audit)
-    assert [t for t, _ in glossary.load(gl)] == ["sheep"]
+    terms = [t for t, _ in glossary.load(gl)]
+    assert "sheep" in terms and "server" not in terms  # locked overrides may add more
 
 
 def test_koine_checker_rejections_are_used_when_present(monkeypatch):
@@ -237,3 +238,53 @@ def test_koine_checker_rejections_are_used_when_present(monkeypatch):
     monkeypatch.setitem(sys.modules, "koine_check", mod)
     assert problems("Done", "Ἐτελέσθη") == []
     assert problems("To enable", "για να") == ["greek MODERN_PARTICLE: να (modern)"]
+
+
+class FakeCx:
+    def select(self, key, en):
+        if " by " in en:
+            return [SimpleNamespace(rule="by", hint="Agent: ὑπό + genitive.", ids=["S27"])]
+        return []
+
+    def describe(self, cid):
+        return f"[{cid}] passive agent"
+
+
+def test_constructions_block_grouped_per_chunk():
+    from koine_translate.constructions_ctx import chunk_block
+    block = chunk_block(FakeCx(), {"a": "%1$s was slain by %2$s", "b": "%1$s was shot by %2$s", "c": "Done"})
+    assert block.count("[S27] passive agent") == 1
+    assert "applies to: a, b" in block
+    assert chunk_block(FakeCx(), {"c": "Done"}) == ""
+    assert chunk_block(None, {"a": "x by y"}) == ""
+
+
+def test_constructions_reach_prompt_and_are_stored(tmp_path, monkeypatch):
+    from koine_translate import constructions_ctx
+    monkeypatch.setattr(constructions_ctx, "load", lambda: FakeCx())
+
+    class CxResponses(FakeResponses):
+        def create(self, **body):
+            self.calls.append(body)
+            entries = entries_from_input(body["input"])
+            rows = [{"key": k, "greek": "Ἑ " + v, "constructions": ["S27", "bogus id"] if " by " in v else []}
+                    for k, v in entries.items()]
+            data = {"output": [{"type": "message", "content": [{"type": "output_text", "text": json.dumps({"translations": rows})}]}]}
+            return SimpleNamespace(model_dump=lambda: data)
+
+    client = FakeClient()
+    client.responses = CxResponses()
+    src = tmp_path / "en.json"
+    src.write_text(json.dumps({"death.attack.mob": "%1$s was slain by %2$s", "gui.done": "Done"}), encoding="utf-8")
+    args = ["--source", str(src), "--workdir", str(tmp_path / "work")]
+    main(args + ["run"], client=client)
+    assert "[S27] passive agent" in "".join(c["input"] for c in client.responses.calls)
+    assert all("constructions" in c["text"]["format"]["schema"]["properties"]["translations"]["items"]["required"]
+               for c in client.responses.calls)
+    cp = checkpoint(tmp_path)
+    assert cp["death.attack.mob"]["constructions"] == ["S27"]
+    assert cp["gui.done"]["constructions"] == []
+    out = tmp_path / "out" / "el_koine.json"
+    main(args + ["build", "--output", str(out)])
+    side = json.loads((tmp_path / "out" / "el_koine.constructions.json").read_text(encoding="utf-8"))
+    assert side == {"death.attack.mob": ["S27"]}

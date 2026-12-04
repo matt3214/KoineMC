@@ -24,7 +24,8 @@ Rules:
   breaks. Bare %s tokens must stay in the same order; if Greek word order needs
   them reordered, that is not allowed, so rephrase instead.
 - Keep it as brief as the English. Do not add explanations.
-- Return one entry for every key you are given, with the key unchanged.
+- Return one entry for every key you are given, with the key unchanged. Its
+  "constructions" list names the construction ids you used, or is empty.
 
 Examples:
 "block.minecraft.oak_planks": "Oak Planks" -> "Σανίδες δρυός"
@@ -42,8 +43,12 @@ SCHEMA = {
             "type": "array",
             "items": {
                 "type": "object",
-                "properties": {"key": {"type": "string"}, "greek": {"type": "string"}},
-                "required": ["key", "greek"],
+                "properties": {
+                    "key": {"type": "string"},
+                    "greek": {"type": "string"},
+                    "constructions": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["key", "greek", "constructions"],
                 "additionalProperties": False,
             },
         }
@@ -53,11 +58,18 @@ SCHEMA = {
 }
 
 
-def user_message(chunk: Chunk, glossary: list[tuple[str, str]], feedback: dict[str, str] | None = None) -> str:
+def user_message(
+    chunk: Chunk,
+    glossary: list[tuple[str, str]],
+    feedback: dict[str, str] | None = None,
+    constructions: str = "",
+) -> str:
     parts = [f"Section: {chunk.group}"]
     if glossary:
         lines = "\n".join(f"{t} = {g}" for t, g in glossary)
         parts.append("Glossary. Use these renderings when the English term appears:\n" + lines)
+    if constructions:
+        parts.append(constructions)
     if feedback:
         lines = "\n".join(f"{k}: {why}" for k, why in feedback.items())
         parts.append("A previous attempt at some of these was rejected. Fix these problems:\n" + lines)
@@ -71,12 +83,13 @@ def request_body(
     model: str,
     reasoning_effort: str | None = None,
     feedback: dict[str, str] | None = None,
+    constructions: str = "",
 ) -> dict:
     """Body for ``POST /v1/responses``, usable directly or as a Batch API line."""
     body: dict = {
         "model": model,
         "instructions": INSTRUCTIONS,
-        "input": user_message(chunk, glossary, feedback),
+        "input": user_message(chunk, glossary, feedback, constructions),
         "text": {"format": {"type": "json_schema", "name": "koine_translations", "schema": SCHEMA, "strict": True}},
         # The instructions are identical across chunks, so let the API cache them.
         "prompt_cache_key": "koinemc-translate-v1",
@@ -103,6 +116,7 @@ def output_text(response: dict) -> str:
     return "".join(texts)
 
 
-def parse(text: str) -> dict[str, str]:
+def parse(text: str) -> dict[str, tuple[str, list]]:
+    """key -> (greek, construction ids the model says it used)."""
     data = json.loads(text)
-    return {row["key"]: row["greek"] for row in data["translations"]}
+    return {row["key"]: (row["greek"], row.get("constructions") or []) for row in data["translations"]}
