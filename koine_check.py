@@ -129,6 +129,32 @@ MODERN_WORDS = {_bare(k): v for k, v in MODERN_WORDS.items()}
 AMBIGUOUS_WORDS = {_bare(k): v for k, v in AMBIGUOUS_WORDS.items()}
 
 
+def _final_syllable_acute(word: str) -> bool:
+    """True when the acute sits on the last vowel group (oxytone)."""
+    cl = _clusters(unicodedata.normalize("NFD", word))
+    # walk back over trailing consonants and the last vowel group
+    i = len(cl) - 1
+    while i >= 0 and cl[i][0] not in VOWELS:
+        i -= 1
+    while i >= 0 and cl[i][0] in VOWELS:
+        if ACUTE in cl[i][1]:
+            return True
+        i -= 1
+    return False
+
+
+def _acute_before_word(clean: str) -> bool:
+    tokens = list(WORD_RE.finditer(clean))
+    for a, b in zip(tokens, tokens[1:]):
+        if clean[a.end():b.start()].strip():
+            continue  # punctuation between: an acute is correct there
+        wa, wb = a.group(), b.group()
+        if any(_is_greek_letter(c) for c in wa) and any(_is_greek_letter(c) for c in wb) \
+                and _final_syllable_acute(wa):
+            return True
+    return False
+
+
 def check(text: str) -> list:
     """Return a list of Issue for one translated string."""
     issues = []
@@ -164,12 +190,16 @@ def check(text: str) -> list:
         if len(b) > 3 and accents == 1 and nfc.endswith(("ιά", "ειά")):  # ἀλήθειά (enclitic) is fine
             issues.append(Issue("MODERN_SUFFIX", w, "stressed -ιά is Modern (καρδιά). Koine: -ία (καρδία)."))
 
-    # Monotonic: several Greek words and not one breathing/circumflex/grave/iota subscript.
+    # Monotonic: no breathing, circumflex, grave or iota subscript anywhere, AND positive evidence:
+    # an acute on a word's final syllable directly before another word, where polytonic writes a
+    # grave (monotonic "τον αφηγητή μου" vs polytonic "τὸν ἀφηγητήν"). Labels with only acutes and
+    # no initial vowels ("Σανίδες δρυός") are valid polytonic and pass.
     if len(greek_words) >= 2:
         marks = set(unicodedata.normalize("NFD", " ".join(greek_words)))
-        if not (marks & POLYTONIC_ONLY):
+        if not (marks & POLYTONIC_ONLY) and _acute_before_word(clean):
             issues.append(Issue("MONOTONIC", text.strip()[:40],
-                                "no breathings, circumflexes or graves anywhere: looks like Modern monotonic"))
+                                "acute on a final syllable before another word, and no breathings, "
+                                "circumflexes or graves anywhere: looks like Modern monotonic"))
 
     latin = [w for w in words if re.search(r"[A-Za-z]", w) and w.lower() != "minecraft"]
     for w in latin:
