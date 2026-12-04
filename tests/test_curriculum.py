@@ -177,3 +177,99 @@ def test_all_curriculum_words_are_game_words_and_pass_checker():
             assert in_game[w.key] == w.game, w.english
             hard = [i for i in koine_check.check(w.game) if i.code not in ("CHECK_WORD", "LATIN")]
             assert not hard, (w.english, w.game, hard)
+
+
+def _model_jar(tmp_path):
+    import json
+    jar = tmp_path / "models.jar"
+    m = "assets/minecraft/models/block/"
+    t = "assets/minecraft/textures/"
+    with zipfile.ZipFile(jar, "w") as z:
+        z.writestr(m + "block.json", json.dumps({}))
+        z.writestr(m + "cube.json", json.dumps({"parent": "block/block", "textures": {
+            "particle": "#down"}}))
+        z.writestr(m + "cube_all.json", json.dumps({"parent": "block/cube", "textures": {
+            "up": "#all", "north": "#all", "east": "#all", "down": "#all"}}))
+        z.writestr(m + "cube_column.json", json.dumps({"parent": "minecraft:block/cube", "textures": {
+            "up": "#end", "north": "#side", "east": "#side"}}))
+        z.writestr(m + "stone.json", json.dumps({"parent": "minecraft:block/cube_all",
+                                                 "textures": {"all": "minecraft:block/stone"}}))
+        z.writestr(m + "oak_log.json", json.dumps({"parent": "block/cube_column", "textures": {
+            "end": "block/oak_log_top", "side": "block/oak_log"}}))
+        z.writestr(m + "torch.json", json.dumps({"parent": "block/template_torch"}))
+        z.writestr(m + "template_torch.json", json.dumps({}))
+        for name, color in [("stone", (128, 128, 128, 255)), ("oak_log", (110, 80, 40, 255)),
+                            ("oak_log_top", (180, 140, 90, 255)), ("torch", (250, 200, 0, 255))]:
+            z.writestr(t + f"block/{name}.png", _png(16, 16, color))
+        z.writestr(t + "entity/zombie/zombie.png", _png(64, 64, (60, 140, 60, 255)))
+        z.writestr(t + "entity/skeleton/skeleton.png", _png(64, 32, (220, 220, 220, 255)))
+        z.writestr(t + "item/zombie_spawn_egg.png", _png(16, 16))
+    return jar
+
+
+def test_cube_faces_follow_the_model_chain(tmp_path):
+    jar = _model_jar(tmp_path)
+    with zipfile.ZipFile(jar) as z:
+        names = set(z.namelist())
+        assert curriculum.cube_faces(z, names, "stone") == ["block/stone"] * 3
+        assert curriculum.cube_faces(z, names, "oak_log") == [
+            "block/oak_log_top", "block/oak_log", "block/oak_log"]
+        assert curriculum.cube_faces(z, names, "torch") is None
+        assert curriculum.cube_faces(z, names, "missing") is None
+
+
+def test_blocks_render_as_cubes_and_zombies_as_bodies(tmp_path):
+    jar = _model_jar(tmp_path)
+    words = {w.english: w for w in curriculum.load_curriculum(
+        ROOT / "res/curriculum/phase1.csv", Overrides())}
+    picked = [words[k] for k in ("stone", "log", "torch", "zombie", "skeleton")]
+    imgs = curriculum.extract_images(picked, jar, tmp_path / "img")
+    assert set(imgs) == {"stone", "log", "torch", "zombie", "skeleton"}
+    stone = Image.open(imgs["stone"])
+    assert stone.getpixel((2, 2))[3] == 0                 # corner outside the cube
+    top, left, right = (stone.getpixel(p)[:3] for p in ((80, 40), (40, 100), (120, 100)))
+    assert top[0] > left[0] > right[0]                    # lit from above
+    log = Image.open(imgs["log"])
+    assert log.getpixel((80, 40))[:3] == (180, 140, 90)   # top shows the log end
+    torch = Image.open(imgs["torch"])
+    assert torch.getpixel((2, 2))[3] == 255               # flat texture, not a cube
+    zombie = Image.open(imgs["zombie"])                    # body chosen over spawn egg
+    assert zombie.getpixel((80, 80))[:3] == (60, 140, 60)
+    assert zombie.getpixel((2, 80))[3] == 0                # padded: taller than wide
+
+
+def test_text_critical_marks_are_stripped_from_verses():
+    for w in curriculum.load_curriculum(ROOT / "res/curriculum", Overrides()):
+        assert not curriculum.SIGLA_RE.search(w.verse_gr), w.english
+
+
+def test_find_jar_prefers_newest_release_across_launchers(tmp_path, monkeypatch):
+    v = tmp_path / ".minecraft/versions/1.21.4"
+    v.mkdir(parents=True)
+    (v / "1.21.4.jar").write_bytes(b"PK")
+    mmc = tmp_path / "OneDrive/Documents/MultiMC/libraries/com/mojang/minecraft/1.21.11"
+    mmc.mkdir(parents=True)
+    (mmc / "minecraft-1.21.11-client.jar").write_bytes(b"PK")
+    snap = tmp_path / ".minecraft/versions/25w05a"
+    snap.mkdir()
+    (snap / "25w05a.jar").write_bytes(b"PK")
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.delenv("APPDATA", raising=False)
+    assert curriculum.find_jar() == mmc / "minecraft-1.21.11-client.jar"
+
+
+def test_mob_models_render_from_a_skin():
+    from koine_study import mob_render
+    skin = _png(64, 64, (230, 150, 150, 255))
+    for name in mob_render.MODELS:
+        layers = [skin, skin] if name == "sheep" else [skin]
+        img = Image.open(io.BytesIO(mob_render.render_mob(name, layers, size=64)))
+        assert img.size == (64, 64)
+        assert img.getpixel((0, 0))[3] == 0          # transparent background
+        assert img.getpixel((32, 32))[3] > 0          # a body in the middle
+    assert mob_render.model_for(["item/pig_spawn_egg|x"]) is None
+    assert mob_render.model_for(["item/pig_spawn_egg", "entity/pig/pig@8,8,8,8"]) == "pig"
+    assert mob_render.model_for(["entity/chicken@3,3,4,6"]) == "chicken"
+    assert mob_render.model_for(["item/horse_spawn_egg"]) == "horse"
+    assert mob_render.model_for(["item/donkey_spawn_egg|entity/horse/donkey@0,20,7,5".split("|")[1]]) == "donkey"
+    assert mob_render.model_for(["item/creeper_spawn_egg"]) is None
