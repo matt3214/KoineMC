@@ -241,3 +241,18 @@ def test_blocks_render_as_cubes_and_zombies_as_bodies(tmp_path):
 def test_text_critical_marks_are_stripped_from_verses():
     for w in curriculum.load_curriculum(ROOT / "res/curriculum", Overrides()):
         assert not curriculum.SIGLA_RE.search(w.verse_gr), w.english
+
+
+def test_find_jar_prefers_newest_release_across_launchers(tmp_path, monkeypatch):
+    v = tmp_path / ".minecraft/versions/1.21.4"
+    v.mkdir(parents=True)
+    (v / "1.21.4.jar").write_bytes(b"PK")
+    mmc = tmp_path / "OneDrive/Documents/MultiMC/libraries/com/mojang/minecraft/1.21.11"
+    mmc.mkdir(parents=True)
+    (mmc / "minecraft-1.21.11-client.jar").write_bytes(b"PK")
+    snap = tmp_path / ".minecraft/versions/25w05a"
+    snap.mkdir()
+    (snap / "25w05a.jar").write_bytes(b"PK")
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.delenv("APPDATA", raising=False)
+    assert curriculum.find_jar() == mmc / "minecraft-1.21.11-client.jar"

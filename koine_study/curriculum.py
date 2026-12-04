@@ -163,21 +163,46 @@ def emphasise(text, words, ignore_case=False):
     return pattern.sub(r"<b>\1</b>", out)
 
 
+def _version_key(version):
+    """Sort release versions numerically (1.21.11 > 1.21.4); snapshots last."""
+    parts = version.split(".")
+    if all(p.isdigit() for p in parts):
+        return (1, tuple(int(p) for p in parts))
+    return (0, ())
+
+
 def find_jar(explicit=None):
-    """The client jar to read textures from: explicit path, else newest install."""
+    """The client jar to read textures from: explicit path, else the newest
+    release in the vanilla launcher or a MultiMC / Prism Launcher install."""
     if explicit:
         return Path(explicit)
-    homes = [Path.home() / ".minecraft",
-             Path.home() / "Library/Application Support/minecraft"]
-    if os.environ.get("APPDATA"):
-        homes.append(Path(os.environ["APPDATA"]) / ".minecraft")
-    jars = []
-    for home in homes:
-        jars += [Path(p) for p in glob.glob(str(home / "versions/*/*.jar"))]
-    # vanilla client jars are named after their version folder; folders with
-    # only a .json (e.g. a snapshot never launched) have no jar and are skipped
-    jars = [j for j in jars if j.stem == j.parent.name and j.stat().st_size > 0]
-    return max(jars, key=lambda j: j.stat().st_mtime) if jars else None
+    home = Path.home()
+    appdata = Path(os.environ["APPDATA"]) if os.environ.get("APPDATA") else None
+    vanilla = [home / ".minecraft", home / "Library/Application Support/minecraft"]
+    launchers = [home / "Documents/MultiMC", home / "OneDrive/Documents/MultiMC",
+                 home / "MultiMC", home / ".local/share/PrismLauncher",
+                 home / "Library/Application Support/PrismLauncher"]
+    if appdata:
+        vanilla.append(appdata / ".minecraft")
+        launchers.append(appdata / "PrismLauncher")
+    found = {}  # version -> jar
+    for root in vanilla:
+        for p in glob.glob(str(root / "versions/*/*.jar")):
+            j = Path(p)
+            # vanilla client jars are named after their version folder; folders
+            # with only a .json (an unlaunched snapshot) have no jar
+            if j.stem == j.parent.name and j.stat().st_size > 0:
+                found.setdefault(j.parent.name, j)
+    for root in launchers:
+        pattern = root / "libraries/com/mojang/minecraft/*/minecraft-*-client.jar"
+        for p in glob.glob(str(pattern)):
+            j = Path(p)
+            if j.stat().st_size > 0:
+                found.setdefault(j.parent.name, j)
+    if not found:
+        return None
+    best = max(found, key=lambda v: (_version_key(v), found[v].stat().st_mtime))
+    return found[best]
 
 
 def render_texture(raw, tint="", size=IMAGE_SIZE, crop=None):
