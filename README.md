@@ -178,6 +178,8 @@ python -m koine_study decks --jar ~/.minecraft/versions/1.21.11/1.21.11.jar
 
 Pictures come from the Minecraft client jar on your computer when you build the deck; Mojang's textures can't be redistributed, so none are committed. Without `--jar` the newest vanilla version in your `.minecraft/versions` folder is used. Mobs use their spawn egg icons, which look like the mob from 1.21.5 on. Without a jar the deck builds with reading cards only.
 
+The back of each card shows the word's verse in Greek and English with the word emphasised. Greek New Testament text is from the [SBL Greek New Testament](https://sblgnt.com) (CC BY 4.0, Society of Biblical Literature and Logos Bible Software); English is from the Berean Standard Bible (public domain).
+
 Tests: `python -m pytest tests`
 
 # Keeping the Greek Koine
