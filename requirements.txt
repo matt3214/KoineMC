@@ -2,13 +2,14 @@
 openai==3.63.0
 python-dotenv==1.2.4
 
-# Term-library helper scripts
+# Term-library and study tools
 pandas==3.1.2
 matplotlib==3.11.2
+genanki==0.13.1
+
+# Embedding helpers
+langchain
+pinecone
 
 # Tests
 pytest==9.2.0
-
-# Note: embed_ingest_*.py and embed_search.py still use the 2023 langchain /
-# pinecone-client v2 APIs and are not used by the pipeline. They need porting
-# before they will run against current versions of those libraries.
