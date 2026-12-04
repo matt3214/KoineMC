@@ -210,23 +210,170 @@ def render_texture(raw, tint="", size=IMAGE_SIZE, crop=None):
     return out.getvalue()
 
 
+# Humanoid skins whose standard layout lets us draw the whole body from the
+# front: (head, body, arm, leg) as (x, y, w, h) of each part's front face.
+HUMANOID = {"head": (8, 8, 8, 8), "body": (20, 20, 8, 12),
+            "arm": (44, 20, 4, 12), "leg": (4, 20, 4, 12)}
+THIN_ARMS = {"head": (8, 8, 8, 8), "body": (20, 20, 8, 12),
+             "arm": (42, 18, 2, 12), "leg": (2, 18, 2, 12)}
+BIPED_SKINS = {
+    "entity/zombie/zombie": HUMANOID, "entity/zombie/husk": HUMANOID,
+    "entity/zombie/drowned": HUMANOID, "entity/skeleton/skeleton": THIN_ARMS,
+    "entity/skeleton/stray": THIN_ARMS, "entity/skeleton/wither_skeleton": THIN_ARMS,
+    "entity/skeleton/bogged": THIN_ARMS,
+}
+CUBE_PARENT = "block/cube"
+
+
+def _pil():
+    from PIL import Image
+    return Image
+
+
+def _finish(img, size):
+    """Pad to a square, scale up with hard pixel edges, return PNG bytes."""
+    Image = _pil()
+    side = max(img.size)
+    if img.size != (side, side):
+        square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+        square.paste(img, ((side - img.width) // 2, (side - img.height) // 2))
+        img = square
+    img = img.resize((size, size), Image.NEAREST)
+    out = io.BytesIO()
+    img.save(out, format="PNG")
+    return out.getvalue()
+
+
+def _first_frame(img):
+    w, h = img.size
+    return img.crop((0, 0, w, w)) if h > w and h % w == 0 else img
+
+
+def render_biped(raw, layout, size=IMAGE_SIZE):
+    """Front view of a zombie- or skeleton-shaped mob from its skin."""
+    Image = _pil()
+    skin = Image.open(io.BytesIO(raw)).convert("RGBA")
+    part = {k: skin.crop((x, y, x + w, y + h)) for k, (x, y, w, h) in layout.items()}
+    arm_w, leg_w = part["arm"].width, part["leg"].width
+    width = 8 + 2 * arm_w
+    canvas = Image.new("RGBA", (width, 32), (0, 0, 0, 0))
+    canvas.alpha_composite(part["head"], (arm_w, 0))
+    canvas.alpha_composite(part["body"], (arm_w, 8))
+    canvas.alpha_composite(part["arm"], (0, 8))
+    canvas.alpha_composite(part["arm"].transpose(Image.FLIP_LEFT_RIGHT), (arm_w + 8, 8))
+    gap = (4 - leg_w) // 2  # thin legs sit inset under the body
+    canvas.alpha_composite(part["leg"], (arm_w + gap, 20))
+    canvas.alpha_composite(part["leg"].transpose(Image.FLIP_LEFT_RIGHT),
+                           (arm_w + 4 + (4 - leg_w - gap), 20))
+    return _finish(canvas, size)
+
+
+def render_cube(top_raw, left_raw, right_raw, size=IMAGE_SIZE, tint=""):
+    """An isometric block from its top and two side textures, lit from above."""
+    Image = _pil()
+    s = 64  # face edge in working pixels
+    a = round(s * 0.866)
+    canvas = Image.new("RGBA", (2 * a, 2 * s), (0, 0, 0, 0))
+
+    def face(raw, origin, e1, e2, shade):
+        tex = _first_frame(Image.open(io.BytesIO(raw)).convert("RGBA"))
+        if tint:
+            tex = _tint(tex, tint)
+        tex = tex.resize((s, s), Image.NEAREST)
+        if shade < 1:
+            r, g, b, al = tex.split()
+            r, g, b = (c.point(lambda v: int(v * shade)) for c in (r, g, b))
+            tex = Image.merge("RGBA", (r, g, b, al))
+        # forward map: p = origin + u*e1 + v*e2 (u, v in texture pixels)
+        (ax, ay), (bx, by) = e1, e2
+        det = ax * by - bx * ay
+        ia, ib, ic, id_ = by / det, -bx / det, -ay / det, ax / det
+        ox, oy = origin
+        coeffs = (ia, ib, -(ia * ox + ib * oy), ic, id_, -(ic * ox + id_ * oy))
+        layer = tex.transform(canvas.size, Image.AFFINE, coeffs, Image.NEAREST,
+                              fillcolor=(0, 0, 0, 0))
+        canvas.alpha_composite(layer)
+
+    k = 1 / s
+    face(left_raw, (0, s / 2), (a * k, 0.5), (0, 1), 0.78)
+    face(right_raw, (a, s), (a * k, -0.5), (0, 1), 0.6)
+    face(top_raw, (a, 0), (a * k, 0.5), (-a * k, 0.5), 1.0)
+    return _finish(canvas, size)
+
+
+def _tint(img, tint):
+    tint = tint.lstrip("#")
+    rgb = tuple(int(tint[i:i + 2], 16) for i in (0, 2, 4))
+    r, g, b, a = img.split()
+    r, g, b = (c.point(lambda v, m=m: v * m // 255) for c, m in zip((r, g, b), rgb))
+    return img.__class__.merge("RGBA", (r, g, b, a))
+
+
+def cube_faces(z, names, block):
+    """(top, left, right) texture paths if block/<block> is a full cube model."""
+    import json
+
+    textures, chain, model = {}, [], f"block/{block}"
+    while model and len(chain) < 10:
+        member = f"assets/minecraft/models/{model}.json"
+        if member not in names:
+            return None
+        data = json.loads(z.read(member))
+        chain.append(model)
+        for k, v in (data.get("textures") or {}).items():
+            textures.setdefault(k, v)
+        model = (data.get("parent") or "").replace("minecraft:", "")
+    if CUBE_PARENT not in chain:
+        return None
+
+    def resolve(ref, depth=0):
+        while ref.startswith("#") and depth < 10:
+            ref, depth = textures.get(ref[1:], ""), depth + 1
+        return ref.replace("minecraft:", "")
+
+    faces = [resolve(textures.get(f, "")) for f in ("up", "north", "east")]
+    return faces if all(faces) else None
+
+
 def extract_images(words, jar, out_dir):
-    """Write a PNG per word that has a texture in the jar. Returns {english: path}."""
+    """Write a PNG per word that has a texture in the jar. Returns {english: path}.
+
+    Full-cube blocks are drawn as 3D blocks from their block model, zombies and
+    skeletons as whole bodies; everything else uses its flat texture.
+    """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     found = {}
     with zipfile.ZipFile(jar) as z:
         names = set(z.namelist())
+
+        def tex(path):
+            member = f"assets/minecraft/textures/{path}.png"
+            return z.read(member) if member in names else None
+
         for w in words:
-            for tex in w.textures:
-                tex, _, region = tex.partition("@")
-                crop = tuple(int(n) for n in region.split(",")) if region else None
-                member = f"assets/minecraft/textures/{tex}.png"
-                if member in names:
-                    path = out_dir / w.image_name
-                    path.write_bytes(render_texture(z.read(member), w.tint, crop=crop))
-                    found[w.english] = path
-                    break
+            # a whole-body skin beats a spawn egg or a cropped face
+            cands = sorted(w.textures, key=lambda t: t.partition("@")[0] not in BIPED_SKINS)
+            for cand in cands:
+                path_, _, region = cand.partition("@")
+                raw = tex(path_)
+                if raw is None:
+                    continue
+                png = None
+                if path_ in BIPED_SKINS:
+                    png = render_biped(raw, BIPED_SKINS[path_])
+                elif path_.startswith("block/") and not region:
+                    faces = cube_faces(z, names, path_.split("/", 1)[1])
+                    raws = [tex(f) for f in faces] if faces else None
+                    if raws and all(raws):
+                        png = render_cube(*raws, tint=w.tint)
+                if png is None:
+                    crop = tuple(int(n) for n in region.split(",")) if region else None
+                    png = render_texture(raw, w.tint, crop=crop)
+                out = out_dir / w.image_name
+                out.write_bytes(png)
+                found[w.english] = out
+                break
     return found
 
 
