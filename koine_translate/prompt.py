@@ -18,11 +18,27 @@ Rules:
 - Prefer New Testament and LXX vocabulary. Coin compounds or descriptive phrases
   for modern concepts rather than transliterating, unless a proper noun
   (Minecraft, Realms, Java) should stay as is.
+- Write idiomatic, fluent Koine, the way a native Koine writer would put it,
+  not a word-for-word gloss of the English ("Nothing will happen" -> "οὐδὲν
+  γενήσεται", not "οὐδὲν ποιήσει"). Use the suggested constructions where they
+  read naturally; they are hints, never obligations.
+- Make every article and adjective agree with its noun in gender, number and
+  case (τὸ ξίφος, ὁ θώραξ, ἡ μάχαιρα σιδηρᾶ). Give third-declension nouns their
+  ancient forms: ὁ ἄνθραξ, ὁ θώραξ, ὁ ἀδάμας (gen. ἀδάμαντος), never the Modern
+  ἄνθρακας, θώρακας, διαμάντι.
+- When a glossary term is given, use exactly that word (it matches the
+  learner's flashcards), inflected as the sentence needs.
 - Item and block names are short noun phrases in the nominative ("Σανίδες δρυός").
   Buttons are short imperatives or nouns. Messages are natural sentences.
 - Keep every format token exactly: %s, %d, %1$s, %2$s, %%, § codes and line
   breaks. Bare %s tokens must stay in the same order; if Greek word order needs
   them reordered, that is not allowed, so rephrase instead.
+- The game pastes names into %s unchanged, always in the nominative (mob and
+  item names) or as indeclinable player names. So put every placeholder that
+  stands for a name in a nominative slot: the subject, an apposition, or a
+  "X: ..." label. Never put a preposition or an oblique article right before
+  it. Death messages: "%1$s was slain by %2$s" -> "%1$s ἀπέθανεν· ἀνεῖλεν
+  αὐτὸν %2$s", not "ὑπὸ %2$s". Numbers in %s or %d may follow any word.
 - Keep it as brief as the English. Do not add explanations.
 - Return one entry for every key you are given, with the key unchanged. Its
   "constructions" list names the construction ids you used, or is empty.
@@ -34,6 +50,7 @@ Examples:
 "advancements.adventure.adventuring_time.description": "Discover every biome" -> "Εὑρὲ πάντα τὰ κλίματα"
 "advancement.advancementNotFound": "Unknown advancement: %s" -> "Ἄγνωστος προκοπή: %s"
 "entity.minecraft.sheep": "Sheep" -> "Πρόβατον"
+"death.attack.mob": "%1$s was slain by %2$s" -> "%1$s ἀπέθανεν· ἀνεῖλεν αὐτὸν %2$s"
 """
 
 SCHEMA = {

@@ -378,3 +378,11 @@ def test_build_keeps_style_flags_but_drops_placeholder_breaks(tmp_path, monkeypa
     run(tmp_path, "build", "--output", str(out))
     assert len(json.loads(out.read_text(encoding="utf-8"))) == len(SOURCE)
     assert "warning" in capsys.readouterr().err
+
+
+def test_name_case_flags_oblique_before_name():
+    from koine_translate.placeholders import name_case_issues
+    assert name_case_issues("death.attack.mob", "%1$s ἀνῃρέθη ὑπὸ %2$s")
+    assert name_case_issues("death.attack.mob", "%1$s ἀπέκτεινεν διὰ τοῦ %3$s")
+    assert not name_case_issues("death.attack.mob", "%1$s ἀπέθανεν· ἀνεῖλεν αὐτὸν %2$s")
+    assert not name_case_issues("commands.worldborder.set", "Τὸ ὅριον ὡρίσθη εἰς %s")

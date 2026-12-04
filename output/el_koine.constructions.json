@@ -1,0 +1,2383 @@
+{
+  "accessibility.onboarding.screen.narrator": [
+    "C31"
+  ],
+  "advancements.adventure.avoid_vibration.description": [
+    "S56"
+  ],
+  "advancements.adventure.crafters_crafting_crafters.description": [
+    "S55"
+  ],
+  "advancements.adventure.heart_transplanter.description": [
+    "S34"
+  ],
+  "advancements.adventure.hero_of_the_village.description": [
+    "S32"
+  ],
+  "advancements.adventure.honey_block_slide.description": [
+    "S56"
+  ],
+  "advancements.adventure.lighten_up.description": [
+    "S56",
+    "S50"
+  ],
+  "advancements.adventure.lightning_rod_with_villager_no_fire.description": [
+    "S46"
+  ],
+  "advancements.adventure.play_jukebox_in_meadows.description": [
+    "S50"
+  ],
+  "advancements.adventure.salvage_sherd.description": [
+    "C31"
+  ],
+  "advancements.adventure.sleep_in_bed.description": [
+    "C31"
+  ],
+  "advancements.adventure.spear_many_mobs.description": [
+    "S32"
+  ],
+  "advancements.adventure.throw_trident.description": [
+    "S32"
+  ],
+  "advancements.adventure.voluntary_exile.description": [
+    "C42"
+  ],
+  "advancements.adventure.whos_the_pillager_now.description": [
+    "S1"
+  ],
+  "advancements.adventure.whos_the_pillager_now.title": [
+    "S1"
+  ],
+  "advancements.end.find_end_city.description": [
+    "S42"
+  ],
+  "advancements.end.levitate.description": [
+    "S27"
+  ],
+  "advancements.husbandry.balanced_diet.description": [
+    "S20"
+  ],
+  "advancements.husbandry.complete_catalogue.description": [
+    "S50"
+  ],
+  "advancements.husbandry.froglights.description": [
+    "S24"
+  ],
+  "advancements.husbandry.kill_axolotl_target.description": [
+    "S18",
+    "S32"
+  ],
+  "advancements.husbandry.make_a_sign_glow.description": [
+    "S50"
+  ],
+  "advancements.husbandry.netherite_hoe.description": [
+    "C8",
+    "S50"
+  ],
+  "advancements.husbandry.plant_seed.description": [
+    "C31",
+    "C10"
+  ],
+  "advancements.husbandry.tactical_fishing.description": [
+    "S63"
+  ],
+  "advancements.husbandry.wax_on.description": [
+    "S28"
+  ],
+  "advancements.husbandry.whole_pack.description": [
+    "S17"
+  ],
+  "advancements.husbandry.whole_pack.title": [
+    "S10"
+  ],
+  "advancements.nether.create_full_beacon.description": [
+    "S50"
+  ],
+  "advancements.nether.fast_travel.description": [
+    "C9"
+  ],
+  "advancements.nether.find_fortress.description": [
+    "C3",
+    "C9"
+  ],
+  "advancements.nether.loot_bastion.description": [
+    "C3"
+  ],
+  "advancements.nether.netherite_armor.description": [
+    "S10"
+  ],
+  "advancements.nether.obtain_crying_obsidian.title": [
+    "S1"
+  ],
+  "advancements.nether.return_to_sender.title": [
+    "S1"
+  ],
+  "advancements.nether.ride_strider_in_overworld_lava.description": [
+    "S36",
+    "C3"
+  ],
+  "advancements.nether.ride_strider.description": [
+    "C3"
+  ],
+  "advancements.nether.root.description": [
+    "C42"
+  ],
+  "advancements.nether.uneasy_alliance.description": [
+    "C8",
+    "C3"
+  ],
+  "advancements.story.cure_zombie_villager.description": [
+    "C8"
+  ],
+  "advancements.story.enter_the_end.description": [
+    "S28"
+  ],
+  "advancements.story.enter_the_nether.description": [
+    "C8"
+  ],
+  "advancements.story.enter_the_nether.title": [
+    "S43"
+  ],
+  "advancements.story.mine_stone.description": [
+    "S24"
+  ],
+  "advancements.story.obtain_armor.description": [
+    "C42",
+    "S28"
+  ],
+  "advMode.notAllowed": [
+    "S43"
+  ],
+  "advMode.setCommand.disabled": [
+    "C1"
+  ],
+  "argument.block.property.duplicate": [
+    "S42"
+  ],
+  "argument.block.property.unclosed": [
+    "S43"
+  ],
+  "argument.block.tag.disallowed": [
+    "S63"
+  ],
+  "argument.double.big": [
+    "S43",
+    "S19"
+  ],
+  "argument.double.low": [
+    "S43",
+    "S19"
+  ],
+  "argument.entity.options.advancements.description": [
+    "S1"
+  ],
+  "argument.entity.options.distance.description": [
+    "S1"
+  ],
+  "argument.entity.options.distance.negative": [
+    "S19"
+  ],
+  "argument.entity.options.dx.description": [
+    "S1"
+  ],
+  "argument.entity.options.dy.description": [
+    "S1"
+  ],
+  "argument.entity.options.dz.description": [
+    "S1"
+  ],
+  "argument.entity.options.gamemode.description": [
+    "S1"
+  ],
+  "argument.entity.options.level.negative": [
+    "S43",
+    "S19"
+  ],
+  "argument.entity.options.limit.description": [
+    "S1"
+  ],
+  "argument.entity.options.limit.toosmall": [
+    "S43"
+  ],
+  "argument.entity.options.name.description": [
+    "S1"
+  ],
+  "argument.entity.options.nbt.description": [
+    "S1"
+  ],
+  "argument.entity.options.scores.description": [
+    "S1"
+  ],
+  "argument.entity.options.sort.description": [
+    "S1"
+  ],
+  "argument.entity.options.tag.description": [
+    "S1"
+  ],
+  "argument.entity.options.team.description": [
+    "S1"
+  ],
+  "argument.entity.options.type.description": [
+    "S1"
+  ],
+  "argument.entity.options.x_rotation.description": [
+    "S1"
+  ],
+  "argument.entity.options.y_rotation.description": [
+    "S1"
+  ],
+  "argument.entity.selector.allEntities": [
+    "S15",
+    "S1"
+  ],
+  "argument.entity.selector.allPlayers": [
+    "S15",
+    "S1"
+  ],
+  "argument.entity.selector.nearestEntity": [
+    "S1"
+  ],
+  "argument.entity.selector.nearestPlayer": [
+    "S1"
+  ],
+  "argument.entity.selector.randomPlayer": [
+    "S1"
+  ],
+  "argument.entity.selector.self": [
+    "S1"
+  ],
+  "argument.entity.toomany": [
+    "S1",
+    "S19"
+  ],
+  "argument.float.big": [
+    "S43",
+    "S19"
+  ],
+  "argument.float.low": [
+    "S43",
+    "S19"
+  ],
+  "argument.integer.big": [
+    "S43",
+    "S19"
+  ],
+  "argument.integer.low": [
+    "S43",
+    "S19"
+  ],
+  "argument.item.tag.disallowed": [
+    "S63"
+  ],
+  "argument.long.big": [
+    "S43",
+    "S19"
+  ],
+  "argument.long.low": [
+    "S43",
+    "S19"
+  ],
+  "argument.message.too_long": [
+    "S19"
+  ],
+  "argument.nbt.array.mixed": [
+    "S42"
+  ],
+  "argument.nbt.list.mixed": [
+    "S42"
+  ],
+  "argument.player.entities": [
+    "C1"
+  ],
+  "argument.player.toomany": [
+    "S19"
+  ],
+  "argument.pos.mixed": [
+    "S42",
+    "S43",
+    "S71"
+  ],
+  "argument.pos.unloaded": [
+    "C20"
+  ],
+  "argument.range.ints": [
+    "S63"
+  ],
+  "argument.range.swapped": [
+    "S42",
+    "S19"
+  ],
+  "argument.resource_or_id.failed_to_parse": [
+    "S42"
+  ],
+  "argument.resource_tag.not_found": [
+    "S42"
+  ],
+  "argument.resource.not_found": [
+    "S42"
+  ],
+  "argument.time.invalid_tick_count": [
+    "S43",
+    "S19"
+  ],
+  "argument.time.tick_count_too_low": [
+    "S43",
+    "S19"
+  ],
+  "arguments.item.overstacked": [
+    "S42"
+  ],
+  "block.minecraft.banner.base.black": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.blue": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.brown": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.cyan": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.gray": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.green": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.light_blue": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.light_gray": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.lime": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.magenta": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.orange": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.pink": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.purple": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.red": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.white": [
+    "S10"
+  ],
+  "block.minecraft.banner.base.yellow": [
+    "S10"
+  ],
+  "block.minecraft.bed.no_sleep": [
+    "S42"
+  ],
+  "block.minecraft.bed.not_safe": [
+    "S42"
+  ],
+  "block.minecraft.bed.too_far_away": [
+    "S42"
+  ],
+  "block.minecraft.spawn.not_valid": [
+    "S65",
+    "S24"
+  ],
+  "book.finalizeWarning": [
+    "S55"
+  ],
+  "chat.cannotSend": [
+    "S42"
+  ],
+  "chat.deleted_marker": [
+    "S27"
+  ],
+  "chat.disabled.expiredProfileKey": [
+    "S24"
+  ],
+  "chat.disabled.launcher": [
+    "S27",
+    "S42"
+  ],
+  "chat.disabled.missingProfileKey": [
+    "S38"
+  ],
+  "chat.disabled.profile": [
+    "S27"
+  ],
+  "chat.disabled.profile.moreInfo": [
+    "S27",
+    "S65",
+    "S42"
+  ],
+  "chat.filtered": [
+    "S27"
+  ],
+  "chat.filtered_full": [
+    "S24",
+    "S17"
+  ],
+  "chat.link.warning": [
+    "S51"
+  ],
+  "chat.tag.modified": [
+    "S27"
+  ],
+  "chat.tag.not_secure": [
+    "S42"
+  ],
+  "chat.tag.system": [
+    "S42"
+  ],
+  "chat.type.text.narrate": [
+    "C34"
+  ],
+  "chunk.toast.loadFailure": [
+    "S42"
+  ],
+  "chunk.toast.lowDiskSpace.description": [
+    "S42"
+  ],
+  "chunk.toast.saveFailure": [
+    "S42"
+  ],
+  "command.exception": [
+    "S42"
+  ],
+  "commands.advancement.grant.criterion.to.many.failure": [
+    "S42",
+    "S1"
+  ],
+  "commands.advancement.grant.criterion.to.many.success": [
+    "S1"
+  ],
+  "commands.advancement.grant.criterion.to.one.failure": [
+    "S42"
+  ],
+  "commands.advancement.grant.many.to.many.failure": [
+    "S42",
+    "S1"
+  ],
+  "commands.advancement.grant.many.to.many.success": [
+    "S1"
+  ],
+  "commands.advancement.grant.many.to.one.failure": [
+    "S42"
+  ],
+  "commands.advancement.grant.one.to.many.failure": [
+    "S42",
+    "S1"
+  ],
+  "commands.advancement.grant.one.to.many.success": [
+    "S1"
+  ],
+  "commands.advancement.grant.one.to.one.failure": [
+    "S42",
+    "C20"
+  ],
+  "commands.advancement.revoke.criterion.to.many.failure": [
+    "S42",
+    "S1"
+  ],
+  "commands.advancement.revoke.criterion.to.many.success": [
+    "S1"
+  ],
+  "commands.advancement.revoke.criterion.to.one.failure": [
+    "S42",
+    "S1"
+  ],
+  "commands.advancement.revoke.many.to.many.failure": [
+    "S42",
+    "S1"
+  ],
+  "commands.advancement.revoke.many.to.many.success": [
+    "S1"
+  ],
+  "commands.advancement.revoke.many.to.one.failure": [
+    "S42"
+  ],
+  "commands.advancement.revoke.one.to.many.failure": [
+    "S42",
+    "S1",
+    "S11"
+  ],
+  "commands.advancement.revoke.one.to.many.success": [
+    "S1"
+  ],
+  "commands.advancement.revoke.one.to.one.failure": [
+    "S42"
+  ],
+  "commands.attribute.base_value.reset.success": [
+    "C3"
+  ],
+  "commands.attribute.failed.modifier_already_present": [
+    "S1"
+  ],
+  "commands.attribute.failed.no_modifier": [
+    "S1"
+  ],
+  "commands.attribute.modifier.add.success": [
+    "S1"
+  ],
+  "commands.attribute.modifier.remove.success": [
+    "S1"
+  ],
+  "commands.ban.failed": [
+    "S1"
+  ],
+  "commands.banlist.entry": [
+    "S27"
+  ],
+  "commands.bossbar.set.players.success.none": [
+    "S40"
+  ],
+  "commands.bossbar.set.players.unchanged": [
+    "S65"
+  ],
+  "commands.bossbar.set.visible.success.hidden": [
+    "S40"
+  ],
+  "commands.bossbar.set.visible.success.visible": [
+    "S40"
+  ],
+  "commands.clone.toobig": [
+    "C1"
+  ],
+  "commands.damage.invulnerable": [
+    "S32"
+  ],
+  "commands.data.entity.invalid": [
+    "S42"
+  ],
+  "commands.data.get.invalid": [
+    "S42"
+  ],
+  "commands.data.get.unknown": [
+    "S42"
+  ],
+  "commands.data.modify.expected_list": [
+    "S63"
+  ],
+  "commands.data.modify.expected_object": [
+    "S63"
+  ],
+  "commands.data.modify.expected_value": [
+    "S63"
+  ],
+  "commands.datapack.create.io_failure": [
+    "S42"
+  ],
+  "commands.datapack.create.metadata_encode_failure": [
+    "C3"
+  ],
+  "commands.datapack.disable.failed.feature": [
+    "S42",
+    "S11"
+  ],
+  "commands.datapack.enable.failed.no_flags": [
+    "S42",
+    "S11"
+  ],
+  "commands.debug.alreadyRunning": [
+    "C20"
+  ],
+  "commands.debug.function.noRecursion": [
+    "S42"
+  ],
+  "commands.debug.function.noReturnRun": [
+    "S42"
+  ],
+  "commands.defaultgamemode.success": [
+    "S40"
+  ],
+  "commands.dialog.show.multiple": [
+    "S27"
+  ],
+  "commands.dialog.show.single": [
+    "S27"
+  ],
+  "commands.difficulty.query": [
+    "S76"
+  ],
+  "commands.drop.no_held_items": [
+    "S42"
+  ],
+  "commands.drop.no_loot_table": [
+    "S44"
+  ],
+  "commands.drop.no_loot_table.block": [
+    "S44"
+  ],
+  "commands.effect.clear.everything.failed": [
+    "S44"
+  ],
+  "commands.effect.clear.everything.success.multiple": [
+    "S28"
+  ],
+  "commands.effect.clear.everything.success.single": [
+    "S28"
+  ],
+  "commands.effect.clear.specific.failed": [
+    "S44"
+  ],
+  "commands.effect.clear.specific.success.multiple": [
+    "S28"
+  ],
+  "commands.effect.clear.specific.success.single": [
+    "S28"
+  ],
+  "commands.effect.give.failed": [
+    "S42",
+    "S44"
+  ],
+  "commands.effect.give.success.multiple": [
+    "S28"
+  ],
+  "commands.effect.give.success.single": [
+    "S28"
+  ],
+  "commands.enchant.failed.incompatible": [
+    "S42"
+  ],
+  "commands.enchant.failed.level": [
+    "S19"
+  ],
+  "commands.enchant.success.multiple": [
+    "S28"
+  ],
+  "commands.enchant.success.single": [
+    "S28"
+  ],
+  "commands.execute.blocks.toobig": [
+    "C1"
+  ],
+  "commands.execute.function.instantiationFailure": [
+    "S42"
+  ],
+  "commands.experience.query.levels": [
+    "S44"
+  ],
+  "commands.experience.query.points": [
+    "S44"
+  ],
+  "commands.experience.set.points.invalid": [
+    "S42",
+    "S37"
+  ],
+  "commands.fetchprofile.failed_to_serialize": [
+    "C3"
+  ],
+  "commands.fill.toobig": [
+    "C1"
+  ],
+  "commands.fillbiome.toobig": [
+    "C1"
+  ],
+  "commands.forceload.toobig": [
+    "C1"
+  ],
+  "commands.function.scheduled.no_functions": [
+    "S42"
+  ],
+  "commands.gamemode.success.other": [
+    "S50"
+  ],
+  "commands.gamemode.success.self": [
+    "S24",
+    "S50"
+  ],
+  "commands.gamerule.set": [
+    "S40"
+  ],
+  "commands.give.failed.toomanyitems": [
+    "S42",
+    "S19"
+  ],
+  "commands.help.failed": [
+    "S71"
+  ],
+  "commands.kick.owner.failed": [
+    "S42"
+  ],
+  "commands.kick.singleplayer.failed": [
+    "S42"
+  ],
+  "commands.locate.biome.not_found": [
+    "C3"
+  ],
+  "commands.locate.biome.success": [
+    "S6"
+  ],
+  "commands.locate.poi.not_found": [
+    "C3"
+  ],
+  "commands.locate.poi.success": [
+    "S6"
+  ],
+  "commands.locate.structure.success": [
+    "S6"
+  ],
+  "commands.message.display.incoming": [
+    "S31",
+    "S39",
+    "C26"
+  ],
+  "commands.message.display.outgoing": [
+    "S31",
+    "S39"
+  ],
+  "commands.op.success": [
+    "S50"
+  ],
+  "commands.perf.alreadyRunning": [
+    "C20"
+  ],
+  "commands.perf.started": [
+    "C3"
+  ],
+  "commands.perf.stopped": [
+    "C3"
+  ],
+  "commands.place.jigsaw.success": [
+    "C3"
+  ],
+  "commands.playsound.success.multiple": [
+    "S50"
+  ],
+  "commands.playsound.success.single": [
+    "S50"
+  ],
+  "commands.profile_fetch.failed_to_serialize": [
+    "C3"
+  ],
+  "commands.publish.alreadyPublished": [
+    "C20"
+  ],
+  "commands.publish.failed": [
+    "S42",
+    "S6"
+  ],
+  "commands.publish.started": [
+    "S6"
+  ],
+  "commands.random.error.range_too_large": [
+    "S43"
+  ],
+  "commands.random.error.range_too_small": [
+    "S43"
+  ],
+  "commands.recipe.take.failed": [
+    "S42"
+  ],
+  "commands.recipe.take.success.multiple": [
+    "C3"
+  ],
+  "commands.ride.already_riding": [
+    "C20"
+  ],
+  "commands.ride.mount.failure.cant_ride_players": [
+    "S42"
+  ],
+  "commands.ride.mount.failure.generic": [
+    "S42"
+  ],
+  "commands.ride.mount.failure.loop": [
+    "S65",
+    "S42"
+  ],
+  "commands.ride.mount.failure.wrong_dimension": [
+    "S42"
+  ],
+  "commands.save.alreadyOff": [
+    "C20"
+  ],
+  "commands.save.failed": [
+    "S42"
+  ],
+  "commands.schedule.macro": [
+    "S42"
+  ],
+  "commands.schedule.same_tick": [
+    "S42"
+  ],
+  "commands.scoreboard.players.get.null": [
+    "S42"
+  ],
+  "commands.scoreboard.players.get.success": [
+    "S44"
+  ],
+  "commands.scoreboard.players.list.entity.empty": [
+    "S44"
+  ],
+  "commands.scoreboard.players.list.entity.success": [
+    "S44"
+  ],
+  "commands.scoreboard.players.operation.success.single": [
+    "S50"
+  ],
+  "commands.scoreboard.players.set.success.multiple": [
+    "S50"
+  ],
+  "commands.scoreboard.players.set.success.single": [
+    "S50"
+  ],
+  "commands.setblock.failed": [
+    "S42"
+  ],
+  "commands.setworldspawn.failure.not_overworld": [
+    "S42"
+  ],
+  "commands.spectate.cannot_spectate": [
+    "S42",
+    "S27"
+  ],
+  "commands.spectate.self": [
+    "S42"
+  ],
+  "commands.spreadplayers.failed.entities": [
+    "S42",
+    "S19"
+  ],
+  "commands.spreadplayers.failed.invalid.height": [
+    "S19"
+  ],
+  "commands.spreadplayers.failed.teams": [
+    "S42",
+    "S19"
+  ],
+  "commands.summon.failed": [
+    "S42"
+  ],
+  "commands.summon.failed.peaceful": [
+    "S42"
+  ],
+  "commands.summon.failed.uuid": [
+    "S42",
+    "S44"
+  ],
+  "commands.tag.add.failed": [
+    "S71",
+    "S19",
+    "S44"
+  ],
+  "commands.tag.list.multiple.empty": [
+    "S44"
+  ],
+  "commands.tag.list.multiple.success": [
+    "S44"
+  ],
+  "commands.tag.list.single.empty": [
+    "S44"
+  ],
+  "commands.tag.list.single.success": [
+    "S44"
+  ],
+  "commands.tag.remove.failed": [
+    "S44"
+  ],
+  "commands.team.option.collisionRule.success": [
+    "S40"
+  ],
+  "commands.team.option.friendlyfire.enabled": [
+    "S50"
+  ],
+  "commands.team.option.nametagVisibility.success": [
+    "S40"
+  ],
+  "commands.team.option.seeFriendlyInvisibles.alreadyDisabled": [
+    "S42"
+  ],
+  "commands.team.option.seeFriendlyInvisibles.alreadyEnabled": [
+    "S42"
+  ],
+  "commands.team.option.seeFriendlyInvisibles.disabled": [
+    "S42"
+  ],
+  "commands.team.option.seeFriendlyInvisibles.enabled": [
+    "S42"
+  ],
+  "commands.teammsg.failed.noteam": [
+    "S43",
+    "S24"
+  ],
+  "commands.test.clear.error.no_tests": [
+    "S42"
+  ],
+  "commands.test.error.no_test_containing_pos": [
+    "S42"
+  ],
+  "commands.test.error.too_large": [
+    "S43"
+  ],
+  "commands.test.reset.error.no_tests": [
+    "S42"
+  ],
+  "commands.tick.sprint.report": [
+    "S72"
+  ],
+  "commands.tick.status.lagging": [
+    "C1",
+    "S42"
+  ],
+  "commands.tick.status.sprinting": [
+    "C20"
+  ],
+  "commands.tick.step.fail": [
+    "S42",
+    "S43"
+  ],
+  "commands.time.set": [
+    "S50"
+  ],
+  "commands.transfer.error.no_players": [
+    "S43"
+  ],
+  "commands.trigger.failed.invalid": [
+    "S42"
+  ],
+  "commands.trigger.failed.unprimed": [
+    "S42"
+  ],
+  "commands.version.stable.no": [
+    "S76"
+  ],
+  "commands.version.stable.yes": [
+    "S76"
+  ],
+  "commands.waypoint.modify.color": [
+    "S40"
+  ],
+  "commands.weather.set.clear": [
+    "S50"
+  ],
+  "commands.whitelist.enabled": [
+    "S40"
+  ],
+  "commands.worldborder.damage.buffer.success": [
+    "S50"
+  ],
+  "commands.worldborder.set.failed.big": [
+    "S19",
+    "S42"
+  ],
+  "commands.worldborder.set.failed.small": [
+    "S19",
+    "S42"
+  ],
+  "commands.worldborder.set.immediate": [
+    "S50"
+  ],
+  "compliance.playtime.greaterThan24Hours": [
+    "S19"
+  ],
+  "compliance.playtime.message": [
+    "S42"
+  ],
+  "container.isLocked": [
+    "C20"
+  ],
+  "container.spectatorCantOpen": [
+    "S42"
+  ],
+  "container.upgrade.error_tooltip": [
+    "S42"
+  ],
+  "createWorld.customize.buffet.biome": [
+    "C42"
+  ],
+  "createWorld.customize.presets.list": [
+    "C32",
+    "S24"
+  ],
+  "createWorld.customize.presets.share": [
+    "S24",
+    "S54"
+  ],
+  "datapackFailure.title": [
+    "S46",
+    "S42",
+    "S24"
+  ],
+  "death.attack.anvil": [
+    "S27"
+  ],
+  "death.attack.anvil.player": [
+    "S27"
+  ],
+  "death.attack.cactus.player": [
+    "S14"
+  ],
+  "death.attack.dragonBreath.player": [
+    "S27"
+  ],
+  "death.attack.drown.player": [
+    "S14"
+  ],
+  "death.attack.dryout": [
+    "S38"
+  ],
+  "death.attack.dryout.player": [
+    "S38",
+    "S14"
+  ],
+  "death.attack.even_more_magic": [
+    "S27",
+    "S38"
+  ],
+  "death.attack.fall.player": [
+    "S14"
+  ],
+  "death.attack.fallingBlock": [
+    "S27"
+  ],
+  "death.attack.fallingBlock.player": [
+    "S27"
+  ],
+  "death.attack.fallingStalactite": [
+    "S27"
+  ],
+  "death.attack.fallingStalactite.player": [
+    "S27"
+  ],
+  "death.attack.fireworks.item": [
+    "S38"
+  ],
+  "death.attack.flyIntoWall.player": [
+    "S14"
+  ],
+  "death.attack.freeze": [
+    "S38"
+  ],
+  "death.attack.lightningBolt": [
+    "S27",
+    "S38"
+  ],
+  "death.attack.lightningBolt.player": [
+    "S27"
+  ],
+  "death.attack.magic": [
+    "S27",
+    "S38"
+  ],
+  "death.attack.magic.player": [
+    "S27",
+    "S38",
+    "S14"
+  ],
+  "death.attack.sonic_boom": [
+    "S27"
+  ],
+  "death.attack.sonic_boom.item": [
+    "S27",
+    "S14"
+  ],
+  "death.attack.sonic_boom.player": [
+    "S27",
+    "S14"
+  ],
+  "death.attack.stalagmite": [
+    "S27"
+  ],
+  "death.attack.starve": [
+    "S38"
+  ],
+  "death.attack.starve.player": [
+    "S38"
+  ],
+  "death.attack.sweetBerryBush": [
+    "S27"
+  ],
+  "death.attack.sweetBerryBush.player": [
+    "S27",
+    "S14"
+  ],
+  "death.attack.thorns": [
+    "S14"
+  ],
+  "death.attack.thorns.item": [
+    "S14"
+  ],
+  "death.fell.accident.generic": [
+    "C3"
+  ],
+  "death.fell.accident.ladder": [
+    "C3"
+  ],
+  "death.fell.accident.other_climbable": [
+    "S14"
+  ],
+  "death.fell.accident.twisting_vines": [
+    "C3"
+  ],
+  "death.fell.accident.vines": [
+    "C3"
+  ],
+  "death.fell.accident.weeping_vines": [
+    "C3"
+  ],
+  "death.fell.assist": [
+    "S45"
+  ],
+  "death.fell.assist.item": [
+    "S45"
+  ],
+  "death.fell.killer": [
+    "S45"
+  ],
+  "debug.crash.message": [
+    "C19"
+  ],
+  "debug.crash.message.rebindable": [
+    "C19",
+    "S45"
+  ],
+  "debug.crash.warning": [
+    "C3"
+  ],
+  "debug.creative_spectator.error": [
+    "S42"
+  ],
+  "debug.entry.currently.inF3": [
+    "S78"
+  ],
+  "debug.entry.currently.inOverlay": [
+    "S78"
+  ],
+  "debug.gamemodes.error": [
+    "S42"
+  ],
+  "debug.options.warning": [
+    "S42"
+  ],
+  "debug.pause.help": [
+    "S54"
+  ],
+  "demo.day.5": [
+    "S24"
+  ],
+  "demo.day.6": [
+    "S24"
+  ],
+  "demo.day.warning": [
+    "S24",
+    "S45"
+  ],
+  "demo.help.inventory": [
+    "S24"
+  ],
+  "demo.reminder": [
+    "C31"
+  ],
+  "difficulty.lock.question": [
+    "C30",
+    "S42"
+  ],
+  "disconnect.exceeded_packet_rate": [
+    "S27"
+  ],
+  "disconnect.spam": [
+    "S27"
+  ],
+  "disconnect.transfer": [
+    "S27"
+  ],
+  "download.pack.failed": [
+    "S17"
+  ],
+  "entity.not_summonable": [
+    "S42"
+  ],
+  "gameMode.changed": [
+    "S24",
+    "S40"
+  ],
+  "gamerule.allowFireTicksAwayFromPlayer.description": [
+    "S42"
+  ],
+  "gamerule.blockExplosionDropDecay": [
+    "S17"
+  ],
+  "gamerule.blockExplosionDropDecay.description": [
+    "S55",
+    "S17",
+    "S27"
+  ],
+  "gamerule.commandModificationBlockLimit.description": [
+    "S42"
+  ],
+  "gamerule.doMobSpawning.description": [
+    "S17"
+  ],
+  "gamerule.enderPearlsVanishOnDeath.description": [
+    "S55"
+  ],
+  "gamerule.forgiveDeadPlayers.description": [
+    "S55"
+  ],
+  "gamerule.globalSoundEvents.description": [
+    "S55"
+  ],
+  "gamerule.locatorBar.description": [
+    "S55"
+  ],
+  "gamerule.maxCommandForkCount.description": [
+    "S42"
+  ],
+  "gamerule.minecraft.fire_spread_radius_around_player.description": [
+    "S42"
+  ],
+  "gamerule.mobExplosionDropDecay": [
+    "S17"
+  ],
+  "gamerule.mobExplosionDropDecay.description": [
+    "S55",
+    "S17",
+    "S27"
+  ],
+  "gamerule.playersNetherPortalDefaultDelay.description": [
+    "C36"
+  ],
+  "gamerule.projectilesCanBreakBlocks.description": [
+    "S42"
+  ],
+  "gamerule.snowAccumulationHeight.description": [
+    "S55"
+  ],
+  "gamerule.spawnRadius.description": [
+    "S42"
+  ],
+  "gamerule.tntExplosionDropDecay": [
+    "S17"
+  ],
+  "gamerule.tntExplosionDropDecay.description": [
+    "S55",
+    "S17",
+    "S27"
+  ],
+  "gamerule.universalAnger.description": [
+    "C13",
+    "S54"
+  ],
+  "gamerule.waterSourceConversion.description": [
+    "S55",
+    "S40"
+  ],
+  "generator.minecraft.amplified.info": [
+    "C36"
+  ],
+  "gui.abuseReport.attestation": [
+    "S24"
+  ],
+  "gui.abuseReport.discard.content": [
+    "S54",
+    "S24",
+    "S47"
+  ],
+  "gui.abuseReport.draft.quittotitle.title": [
+    "S24",
+    "S54"
+  ],
+  "gui.abuseReport.more_comments": [
+    "C42",
+    "S20"
+  ],
+  "gui.abuseReport.name.comment_box_label": [
+    "C42",
+    "S47"
+  ],
+  "gui.abuseReport.reason.alcohol_tobacco_drugs.description": [
+    "S41"
+  ],
+  "gui.abuseReport.reason.defamation_impersonation_false_information.description": [
+    "S24"
+  ],
+  "gui.abuseReport.reason.generic": [
+    "S47"
+  ],
+  "gui.abuseReport.reason.harassment_or_bullying.description": [
+    "S71"
+  ],
+  "gui.abuseReport.reason.self_harm_or_suicide.description": [
+    "S71"
+  ],
+  "gui.abuseReport.send.comment_too_long": [
+    "C42"
+  ],
+  "gui.abuseReport.send.error_message": [
+    "S14",
+    "S24"
+  ],
+  "gui.abuseReport.send.generic_error": [
+    "S14"
+  ],
+  "gui.abuseReport.send.http_error": [
+    "S14"
+  ],
+  "gui.abuseReport.send.json_error": [
+    "S14"
+  ],
+  "gui.abuseReport.send.not_attested": [
+    "S56",
+    "S42"
+  ],
+  "gui.abuseReport.send.service_unavailable": [
+    "S42"
+  ],
+  "gui.banned.description.permanent": [
+    "S24",
+    "S72",
+    "S65",
+    "S42"
+  ],
+  "gui.banned.description.reason": [
+    "S32",
+    "S24",
+    "S37"
+  ],
+  "gui.banned.description.temporary": [
+    "S35",
+    "S65",
+    "S42"
+  ],
+  "gui.banned.description.temporary.duration": [
+    "S24"
+  ],
+  "gui.banned.description.unknownreason": [
+    "S32",
+    "S24",
+    "S37"
+  ],
+  "gui.banned.name.description": [
+    "S37",
+    "S24",
+    "S42",
+    "S43"
+  ],
+  "gui.banned.skin.description": [
+    "S37",
+    "S24",
+    "S42"
+  ],
+  "gui.chatReport.describe": [
+    "S56"
+  ],
+  "gui.chatReport.discard.content": [
+    "S54",
+    "C29",
+    "S24"
+  ],
+  "gui.chatReport.draft.quittotitle.title": [
+    "S54"
+  ],
+  "gui.chatReport.more_comments": [
+    "C42",
+    "S20"
+  ],
+  "gui.chatReport.read_info": [
+    "S43"
+  ],
+  "gui.chatReport.send.comments_too_long": [
+    "C42"
+  ],
+  "gui.chatReport.send.no_reason": [
+    "C42"
+  ],
+  "gui.chatReport.send.no_reported_messages": [
+    "S43"
+  ],
+  "gui.chatSelection.context": [
+    "S56"
+  ],
+  "gui.chatSelection.message.narrate": [
+    "C26"
+  ],
+  "gui.recipebook.toggleRecipes.craftable": [
+    "S20"
+  ],
+  "gui.socialInteractions.tooltip.report.not_reportable": [
+    "S42",
+    "S11",
+    "S27"
+  ],
+  "item.canBreak": [
+    "S42"
+  ],
+  "item.canPlace": [
+    "S42"
+  ],
+  "item.minecraft.bundle.empty.description": [
+    "S42"
+  ],
+  "item.minecraft.debug_stick.update": [
+    "S40"
+  ],
+  "item.modifiers.any": [
+    "S55"
+  ],
+  "item.modifiers.armor": [
+    "S55"
+  ],
+  "item.modifiers.body": [
+    "S55"
+  ],
+  "item.modifiers.feet": [
+    "S55"
+  ],
+  "item.modifiers.hand": [
+    "S55"
+  ],
+  "item.modifiers.head": [
+    "S55"
+  ],
+  "item.modifiers.legs": [
+    "S55"
+  ],
+  "item.modifiers.mainhand": [
+    "S55"
+  ],
+  "item.modifiers.offhand": [
+    "S55"
+  ],
+  "item.op_block_warning.line2": [
+    "S42"
+  ],
+  "item.op_block_warning.line3": [
+    "S51",
+    "C19"
+  ],
+  "lanServer.port.unavailable": [
+    "S71"
+  ],
+  "lanServer.port.unavailable.new": [
+    "S71"
+  ],
+  "lanServer.scanning": [
+    "S24"
+  ],
+  "mco.account.privacy.information": [
+    "S2",
+    "S43"
+  ],
+  "mco.account.privacyinfo": [
+    "S2",
+    "S43"
+  ],
+  "mco.backup.button.reset": [
+    "C3"
+  ],
+  "mco.backup.entry.enabledPack": [
+    "C3"
+  ],
+  "mco.backup.narration": [
+    "S2"
+  ],
+  "mco.backup.restoring": [
+    "S24"
+  ],
+  "mco.brokenworld.message.line1": [
+    "C42",
+    "C3"
+  ],
+  "mco.brokenworld.message.line2": [
+    "S42"
+  ],
+  "mco.brokenworld.nonowner.error": [
+    "C42"
+  ],
+  "mco.brokenworld.reset": [
+    "C3"
+  ],
+  "mco.brokenworld.title": [
+    "S24"
+  ],
+  "mco.client.incompatible.msg.line1": [
+    "S24"
+  ],
+  "mco.client.incompatible.msg.line2": [
+    "C42"
+  ],
+  "mco.client.incompatible.msg.line3": [
+    "S2",
+    "C3"
+  ],
+  "mco.client.outdated.stable.version": [
+    "S24",
+    "C42"
+  ],
+  "mco.client.unsupported.snapshot.version": [
+    "S24",
+    "S2",
+    "C3"
+  ],
+  "mco.compatibility.downgrade.description": [
+    "S42",
+    "S24",
+    "S54",
+    "C42"
+  ],
+  "mco.compatibility.incompatible.releaseType.popup.message": [
+    "S24"
+  ],
+  "mco.compatibility.unverifiable.message": [
+    "S42",
+    "S54"
+  ],
+  "mco.compatibility.upgrade.description": [
+    "S24",
+    "S54",
+    "C42"
+  ],
+  "mco.compatibility.upgrade.friend.description": [
+    "S54",
+    "S42"
+  ],
+  "mco.configure.world.close.question.line1": [
+    "S24",
+    "S42",
+    "S46"
+  ],
+  "mco.configure.world.close.question.title": [
+    "S43"
+  ],
+  "mco.configure.world.delete.question.line1": [
+    "S24",
+    "S45"
+  ],
+  "mco.configure.world.edit.subscreen.adventuremap": [
+    "S17",
+    "S24"
+  ],
+  "mco.configure.world.edit.subscreen.experience": [
+    "S17",
+    "S24"
+  ],
+  "mco.configure.world.edit.subscreen.inspiration": [
+    "S17",
+    "S24"
+  ],
+  "mco.configure.world.invite.narration": [
+    "S44"
+  ],
+  "mco.configure.world.leave.question.line1": [
+    "S54",
+    "S42"
+  ],
+  "mco.configure.world.name.validation.whitespace": [
+    "S43"
+  ],
+  "mco.configure.world.players.error": [
+    "S17"
+  ],
+  "mco.configure.world.reset.question.line1": [
+    "S24",
+    "S45"
+  ],
+  "mco.configure.world.resourcepack.question": [
+    "C36",
+    "S44"
+  ],
+  "mco.configure.world.resourcepack.question.line1": [
+    "C36",
+    "S44"
+  ],
+  "mco.configure.world.restore.download.question.line1": [
+    "S24"
+  ],
+  "mco.configure.world.restore.question.line1": [
+    "S24"
+  ],
+  "mco.configure.world.settings.expired": [
+    "S42"
+  ],
+  "mco.configure.world.slot.switch.question.line1": [
+    "S24",
+    "S45"
+  ],
+  "mco.configure.world.spawn_toggle.message.npc": [
+    "S73"
+  ],
+  "mco.configure.world.subscription.recurring.info": [
+    "S24",
+    "S35"
+  ],
+  "mco.configure.world.subscription.title": [
+    "S24"
+  ],
+  "mco.configure.world.switch.slot.subtitle": [
+    "S24"
+  ],
+  "mco.create.world.error": [
+    "S43"
+  ],
+  "mco.create.world.subtitle": [
+    "S24"
+  ],
+  "mco.download.confirmation.line1": [
+    "S45",
+    "S19"
+  ],
+  "mco.download.confirmation.line2": [
+    "C30",
+    "S42",
+    "S24"
+  ],
+  "mco.download.confirmation.oversized": [
+    "S45",
+    "S19",
+    "C30",
+    "S42",
+    "S24"
+  ],
+  "mco.error.invalid.session.message": [
+    "C42"
+  ],
+  "mco.errorMessage.6006": [
+    "C20"
+  ],
+  "mco.errorMessage.realmsService.configurationError": [
+    "S14"
+  ],
+  "mco.errorMessage.realmsService.unknownCompatibility": [
+    "S42"
+  ],
+  "mco.errorMessage.serviceBusy": [
+    "C42"
+  ],
+  "mco.minigame.world.info.line1": [
+    "S45",
+    "S24"
+  ],
+  "mco.minigame.world.info.line2": [
+    "S42",
+    "S24"
+  ],
+  "mco.minigame.world.noSelection": [
+    "C42",
+    "C9"
+  ],
+  "mco.minigame.world.restore.question.line1": [
+    "S45",
+    "S24"
+  ],
+  "mco.minigame.world.switch.new": [
+    "S17"
+  ],
+  "mco.notification.transferSubscription.message": [
+    "S51",
+    "S46",
+    "C31"
+  ],
+  "mco.notification.visitUrl.message.default": [
+    "C42"
+  ],
+  "mco.reset.world.warning": [
+    "S45",
+    "S24"
+  ],
+  "mco.selectServer.create.subtitle": [
+    "S20",
+    "S24"
+  ],
+  "mco.selectServer.expiredTrial": [
+    "S24"
+  ],
+  "mco.selectServer.minigameNotSupportedInVersion": [
+    "S42"
+  ],
+  "mco.selectServer.noRealms": [
+    "S18",
+    "S24"
+  ],
+  "mco.selectServer.popup": [
+    "S24"
+  ],
+  "mco.selectServer.uninitialized": [
+    "S24"
+  ],
+  "mco.snapshot.createSnapshotPopup.text": [
+    "S45",
+    "S18",
+    "S24"
+  ],
+  "mco.snapshot.description": [
+    "S18"
+  ],
+  "mco.snapshot.friendsRealm.downgrade": [
+    "S43"
+  ],
+  "mco.snapshot.friendsRealm.upgrade": [
+    "S43",
+    "S42"
+  ],
+  "mco.snapshot.paired": [
+    "S18"
+  ],
+  "mco.snapshot.parent.tooltip": [
+    "C11"
+  ],
+  "mco.snapshot.subscription.info": [
+    "S18",
+    "S24"
+  ],
+  "mco.snapshot.tooltip": [
+    "S24",
+    "S42"
+  ],
+  "mco.snapshotRealmsPopup.message": [
+    "S24"
+  ],
+  "mco.template.select.failure": [
+    "S42",
+    "S18"
+  ],
+  "mco.template.select.none.linkTitle": [
+    "C42"
+  ],
+  "mco.terms.sentence.1": [
+    "S18"
+  ],
+  "mco.trial.message.line1": [
+    "S24"
+  ],
+  "mco.upload.close.failure": [
+    "S24",
+    "S42"
+  ],
+  "mco.upload.hardcore": [
+    "S42"
+  ],
+  "mco.upload.select.world.subtitle": [
+    "C42"
+  ],
+  "menu.custom_options.tooltip": [
+    "S27"
+  ],
+  "menu.custom_screen_info.contents": [
+    "S27",
+    "S51",
+    "S54",
+    "S46",
+    "S42"
+  ],
+  "multiplayer.codeOfConduct.check": [
+    "S51"
+  ],
+  "multiplayer.confirm_command.signature_required": [
+    "S24",
+    "C38",
+    "S42"
+  ],
+  "multiplayer.disconnect.banned": [
+    "S27"
+  ],
+  "multiplayer.disconnect.banned_ip.expiration": [
+    "S35"
+  ],
+  "multiplayer.disconnect.banned_ip.reason": [
+    "S24",
+    "S27"
+  ],
+  "multiplayer.disconnect.banned.expiration": [
+    "S35"
+  ],
+  "multiplayer.disconnect.banned.reason": [
+    "S27"
+  ],
+  "multiplayer.disconnect.banned.reason.default": [
+    "S27"
+  ],
+  "multiplayer.disconnect.code_of_conduct": [
+    "S43"
+  ],
+  "multiplayer.disconnect.expired_public_key": [
+    "S24"
+  ],
+  "multiplayer.disconnect.idling": [
+    "S36"
+  ],
+  "multiplayer.disconnect.incompatible": [
+    "S24",
+    "C42"
+  ],
+  "multiplayer.disconnect.invalid_packet": [
+    "S27"
+  ],
+  "multiplayer.disconnect.invalid_public_key_signature": [
+    "S24"
+  ],
+  "multiplayer.disconnect.invalid_public_key_signature.new": [
+    "S24"
+  ],
+  "multiplayer.disconnect.ip_banned": [
+    "C20",
+    "S27"
+  ],
+  "multiplayer.disconnect.kicked": [
+    "S27"
+  ],
+  "multiplayer.disconnect.missing_tags": [
+    "S27",
+    "C42"
+  ],
+  "multiplayer.disconnect.name_taken": [
+    "S49"
+  ],
+  "multiplayer.disconnect.not_whitelisted": [
+    "S27"
+  ],
+  "multiplayer.disconnect.outdated_client": [
+    "S24",
+    "C42"
+  ],
+  "multiplayer.disconnect.outdated_server": [
+    "S24",
+    "C42"
+  ],
+  "multiplayer.disconnect.slow_login": [
+    "S36"
+  ],
+  "multiplayer.disconnect.transfers_disabled": [
+    "S46"
+  ],
+  "multiplayer.message_not_delivered": [
+    "S42"
+  ],
+  "multiplayer.player.joined.renamed": [
+    "S49"
+  ],
+  "multiplayer.requiredTexturePrompt.line1": [
+    "S43"
+  ],
+  "multiplayer.requiredTexturePrompt.line2": [
+    "S24"
+  ],
+  "multiplayer.status.cannot_connect": [
+    "S42"
+  ],
+  "multiplayer.status.cannot_resolve": [
+    "S42"
+  ],
+  "multiplayer.status.player_count.narration": [
+    "S17"
+  ],
+  "multiplayer.texturePrompt.failure.line1": [
+    "S42"
+  ],
+  "multiplayer.texturePrompt.failure.line2": [
+    "S42"
+  ],
+  "multiplayer.unsecureserver.toast": [
+    "S42"
+  ],
+  "multiplayer.unsecureserver.toast.title": [
+    "S42"
+  ],
+  "multiplayerWarning.check": [
+    "S51"
+  ],
+  "narration.slider.usage.focused.keyboard_cannot_change_value": [
+    "C31"
+  ],
+  "narration.slider.usage.hovered": [
+    "S50"
+  ],
+  "narration.suggestion": [
+    "S17"
+  ],
+  "narration.suggestion.tooltip": [
+    "S17"
+  ],
+  "narrator.position.list": [
+    "S17"
+  ],
+  "narrator.position.object_list": [
+    "S17"
+  ],
+  "narrator.position.screen": [
+    "S17"
+  ],
+  "narrator.position.tab": [
+    "S17"
+  ],
+  "narrator.screen.usage": [
+    "S71"
+  ],
+  "optimizeWorld.confirm.description": [
+    "S24",
+    "C2",
+    "S42"
+  ],
+  "options.allowCursorChanges.tooltip": [
+    "S55"
+  ],
+  "options.allowServerListing.tooltip": [
+    "S24"
+  ],
+  "options.chat.drafts.tooltip": [
+    "S42",
+    "S55"
+  ],
+  "options.chunkFade.tooltip": [
+    "S55"
+  ],
+  "options.darkMojangStudiosBackgroundColor.tooltip": [
+    "S50"
+  ],
+  "options.darknessEffectScale.tooltip": [
+    "S55"
+  ],
+  "options.difficulty.peaceful.info": [
+    "S17",
+    "C1"
+  ],
+  "options.graphics.warning.message": [
+    "S24",
+    "S27",
+    "S54"
+  ],
+  "options.hideLightningFlashes.tooltip": [
+    "S46"
+  ],
+  "options.inactivityFpsLimit.afk.tooltip": [
+    "S36",
+    "S55"
+  ],
+  "options.inactivityFpsLimit.minimized.tooltip": [
+    "S55"
+  ],
+  "options.maxAnisotropy.tooltip": [
+    "C1"
+  ],
+  "options.musicToast.pauseMenu.tooltip": [
+    "S14"
+  ],
+  "options.musicToast.pauseMenuAndToast.tooltip": [
+    "S55"
+  ],
+  "options.prioritizeChunkUpdates.byPlayer.tooltip": [
+    "S72"
+  ],
+  "options.prioritizeChunkUpdates.none.tooltip": [
+    "S27",
+    "S42"
+  ],
+  "options.rotateWithMinecart.tooltip": [
+    "S24"
+  ],
+  "options.showNowPlayingToast.tooltip": [
+    "S55"
+  ],
+  "options.telemetry.button.tooltip": [
+    "C13"
+  ],
+  "outOfMemory.message": [
+    "C42",
+    "S38",
+    "S46"
+  ],
+  "pack.incompatible.confirm.new": [
+    "S42"
+  ],
+  "pack.incompatible.confirm.old": [
+    "C20",
+    "S42"
+  ],
+  "pack.incompatible.confirm.unknown": [
+    "S71",
+    "S42"
+  ],
+  "painting.minecraft.courbet.title": [
+    "C16"
+  ],
+  "parsing.bool.invalid": [
+    "S71"
+  ],
+  "particle.invalidOptions": [
+    "S42"
+  ],
+  "permissions.requires.entity": [
+    "C36"
+  ],
+  "permissions.requires.player": [
+    "S43"
+  ],
+  "quickplay.error.realm_connect": [
+    "S42"
+  ],
+  "recipe.toast.description": [
+    "C42"
+  ],
+  "recover_world.done.failed": [
+    "S42"
+  ],
+  "recover_world.message": [
+    "S14",
+    "S42",
+    "C3"
+  ],
+  "recover_world.state_entry": [
+    "C3"
+  ],
+  "recover_world.title": [
+    "S42"
+  ],
+  "recover_world.warning": [
+    "S42"
+  ],
+  "selectServer.deleteWarning": [
+    "S45"
+  ],
+  "selectWorld.access_failure": [
+    "S42"
+  ],
+  "selectWorld.backupJoinSkipButton": [
+    "S20"
+  ],
+  "selectWorld.backupWarning.customized": [
+    "S42",
+    "S24"
+  ],
+  "selectWorld.backupWarning.downgrade": [
+    "S54",
+    "S42",
+    "C42"
+  ],
+  "selectWorld.backupWarning.experimental": [
+    "S42"
+  ],
+  "selectWorld.backupWarning.snapshot": [
+    "C42",
+    "S24"
+  ],
+  "selectWorld.conversion": [
+    "S43"
+  ],
+  "selectWorld.conversion.tooltip": [
+    "S43",
+    "S73"
+  ],
+  "selectWorld.delete_failure": [
+    "S42"
+  ],
+  "selectWorld.deleteWarning": [
+    "S45"
+  ],
+  "selectWorld.futureworld.error.text": [
+    "S14"
+  ],
+  "selectWorld.gameMode.adventure.info": [
+    "S65",
+    "S42"
+  ],
+  "selectWorld.gameMode.adventure.line1": [
+    "S42"
+  ],
+  "selectWorld.gameMode.creative.info": [
+    "S42"
+  ],
+  "selectWorld.gameMode.hardcore.info": [
+    "S54",
+    "S42"
+  ],
+  "selectWorld.gameMode.spectator.info": [
+    "S42",
+    "C1",
+    "S51"
+  ],
+  "selectWorld.gameMode.spectator.line1": [
+    "C1",
+    "S42",
+    "S51"
+  ],
+  "selectWorld.gameMode.survival.line2": [
+    "S69"
+  ],
+  "selectWorld.incompatible_series": [
+    "S27"
+  ],
+  "selectWorld.incompatible.description": [
+    "S42"
+  ],
+  "selectWorld.incompatible.tooltip": [
+    "S42",
+    "S11",
+    "S27"
+  ],
+  "selectWorld.load_folder_access": [
+    "S42"
+  ],
+  "selectWorld.locked": [
+    "S27",
+    "C20"
+  ],
+  "selectWorld.recreate.customized.text": [
+    "S42",
+    "S24"
+  ],
+  "selectWorld.recreate.error.text": [
+    "S14"
+  ],
+  "selectWorld.tooltip.fromNewerVersion2": [
+    "S42"
+  ],
+  "selectWorld.tooltip.snapshot1": [
+    "S51"
+  ],
+  "selectWorld.unable_to_load": [
+    "S42"
+  ],
+  "selectWorld.versionWarning": [
+    "S42"
+  ],
+  "selectWorld.warning.deprecated.question": [
+    "S45",
+    "S47"
+  ],
+  "selectWorld.warning.experimental.question": [
+    "S42",
+    "S47"
+  ],
+  "selectWorld.warning.lowDiskSpace.description": [
+    "S24",
+    "S54",
+    "S14",
+    "S42"
+  ],
+  "sleep.not_possible": [
+    "S42"
+  ],
+  "spectatorMenu.root.prompt": [
+    "C31"
+  ],
+  "stat_type.minecraft.killed_by.none": [
+    "S27"
+  ],
+  "structure_block.save_success": [
+    "C20"
+  ],
+  "subtitles.block.dried_ghast.ambient_water": [
+    "S40"
+  ],
+  "subtitles.block.respawn_anchor.charge": [
+    "C20"
+  ],
+  "subtitles.block.trial_spawner.about_to_spawn_item": [
+    "S45"
+  ],
+  "subtitles.entity.armadillo.brush": [
+    "S27"
+  ],
+  "subtitles.entity.bee.loop_aggressive": [
+    "S33"
+  ],
+  "subtitles.entity.bee.pollinate": [
+    "S33"
+  ],
+  "subtitles.entity.copper_golem.item_no_drop": [
+    "S42"
+  ],
+  "subtitles.entity.copper_golem.no_item_no_get": [
+    "S42"
+  ],
+  "subtitles.entity.glow_item_frame.remove_item": [
+    "S40"
+  ],
+  "subtitles.entity.hoglin.angry": [
+    "S33"
+  ],
+  "subtitles.entity.hoglin.converted_to_zombified": [
+    "S40"
+  ],
+  "subtitles.entity.husk.converted_to_zombie": [
+    "S40"
+  ],
+  "subtitles.entity.illusioner.prepare_mirror": [
+    "C9"
+  ],
+  "subtitles.entity.item_frame.remove_item": [
+    "S40"
+  ],
+  "subtitles.entity.llama.angry": [
+    "S33"
+  ],
+  "subtitles.entity.llama.swag": [
+    "C20"
+  ],
+  "subtitles.entity.piglin_brute.angry": [
+    "S33"
+  ],
+  "subtitles.entity.piglin_brute.converted_to_zombified": [
+    "S40"
+  ],
+  "subtitles.entity.piglin.angry": [
+    "S33"
+  ],
+  "subtitles.entity.piglin.converted_to_zombified": [
+    "S40"
+  ],
+  "subtitles.entity.piglin.jealous": [
+    "S33"
+  ],
+  "subtitles.entity.player.attack.knockback": [
+    "S33"
+  ],
+  "subtitles.entity.skeleton.converted_to_stray": [
+    "S40"
+  ],
+  "subtitles.entity.tadpole.grow_up": [
+    "S40"
+  ],
+  "subtitles.entity.warden.listening_angry": [
+    "S33"
+  ],
+  "subtitles.entity.zoglin.angry": [
+    "S33"
+  ],
+  "subtitles.entity.zombie.converted_to_drowned": [
+    "S40"
+  ],
+  "subtitles.entity.zombified_piglin.angry": [
+    "S33"
+  ],
+  "symlink_warning.message": [
+    "S42",
+    "S54",
+    "C42"
+  ],
+  "symlink_warning.message.pack": [
+    "S42",
+    "S54",
+    "C42"
+  ],
+  "symlink_warning.message.world": [
+    "S42",
+    "S54",
+    "C42"
+  ],
+  "team.collision.pushOwnTeam": [
+    "S24"
+  ],
+  "team.visibility.hideForOwnTeam": [
+    "S24"
+  ],
+  "telemetry_info.button.show_data": [
+    "S24"
+  ],
+  "telemetry_info.screen.description": [
+    "S24",
+    "S42",
+    "S56"
+  ],
+  "telemetry.event.advancement_made.description": [
+    "S42"
+  ],
+  "telemetry.event.game_load_times.description": [
+    "S42"
+  ],
+  "telemetry.event.world_load_times.description": [
+    "S55",
+    "S43"
+  ],
+  "telemetry.event.world_loaded.description": [
+    "S56"
+  ],
+  "telemetry.event.world_unloaded.description": [
+    "S56",
+    "S55"
+  ],
+  "test_block.mode_info.start": [
+    "S72"
+  ],
+  "test_instance_block.error.no_test": [
+    "S42",
+    "S11"
+  ],
+  "test_instance_block.error.no_test_structure": [
+    "S42",
+    "S11"
+  ],
+  "test_instance_block.error.unable_to_save": [
+    "S42"
+  ],
+  "test.error.block_property_mismatch": [
+    "S43"
+  ],
+  "test.error.block_property_missing": [
+    "S43"
+  ],
+  "test.error.expected_block": [
+    "S63"
+  ],
+  "test.error.expected_container_contents": [
+    "S43"
+  ],
+  "test.error.expected_container_contents_single": [
+    "S43"
+  ],
+  "test.error.expected_empty_container": [
+    "S43"
+  ],
+  "test.error.expected_entity_data": [
+    "S43"
+  ],
+  "test.error.expected_entity_having": [
+    "S43"
+  ],
+  "test.error.expected_entity_holding": [
+    "S43"
+  ],
+  "test.error.invalid_block_type": [
+    "C3"
+  ],
+  "test.error.sequence.condition_already_triggered": [
+    "C3"
+  ],
+  "test.error.sequence.invalid_tick": [
+    "C3"
+  ],
+  "test.error.timeout.no_result": [
+    "S65",
+    "C3"
+  ],
+  "test.error.timeout.no_sequences_finished": [
+    "C3"
+  ],
+  "title.32bit.deprecation": [
+    "S42",
+    "S46",
+    "S43"
+  ],
+  "title.32bit.deprecation.realms": [
+    "S45",
+    "C36",
+    "S46",
+    "S43"
+  ],
+  "title.32bit.deprecation.realms.check": [
+    "S51"
+  ],
+  "title.credits": [
+    "S51"
+  ],
+  "title.multiplayer.disabled.banned.name": [
+    "S43",
+    "S42"
+  ],
+  "title.multiplayer.disabled.banned.temporary": [
+    "S24"
+  ],
+  "tutorial.craft_planks.description": [
+    "S42"
+  ],
+  "tutorial.look.description": [
+    "S24"
+  ],
+  "tutorial.open_inventory.title": [
+    "S24"
+  ]
+}

@@ -23,7 +23,7 @@ from pathlib import Path
 from . import constructions_ctx
 from . import glossary as gloss
 from .grouping import Chunk, make_chunks
-from .placeholders import problems
+from .placeholders import name_case_issues, problems
 from .prompt import output_text, parse, request_body
 from .state import State
 
@@ -72,7 +72,7 @@ def apply_reply(state: State, entries: dict[str, str], reply: dict | None, model
             state.reject(key, en, None, ["key missing from reply"])
             bad += 1
             continue
-        issues = problems(en, greek)
+        issues = problems(en, greek) + name_case_issues(key, greek)
         if issues:
             state.reject(key, en, greek, issues)
             bad += 1
@@ -80,6 +80,21 @@ def apply_reply(state: State, entries: dict[str, str], reply: dict | None, model
             state.accept(key, en, greek, model, constructions_ctx.clean_ids(ids))
             ok += 1
     return ok, bad
+
+
+def record_usage(state: State, reply: dict | None, batch: bool) -> None:
+    """Add a reply's token counts to work/usage.json so real costs can be reported."""
+    u = (reply or {}).get("usage") or {}
+    path = state.dir / "usage.json"
+    tot = json.loads(path.read_text()) if path.exists() else {}
+    kind = "batch" if batch else "sync"
+    t = tot.setdefault(kind, {"requests": 0, "input_tokens": 0, "cached_tokens": 0, "output_tokens": 0})
+    t["requests"] += 1
+    t["input_tokens"] += u.get("input_tokens") or 0
+    t["cached_tokens"] += (u.get("input_tokens_details") or {}).get("cached_tokens") or 0
+    t["output_tokens"] += u.get("output_tokens") or 0
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(tot, indent=2))
 
 
 def _client():
@@ -123,7 +138,9 @@ def cmd_run(args, state: State, client=None) -> int:
         body = build_body(chunk, terms, state, args, cx)
         try:
             resp = client.responses.create(**body)
-            ok, bad = apply_reply(state, chunk.entries, resp.model_dump(), args.model)
+            reply = resp.model_dump()
+            record_usage(state, reply, batch=False)
+            ok, bad = apply_reply(state, chunk.entries, reply, args.model)
         except Exception as e:  # network/API errors: record and keep going
             ok, bad = apply_reply(state, chunk.entries, None, args.model, error=f"api error: {e}")
         state.save()
@@ -211,6 +228,7 @@ def cmd_batch_collect(args, state: State, client=None) -> int:
                 err = f"batch error: {line['error']}"
             elif resp.get("status_code") != 200:
                 err = f"http {resp.get('status_code')}: {json.dumps(resp.get('body'))[:200]}"
+            record_usage(state, resp.get("body"), batch=True)
             o, b = apply_reply(state, entries, resp.get("body"), record["model"], error=err)
             ok, bad = ok + o, bad + b
         # Requests the batch never answered (expired/cancelled) become pending again.

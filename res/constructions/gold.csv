@@ -1,0 +1,152 @@
+key,english,ids
+advMode.notAllowed,Must be an opped player in creative mode,S43
+advancements.adventure.trim_with_all_exclusive_armor_patterns.description,"Apply these smithing templates at least once: Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder",S69
+advancements.nether.all_effects.description,Have every effect applied at the same time,S44
+advancements.nether.obtain_ancient_debris.description,Obtain Ancient Debris,
+advancements.nether.ride_strider.description,Ride a Strider with a Warped Fungus on a Stick,
+argument.nbt.array.invalid,Invalid array type '%s',
+argument.nbt.list.mixed,Can't insert %s into list of %s,S42 S28
+argument.style.invalid,Invalid style: %s,
+arguments.objective.readonly,Scoreboard objective '%s' is read-only,
+attribute.name.water_movement_efficiency,Water Movement Efficiency,
+biome.minecraft.deep_cold_ocean,Deep Cold Ocean,
+block.minecraft.banner.base.red,Fully Red Field,
+block.minecraft.banner.bricks.blue,Blue Field Masoned,
+block.minecraft.banner.bricks.cyan,Cyan Field Masoned,
+block.minecraft.banner.bricks.orange,Orange Field Masoned,
+block.minecraft.banner.circle.light_blue,Light Blue Roundel,
+block.minecraft.banner.creeper.white,White Creeper Charge,
+block.minecraft.banner.curly_border.gray,Gray Bordure Indented,
+block.minecraft.banner.diagonal_right.light_blue,Light Blue Per Bend,
+block.minecraft.banner.gradient_up.blue,Blue Base Gradient,
+block.minecraft.banner.half_horizontal.green,Green Per Fess,
+block.minecraft.banner.half_vertical.orange,Orange Per Pale,
+block.minecraft.banner.half_vertical.purple,Purple Per Pale,
+block.minecraft.banner.half_vertical_right.light_gray,Light Gray Per Pale Inverted,
+block.minecraft.banner.skull.cyan,Cyan Skull Charge,
+block.minecraft.banner.skull.white,White Skull Charge,
+block.minecraft.banner.triangle_top.pink,Pink Inverted Chevron,
+block.minecraft.banner.triangles_bottom.light_blue,Light Blue Base Indented,
+block.minecraft.banner.triangles_top.blue,Blue Chief Indented,
+block.minecraft.banner.triangles_top.lime,Lime Chief Indented,
+block.minecraft.cherry_pressure_plate,Cherry Pressure Plate,
+block.minecraft.chiseled_quartz_block,Chiseled Quartz Block,
+block.minecraft.dark_oak_stairs,Dark Oak Stairs,
+block.minecraft.dead_bubble_coral_fan,Dead Bubble Coral Fan,
+block.minecraft.deepslate_brick_slab,Deepslate Brick Slab,
+block.minecraft.iron_block,Block of Iron,
+block.minecraft.light_blue_carpet,Light Blue Carpet,
+block.minecraft.light_gray_concrete,Light Gray Concrete,
+block.minecraft.light_weighted_pressure_plate,Light Weighted Pressure Plate,
+block.minecraft.mud_brick_slab,Mud Brick Slab,
+block.minecraft.pale_oak_button,Pale Oak Button,
+block.minecraft.pale_oak_leaves,Pale Oak Leaves,
+block.minecraft.pale_oak_log,Pale Oak Log,
+block.minecraft.potted_red_mushroom,Potted Red Mushroom,
+block.minecraft.red_nether_brick_wall,Red Nether Brick Wall,
+block.minecraft.smooth_sandstone_slab,Smooth Sandstone Slab,
+block.minecraft.spruce_wall_sign,Spruce Wall Sign,
+block.minecraft.stone_brick_wall,Stone Brick Wall,
+block.minecraft.waxed_copper_door,Waxed Copper Door,
+block.minecraft.waxed_exposed_copper_bulb,Waxed Exposed Copper Bulb,
+block.minecraft.weathered_copper_grate,Weathered Copper Grate,
+book.generation.2,Copy of a copy,
+build.tooHigh,Height limit for building is %s,C11
+chat.disabled.missingProfileKey,Chat disabled due to missing profile public key. Please try reconnecting.,C2 C42
+chat.type.text.narrate,%s says %s,
+commands.advancement.grant.criterion.to.many.success,Granted criterion '%s' of advancement %s to %s players,
+commands.advancement.grant.one.to.one.success,Granted the advancement %s to %s,
+commands.advancement.revoke.criterion.to.many.success,Revoked criterion '%s' of advancement %s from %s players,
+commands.data.modify.invalid_index,Invalid list index: %s,
+commands.debug.function.noRecursion,Can't trace from inside of function,S42
+commands.locate.biome.not_found,"Could not find a biome of type ""%s"" within reasonable distance",S42
+commands.locate.biome.success,The nearest %s is at %s (%s blocks away),
+commands.place.jigsaw.failed,Failed to generate jigsaw,
+commands.ride.mount.failure.cant_ride_players,Players can't be ridden,S42
+commands.scoreboard.objectives.list.empty,There are no objectives,
+commands.summon.success,Summoned new %s,
+commands.tick.sprint.stop.success,Interrupted the current tick sprint,
+commands.whitelist.alreadyOff,Whitelist is already turned off,
+commands.worldborder.center.failed,Nothing changed. The world border is already centered there,
+commands.worldborder.set.immediate,Set the world border to %s block(s) wide,
+death.attack.indirectMagic.item,%1$s was killed by %2$s using %3$s,S27
+death.attack.outsideBorder.player,%1$s left the confines of this world while fighting %2$s,S14
+death.attack.player,%1$s was slain by %2$s,S27
+death.attack.player.item,%1$s was slain by %2$s using %3$s,S27
+debug.advanced_tooltips.off,Advanced tooltips: hidden,
+debug.gamemodes.error,Unable to open game mode switcher; no permission,S42
+debug.reload_chunks.message,Reloading all chunks,
+entity.minecraft.chest_minecart,Minecart with Chest,
+entity.minecraft.oak_chest_boat,Oak Boat with Chest,
+filled_map.buried_treasure,Buried Treasure Map,
+gamerule.freezeDamage,Deal freeze damage,
+gamerule.globalSoundEvents.description,"When certain game events happen, like a boss spawning, the sound is heard everywhere.",S55 S73
+gamerule.minecartMaxSpeed.description,Maximum default speed of a moving Minecart on land.,S1
+gui.abuseReport.discard.draft,Save as Draft,S73
+gui.abuseReport.reason.terrorism_or_violent_extremism.description,"Someone is talking about, promoting, or threatening to commit acts of terrorism or violent extremism for political, religious, ideological, or other reasons.",
+gui.abuseReport.reason.title,Select Report Category,
+gui.abuseReport.send.service_unavailable,Unable to reach the Abuse Reporting service. Please make sure you are connected to the internet and try again.,S42 C42
+gui.banned.reason.generic_violation,Violating Community Standards,
+gui.banned.reason.harassment_or_bullying,"Abusive language used in a directed, harmful manner",
+gui.banned.reason.sexually_inappropriate,Topics or content of a sexual nature,
+gui.chatReport.discard.title,Discard report and comments?,
+gui.chatReport.observed_what,Why are you reporting this?,
+gui.socialInteractions.narration.hide,Hide messages from %s,
+item.minecraft.axolotl_bucket,Bucket of Axolotl,
+item.minecraft.danger_pottery_shard,Danger Pottery Shard,
+item.minecraft.friend_pottery_shard,Friend Pottery Shard,
+item.minecraft.heart_pottery_sherd,Heart Pottery Sherd,
+item.minecraft.husk_spawn_egg,Husk Spawn Egg,
+item.minecraft.lingering_potion.effect.swiftness,Lingering Potion of Swiftness,
+item.minecraft.music_disc_chirp.desc,C418 - chirp,
+item.minecraft.music_disc_mellohi.desc,C418 - mellohi,
+item.minecraft.potion.effect.levitation,Potion of Levitation,
+item.minecraft.potion.effect.poison,Potion of Poison,
+item.minecraft.potion.effect.slowness,Potion of Slowness,
+item.minecraft.scrape_pottery_sherd,Scrape Pottery Sherd,
+item.minecraft.spider_spawn_egg,Spider Spawn Egg,
+item.minecraft.tropical_fish_spawn_egg,Tropical Fish Spawn Egg,
+key.saveToolbarActivator,Save Hotbar Activator,
+mco.configure.world.delete.question.line1,Your realm will be permanently deleted,
+mco.error.invalid.session.message,Please try restarting Minecraft,C42
+mco.errorMessage.6004,Upload limit reached,
+mco.minigame.world.info.line1,This will temporarily replace your world with a minigame!,
+mco.minigame.world.noSelection,Please make a selection,C42 C9
+merchant.deprecated,Villagers restock up to two times per day.,
+multiplayer.disconnect.invalid_packet,Server sent an invalid packet,
+multiplayer.disconnect.ip_banned,You have been IP banned from this server,
+multiplayer.disconnect.outdated_client,Incompatible client! Please use %s,C42
+multiplayer.requiredTexturePrompt.disconnect,Server requires a custom resource pack,C36
+narration.suggestion.tooltip,Selected suggestion %s out of %s: %s (%s),
+options.allowServerListing.tooltip,"Servers may list online players as part of their public status.
+With this option off your name will not show up in such lists.",C2
+options.chat.delay,Chat Delay: %s second(s),
+recover_world.done.failed,Failed to recover from previous state.,
+recover_world.warning,Failed to load world summary,
+resourcePack.broken_assets,BROKEN ASSETS DETECTED,
+stat.minecraft.clean_shulker_box,Shulker Boxes Cleaned,
+stat.minecraft.eat_cake_slice,Cake Slices Eaten,
+structure_block.save_success,Structure saved as '%s',S73
+structure_block.size_failure,Unable to detect structure size. Add corners with matching structure names,S42
+subtitles.block.creaking_heart.spawn,Creaking Heart awakens,
+subtitles.block.decorated_pot.insert,Decorated Pot fills,
+subtitles.block.generic.fall,Something falls on a block,
+subtitles.block.trial_spawner.ambient,Trial Spawner crackles,
+subtitles.block.trial_spawner.open_shutter,Trial Spawner opens,
+subtitles.entity.armadillo.scute_drop,Armadillo sheds scute,
+subtitles.entity.glow_item_frame.add_item,Glow Item Frame fills,
+subtitles.entity.husk.converted_to_zombie,Husk converts to Zombie,
+subtitles.entity.item_frame.rotate_item,Item Frame clicks,
+subtitles.entity.magma_cube.death,Magma Cube dies,
+subtitles.entity.magma_cube.squish,Magma Cube squishes,
+subtitles.entity.sniffer.egg_hatch,Sniffer Egg hatches,
+subtitles.entity.turtle.egg_crack,Turtle Egg cracks,
+subtitles.entity.wandering_trader.drink_potion,Wandering Trader drinks potion,
+subtitles.entity.warden.heartbeat,Warden's heart beats,
+subtitles.entity.zombified_piglin.ambient,Zombified Piglin grunts,
+subtitles.event.mob_effect.bad_omen,Omen takes hold,
+telemetry.property.used_memory_samples.title,Used Random Access Memory,
+title.32bit.deprecation.realms.check,Do not show this screen again,S51
+trim_pattern.minecraft.coast,Coast Armor Trim,
+tutorial.craft_planks.description,The recipe book can help,S42
+tutorial.open_inventory.title,Open your inventory,
