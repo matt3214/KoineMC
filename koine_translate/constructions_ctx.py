@@ -1,48 +1,61 @@
 """Construction-grammar hints from *Koine at a Glance*, one block per chunk.
 
-``constructions.Constructions`` (from the Koine-quality work) matches each
-lang line to the book's constructions. A chunk of 50 lines often hits the same
-construction many times, so this module describes each construction once and
-lists which keys it applies to, instead of repeating the block per line.
-Optional: when the module or its data files are missing, no block is added.
+Which constructions fit which line is decided by an LLM pass
+(``python -m koine_translate.cx_match``), saved in
+``res/constructions/llm_matches.json``. This module turns those matches into
+one prompt block per chunk: each construction is described once (with the
+book's examples, via ``constructions.Constructions.describe``) and the block
+lists which keys it fits and why. Lines with no match add nothing. When the
+matches file or the constructions module is missing, no block is added.
 """
 from __future__ import annotations
 
 import re
 
+from .cx_match import load_matches
+
 _ID = re.compile(r"^[A-Z]\d+$")
 
 
+class Context:
+    def __init__(self, cx, matches: dict[str, dict]):
+        self.cx, self.matches = cx, matches
+
+
 def load():
+    matches = load_matches()
+    if not matches:
+        return None
     try:
         from constructions import Constructions  # type: ignore
 
-        return Constructions()
+        return Context(Constructions(), matches)
     except (ImportError, FileNotFoundError):
         return None
 
 
-def chunk_block(cx, entries: dict[str, str]) -> str:
-    if cx is None:
+def chunk_block(ctx, entries: dict[str, str]) -> str:
+    if ctx is None:
         return ""
-    rules: dict[str, dict] = {}  # hint -> {"ids": [...], "keys": [...]}
-    ids: list[str] = []
+    by_id: dict[str, list[str]] = {}
     for key, en in entries.items():
-        for m in cx.select(key, en):
-            r = rules.setdefault(m.hint, {"ids": list(m.ids), "keys": []})
-            r["keys"].append(key)
-            ids.extend(i for i in m.ids if i not in ids)
-    if not rules:
+        m = ctx.matches.get(key)
+        if not m or m.get("en") != en:
+            continue
+        for cid in m.get("ids", []):
+            by_id.setdefault(cid, []).append(f"{key} ({m['why']})" if m.get("why") else key)
+    if not by_id:
         return ""
     parts = [
-        "Koine constructions to prefer for some of these lines. For every entry, list in "
-        '"constructions" the ids you actually used (e.g. ["S27"]), or [] if none.',
-        "Rules:",
+        "Koine constructions that fit some of these lines. Use them where natural; for every entry, "
+        'list in "constructions" the ids you actually used (e.g. ["S27"]), or [] if none.',
     ]
-    for hint, r in rules.items():
-        parts.append(f"- {hint} [{', '.join(r['ids'])}] applies to: {', '.join(r['keys'])}")
-    parts.append("The constructions, with examples from the book:")
-    parts.extend(cx.describe(i) for i in ids)
+    for cid, keys in by_id.items():
+        try:
+            parts.append(ctx.cx.describe(cid))
+        except KeyError:
+            continue
+        parts.append("  fits: " + "; ".join(keys))
     return "\n".join(parts)
 
 

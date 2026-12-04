@@ -241,27 +241,34 @@ def test_koine_checker_rejections_are_used_when_present(monkeypatch):
 
 
 class FakeCx:
-    def select(self, key, en):
-        if " by " in en:
-            return [SimpleNamespace(rule="by", hint="Agent: ὑπό + genitive.", ids=["S27"])]
-        return []
-
     def describe(self, cid):
+        if cid != "S27":
+            raise KeyError(cid)
         return f"[{cid}] passive agent"
+
+
+def fake_ctx():
+    from koine_translate.constructions_ctx import Context
+    return Context(FakeCx(), {
+        "a": {"en": "%1$s was slain by %2$s", "ids": ["S27"], "why": "passive agent"},
+        "b": {"en": "%1$s was shot by %2$s", "ids": ["S27"], "why": ""},
+        "c": {"en": "Done", "ids": [], "why": ""},
+        "death.attack.mob": {"en": "%1$s was slain by %2$s", "ids": ["S27"], "why": "passive agent"},
+    })
 
 
 def test_constructions_block_grouped_per_chunk():
     from koine_translate.constructions_ctx import chunk_block
-    block = chunk_block(FakeCx(), {"a": "%1$s was slain by %2$s", "b": "%1$s was shot by %2$s", "c": "Done"})
+    ctx = fake_ctx()
+    block = chunk_block(ctx, {"a": "%1$s was slain by %2$s", "b": "%1$s was shot by %2$s", "c": "Done"})
     assert block.count("[S27] passive agent") == 1
-    assert "applies to: a, b" in block
-    assert chunk_block(FakeCx(), {"c": "Done"}) == ""
-    assert chunk_block(None, {"a": "x by y"}) == ""
-
-
+    assert "fits: a (passive agent); b" in block
+    assert chunk_block(ctx, {"c": "Done"}) == ""
+    assert chunk_block(ctx, {"a": "changed English"}) == ""  # stale match ignored
+    assert chunk_block(None, {"a": "x"}) == ""
 def test_constructions_reach_prompt_and_are_stored(tmp_path, monkeypatch):
     from koine_translate import constructions_ctx
-    monkeypatch.setattr(constructions_ctx, "load", lambda: FakeCx())
+    monkeypatch.setattr(constructions_ctx, "load", fake_ctx)
 
     class CxResponses(FakeResponses):
         def create(self, **body):
@@ -288,3 +295,39 @@ def test_constructions_reach_prompt_and_are_stored(tmp_path, monkeypatch):
     main(args + ["build", "--output", str(out)])
     side = json.loads((tmp_path / "out" / "el_koine.constructions.json").read_text(encoding="utf-8"))
     assert side == {"death.attack.mob": ["S27"]}
+
+
+class FakeChat:
+    def __init__(self, fail_first=False):
+        self.calls, self.fail_first = [], fail_first
+        self.completions = self
+
+    def create(self, **kw):
+        self.calls.append(kw)
+        if self.fail_first and len(self.calls) == 1:
+            raise RuntimeError("timeout")
+        lines = json.loads(kw["messages"][1]["content"].split("\n", 1)[1])
+        rows = [{"key": k, "ids": ["S27", "Z99"] if " by " in v else [], "why": "agent" if " by " in v else "x"} for k, v in lines.items()]
+        msg = SimpleNamespace(content=json.dumps({"lines": rows}))
+        return SimpleNamespace(choices=[SimpleNamespace(message=msg)])
+
+
+def test_cx_match_examines_resumes_and_filters_ids(tmp_path):
+    from koine_translate import cx_match
+    book = tmp_path / "book.json"
+    book.write_text(json.dumps([{"id": "S27", "name": "ὑπό + gen", "meaning": "by X", "short_examples": [{"greek": "ὑπὸ αὐτοῦ", "english": "by him"}]}]), encoding="utf-8")
+    out = tmp_path / "m.json"
+    client = SimpleNamespace(chat=FakeChat(fail_first=True))
+    argv = ["--source", str(FIXTURE), "--book", str(book), "--out", str(out), "--model", "m", "--batch", "4"]
+    cx_match.main(argv, client=client)
+    first = json.loads(out.read_text(encoding="utf-8"))
+    assert 0 < len(first) < len(SOURCE)  # first call failed, rest saved
+    assert "S27: ὑπό + gen | by X | e.g. ὑπὸ αὐτοῦ = by him" in client.chat.calls[0]["messages"][0]["content"]
+    cx_match.main(argv, client=client)
+    m = json.loads(out.read_text(encoding="utf-8"))
+    assert set(m) == set(SOURCE)
+    assert m["gui.done"] == {"en": "Done", "ids": [], "why": "", "model": "m"}
+    assert m["death.attack.mob"]["ids"] == ["S27"] and m["death.attack.mob"]["why"] == "agent"  # Z99 dropped
+    n = len(client.chat.calls)
+    cx_match.main(argv, client=client)  # nothing pending
+    assert len(client.chat.calls) == n
