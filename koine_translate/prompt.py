@@ -30,9 +30,10 @@ Rules:
   learner's flashcards), inflected as the sentence needs.
 - Item and block names are short noun phrases in the nominative ("Σανίδες δρυός").
   Buttons are short imperatives or nouns. Messages are natural sentences.
-- Keep every format token exactly: %s, %d, %1$s, %2$s, %%, § codes and line
-  breaks. Bare %s tokens must stay in the same order; if Greek word order needs
-  them reordered, that is not allowed, so rephrase instead.
+- Keep every format token exactly: %s, %d, %1$s, %2$s, %1, %%, § codes, line
+  breaks, ~LINEBREAK~ and icon codes such as :_input_key.jump:.
+  Bare %s tokens must stay in the same order; if Greek word order needs them
+  reordered, that is not allowed, so rephrase instead.
 - The game pastes names into %s unchanged, always in the nominative (mob and
   item names) or as indeclinable player names. So put every placeholder that
   stands for a name in a nominative slot: the subject, an apposition, or a

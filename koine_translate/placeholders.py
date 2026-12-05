@@ -14,6 +14,9 @@ from collections import Counter
 _FORMAT = re.compile(r"%(?:%|(?:\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z])")
 # § colour/format codes, e.g. §a §l §r
 _SECTION = re.compile(r"§[0-9a-fk-orA-FK-OR]")
+# Bedrock Edition extras: ~LINEBREAK~, input/icon codes like :_input_key.jump:,
+# and bare positional args (%1, %2) that Bedrock fills in.
+_BEDROCK = re.compile(r"~LINEBREAK~|:[_a-zA-Z][\w.]*:|%\d+(?![\d$a-zA-Z])")
 
 
 def extract(text: str) -> Counter:
@@ -21,6 +24,7 @@ def extract(text: str) -> Counter:
     tokens: Counter = Counter()
     tokens.update(m.group(0) for m in _FORMAT.finditer(text))
     tokens.update(m.group(0) for m in _SECTION.finditer(text))
+    tokens.update(m.group(0) for m in _BEDROCK.finditer(text))
     newlines = text.count("\n")
     if newlines:
         tokens["\\n"] = newlines
