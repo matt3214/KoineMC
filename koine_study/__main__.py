@@ -98,7 +98,16 @@ def cmd_decks(a):
     missing = [w.english for w in words if w.textures and w.english not in images]
     if images and missing:
         print("  no texture in this jar for: " + ", ".join(missing))
-    n, _ = curriculum.write_decks(words, images, a.out)
+    audio = {}
+    if a.audio_dir:
+        audio = curriculum.find_audio(words, a.audio_dir)
+        print(f"recordings from {a.audio_dir}: {len(audio)} of {len(words)} words")
+    if a.tts != "none":
+        spoken = curriculum.synthesize_audio(words, a.out.parent / "audio", a.tts,
+                                             skip=set(audio))
+        audio.update(spoken)
+        print(f"spoke {len(spoken)} words with espeak-ng ({a.tts})")
+    n, _ = curriculum.write_decks(words, images, a.out, audio)
     units = sorted({(w.unit_no, w.unit) for w in words})
     print(f"wrote {n} words in {len(units)} units to {a.out}")
     for no, unit in units:
@@ -132,6 +141,10 @@ def main(argv=None):
     p.add_argument("--jar", type=Path,
                    help="Minecraft client jar (default: newest in your .minecraft/versions)")
     p.add_argument("--no-images", action="store_true")
+    p.add_argument("--audio-dir", type=Path,
+                   help="folder of recordings named koinemc_<english>.mp3 (or .ogg/.wav)")
+    p.add_argument("--tts", choices=["none", *curriculum.TTS_VOICES], default="none",
+                   help="speak words without a recording using espeak-ng")
     p.add_argument("--out", type=Path, default=Path("output/koinemc_units.apkg"))
     p.set_defaults(func=cmd_decks)
 

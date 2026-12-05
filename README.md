@@ -194,6 +194,8 @@ Pictures come from the Minecraft client jar on your computer when you build the 
 
 The back of each card shows the word's verse in Greek and English with the word emphasised. Greek New Testament text is from the [SBL Greek New Testament](https://sblgnt.com) (CC BY 4.0, Society of Biblical Literature and Logos Bible Software); English is a literal translation of the Greek as written (the Berean Standard Bible, public domain, was used to pick verses). Septuagint verses (marked LXX) follow Rahlfs 1935 as digitised by Eliran Wong (CC BY-NC-SA 4.0).
 
+**Audio.** Each card has an Audio field, played on the back. `--tts erasmian` (or `--tts modern`) speaks every word with [espeak-ng](https://github.com/espeak-ng/espeak-ng), which must be installed; `erasmian` uses its reconstructed classical voice and `modern` its Modern Greek voice. `--audio-dir DIR` uses your own recordings instead, named `koinemc_<english>.mp3` (spaces and punctuation become `_`, e.g. `koinemc_sugar_cane.mp3`); a recording wins over speech for the same word.
+
 **The deck words are the game words.** Every row in `res/curriculum/*.csv` is also a locked override: its `english` term is locked to its `greek`, and its `key` (e.g. `item.minecraft.iron_sword`) is locked to its `game` label (e.g. `Μάχαιρα σιδηρᾶ`; blank means the lemma without its article, capitalised). The translator and the resource pack therefore show exactly what the cards teach, and the back of each card shows the in-game label when it differs from the lemma. A row in `res/overrides.csv` still wins over the curriculum.
 
 Tests: `python -m pytest tests`
