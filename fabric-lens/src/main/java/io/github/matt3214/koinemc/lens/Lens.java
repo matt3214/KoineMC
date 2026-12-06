@@ -1,0 +1,48 @@
+package io.github.matt3214.koinemc.lens;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.Window;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.minecraft.client.Minecraft;
+import org.lwjgl.glfw.GLFW;
+
+/** Lens key state and size. */
+public final class Lens {
+    public static int width = 180;
+    public static int height = 70;
+
+    private Lens() {}
+
+    public static boolean isHeld() {
+        if (KoineLens.lensKey == null || KoineLens.lensKey.isUnbound()) return false;
+        Window window = Minecraft.getInstance().getWindow();
+        InputConstants.Key key = KeyBindingHelper.getBoundKeyOf(KoineLens.lensKey);
+        return switch (key.getType()) {
+            case KEYSYM -> InputConstants.isKeyDown(window, key.getValue());
+            case MOUSE -> GLFW.glfwGetMouseButton(window.handle(), key.getValue()) == GLFW.GLFW_PRESS;
+            default -> false;
+        };
+    }
+
+    /** True while the key is held and the game is not already in English. */
+    public static boolean active() {
+        return isHeld() && LensLanguage.usable();
+    }
+
+    /** HUD (and Jade/WAILA) in English while held with no screen open. */
+    public static boolean hudEnglish() {
+        return Minecraft.getInstance().screen == null && active();
+    }
+
+    /** Scroll while holding the lens key to grow or shrink it. */
+    public static void resize(double scroll) {
+        Window w = Minecraft.getInstance().getWindow();
+        double f = Math.pow(1.15, scroll);
+        width = clamp((int) Math.round(width * f), 60, w.getGuiScaledWidth());
+        height = clamp((int) Math.round(height * f), 24, w.getGuiScaledHeight());
+    }
+
+    private static int clamp(int v, int lo, int hi) {
+        return Math.max(lo, Math.min(hi, v));
+    }
+}

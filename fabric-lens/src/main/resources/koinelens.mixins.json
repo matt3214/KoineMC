@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.matt3214.koinemc.lens.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ClientLanguageAccessor",
+    "GameRendererMixin",
+    "GuiGraphicsMixin",
+    "GuiRenderStateMixin",
+    "I18nInvoker",
+    "LanguageManagerMixin",
+    "MinecraftMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

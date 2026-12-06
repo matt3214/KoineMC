@@ -1,0 +1,10 @@
+{
+  "key.category.koinelens.main": "Koine Lens",
+  "key.koinelens.lens": "English lens (hold)",
+  "key.koinelens.lookup": "Look up word",
+  "key.koinelens.lexicon": "Lexicon",
+  "koinelens.card.line": "In English:",
+  "koinelens.card.notfound": "Not in the word list yet.",
+  "koinelens.lexicon.title": "Lexicon",
+  "koinelens.lexicon.search": "Search (Greek or English)"
+}

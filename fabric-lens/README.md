@@ -1,0 +1,62 @@
+# Koine Lens (Fabric mod)
+
+A client-side Fabric mod for Minecraft Java 1.21.11 that goes with the KoineMC
+Koine Greek resource pack. It lets you peek at the English when you are stuck,
+without switching the game language.
+
+## Controls
+
+All three keys can be changed under Options → Controls → Key Binds → Koine Lens.
+
+| Key | What it does |
+|---|---|
+| **Left Alt** (hold) | **English lens.** With a screen open (inventory, chests, menus, options, book, villager trades…), a box follows the mouse and shows that part of the screen in English. Tooltips under the box are English too. **Scroll** while holding it to make the box bigger or smaller. With no screen open, the whole HUD switches to English while held: item names over the hotbar, boss bars, titles, and the Jade/WAILA tooltip. |
+| **Middle click** on a Greek word | **Word card.** Shows the dictionary form, the English, a picture (the item, block, or spawn egg), and the verse from the word list (SBLGNT or LXX with the BSB/LXX English), with the word in bold. If the whole line under the mouse is a game string, the card also gives the line in English. Click elsewhere or press Esc to close it. |
+| **K** | **Lexicon.** Searchable list of all 566 KoineMC words (phase 1 and phase 2). Type Greek with or without accents, or English. Click a word to see its card. |
+
+Middle click is also Pick Block, so the Controls screen shows the two in red.
+That is harmless: the card only opens in screens, and Pick Block only works in
+the world. Rebind it if the red bothers you.
+
+## How it works
+
+- The lens draws the open screen a second time with the language switched to
+  `en_us`, clipped to the box. The box background is a copy of the rendered
+  world, so the English sits over the real scene. Nothing is changed on disk.
+- For the HUD, the game tick and the HUD are drawn in English while the key is
+  held, which is what Jade needs (it builds its tooltip during the tick).
+- The word card looks at the text the game drew in the last frame, finds the
+  word under the mouse, and matches it against `lexicon.csv` ignoring accents
+  and breathings. If there is no exact form it guesses by a shared stem and
+  marks the headword with ≈.
+
+## Limits
+
+- Text that a screen or mod turned into a plain string once and kept (some chat
+  lines, sign text written by players, book pages) stays as it is.
+- Lines with numbers or names filled in (e.g. "Game Mode: Survival") can't be
+  matched back to one game string, so the card shows only the word entry.
+- Only the 566 curriculum words have cards. Other words show the English line
+  when one is available.
+
+## Word list
+
+`src/main/resources/assets/koinelens/lexicon.csv` is the phase 1 list
+(`study-tools/phase1_words.csv`) followed by the phase 2 list
+(`deck500/phase2.csv`), the same rows as the Anki decks. Replace the file to
+update the cards; the columns are read by name.
+
+## Install
+
+Needs Fabric Loader 0.17.3+ and Fabric API (which Jade already needs). Drop
+`koine-lens-0.1.0+mc1.21.11.jar` into your instance's `mods` folder. It works
+next to Koine Numerals.
+
+## Build
+
+```
+./gradlew build          # jar in build/libs, runs the word list tests
+./gradlew runClient      # dev client (Jade is added for testing only)
+```
+
+Loom 1.14.10, Gradle 9.2.1, Mojang mappings, Java 21.
