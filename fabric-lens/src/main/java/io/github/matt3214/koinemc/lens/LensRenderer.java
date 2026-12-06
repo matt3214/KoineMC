@@ -24,6 +24,26 @@ public final class LensRenderer {
 
     private LensRenderer() {}
 
+    private static boolean fullFrame;
+
+    /** Start of GUI collection: with the whole-game key held, collect the whole GUI in English. */
+    public static void beginFrame() {
+        TextCapture.begin();
+        fullFrame = Lens.fullEnglish();
+        if (fullFrame) LensLanguage.begin();
+    }
+
+    private static void endFullFrame() {
+        if (fullFrame) {
+            fullFrame = false;
+            LensLanguage.end();
+        }
+    }
+
+    public static boolean fullFrame() {
+        return fullFrame;
+    }
+
     private static boolean wantLens(Minecraft mc) {
         return mc.screen != null && mc.getOverlay() == null && Lens.active();
     }
@@ -31,6 +51,7 @@ public final class LensRenderer {
     /** Before the normal GUI is drawn: the framebuffer holds only the world. */
     public static void beforeGui() {
         TextCapture.end();
+        endFullFrame();
         Minecraft mc = Minecraft.getInstance();
         // Holds the world, or the menu panorama (which is drawn straight to the screen).
         lensThisFrame = wantLens(mc) && ScreenCopy.WORLD.capture();

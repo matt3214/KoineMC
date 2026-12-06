@@ -1,6 +1,7 @@
 {
   "key.category.koinelens.main": "Ἑρμηνεία",
-  "key.koinelens.lens": "Ἑρμήνευε ἀγγλιστί (κράτει)",
+  "key.koinelens.english": "Ἑρμήνευε πάντα ἀγγλιστί (κράτει)",
+  "key.koinelens.lens_box": "Ἑρμήνευε μέρος ἀγγλιστί (κράτει)",
   "key.koinelens.lookup": "Ζήτει τὴν λέξιν",
   "key.koinelens.lexicon": "Λεξικόν",
   "koinelens.card.line": "Ἀγγλιστί:",

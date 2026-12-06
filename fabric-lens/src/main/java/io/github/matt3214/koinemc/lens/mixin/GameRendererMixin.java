@@ -6,7 +6,6 @@ import com.llamalad7.mixinextras.sugar.Local;
 import io.github.matt3214.koinemc.lens.Lens;
 import io.github.matt3214.koinemc.lens.LensLanguage;
 import io.github.matt3214.koinemc.lens.LensRenderer;
-import io.github.matt3214.koinemc.lens.TextCapture;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.render.GuiRenderer;
@@ -23,14 +22,14 @@ abstract class GameRendererMixin {
     @Inject(method = "render", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/render/state/GuiRenderState;reset()V", shift = At.Shift.AFTER))
     private void koinelens$beginCapture(DeltaTracker delta, boolean renderLevel, CallbackInfo ci) {
-        TextCapture.begin();
+        LensRenderer.beginFrame();
     }
 
     /** With no screen open, the whole HUD (including Jade/WAILA) is drawn in English while the key is held. */
     @WrapOperation(method = "render", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/Gui;render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V"))
     private void koinelens$hud(Gui gui, GuiGraphics g, DeltaTracker delta, Operation<Void> original) {
-        if (Lens.hudEnglish()) {
+        if (Lens.hudEnglish() && !LensRenderer.fullFrame()) {
             LensLanguage.begin();
             try {
                 original.call(gui, g, delta);

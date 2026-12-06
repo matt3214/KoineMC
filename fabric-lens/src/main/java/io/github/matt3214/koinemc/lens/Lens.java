@@ -3,6 +3,7 @@ package io.github.matt3214.koinemc.lens;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.glfw.GLFW;
 
@@ -16,10 +17,20 @@ public final class Lens {
 
     private Lens() {}
 
+    /** Lens key (Right Alt) held. */
     public static boolean isHeld() {
-        if (KoineLens.lensKey == null || KoineLens.lensKey.isUnbound()) return false;
+        return held(KoineLens.lensKey);
+    }
+
+    /** Whole-game English key (Left Alt) held, and the game is not already in English. */
+    public static boolean fullEnglish() {
+        return held(KoineLens.englishKey) && LensLanguage.usable();
+    }
+
+    private static boolean held(KeyMapping mapping) {
+        if (mapping == null || mapping.isUnbound()) return false;
         Window window = Minecraft.getInstance().getWindow();
-        InputConstants.Key key = KeyBindingHelper.getBoundKeyOf(KoineLens.lensKey);
+        InputConstants.Key key = KeyBindingHelper.getBoundKeyOf(mapping);
         return switch (key.getType()) {
             case KEYSYM -> InputConstants.isKeyDown(window, key.getValue());
             case MOUSE -> GLFW.glfwGetMouseButton(window.handle(), key.getValue()) == GLFW.GLFW_PRESS;
@@ -27,14 +38,17 @@ public final class Lens {
         };
     }
 
-    /** True while the key is held and the game is not already in English. */
+    /** Lens shown: its key is held, the game is not in English, and the whole-game key is not held. */
     public static boolean active() {
-        return isHeld() && LensLanguage.usable();
+        return isHeld() && LensLanguage.usable() && !fullEnglish();
     }
 
-    /** HUD (and Jade/WAILA) in English while held with no screen open. */
+    /**
+     * HUD (and Jade/WAILA, which builds its text during the tick) in English: while the
+     * whole-game key is held, or the lens key is held with no screen open.
+     */
     public static boolean hudEnglish() {
-        return Minecraft.getInstance().screen == null && active();
+        return fullEnglish() || (Minecraft.getInstance().screen == null && active());
     }
 
     /** Scroll while holding the lens key to grow or shrink it. */

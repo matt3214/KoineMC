@@ -18,6 +18,7 @@ public final class KoineLens implements ClientModInitializer {
     public static final String MOD_ID = "koinelens";
     public static final Logger LOG = LoggerFactory.getLogger(MOD_ID);
 
+    public static KeyMapping englishKey;
     public static KeyMapping lensKey;
     public static KeyMapping lookupKey;
     public static KeyMapping lexiconKey;
@@ -25,8 +26,10 @@ public final class KoineLens implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         KeyMapping.Category cat = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
+        englishKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.koinelens.english", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, cat));
         lensKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.koinelens.lens", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, cat));
+                "key.koinelens.lens_box", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_ALT, cat));
         lookupKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.koinelens.lookup", InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_MIDDLE, cat));
         lexiconKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
@@ -61,7 +64,7 @@ public final class KoineLens implements ClientModInitializer {
                 return true;
             });
             ScreenMouseEvents.allowMouseScroll(screen).register((s, x, y, horizontal, vertical) -> {
-                if (Lens.isHeld()) {
+                if (Lens.active()) {
                     Lens.resize(vertical);
                     return false;
                 }
