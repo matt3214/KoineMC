@@ -28,6 +28,12 @@ public final class NumeralsConfig {
     public boolean keyFix = true;
     /** Log every key and character event Minecraft receives, for diagnosing input methods. */
     public boolean inputDebug = false;
+    /**
+     * Experimental: detach the Windows input-method context from the game
+     * window, so Keyman edits text with plain Backspace and Unicode key events
+     * (which Minecraft understands) instead of through Text Services.
+     */
+    public boolean detachIme = false;
 
     public static NumeralsConfig get() { return instance; }
     public static int generation() { return generation; }

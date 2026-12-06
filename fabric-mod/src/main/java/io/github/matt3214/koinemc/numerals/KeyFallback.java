@@ -49,6 +49,13 @@ public final class KeyFallback {
 
     private static User32 user32;
 
+    private interface Imm32 extends Library {
+        boolean ImmAssociateContextEx(com.sun.jna.Pointer hWnd, com.sun.jna.Pointer hIMC, int dwFlags);
+    }
+
+    private static boolean imeDetached;
+    private static final boolean[] lastPhys = new boolean[SIZE];
+
     private KeyFallback() {}
 
     private static int[] buildKeys() {
@@ -61,10 +68,6 @@ public final class KeyFallback {
         k.add(GLFW.GLFW_KEY_GRAVE_ACCENT);
         k.add(GLFW.GLFW_KEY_WORLD_1);
         k.add(GLFW.GLFW_KEY_WORLD_2);
-        // Keyman's text service eats Backspace while its own context still
-        // holds characters (Windows hands the app VK_PROCESSKEY, which GLFW
-        // drops), so text boxes needed one press per typed letter.
-        k.add(GLFW.GLFW_KEY_BACKSPACE);
         return k.stream().mapToInt(Integer::intValue).toArray();
     }
 
@@ -73,6 +76,24 @@ public final class KeyFallback {
     }
 
     public static boolean isInjecting() { return injecting; }
+
+    /**
+     * Keyman deletes text by sending VK_BACK with scancode 0xFF. GLFW finds no
+     * key for that scancode and reports GLFW_KEY_UNKNOWN, so Minecraft never
+     * deleted anything: replacing ι with ὶ left "ιὶ", and Backspace (which
+     * Keyman takes over while it remembers typed letters) seemed to skip.
+     * Turn those events back into Backspace.
+     */
+    public static KeyEvent translate(KeyEvent e) {
+        if (enabledAnywhere() && e.key() == GLFW.GLFW_KEY_UNKNOWN && e.scancode() == 0xFF) {
+            return new KeyEvent(GLFW.GLFW_KEY_BACKSPACE, GLFW.glfwGetKeyScancode(GLFW.GLFW_KEY_BACKSPACE), e.modifiers());
+        }
+        return e;
+    }
+
+    private static boolean enabledAnywhere() {
+        return NumeralsConfig.get().keyFix;
+    }
 
     public static boolean isSynthDown(int key) {
         return key >= 0 && key < SIZE && synthDown[key];
@@ -110,12 +131,24 @@ public final class KeyFallback {
     public static void poll(Minecraft mc) {
         if (!enabled()) return;
         try {
+            if (WINDOWS && !imeDetached && NumeralsConfig.get().detachIme) {
+                imeDetached = true;
+                long hwnd = org.lwjgl.glfw.GLFWNativeWin32.glfwGetWin32Window(mc.getWindow().handle());
+                Imm32 imm = Native.load("imm32", Imm32.class);
+                boolean ok = imm.ImmAssociateContextEx(new com.sun.jna.Pointer(hwnd), null, 0);
+                KoineNumerals.LOG.info("Keyman key fix: detached the input-method context from the game window ({})", ok ? "ok" : "failed");
+            }
             if (!mc.isWindowActive()) {
                 for (int key : KEYS) if (synthDown[key]) send(mc, key, GLFW.GLFW_RELEASE);
                 return;
             }
             for (int key : KEYS) {
                 boolean phys = physicalDown(key);
+                if (NumeralsConfig.get().inputDebug && phys != lastPhys[key]) {
+                    KoineNumerals.LOG.info("[input] physical {} {} (glfwDown={}, ours={})",
+                            key, phys ? "down" : "up", glfwDown[key], synthDown[key]);
+                }
+                lastPhys[key] = phys;
                 if (phys && !glfwDown[key] && !synthDown[key]) {
                     if (++pending[key] >= 2) {
                         pending[key] = 0;
