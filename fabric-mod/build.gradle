@@ -9,6 +9,7 @@ base { archivesName = project.archives_base_name }
 
 repositories {
     maven { name = 'Terraformers'; url = 'https://maven.terraformersmc.com/releases/' }
+    maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' }
 }
 
 dependencies {
@@ -23,6 +24,7 @@ dependencies {
     // For trying the config screen in ./gradlew runClient only; not shipped.
     modLocalRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
     modLocalRuntime "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modLocalRuntime "maven.modrinth:jade:21.1.6+fabric"
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
