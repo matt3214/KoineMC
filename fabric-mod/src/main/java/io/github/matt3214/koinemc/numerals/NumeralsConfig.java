@@ -24,6 +24,10 @@ public final class NumeralsConfig {
     public boolean translatedText = true;
     public boolean keraia = true;
     public boolean uppercase = false;
+    /** Read physical keys on Windows when Keyman swallows them (see KeyFallback). */
+    public boolean keyFix = true;
+    /** Log every key and character event Minecraft receives, for diagnosing input methods. */
+    public boolean inputDebug = false;
 
     public static NumeralsConfig get() { return instance; }
     public static int generation() { return generation; }

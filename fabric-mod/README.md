@@ -37,6 +37,23 @@ text such as chat input, signs and item names.
   capital letters (ΑʹΒʹΓʹ, ϚʹϘʹϠʹ).
 - Without Mod Menu, edit `config/koinenumerals.json`.
 
+## Keyman and other Greek input methods (Windows)
+
+Keyman swallows every key its keyboard maps (all the letters, for a polytonic
+Greek keyboard) and sends the Greek character instead. Minecraft then never
+sees W, A, S, D, E, T, Q and so on, so controls stop working while Keyman is
+on. The mod's **Keyman key fix** reads the physical key state from Windows each
+frame and passes Minecraft any press it missed, so movement, the inventory,
+chat and the other keys work as usual and Greek still goes into text boxes.
+It's on by default and can be turned off in the config (`"keyFix": false`).
+
+To see exactly what keys and characters Minecraft receives, set
+`"inputDebug": true` in `config/koinenumerals.json`, restart, and look for
+`[input]` lines in `logs/latest.log`.
+
+To try the fix on Linux or macOS: `./gradlew runClient -PsimulateKeyman` drops
+real letter-key events the way Keyman does.
+
 ## Install
 
 Needs Fabric Loader 0.17.3 or newer for 1.21.11. Fabric API is not required (the

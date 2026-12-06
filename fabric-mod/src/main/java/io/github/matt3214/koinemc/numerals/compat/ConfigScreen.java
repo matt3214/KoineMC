@@ -31,6 +31,7 @@ public class ConfigScreen extends Screen {
         toggle("translatedText", c.translatedText, v -> c.translatedText = v);
         toggle("keraia", c.keraia, v -> c.keraia = v);
         toggle("uppercase", c.uppercase, v -> c.uppercase = v);
+        toggle("keyFix", c.keyFix, v -> c.keyFix = v);
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
                 .bounds(width / 2 - 100, 40 + 24 * row + 8, 200, 20).build());
     }

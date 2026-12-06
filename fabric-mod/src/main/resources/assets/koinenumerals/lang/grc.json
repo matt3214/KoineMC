@@ -9,5 +9,6 @@
   "koinenumerals.config.debugScreen": "Πίναξ ἐλέγχου (F3)",
   "koinenumerals.config.translatedText": "Ἀριθμοὶ ἐν τοῖς γράμμασιν",
   "koinenumerals.config.keraia": "Κεραία (ʹ)",
-  "koinenumerals.config.uppercase": "Κεφαλαῖα γράμματα"
+  "koinenumerals.config.uppercase": "Κεφαλαῖα γράμματα",
+  "koinenumerals.config.keyFix": "Διόρθωσις τῶν πλήκτρων (Keyman)"
 }

@@ -9,5 +9,6 @@
   "koinenumerals.config.debugScreen": "Debug screen (F3)",
   "koinenumerals.config.translatedText": "Numbers in text",
   "koinenumerals.config.keraia": "Keraia (ʹ)",
-  "koinenumerals.config.uppercase": "Capital letters"
+  "koinenumerals.config.uppercase": "Capital letters",
+  "koinenumerals.config.keyFix": "Keyman key fix"
 }
