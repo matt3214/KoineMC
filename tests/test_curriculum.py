@@ -273,3 +273,26 @@ def test_mob_models_render_from_a_skin():
     assert mob_render.model_for(["item/horse_spawn_egg"]) == "horse"
     assert mob_render.model_for(["item/donkey_spawn_egg|entity/horse/donkey@0,20,7,5".split("|")[1]]) == "donkey"
     assert mob_render.model_for(["item/creeper_spawn_egg"]) is None
+
+
+def test_audio_field_from_recordings_and_tts(tmp_path):
+    import shutil
+    words = curriculum.load_curriculum(ROOT / "res/curriculum/phase1.csv", Overrides())[:3]
+    rec = tmp_path / "rec"
+    rec.mkdir()
+    (rec / (words[0].slug + ".mp3")).write_bytes(b"ID3")
+    audio = curriculum.find_audio(words, rec)
+    assert list(audio) == [words[0].english]
+    if shutil.which("espeak-ng"):
+        spoken = curriculum.synthesize_audio(words, tmp_path / "tts", "erasmian", skip=set(audio))
+        assert set(spoken) == {w.english for w in words[1:]}
+        audio.update(spoken)
+    out = tmp_path / "a.apkg"
+    curriculum.write_decks(words, {}, out, audio)
+    with zipfile.ZipFile(out) as z:
+        z.extract("collection.anki2", tmp_path)
+        assert len([n for n in z.namelist() if n.isdigit()]) == len(audio)
+    con = sqlite3.connect(tmp_path / "collection.anki2")
+    flds = [f for (f,) in con.execute("select flds from notes")]
+    con.close()
+    assert any(f.endswith(f"[sound:{words[0].slug}.mp3]") for f in flds)

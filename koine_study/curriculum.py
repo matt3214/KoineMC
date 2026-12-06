@@ -52,7 +52,7 @@ from .overrides import game_label, load_overrides
 
 SIGLA_RE = re.compile("[\u2E00-\u2E05]")  # SBLGNT text-critical marks
 DEFAULT_CURRICULUM = Path("res/curriculum")  # every *.csv in it, phase1 first
-MODEL_ID = 1733290302  # bumped when the card layout changed
+MODEL_ID = 1733290303  # bumped when the note type changes (Audio field)
 DECK_BASE_ID = 1733290400  # unit n gets DECK_BASE_ID + n
 DECK_ROOT = "KoineMC"
 IMAGE_SIZE = 160
@@ -75,16 +75,19 @@ VERSE = ('{{#VerseGreek}}<div class="vgr" lang="grc">{{VerseGreek}}</div>'
 
 # Card 1: see the picture, recall the Greek (only made when there is a picture).
 PIC_FRONT = '{{#Image}}<div>{{Image}}</div><div class="meta">Τί ἐστιν;</div>{{/Image}}'
-PIC_BACK = ('{{FrontSide}}<hr id="answer"><div class="gr" lang="grc">{{Greek}}</div>'
+AUDIO = '{{#Audio}}<div class="meta">{{Audio}}</div>{{/Audio}}'
+PIC_BACK = ('{{FrontSide}}<hr id="answer"><div class="gr" lang="grc">{{Greek}}</div>' + AUDIO +
             '<div class="gen" lang="grc">{{Genitive}}</div><div class="en">{{English}}</div>'
             + GAME + VERSE)
 # Card 2: read the Greek, then see the picture and English.
 READ_FRONT = '<div class="gr" lang="grc">{{Greek}}</div>'
-READ_BACK = ('{{FrontSide}}<div class="gen" lang="grc">{{Genitive}}</div><hr id="answer">'
+READ_BACK = ('{{FrontSide}}' + AUDIO + '<div class="gen" lang="grc">{{Genitive}}</div>'
+             '<hr id="answer">'
              '{{#Image}}<div>{{Image}}</div>{{/Image}}<div class="en">{{English}}</div>'
              '{{#Note}}<div class="meta">{{Note}}</div>{{/Note}}' + GAME + VERSE)
 FIELDS = ["Greek", "Genitive", "English", "Image", "Reference", "Note", "Id",
-          "VerseGreek", "VerseEnglish", "Game"]
+          "VerseGreek", "VerseEnglish", "Game", "Audio"]
+AUDIO_EXTS = (".mp3", ".ogg", ".wav", ".m4a")
 
 
 @dataclass
@@ -109,6 +112,10 @@ class Word:
     @property
     def id(self):
         return "curr:" + self.english.lower()
+
+    @property
+    def slug(self):
+        return "koinemc_" + re.sub(r"[^a-z0-9]+", "_", self.english.lower()).strip("_")
 
     @property
     def image_name(self):
@@ -417,8 +424,63 @@ def extract_images(words, jar, out_dir):
     return found
 
 
-def write_decks(words, images, path):
-    """One .apkg holding a subdeck per unit, e.g. KoineMC::01 Blocks."""
+def find_audio(words, audio_dir):
+    """Recordings named after each word (koinemc_<english>.mp3, .ogg, ...)."""
+    found = {}
+    audio_dir = Path(audio_dir)
+    for w in words:
+        for ext in AUDIO_EXTS:
+            p = audio_dir / (w.slug + ext)
+            if p.exists():
+                found[w.english] = p
+                break
+    return found
+
+
+TTS_VOICES = {
+    # espeak-ng voices: grc reads with a reconstructed (Erasmian-like) classical
+    # pronunciation; el reads with Modern Greek sounds, close to late Koine.
+    "erasmian": "grc",
+    "modern": "el",
+}
+
+
+def synthesize_audio(words, out_dir, style="erasmian", speed=120, skip=()):
+    """Speak each word's Greek with espeak-ng, saved as small mp3s (needs
+    espeak-ng; ffmpeg converts to mp3, else .wav is kept)."""
+    import shutil
+    import subprocess
+
+    voice = TTS_VOICES[style]
+    if not shutil.which("espeak-ng"):
+        raise RuntimeError("espeak-ng is not installed")
+    ffmpeg = shutil.which("ffmpeg")
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    found = {}
+    for w in words:
+        if w.english in skip:
+            continue
+        wav = out_dir / (w.slug + ".wav")
+        subprocess.run(["espeak-ng", "-v", voice, "-s", str(speed), "-w", str(wav), w.greek],
+                       check=True, capture_output=True)
+        if ffmpeg:
+            mp3 = wav.with_suffix(".mp3")
+            subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(wav),
+                            "-ac", "1", "-b:a", "48k", str(mp3)], check=True)
+            wav.unlink()
+            found[w.english] = mp3
+        else:
+            found[w.english] = wav
+    return found
+
+
+def write_decks(words, images, path, audio=None):
+    """One .apkg holding a subdeck per unit, e.g. KoineMC::01 Blocks.
+
+    audio: optional {english: sound file}, played on the back of each card.
+    """
+    audio = audio or {}
     import genanki
 
     model = genanki.Model(
@@ -441,10 +503,11 @@ def write_decks(words, images, path):
             fields=[w.greek, w.genitive, w.english, img, w.ref, w.note, w.id,
                     emphasise(w.verse_gr, w.bold_gr.split()),
                     emphasise(w.verse_en, w.bold_en.split("|"), ignore_case=True),
-                    w.game if w.game and w.game != game_label(w.greek) else ""],
+                    w.game if w.game and w.game != game_label(w.greek) else "",
+                    f"[sound:{Path(audio[w.english]).name}]" if w.english in audio else ""],
             tags=tags, guid=genanki.guid_for("koinemc", w.id)))
     pkg = genanki.Package([decks[k] for k in sorted(decks)])
-    pkg.media_files = [str(p) for p in images.values()]
+    pkg.media_files = [str(p) for p in images.values()] + [str(p) for p in audio.values()]
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     pkg.write_to_file(str(path))
