@@ -34,6 +34,9 @@ public final class KeyFallback {
     private static final boolean[] synthDown = new boolean[SIZE];
     private static final boolean[] simulatedPhysical = new boolean[SIZE];
     private static final int[] pending = new int[SIZE];
+    private static final long[] pressedAt = new long[SIZE];
+    private static final long[] lastRepeat = new long[SIZE];
+    private static final long REPEAT_DELAY_MS = 500, REPEAT_RATE_MS = 33;
     private static final int[] vkCache = new int[SIZE];
     private static boolean injecting;
     private static boolean failed;
@@ -58,6 +61,10 @@ public final class KeyFallback {
         k.add(GLFW.GLFW_KEY_GRAVE_ACCENT);
         k.add(GLFW.GLFW_KEY_WORLD_1);
         k.add(GLFW.GLFW_KEY_WORLD_2);
+        // Keyman's text service eats Backspace while its own context still
+        // holds characters (Windows hands the app VK_PROCESSKEY, which GLFW
+        // drops), so text boxes needed one press per typed letter.
+        k.add(GLFW.GLFW_KEY_BACKSPACE);
         return k.stream().mapToInt(Integer::intValue).toArray();
     }
 
@@ -116,7 +123,15 @@ public final class KeyFallback {
                     }
                 } else {
                     pending[key] = 0;
-                    if (!phys && synthDown[key]) send(mc, key, GLFW.GLFW_RELEASE);
+                    if (!phys && synthDown[key]) {
+                        send(mc, key, GLFW.GLFW_RELEASE);
+                    } else if (phys && synthDown[key] && key == GLFW.GLFW_KEY_BACKSPACE) {
+                        long now = Util.getMillis();
+                        if (now - pressedAt[key] >= REPEAT_DELAY_MS && now - lastRepeat[key] >= REPEAT_RATE_MS) {
+                            lastRepeat[key] = now;
+                            send(mc, key, GLFW.GLFW_REPEAT);
+                        }
+                    }
                 }
             }
         } catch (Throwable t) {
@@ -142,11 +157,13 @@ public final class KeyFallback {
 
     private static void send(Minecraft mc, int key, int action) {
         synthDown[key] = action != GLFW.GLFW_RELEASE;
+        if (action == GLFW.GLFW_PRESS) pressedAt[key] = Util.getMillis();
         int scancode = GLFW.glfwGetKeyScancode(key);
-        if (NumeralsConfig.get().inputDebug || logged < 20) {
+        if (NumeralsConfig.get().inputDebug || (logged < 20 && action != GLFW.GLFW_REPEAT)) {
             logged++;
             KoineNumerals.LOG.info("Keyman key fix: sending {} {} (scancode {})",
-                    action == GLFW.GLFW_PRESS ? "press" : "release", GLFW.glfwGetKeyName(key, scancode), scancode);
+                    action == GLFW.GLFW_PRESS ? "press" : action == GLFW.GLFW_REPEAT ? "repeat" : "release",
+                    key == GLFW.GLFW_KEY_BACKSPACE ? "backspace" : GLFW.glfwGetKeyName(key, scancode), scancode);
         }
         injecting = true;
         try {
@@ -193,6 +210,7 @@ public final class KeyFallback {
             case GLFW.GLFW_KEY_RIGHT_BRACKET -> 0xDD;
             case GLFW.GLFW_KEY_APOSTROPHE -> 0xDE;
             case GLFW.GLFW_KEY_WORLD_2 -> 0xE2;
+            case GLFW.GLFW_KEY_BACKSPACE -> 0x08;
             default -> 0;
         };
     }

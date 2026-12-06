@@ -44,7 +44,8 @@ Greek keyboard) and sends the Greek character instead. Minecraft then never
 sees W, A, S, D, E, T, Q and so on, so controls stop working while Keyman is
 on. The mod's **Keyman key fix** reads the physical key state from Windows each
 frame and passes Minecraft any press it missed, so movement, the inventory,
-chat and the other keys work as usual and Greek still goes into text boxes.
+chat, Backspace (which Keyman also holds back while it has letters in its own
+buffer) and the other keys work as usual and Greek still goes into text boxes.
 It's on by default and can be turned off in the config (`"keyFix": false`).
 
 To see exactly what keys and characters Minecraft receives, set
