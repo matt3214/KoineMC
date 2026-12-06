@@ -1,0 +1,13 @@
+{
+  "key.koinenumerals.toggle": "Toggle Greek numerals",
+  "koinenumerals.toggle.on": "Greek numerals: on",
+  "koinenumerals.toggle.off": "Greek numerals: off",
+  "koinenumerals.config.title": "Koine Numerals",
+  "koinenumerals.config.enabled": "Greek numerals",
+  "koinenumerals.config.itemCounts": "Item counts",
+  "koinenumerals.config.xpLevel": "Experience level",
+  "koinenumerals.config.debugScreen": "Debug screen (F3)",
+  "koinenumerals.config.translatedText": "Numbers in text",
+  "koinenumerals.config.keraia": "Keraia (ʹ)",
+  "koinenumerals.config.uppercase": "Capital letters"
+}

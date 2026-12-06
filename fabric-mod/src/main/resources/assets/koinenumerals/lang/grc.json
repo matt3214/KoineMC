@@ -1,0 +1,13 @@
+{
+  "key.koinenumerals.toggle": "Ἑλληνικοὺς ἀριθμοὺς ἐναλλάσσειν",
+  "koinenumerals.toggle.on": "Ἑλληνικοὶ ἀριθμοί: ναί",
+  "koinenumerals.toggle.off": "Ἑλληνικοὶ ἀριθμοί: οὔ",
+  "koinenumerals.config.title": "Ἀριθμοὶ Ἑλληνικοί",
+  "koinenumerals.config.enabled": "Ἑλληνικοὶ ἀριθμοί",
+  "koinenumerals.config.itemCounts": "Πλῆθος σκευῶν",
+  "koinenumerals.config.xpLevel": "Βαθμὸς ἐμπειρίας",
+  "koinenumerals.config.debugScreen": "Πίναξ ἐλέγχου (F3)",
+  "koinenumerals.config.translatedText": "Ἀριθμοὶ ἐν τοῖς γράμμασιν",
+  "koinenumerals.config.keraia": "Κεραία (ʹ)",
+  "koinenumerals.config.uppercase": "Κεφαλαῖα γράμματα"
+}
