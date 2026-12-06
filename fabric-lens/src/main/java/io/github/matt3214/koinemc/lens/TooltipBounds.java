@@ -43,6 +43,8 @@ public final class TooltipBounds {
      */
     static Box current() {
         if (normal == null) return null;
-        return normal.union(lensLastFrame);
+        // The Greek tooltip is hidden under the lens, so only the English one needs covering
+        // (the Greek box is the first-frame fallback).
+        return lensLastFrame != null ? lensLastFrame : normal;
     }
 }

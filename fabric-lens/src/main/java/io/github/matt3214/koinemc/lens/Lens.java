@@ -13,7 +13,7 @@ public final class Lens {
     public static int width = 64;
     public static int height = 40;
     /** How much the lens magnifies. */
-    public static final float ZOOM = 1.15f;
+    public static final float ZOOM = 1f;
 
     private Lens() {}
 
@@ -47,6 +47,12 @@ public final class Lens {
      * HUD (and Jade/WAILA, which builds its text during the tick) in English: while the
      * whole-game key is held, or the lens key is held with no screen open.
      */
+    /** True while the lens covers a screen this frame: the Greek tooltip is then left out. */
+    public static boolean hidesTooltips() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.screen != null && mc.getOverlay() == null && active();
+    }
+
     public static boolean hudEnglish() {
         return fullEnglish() || (Minecraft.getInstance().screen == null && active());
     }

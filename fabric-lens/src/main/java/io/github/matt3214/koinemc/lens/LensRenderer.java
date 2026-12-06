@@ -17,6 +17,7 @@ import net.minecraft.client.gui.screens.Screen;
 public final class LensRenderer {
     /** Corner radius in GUI units. */
     private static final double RADIUS = 6;
+    private static final int BORDER = 0xFFD03030;
     private static boolean warned;
     private static boolean lensThisFrame;
     /** True while the screen is being redrawn inside the lens. */
@@ -162,6 +163,33 @@ public final class LensRenderer {
                 }
             }
         });
+
+        // 4. A thin red border along the rounded edge.
+        g.nextStratum();
+        int t = Math.max(1, Math.round(scale / 2f));
+        pixels(g, scale, () -> {
+            double inner = Math.max(0, radius - t);
+            for (int py = py0; py < py1; py++) {
+                int l = px0 + inset(py, py0, py1, radius), r = px1 - inset(py, py0, py1, radius);
+                if (py < py0 + t || py >= py1 - t) {
+                    g.fill(l, py, r, py + 1, BORDER);
+                    continue;
+                }
+                int il = px0 + t + inset(py, py0 + t, py1 - t, inner);
+                int ir = px1 - t - inset(py, py0 + t, py1 - t, inner);
+                g.fill(l, py, Math.max(il, l + 1), py + 1, BORDER);
+                g.fill(Math.min(ir, r - 1), py, r, py + 1, BORDER);
+            }
+        });
+    }
+
+    /** How far a rounded rectangle's edge is pulled in at pixel row py (0 outside the corners). */
+    private static int inset(int py, int top, int bottom, double radius) {
+        double y = py + 0.5, dy = 0;
+        if (y < top + radius) dy = top + radius - y;
+        else if (y > bottom - radius) dy = y - (bottom - radius);
+        if (dy <= 0) return 0;
+        return (int) Math.round(radius - Math.sqrt(Math.max(0, radius * radius - dy * dy)));
     }
 
     /** Lens position follows its target with a short time constant (seconds): light momentum. */

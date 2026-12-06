@@ -27,9 +27,9 @@ public final class KoineLens implements ClientModInitializer {
     public void onInitializeClient() {
         KeyMapping.Category cat = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
         englishKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.koinelens.english", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, cat));
+                "key.koinelens.all_english", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_ALT, cat));
         lensKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.koinelens.lens_box", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_ALT, cat));
+                "key.koinelens.lens_left", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, cat));
         lookupKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.koinelens.lookup", InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_MIDDLE, cat));
         lexiconKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
