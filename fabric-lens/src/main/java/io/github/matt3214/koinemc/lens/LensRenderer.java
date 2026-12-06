@@ -82,8 +82,8 @@ public final class LensRenderer {
         float zoom = Lens.ZOOM;
         // Lens centre and size in GUI units. With a tooltip up, the lens snaps to it and grows
         // to cover the whole (magnified) tooltip and the mouse pointer.
-        float zcx = gmx, zcy = gmy;
-        int gx0, gy0, gx1, gy1;
+        // Target: magnification centre and lens rectangle, in GUI units.
+        float[] target;
         TooltipBounds.Box tip = TooltipBounds.current();
         if (tip != null) {
             // Snap to the tooltip: cover it (magnified) and the mouse pointer. If that would run
@@ -91,19 +91,21 @@ public final class LensRenderer {
             TooltipBounds.Box b = tip.union(gmx - 2, gmy - 2).union(gmx + 10, gmy + 12);
             float[] x = fit(b.x0(), b.x1(), g.guiWidth(), zoom);
             float[] y = fit(b.y0(), b.y1(), g.guiHeight(), zoom);
-            zcx = x[0];
-            zcy = y[0];
-            gx0 = (int) Math.floor(x[1]);
-            gx1 = (int) Math.ceil(x[2]);
-            gy0 = (int) Math.floor(y[1]);
-            gy1 = (int) Math.ceil(y[2]);
+            target = new float[] {x[0], y[0], x[1], y[1], x[2], y[2]};
         } else {
-            gx0 = Math.round(gmx - Lens.width / 2f);
-            gy0 = Math.round(gmy - Lens.height / 2f);
-            gx1 = gx0 + Lens.width;
-            gy1 = gy0 + Lens.height;
+            float x0 = gmx - Lens.width / 2f, y0 = gmy - Lens.height / 2f;
+            target = new float[] {gmx, gmy, x0, y0, x0 + Lens.width, y0 + Lens.height};
         }
-        int px0 = gx0 * scale, py0 = gy0 * scale, px1 = gx1 * scale, py1 = gy1 * scale;
+        float[] at = smooth(target);
+        float zcx = at[0], zcy = at[1];
+        // The lens edge moves by whole framebuffer pixels; the GUI clip works in whole GUI
+        // units, so the clip is the enclosing GUI rectangle and the sliver between is covered
+        // with the Greek frame in step 3.
+        int px0 = Math.round(at[2] * scale), py0 = Math.round(at[3] * scale);
+        int px1 = Math.round(at[4] * scale), py1 = Math.round(at[5] * scale);
+        int gx0 = Math.floorDiv(px0, scale), gy0 = Math.floorDiv(py0, scale);
+        int gx1 = -Math.floorDiv(-px1, scale), gy1 = -Math.floorDiv(-py1, scale);
+        int cx0 = gx0 * scale, cy0 = gy0 * scale, cx1 = gx1 * scale, cy1 = gy1 * scale;
 
         // 1. Background: the world or panorama as it was before any GUI, magnified.
         {
@@ -145,6 +147,10 @@ public final class LensRenderer {
         g.nextStratum();
         double radius = Math.min(RADIUS * scale, Math.min(px1 - px0, py1 - py0) / 2.0);
         pixels(g, scale, () -> {
+            ScreenCopy.GUI.blitPixels(g, cx0, cy0, cx1 - cx0, py0 - cy0);
+            ScreenCopy.GUI.blitPixels(g, cx0, py1, cx1 - cx0, cy1 - py1);
+            ScreenCopy.GUI.blitPixels(g, cx0, py0, px0 - cx0, py1 - py0);
+            ScreenCopy.GUI.blitPixels(g, px1, py0, cx1 - px1, py1 - py0);
             int rows = (int) Math.ceil(radius);
             for (int i = 0; i < rows; i++) {
                 double d = radius - (i + 0.5);
@@ -156,6 +162,24 @@ public final class LensRenderer {
                 }
             }
         });
+    }
+
+    /** Lens position follows its target with a short time constant (seconds): light momentum. */
+    private static final double TAU = 0.045;
+    private static float[] shown;
+    private static long lastNanos;
+
+    private static float[] smooth(float[] target) {
+        long now = System.nanoTime();
+        double dt = (now - lastNanos) / 1e9;
+        lastNanos = now;
+        if (shown == null || dt > 0.25) {
+            shown = target.clone();
+            return shown;
+        }
+        float a = (float) (1 - Math.exp(-dt / TAU));
+        for (int i = 0; i < shown.length; i++) shown[i] += (target[i] - shown[i]) * a;
+        return shown;
     }
 
     /**
