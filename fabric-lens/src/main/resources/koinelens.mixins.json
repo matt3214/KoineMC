@@ -11,7 +11,8 @@
     "I18nInvoker",
     "LanguageManagerMixin",
     "MinecraftMixin",
-    "PanoramaRendererMixin"
+    "PanoramaRendererMixin",
+    "TooltipRenderUtilMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

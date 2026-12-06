@@ -29,6 +29,7 @@ public final class LensRenderer {
     /** Start of GUI collection: with the whole-game key held, collect the whole GUI in English. */
     public static void beginFrame() {
         TextCapture.begin();
+        TooltipBounds.beginFrame();
         fullFrame = Lens.fullEnglish();
         if (fullFrame) LensLanguage.begin();
     }
@@ -78,15 +79,35 @@ public final class LensRenderer {
         int scale = win.getGuiScale();
         float gmx = (float) mc.mouseHandler.getScaledXPos(win), gmy = (float) mc.mouseHandler.getScaledYPos(win);
         int mx = (int) gmx, my = (int) gmy;
-        // The lens rectangle in GUI units, and the same rectangle in framebuffer pixels.
-        int gx0 = Math.round(gmx - Lens.width / 2f), gy0 = Math.round(gmy - Lens.height / 2f);
-        int gx1 = gx0 + Lens.width, gy1 = gy0 + Lens.height;
-        int px0 = gx0 * scale, py0 = gy0 * scale, px1 = gx1 * scale, py1 = gy1 * scale;
         float zoom = Lens.ZOOM;
+        // Lens centre and size in GUI units. With a tooltip up, the lens snaps to it and grows
+        // to cover the whole (magnified) tooltip and the mouse pointer.
+        float zcx = gmx, zcy = gmy;
+        int gx0, gy0, gx1, gy1;
+        TooltipBounds.Box tip = TooltipBounds.current();
+        if (tip != null) {
+            // Snap to the tooltip: cover it (magnified) and the mouse pointer. If that would run
+            // off the screen, move the magnification centre so the magnified box fits.
+            TooltipBounds.Box b = tip.union(gmx - 2, gmy - 2).union(gmx + 10, gmy + 12);
+            float[] x = fit(b.x0(), b.x1(), g.guiWidth(), zoom);
+            float[] y = fit(b.y0(), b.y1(), g.guiHeight(), zoom);
+            zcx = x[0];
+            zcy = y[0];
+            gx0 = (int) Math.floor(x[1]);
+            gx1 = (int) Math.ceil(x[2]);
+            gy0 = (int) Math.floor(y[1]);
+            gy1 = (int) Math.ceil(y[2]);
+        } else {
+            gx0 = Math.round(gmx - Lens.width / 2f);
+            gy0 = Math.round(gmy - Lens.height / 2f);
+            gx1 = gx0 + Lens.width;
+            gy1 = gy0 + Lens.height;
+        }
+        int px0 = gx0 * scale, py0 = gy0 * scale, px1 = gx1 * scale, py1 = gy1 * scale;
 
         // 1. Background: the world or panorama as it was before any GUI, magnified.
         {
-            float cx = gmx * scale, cy = gmy * scale;
+            float cx = zcx * scale, cy = zcy * scale;
             int sw = Math.round((px1 - px0) / zoom), sh = Math.round((py1 - py0) / zoom);
             float sx = cx - (cx - px0) / zoom, sy = cy - (cy - py0) / zoom;
             pixels(g, scale, () -> ScreenCopy.WORLD.blitPixels(g, px0, py0, px1 - px0, py1 - py0, sx, sy, sw, sh));
@@ -97,9 +118,9 @@ public final class LensRenderer {
         g.nextStratum();
         g.enableScissor(gx0, gy0, gx1, gy1);
         g.pose().pushMatrix();
-        g.pose().translate(gmx, gmy);
+        g.pose().translate(zcx, zcy);
         g.pose().scale(zoom, zoom);
-        g.pose().translate(-gmx, -gmy);
+        g.pose().translate(-zcx, -zcy);
         LensLanguage.begin();
         inLensPass = true;
         try {
@@ -135,6 +156,30 @@ public final class LensRenderer {
                 }
             }
         });
+    }
+
+    /**
+     * For one axis: the magnification centre and the magnified extent [lo, hi] of the box
+     * [b0, b1], keeping the extent inside [0, limit] where it fits.
+     */
+    private static float[] fit(float b0, float b1, float limit, float zoom) {
+        float c = (b0 + b1) / 2;
+        float lo = c + zoom * (b0 - c) - 1, hi = c + zoom * (b1 - c) + 1;
+        if (hi - lo <= limit) {
+            // Moving the centre by d moves the magnified box by -(zoom - 1) * d.
+            if (hi > limit) {
+                float d = (hi - limit) / (zoom - 1);
+                c += d;
+                lo -= hi - limit;
+                hi = limit;
+            } else if (lo < 0) {
+                float d = -lo / (zoom - 1);
+                c -= d;
+                hi -= lo;
+                lo = 0;
+            }
+        }
+        return new float[] {c, Math.max(0, lo), Math.min(limit, hi)};
     }
 
     /** Runs drawing code with one GUI unit = one framebuffer pixel. */

@@ -11,7 +11,7 @@ All three keys can be changed under Options → Controls → Key Binds → Koine
 | Key | What it does |
 |---|---|
 | **Left Alt** (hold) | **Everything in English.** Every screen, the HUD, item names and the Jade/WAILA tooltip switch to English while held, and Koine Numerals is paused so numbers read 1, 2, 3. |
-| **Right Alt** (hold) | **Lens.** With a screen open (inventory, chests, menus, options, book, villager trades…), a small rounded lens follows the mouse and shows that part of the screen in English, slightly magnified. Tooltips under the lens are English too, and numbers are plain inside it. **Scroll** while holding it to make the lens bigger or smaller. With no screen open, it switches the HUD like Left Alt. |
+| **Right Alt** (hold) | **Lens.** With a screen open (inventory, chests, menus, options, book, villager trades…), a small rounded lens follows the mouse and shows that part of the screen in English, slightly magnified. When a tooltip is showing, the lens snaps to it and grows to cover the whole tooltip and the mouse pointer. Numbers are plain inside the lens. **Scroll** while holding it to make the lens bigger or smaller. With no screen open, it switches the HUD like Left Alt. |
 | **Middle click** on a Greek word | **Word card.** Shows the dictionary form, the English, a picture (the item, block, or spawn egg), and the verse from the word list (SBLGNT or LXX with the BSB/LXX English), with the word underlined in gold. If the whole line under the mouse is a game string, the card also gives the line in English. Click elsewhere or press Esc to close it. |
 | **K** | **Lexicon.** Searchable list of all 566 KoineMC words (phase 1 and phase 2). Type Greek with or without accents, or English. Click a word to see its card. |
 
@@ -55,7 +55,7 @@ update the cards; the columns are read by name.
 ## Install
 
 Needs Fabric Loader 0.17.3+ and Fabric API (which Jade already needs). Drop
-`koine-lens-0.2.0+mc1.21.11.jar` into your instance's `mods` folder. It works
+`koine-lens-0.3.0+mc1.21.11.jar` into your instance's `mods` folder. It works
 next to Koine Numerals.
 
 ## Build
