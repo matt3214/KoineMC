@@ -10,7 +10,7 @@ All three keys can be changed under Options → Controls → Key Binds → Koine
 
 | Key | What it does |
 |---|---|
-| **Left Alt** (hold) | **Lens.** With a screen open (inventory, chests, menus, options, book, villager trades…), a small rounded lens with a thin red border follows the mouse and shows that part of the screen in English, at normal size. When a tooltip is showing, the lens snaps to it (the Greek tooltip is hidden) and sizes itself to cover the English tooltip and the mouse pointer. The lens glides after the mouse with a little momentum. Numbers are plain inside the lens. **Scroll** while holding it to make the lens bigger or smaller. With no screen open, it switches the HUD like Right Alt. |
+| **Left Alt + E** (hold) | **Lens.** With a screen open (inventory, chests, menus, options, book, villager trades…), a small rounded lens follows the mouse and shows that part of the screen in English, at normal size. When a tooltip is showing, the lens snaps to it (the Greek tooltip is hidden) and sizes itself to cover the English tooltip and the mouse pointer. The lens glides after the mouse with a little momentum. Numbers are plain inside the lens. **Scroll** while holding it to make the lens bigger or smaller. With no screen open, it switches the HUD like Right Alt. |
 | **Right Alt** (hold) | **Everything in English.** Every screen, the HUD, item names and the Jade/WAILA tooltip switch to English while held, and Koine Numerals is paused so numbers read 1, 2, 3. |
 | **Middle click** on a Greek word | **Word card.** Shows the dictionary form, the English, a picture (the item, block, or spawn egg), and the verse from the word list (SBLGNT or LXX with the BSB/LXX English), with the word underlined in gold. If the whole line under the mouse is a game string, the card also gives the line in English. Click elsewhere or press Esc to close it. |
 | **K** | **Lexicon.** Searchable list of all 566 KoineMC words (phase 1 and phase 2). Type Greek with or without accents, or English. Click a word to see its card. |
@@ -22,8 +22,10 @@ the world. Rebind it if the red bothers you.
 
 ## The lamp (λύχνος)
 
-Peeking costs something while the world is running. A small lamp meter (bottom right) burns
-while you hold either Alt: a full lamp lasts about 30 seconds of peeking, and starting a peek
+Peeking costs something while the world is running. The lens border is the lamp: its amber stroke drains from the top centre down both sides to
+the bottom as oil burns, turns red on an empty lamp, and pulses each time a peek costs
+something. (With no screen open, a small meter in the bottom right shows it instead.) It burns
+while you hold the lens or Right Alt: a full lamp lasts about 30 seconds of peeking, and starting a peek
 costs a second's worth. It refills slowly (empty to full in about 10 minutes) while you play in
 Greek. The title screen, pause menu and options are always free.
 
@@ -78,7 +80,7 @@ update the cards; the columns are read by name.
 ## Install
 
 Needs Fabric Loader 0.17.3+ and Fabric API (which Jade already needs). Drop
-`koine-lens-0.7.0+mc1.21.11.jar` into your instance's `mods` folder. It works
+`koine-lens-0.7.1+mc1.21.11.jar` into your instance's `mods` folder. It works
 next to Koine Numerals.
 
 ## Build

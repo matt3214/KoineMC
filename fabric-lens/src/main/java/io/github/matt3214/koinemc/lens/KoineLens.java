@@ -30,13 +30,22 @@ public final class KoineLens implements ClientModInitializer {
         englishKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.koinelens.all_english", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_ALT, cat));
         lensKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.koinelens.lens_left", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, cat));
+                "key.koinelens.lens_alt", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_E, cat));
         lookupKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.koinelens.lookup", InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_MIDDLE, cat));
         lexiconKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.koinelens.lexicon", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, cat));
 
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "lamp"), (g, t) -> Lamp.render(g));
+        // Left Alt + E is the lens: don't let that E also open the inventory.
+        ClientTickEvents.START_CLIENT_TICK.register(mc -> {
+            if (!Lens.altDown()) return;
+            for (KeyMapping m : mc.options.keyMappings) {
+                if (m != lensKey && m.same(lensKey)) {
+                    while (m.consumeClick()) { }
+                }
+            }
+        });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             Lamp.tick(mc);
             while (lexiconKey.consumeClick()) {
@@ -54,6 +63,8 @@ public final class KoineLens implements ClientModInitializer {
                 return true;
             });
             ScreenKeyboardEvents.allowKeyPress(screen).register((s, ev) -> {
+                // Left Alt + E: the lens, not "close inventory".
+                if (Lens.altDown() && lensKey.matches(ev)) return false;
                 if (WordCard.isOpen() && ev.isEscape()) {
                     WordCard.close();
                     return false;

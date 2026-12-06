@@ -40,6 +40,19 @@ public final class Lamp {
         return ClientPlayNetworking.canSend(LensToll.Charge.TYPE);
     }
 
+    private static long lastPulse;
+
+    /** The empty lamp is being paid for in XP / hearts. */
+    public static boolean paying() {
+        return dry && running;
+    }
+
+    /** 1 just after a peek cost something, fading to 0 over 400 ms. */
+    public static float pulse() {
+        long age = System.currentTimeMillis() - lastPulse;
+        return age >= 400 ? 0 : 1 - age / 400f;
+    }
+
     public static float oil() {
         return oil;
     }
@@ -55,6 +68,7 @@ public final class Lamp {
             Lookups.begin(all ? "all" : "lens", mc);
             tollTicks = 0;
             if (running) {
+                lastPulse = System.currentTimeMillis();
                 if (oil >= START) oil -= START;
                 else if (!tollAvailable()) out = true;
                 else dry = true;
@@ -77,7 +91,10 @@ public final class Lamp {
                 }
                 // Empty lamp on a server with the mod: pay XP, then hearts, now and every 5 s.
                 if (dry) {
-                    if (tollTicks % 100 == 0) ClientPlayNetworking.send(new LensToll.Charge());
+                    if (tollTicks % 100 == 0) {
+                        ClientPlayNetworking.send(new LensToll.Charge());
+                        lastPulse = System.currentTimeMillis();
+                    }
                     tollTicks++;
                 }
             } else if (!peek) {
@@ -91,6 +108,7 @@ public final class Lamp {
     public static void render(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || (oil >= 1f && !peeking)) return;
+        if (mc.screen != null && Lens.active()) return; // the lens border shows the lamp
         Font font = mc.font;
         int w = 50, h = 4;
         int x = g.guiWidth() - w - 4, y = g.guiHeight() - h - 4;

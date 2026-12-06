@@ -17,7 +17,9 @@ import net.minecraft.client.gui.screens.Screen;
 public final class LensRenderer {
     /** Corner radius in GUI units. */
     private static final double RADIUS = 6;
-    private static final int BORDER = 0xFFD03030;
+    private static final int OIL = 0xFFE8A93A;   // lamp flame
+    private static final int DRY = 0xFFD03030;   // empty lamp: paying XP / hearts
+    private static final int UNLIT = 0x70201810; // burnt-out stroke
     private static boolean warned;
     private static boolean lensThisFrame;
     /** True while the screen is being redrawn inside the lens. */
@@ -165,23 +167,57 @@ public final class LensRenderer {
             }
         });
 
-        // 4. A thin red border along the rounded edge.
+        // 4. The border is the lamp (λύχνος): the lit stroke drains from the top centre down both
+        // sides to the bottom centre as oil burns, turns red on an empty lamp (paying XP or
+        // hearts), and flashes each time a peek costs something.
         g.nextStratum();
         int t = Math.max(1, Math.round(scale / 2f));
+        float oil = Lamp.oil();
+        boolean dry = Lamp.paying();
+        float pulse = Lamp.pulse();
+        int lit = lerp(dry ? DRY : OIL, 0xFFFFFFFF, 0.6f * pulse);
+        int unlit = lerp(UNLIT, dry ? DRY : OIL, pulse);
+        float cx = (px0 + px1) / 2f, halfW = (px1 - px0) / 2f, total = halfW * 2 + (py1 - py0);
+        // Path distance from top centre below which the stroke is burnt out.
+        float burnt = dry ? 0 : (1 - oil) * total;
         pixels(g, scale, () -> {
             double inner = Math.max(0, radius - t);
             for (int py = py0; py < py1; py++) {
                 int l = px0 + inset(py, py0, py1, radius), r = px1 - inset(py, py0, py1, radius);
-                if (py < py0 + t || py >= py1 - t) {
-                    g.fill(l, py, r, py + 1, BORDER);
-                    continue;
+                if (py < py0 + t) {
+                    // Top edge: burnt within `burnt` of the centre.
+                    split(g, py, l, r, cx - burnt, cx + burnt, unlit, lit);
+                } else if (py >= py1 - t) {
+                    // Bottom edge: path distance is total - |x - cx|; lit within the remainder.
+                    float m = total - burnt;
+                    split(g, py, l, r, cx - m, cx + m, lit, unlit);
+                } else {
+                    int c = halfW + (py - py0) >= burnt ? lit : unlit;
+                    int il = px0 + t + inset(py, py0 + t, py1 - t, inner);
+                    int ir = px1 - t - inset(py, py0 + t, py1 - t, inner);
+                    g.fill(l, py, Math.max(il, l + 1), py + 1, c);
+                    g.fill(Math.min(ir, r - 1), py, r, py + 1, c);
                 }
-                int il = px0 + t + inset(py, py0 + t, py1 - t, inner);
-                int ir = px1 - t - inset(py, py0 + t, py1 - t, inner);
-                g.fill(l, py, Math.max(il, l + 1), py + 1, BORDER);
-                g.fill(Math.min(ir, r - 1), py, r, py + 1, BORDER);
             }
         });
+    }
+
+    /** Fill row py from l to r: colour `in` inside [a, b), `out` elsewhere. */
+    private static void split(GuiGraphics g, int py, int l, int r, float a, float b, int in, int out) {
+        int ia = Math.max(l, Math.min(r, Math.round(a))), ib = Math.max(l, Math.min(r, Math.round(b)));
+        if (ia > l) g.fill(l, py, ia, py + 1, out);
+        if (ib > ia) g.fill(ia, py, ib, py + 1, in);
+        if (r > ib) g.fill(ib, py, r, py + 1, out);
+    }
+
+    private static int lerp(int a, int b, float f) {
+        f = Math.max(0, Math.min(1, f));
+        int out = 0;
+        for (int sh = 0; sh < 32; sh += 8) {
+            int ca = (a >>> sh) & 0xFF, cb = (b >>> sh) & 0xFF;
+            out |= Math.round(ca + (cb - ca) * f) << sh;
+        }
+        return out;
     }
 
     /** How far a rounded rectangle's edge is pulled in at pixel row py (0 outside the corners). */

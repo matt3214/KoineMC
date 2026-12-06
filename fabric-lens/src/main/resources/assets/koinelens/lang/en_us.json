@@ -1,7 +1,7 @@
 {
   "key.category.koinelens.main": "Koine Lens",
   "key.koinelens.all_english": "Everything in English (hold)",
-  "key.koinelens.lens_left": "Lens (hold)",
+  "key.koinelens.lens_alt": "Lens (hold Left Alt + this)",
   "key.koinelens.lookup": "Look up word",
   "key.koinelens.lexicon": "Lexicon",
   "koinelens.card.line": "In English:",

@@ -19,7 +19,12 @@ public final class Lens {
 
     /** Lens key (Right Alt) held. */
     public static boolean isHeld() {
-        return held(KoineLens.lensKey);
+        return altDown() && held(KoineLens.lensKey);
+    }
+
+    /** Left Alt is down (the lens is Left Alt + its key, E by default). */
+    public static boolean altDown() {
+        return InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), GLFW.GLFW_KEY_LEFT_ALT);
     }
 
     /** Whole-game English key (Left Alt) held, and the game is not already in English. */
