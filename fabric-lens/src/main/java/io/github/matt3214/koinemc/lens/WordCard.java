@@ -98,7 +98,7 @@ public final class WordCard {
         int textW = WIDTH - PAD * 2;
         int headW = c.entry() != null ? textW - PIC - 4 : textW;
         if (c.word() != null && !c.word().isEmpty()) {
-            out.add(new Line(Component.literal(c.word()).withStyle(ChatFormatting.BOLD).getVisualOrderText(), 0xFFFFE070, 0));
+            out.add(new Line(Component.literal(c.word()).getVisualOrderText(), 0xFFFFE070, 0));
         }
         LexiconData.Entry e = c.entry();
         if (e != null) {
@@ -145,7 +145,8 @@ public final class WordCard {
             else for (String f : bold.split("\\s+")) if (!f.isEmpty()) forms.add(f);
         }
         MutableComponent out = Component.empty();
-        Style strong = Style.EMPTY.withBold(true).withUnderlined(true).withColor(0xFFFFFF);
+        // Minecraft fakes bold by drawing each glyph twice, which smears the TTF Greek font.
+        Style strong = Style.EMPTY.withUnderlined(true).withColor(0xFFE070);
         int pos = 0;
         while (pos < text.length()) {
             int best = -1;

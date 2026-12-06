@@ -8,17 +8,21 @@ import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.TextureFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.resources.Identifier;
 
 /**
- * A copy of the rendered world (before any GUI is drawn) so the lens can show the
- * world behind the English UI instead of the Greek UI.
+ * A snapshot of the main framebuffer. The lens takes two: the world before any GUI
+ * (its background) and the finished Greek GUI (to round off the corners of the box).
  */
-public final class WorldCopy {
-    static final Identifier ID = Identifier.fromNamespaceAndPath(KoineLens.MOD_ID, "world_copy");
-    private static Holder holder;
-    private static int w, h;
+public final class ScreenCopy {
+    public static final ScreenCopy WORLD = new ScreenCopy("world_copy");
+    public static final ScreenCopy GUI = new ScreenCopy("gui_copy");
+
+    private final Identifier id;
+    private Holder holder;
+    private int w, h;
 
     private static final class Holder extends AbstractTexture {
         Holder() {
@@ -32,16 +36,17 @@ public final class WorldCopy {
         void resize(int width, int height) {
             close();
             GpuDevice device = RenderSystem.getDevice();
-            this.texture = device.createTexture(() -> "Koine Lens world copy",
+            this.texture = device.createTexture(() -> "Koine Lens copy",
                     GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING, TextureFormat.RGBA8, width, height, 1, 1);
             this.textureView = device.createTextureView(this.texture);
         }
     }
 
-    private WorldCopy() {}
+    private ScreenCopy(String name) {
+        this.id = Identifier.fromNamespaceAndPath(KoineLens.MOD_ID, name);
+    }
 
-    /** Copies the main framebuffer. Call before the GUI is drawn. */
-    public static boolean capture() {
+    public boolean capture() {
         try {
             Minecraft mc = Minecraft.getInstance();
             RenderTarget main = mc.getMainRenderTarget();
@@ -49,7 +54,7 @@ public final class WorldCopy {
             if (src == null) return false;
             if (holder == null) {
                 holder = new Holder();
-                mc.getTextureManager().register(ID, holder);
+                mc.getTextureManager().register(id, holder);
             }
             if (w != main.width || h != main.height || !holder.ready()) {
                 w = main.width;
@@ -59,14 +64,18 @@ public final class WorldCopy {
             RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(src, holder.getTexture(), 0, 0, 0, 0, 0, w, h);
             return true;
         } catch (Throwable t) {
-            KoineLens.LOG.warn("Lens could not copy the world image; using a plain background", t);
+            KoineLens.LOG.warn("Lens could not copy the screen image", t);
             return false;
         }
     }
 
-    /** Draws the part of the copy under the given GUI rectangle. Framebuffer rows run bottom-up. */
-    public static void blit(GuiGraphics g, int x0, int y0, int x1, int y1) {
-        float gw = g.guiWidth(), gh = g.guiHeight();
-        g.blit(ID, x0, y0, x1, y1, x0 / gw, x1 / gw, 1f - y0 / gh, 1f - y1 / gh);
+    /**
+     * Draws framebuffer pixels [x, x+width) x [y, y+height) (top-left origin) at the same
+     * place. The pose must map one unit to one framebuffer pixel. Rows run bottom-up in
+     * the framebuffer, hence the negative v height.
+     */
+    public void blitPixels(GuiGraphics g, int x, int y, int width, int height) {
+        if (width <= 0 || height <= 0 || w == 0) return;
+        g.blit(RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND, id, x, y, x, h - y, width, height, width, -height, w, h);
     }
 }

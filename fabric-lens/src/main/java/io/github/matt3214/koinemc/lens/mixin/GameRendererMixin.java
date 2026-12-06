@@ -7,7 +7,9 @@ import io.github.matt3214.koinemc.lens.Lens;
 import io.github.matt3214.koinemc.lens.LensLanguage;
 import io.github.matt3214.koinemc.lens.LensRenderer;
 import io.github.matt3214.koinemc.lens.TextCapture;
+import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.gui.render.GuiRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
@@ -42,7 +44,16 @@ abstract class GameRendererMixin {
 
     @Inject(method = "render", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/render/GuiRenderer;render(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V"))
-    private void koinelens$lens(DeltaTracker delta, boolean renderLevel, CallbackInfo ci, @Local GuiGraphics g) {
-        LensRenderer.render(g, delta);
+    private void koinelens$beforeGui(DeltaTracker delta, boolean renderLevel, CallbackInfo ci) {
+        LensRenderer.beforeGui();
+    }
+
+    /** Draws the GUI, then (when the lens or a word card is up) a second GUI pass on top. */
+    @WrapOperation(method = "render", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/render/GuiRenderer;render(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V"))
+    private void koinelens$secondPass(GuiRenderer renderer, GpuBufferSlice fog, Operation<Void> original,
+                                      DeltaTracker delta, boolean renderLevel, @Local GuiGraphics g) {
+        original.call(renderer, fog);
+        if (LensRenderer.afterGui(g, delta)) original.call(renderer, fog);
     }
 }

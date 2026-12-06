@@ -8,8 +8,8 @@ import org.lwjgl.glfw.GLFW;
 
 /** Lens key state and size. */
 public final class Lens {
-    public static int width = 180;
-    public static int height = 70;
+    /** Lens diameter in GUI units (an inventory slot is 18). */
+    public static int diameter = 36;
 
     private Lens() {}
 
@@ -38,8 +38,9 @@ public final class Lens {
     public static void resize(double scroll) {
         Window w = Minecraft.getInstance().getWindow();
         double f = Math.pow(1.15, scroll);
-        width = clamp((int) Math.round(width * f), 60, w.getGuiScaledWidth());
-        height = clamp((int) Math.round(height * f), 24, w.getGuiScaledHeight());
+        int grown = (int) Math.round(diameter * f);
+        if (grown == diameter) grown += scroll > 0 ? 1 : -1;
+        diameter = clamp(grown, 16, Math.min(w.getGuiScaledWidth(), w.getGuiScaledHeight()));
     }
 
     private static int clamp(int v, int lo, int hi) {
