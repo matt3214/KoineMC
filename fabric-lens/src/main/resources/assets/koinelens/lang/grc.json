@@ -1,0 +1,11 @@
+{
+  "key.category.koinelens.main": "Ἑρμηνεία",
+  "key.koinelens.all_english": "Ἑρμήνευε πάντα ἀγγλιστί (κράτει)",
+  "key.koinelens.lens_left": "Ἑρμήνευε μέρος ἀγγλιστί (κράτει)",
+  "key.koinelens.lookup": "Ζήτει τὴν λέξιν",
+  "key.koinelens.lexicon": "Λεξικόν",
+  "koinelens.card.line": "Ἀγγλιστί:",
+  "koinelens.card.notfound": "Οὔπω ἐστὶν ἐν τῷ καταλόγῳ.",
+  "koinelens.lexicon.title": "Λεξικόν",
+  "koinelens.lexicon.search": "Ζήτει ἑλληνιστὶ ἢ ἀγγλιστί"
+}
