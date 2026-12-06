@@ -3,6 +3,7 @@ package io.github.matt3214.koinemc.lens;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
@@ -35,7 +36,9 @@ public final class KoineLens implements ClientModInitializer {
         lexiconKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.koinelens.lexicon", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, cat));
 
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "lamp"), (g, t) -> Lamp.render(g));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            Lamp.tick(mc);
             while (lexiconKey.consumeClick()) {
                 if (mc.screen == null) mc.setScreen(new LexiconScreen(null));
             }
@@ -70,6 +73,7 @@ public final class KoineLens implements ClientModInitializer {
                 }
                 return true;
             });
+            ScreenEvents.afterRender(screen).register((s, g, x, y, d) -> Lamp.render(g));
             ScreenEvents.remove(screen).register(s -> WordCard.close());
         });
     }

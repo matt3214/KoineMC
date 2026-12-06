@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import io.github.matt3214.koinemc.lens.Lens;
 import io.github.matt3214.koinemc.lens.LensRenderer;
+import io.github.matt3214.koinemc.lens.Lookups;
 import io.github.matt3214.koinemc.lens.TooltipBounds;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -42,6 +43,7 @@ abstract class GuiGraphicsMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipComponent;renderText(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/gui/Font;II)V"))
     private void koinelens$text(ClientTooltipComponent c, GuiGraphics g, Font font, int x, int y, Operation<Void> original) {
         if (!koinelens$hideTooltip) original.call(c, g, font, x, y);
+        else if (c instanceof ClientTextTooltipAccessor t) Lookups.tooltip(t.koinelens$text());
     }
 
     @WrapOperation(method = "renderTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V",

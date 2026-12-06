@@ -24,7 +24,12 @@ public final class Lens {
 
     /** Whole-game English key (Left Alt) held, and the game is not already in English. */
     public static boolean fullEnglish() {
-        return held(KoineLens.englishKey) && LensLanguage.usable();
+        return fullEnglishHeld() && LensLanguage.usable() && Lamp.lit();
+    }
+
+    /** Whole-game English key held (ignoring the lamp). */
+    public static boolean fullEnglishHeld() {
+        return held(KoineLens.englishKey);
     }
 
     private static boolean held(KeyMapping mapping) {
@@ -40,7 +45,7 @@ public final class Lens {
 
     /** Lens shown: its key is held, the game is not in English, and the whole-game key is not held. */
     public static boolean active() {
-        return isHeld() && LensLanguage.usable() && !fullEnglish();
+        return isHeld() && LensLanguage.usable() && !fullEnglishHeld() && Lamp.lit();
     }
 
     /**

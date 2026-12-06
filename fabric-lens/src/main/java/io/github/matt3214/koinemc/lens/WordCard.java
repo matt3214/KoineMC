@@ -44,6 +44,7 @@ public final class WordCard {
         WordFinder.Hit hit = WordFinder.find(mx, my);
         if (hit == null) return false;
         open = contentFor(hit.word(), hit.line());
+        Lookups.card(hit.word(), hit.line(), open);
         Minecraft mc = Minecraft.getInstance();
         cardH = height(open);
         int w = mc.getWindow().getGuiScaledWidth(), h = mc.getWindow().getGuiScaledHeight();

@@ -107,6 +107,7 @@ public final class LensRenderer {
         int gx0 = Math.floorDiv(px0, scale), gy0 = Math.floorDiv(py0, scale);
         int gx1 = -Math.floorDiv(-px1, scale), gy1 = -Math.floorDiv(-py1, scale);
         int cx0 = gx0 * scale, cy0 = gy0 * scale, cx1 = gx1 * scale, cy1 = gy1 * scale;
+        Lookups.lensFrame(at[2], at[3], at[4], at[5]);
 
         // 1. Background: the world or panorama as it was before any GUI, magnified.
         {

@@ -19,6 +19,29 @@ Middle click is also Pick Block, so the Controls screen shows the two in red.
 That is harmless: the card only opens in screens, and Pick Block only works in
 the world. Rebind it if the red bothers you.
 
+
+## The lamp (λύχνος)
+
+Peeking costs something while the world is running. A small lamp meter (bottom right) burns
+while you hold either Alt: a full lamp lasts about 30 seconds of peeking, and starting a peek
+costs a second's worth. It refills slowly (empty to full in about 10 minutes) while you play in
+Greek. The title screen, pause menu and options are always free.
+
+When the lamp is empty:
+- in singleplayer, or on a server that also runs this mod, peeking keeps working but costs
+  7 XP points, or half a heart once you're out of XP, at the start and every 5 seconds held
+  (it never takes you below one heart; creative is free);
+- on any other server, the lens simply refuses until the lamp has oil again.
+
+## Lookup log
+
+Every peek is written to `.minecraft/koinelens/lookups.csv` so you can track what you look up
+over time. Each Alt press is one event: with no screen open it records every line on screen
+in Greek at that moment (Jade/WAILA, item counts, action bar); under the lens it records each
+line that passed under it and every line of a tooltip it covered (numbers included, with their
+value); Right Alt on a screen records the whole screen. A closing `end` row gives the key and
+seconds held. Middle-click word cards get `card` rows.
+
 ## How it works
 
 - The lens draws the open screen a second time with the language switched to
@@ -55,7 +78,7 @@ update the cards; the columns are read by name.
 ## Install
 
 Needs Fabric Loader 0.17.3+ and Fabric API (which Jade already needs). Drop
-`koine-lens-0.6.0+mc1.21.11.jar` into your instance's `mods` folder. It works
+`koine-lens-0.7.0+mc1.21.11.jar` into your instance's `mods` folder. It works
 next to Koine Numerals.
 
 ## Build
