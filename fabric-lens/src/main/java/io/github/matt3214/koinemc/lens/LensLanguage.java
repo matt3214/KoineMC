@@ -42,10 +42,12 @@ public final class LensLanguage {
         Language en = english();
         Language.inject(en);
         I18nInvoker.koinelens$setLanguage(en);
+        NumeralsCompat.suspend();
     }
 
     public static void end() {
         if (--depth > 0) return;
+        NumeralsCompat.restore();
         if (saved != null) {
             Language.inject(saved);
             I18nInvoker.koinelens$setLanguage(saved);

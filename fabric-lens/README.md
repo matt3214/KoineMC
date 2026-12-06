@@ -10,7 +10,7 @@ All three keys can be changed under Options → Controls → Key Binds → Koine
 
 | Key | What it does |
 |---|---|
-| **Left Alt** (hold) | **English lens.** With a screen open (inventory, chests, menus, options, book, villager trades…), a round lens (two inventory slots across) follows the mouse and shows that part of the screen in English. Tooltips under the lens are English too. **Scroll** while holding it to make the lens bigger or smaller. With no screen open, the whole HUD switches to English while held: item names over the hotbar, boss bars, titles, and the Jade/WAILA tooltip. |
+| **Left Alt** (hold) | **English lens.** With a screen open (inventory, chests, menus, options, book, villager trades…), a small rounded lens follows the mouse and shows that part of the screen in English, slightly magnified. Tooltips under the lens are English too, and Koine Numerals is paused inside it so numbers read 1, 2, 3. **Scroll** while holding it to make the lens bigger or smaller. With no screen open, the whole HUD switches to English while held: item names over the hotbar, boss bars, titles, and the Jade/WAILA tooltip. |
 | **Middle click** on a Greek word | **Word card.** Shows the dictionary form, the English, a picture (the item, block, or spawn egg), and the verse from the word list (SBLGNT or LXX with the BSB/LXX English), with the word underlined in gold. If the whole line under the mouse is a game string, the card also gives the line in English. Click elsewhere or press Esc to close it. |
 | **K** | **Lexicon.** Searchable list of all 566 KoineMC words (phase 1 and phase 2). Type Greek with or without accents, or English. Click a word to see its card. |
 
@@ -21,9 +21,11 @@ the world. Rebind it if the red bothers you.
 ## How it works
 
 - The lens draws the open screen a second time with the language switched to
-  `en_us`, in a second GUI pass clipped to the lens's bounding square. The GUI
-  can only clip to rectangles, so the corners outside the circle are covered
-  with a copy of the finished Greek frame, one pixel row at a time. The lens
+  `en_us`, scaled by 1.15 around the mouse, in a second GUI pass clipped to the
+  lens. The GUI only clips to sharp rectangles, so the rounded corners are made
+  by covering them with a copy of the finished Greek frame, one pixel row at a
+  time. The menu panorama is skipped in the redraw (it draws straight to the
+  screen) and taken from a copy instead. The lens
   background is a copy of the rendered world, so the English sits over the
   real scene. Nothing is changed on disk.
 - For the HUD, the game tick and the HUD are drawn in English while the key is

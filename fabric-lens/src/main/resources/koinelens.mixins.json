@@ -10,7 +10,8 @@
     "GuiRenderStateMixin",
     "I18nInvoker",
     "LanguageManagerMixin",
-    "MinecraftMixin"
+    "MinecraftMixin",
+    "PanoramaRendererMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

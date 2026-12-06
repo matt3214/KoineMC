@@ -5,18 +5,18 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
 
 /**
- * Draws the round lens: the open screen again, in English, inside a circle around the mouse.
+ * Draws the lens: the open screen again, in English and slightly magnified, inside a
+ * rounded rectangle around the mouse.
  *
- * The game's GUI can only clip to rectangles, so the frame is drawn in two GUI passes:
- * the normal (Greek) pass, then a second pass with the English redraw clipped to the
- * circle's bounding square, whose corners are covered with a copy of the finished Greek
- * pass one pixel row at a time.
+ * The game's GUI can only clip to sharp rectangles, so the frame is drawn in two GUI
+ * passes: the normal (Greek) pass, then a second pass with the English redraw, whose
+ * corners are rounded off with a copy of the finished Greek pass, one pixel row at a time.
  */
 public final class LensRenderer {
-    private static final int GOLD = 0xFFD8B060;
+    /** Corner radius in GUI units. */
+    private static final double RADIUS = 6;
     private static boolean warned;
     private static boolean lensThisFrame;
     /** True while the screen is being redrawn inside the lens. */
@@ -32,7 +32,8 @@ public final class LensRenderer {
     public static void beforeGui() {
         TextCapture.end();
         Minecraft mc = Minecraft.getInstance();
-        lensThisFrame = wantLens(mc) && (mc.level == null || ScreenCopy.WORLD.capture());
+        // Holds the world, or the menu panorama (which is drawn straight to the screen).
+        lensThisFrame = wantLens(mc) && ScreenCopy.WORLD.capture();
     }
 
     /**
@@ -54,26 +55,30 @@ public final class LensRenderer {
     private static void drawLens(GuiGraphics g, Minecraft mc, Screen screen, DeltaTracker delta) {
         Window win = mc.getWindow();
         int scale = win.getGuiScale();
-        double gmx = mc.mouseHandler.getScaledXPos(win), gmy = mc.mouseHandler.getScaledYPos(win);
+        float gmx = (float) mc.mouseHandler.getScaledXPos(win), gmy = (float) mc.mouseHandler.getScaledYPos(win);
         int mx = (int) gmx, my = (int) gmy;
-        // Circle in framebuffer pixels.
-        double cx = gmx * scale, cy = gmy * scale, r = Lens.diameter * scale / 2.0;
-        // Bounding square in GUI units, and the same square in pixels.
-        int gx0 = (int) Math.floor((cx - r) / scale), gy0 = (int) Math.floor((cy - r) / scale);
-        int gx1 = (int) Math.ceil((cx + r) / scale), gy1 = (int) Math.ceil((cy + r) / scale);
+        // The lens rectangle in GUI units, and the same rectangle in framebuffer pixels.
+        int gx0 = Math.round(gmx - Lens.width / 2f), gy0 = Math.round(gmy - Lens.height / 2f);
+        int gx1 = gx0 + Lens.width, gy1 = gy0 + Lens.height;
         int px0 = gx0 * scale, py0 = gy0 * scale, px1 = gx1 * scale, py1 = gy1 * scale;
+        float zoom = Lens.ZOOM;
 
-        // 1. Background: the world as it was before any GUI, or plain dark in menus.
-        if (mc.level != null) {
-            pixels(g, scale, () -> ScreenCopy.WORLD.blitPixels(g, px0, py0, px1 - px0, py1 - py0));
-        } else {
-            g.fill(gx0, gy0, gx1, gy1, 0xFF1A1A20);
+        // 1. Background: the world or panorama as it was before any GUI, magnified.
+        {
+            float cx = gmx * scale, cy = gmy * scale;
+            int sw = Math.round((px1 - px0) / zoom), sh = Math.round((py1 - py0) / zoom);
+            float sx = cx - (cx - px0) / zoom, sy = cy - (cy - py0) / zoom;
+            pixels(g, scale, () -> ScreenCopy.WORLD.blitPixels(g, px0, py0, px1 - px0, py1 - py0, sx, sy, sw, sh));
         }
 
-        // 2. The screen again, in English, clipped to the square.
+        // 2. The screen again, in English, magnified around the mouse and clipped to the lens.
         // Elements in one stratum are re-ordered when drawn, so each layer gets its own.
         g.nextStratum();
         g.enableScissor(gx0, gy0, gx1, gy1);
+        g.pose().pushMatrix();
+        g.pose().translate(gmx, gmy);
+        g.pose().scale(zoom, zoom);
+        g.pose().translate(-gmx, -gmy);
         LensLanguage.begin();
         inLensPass = true;
         try {
@@ -90,48 +95,25 @@ public final class LensRenderer {
         } finally {
             inLensPass = false;
             LensLanguage.end();
+            g.pose().popMatrix();
             g.disableScissor();
         }
 
-        // 3. Round it off: outside the circle, put back the Greek pass; then a gold rim.
+        // 3. Round the corners: outside them, put back the finished Greek frame, row by row.
         g.nextStratum();
-        double rim = Math.max(1.5, scale * 0.75);
+        double radius = Math.min(RADIUS * scale, Math.min(px1 - px0, py1 - py0) / 2.0);
         pixels(g, scale, () -> {
-            for (int py = py0; py < py1; py++) {
-                double dy = py + 0.5 - cy;
-                double half = Math.abs(dy) < r ? Math.sqrt(r * r - dy * dy) : 0;
-                int left = (int) Math.round(cx - half), right = (int) Math.round(cx + half);
-                if (half == 0) {
-                    ScreenCopy.GUI.blitPixels(g, px0, py, px1 - px0, 1);
-                    continue;
-                }
-                ScreenCopy.GUI.blitPixels(g, px0, py, left - px0, 1);
-                ScreenCopy.GUI.blitPixels(g, right, py, px1 - right, 1);
-            }
-        });
-        g.nextStratum();
-        pixels(g, scale, () -> {
-            double ro = r + rim / 2, ri = r - rim / 2;
-            for (int py = (int) Math.floor(cy - ro); py <= (int) Math.ceil(cy + ro); py++) {
-                double dy = py + 0.5 - cy;
-                if (Math.abs(dy) >= ro) continue;
-                double outer = Math.sqrt(ro * ro - dy * dy);
-                double inner = Math.abs(dy) < ri ? Math.sqrt(ri * ri - dy * dy) : 0;
-                int a = (int) Math.round(cx - outer), b = (int) Math.round(cx - inner);
-                int c = (int) Math.round(cx + inner), d = (int) Math.round(cx + outer);
-                if (inner == 0) {
-                    g.fill(a, py, d, py + 1, GOLD);
-                } else {
-                    g.fill(a, py, Math.max(b, a + 1), py + 1, GOLD);
-                    g.fill(Math.min(c, d - 1), py, d, py + 1, GOLD);
+            int rows = (int) Math.ceil(radius);
+            for (int i = 0; i < rows; i++) {
+                double d = radius - (i + 0.5);
+                int inset = (int) Math.round(radius - Math.sqrt(Math.max(0, radius * radius - d * d)));
+                if (inset <= 0) continue;
+                for (int py : new int[] {py0 + i, py1 - 1 - i}) {
+                    ScreenCopy.GUI.blitPixels(g, px0, py, inset, 1);
+                    ScreenCopy.GUI.blitPixels(g, px1 - inset, py, inset, 1);
                 }
             }
         });
-        Component tag = Component.literal("EN");
-        int tw = mc.font.width(tag);
-        int tx = (int) Math.round((cx + r * 0.62) / scale), ty = (int) Math.round((cy + r * 0.62) / scale);
-        g.fill(tx, ty, tx + tw + 3, ty + 9, GOLD);
-        g.drawString(mc.font, tag, tx + 2, ty + 1, 0xFF201000, false);
     }
 
     /** Runs drawing code with one GUI unit = one framebuffer pixel. */

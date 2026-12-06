@@ -75,7 +75,12 @@ public final class ScreenCopy {
      * the framebuffer, hence the negative v height.
      */
     public void blitPixels(GuiGraphics g, int x, int y, int width, int height) {
-        if (width <= 0 || height <= 0 || w == 0) return;
-        g.blit(RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND, id, x, y, x, h - y, width, height, width, -height, w, h);
+        blitPixels(g, x, y, width, height, x, y, width, height);
+    }
+
+    /** Draws source pixels [sx, sx+sw) x [sy, sy+sh) into the destination rectangle (scaled). */
+    public void blitPixels(GuiGraphics g, int x, int y, int width, int height, float sx, float sy, int sw, int sh) {
+        if (width <= 0 || height <= 0 || sw <= 0 || sh <= 0 || w == 0) return;
+        g.blit(RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND, id, x, y, sx, h - sy, width, height, sw, -sh, w, h);
     }
 }
