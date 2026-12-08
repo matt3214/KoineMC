@@ -3,9 +3,27 @@
 Party games played on the Koine names of things, for the KoineMC Koine Greek
 resource pack. Fabric, Minecraft 1.21.11. Needs Fabric API.
 
-Install it on the server. For single player, your own game is the server, so
-just drop it in `mods/`. Players without the mod can still join and play; they
-see the Koine text the server sends.
+## Servers
+
+Koine Games runs on the server. On a dedicated Fabric server, put the jar and
+Fabric API in the server's `mods/`; for single player (or a LAN world), your own
+game is the server, so just drop it in your `mods/`.
+
+- **Who can run what:** `/session start`, `stop` and `skip` need op (permission
+  level 2). In single player the world's owner can always use them, cheats on or
+  off. `/session help`, `/session modes` and playing (moving, typing guesses) are
+  open to everyone.
+- **Players don't need the mod.** Vanilla or Fabric clients without it can join
+  and play every mode: the server sends all game text, with Koine built in as
+  the fallback, and all visuals are vanilla (titles, boss bars, wool, lava, item
+  displays).
+- **What players should have:** the KoineMC resource pack with Minecraft's
+  language set to Koine, so block and item names show in Koine everywhere (the
+  game sends names as translation keys; without the pack they show in the
+  player's own language, which makes the games much easier). Koine Lens, if
+  installed, still shows English while held.
+- **Say its name** calls OpenRouter from the server, so the key goes in the
+  *server's* `config/koinegames.json` (or its `OPENROUTER_API_KEY`).
 
 ## Sessions
 
@@ -64,9 +82,12 @@ have worked, nearby ones first.
 `/session start sayname [rounds=10] [seconds=30]`
 
 An item from the study word list (the Anki deck's words that are items) floats
-in front of every player. Type its Koine name in chat; answers are hidden from
-the others until the reveal, and you can change yours until time runs out. At
-half time players who haven't answered get a hint (first letter and length).
+in front of every player. Guess its Koine name in chat, as often as you like,
+skribbl.io style: wrong guesses show in public chat; an exact guess is hidden and
+announced as "X found the name!"; a very close one (a couple of letters off) is
+hidden and only the guesser is told it's close. The round ends when everyone has
+found it or time runs out; your last guess is what gets scored. At half time
+players still guessing get a hint (first letter and length).
 
 Scoring: an answer that matches the lexicon form or the in-game name (ignoring
 accents, breathings, case and a leading article) scores 4 straight away. Every

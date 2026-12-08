@@ -28,6 +28,7 @@ public final class SayNameSession extends Session {
     private final int roundTicks;
     private final ServerBossEvent bar = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
     private final Map<UUID, String> answers = new LinkedHashMap<>();
+    private final Set<UUID> solved = new HashSet<>();
     private final Set<Lexicon.Word> used = new HashSet<>();
 
     private Phase phase = Phase.PAUSE;
@@ -46,7 +47,7 @@ public final class SayNameSession extends Session {
     @Override
     public void start() {
         broadcast(Msg.t("koinegames.sayname.start",
-            "Ἄρχεται ὁ ἀγὼν τῶν ὀνομάτων. Ὅταν φανῇ τι, γράψον τὸ ὄνομα αὐτοῦ ἐν τῇ ὁμιλίᾳ· οἱ ἄλλοι οὐκ ὄψονται ἕως τῆς κρίσεως.")
+            "Ἄρχεται ὁ ἀγὼν τῶν ὀνομάτων. Ὅταν φανῇ τι, μάντευε τὸ ὄνομα ἐν τῇ ὁμιλίᾳ ὁσάκις θέλεις· τὰ ὀρθὰ καὶ τὰ ἐγγὺς κρύπτεται.")
             .withStyle(ChatFormatting.GOLD));
         if (GamesConfig.get().key().isEmpty())
             broadcast(Msg.t("koinegames.sayname.nokey",
@@ -64,15 +65,36 @@ public final class SayNameSession extends Session {
         if (phase == Phase.ASK) ticksLeft = 1;
     }
 
+    /**
+     * Guessing works like skribbl.io: guesses appear in public chat so everyone sees them,
+     * except an exact answer (hidden, announced as "X found it") or a very close one
+     * (hidden, "close!" told only to the guesser), so the name isn't given away. Guess as
+     * often as you like until you get it; your last guess is what the judges score.
+     */
     @Override
     public boolean onChat(ServerPlayer p, String text) {
         if (phase != Phase.ASK || !participants.contains(p.getUUID())) return true;
-        String answer = text.strip();
-        if (answer.isEmpty()) return false;
-        answers.put(p.getUUID(), answer);
-        actionBar(p, Msg.t("koinegames.sayname.received", "Ἐγράφη· «%s»", answer).withStyle(ChatFormatting.AQUA));
-        p.sendSystemMessage(Msg.t("koinegames.sayname.received", "Ἐγράφη· «%s»", answer).withStyle(ChatFormatting.GRAY));
-        return false;
+        String guess = text.strip();
+        if (guess.isEmpty()) return false;
+        UUID id = p.getUUID();
+        if (solved.contains(id)) {
+            actionBar(p, Msg.t("koinegames.sayname.solved_quiet", "Ἤδη εὗρες· σιώπα!").withStyle(ChatFormatting.GRAY));
+            return false; // already solved: keep quiet so others aren't helped
+        }
+        answers.put(id, guess);
+        if (Answers.exact(guess, word.references())) {
+            solved.add(id);
+            sound(p, SoundEvents.PLAYER_LEVELUP, 1.4f);
+            actionBar(p, Msg.t("koinegames.sayname.you_found", "Εὖγε! «%s»", guess).withStyle(ChatFormatting.GREEN));
+            broadcast(Msg.t("koinegames.sayname.found_by", "%s εὗρεν τὸ ὄνομα!", p.getDisplayName()).withStyle(ChatFormatting.GREEN));
+            return false;
+        }
+        if (Answers.localScore(guess, word.references()) >= 3) {
+            actionBar(p, Msg.t("koinegames.sayname.close", "«%s» ἐγγύς ἐστιν!", guess).withStyle(ChatFormatting.YELLOW));
+            p.sendSystemMessage(Msg.t("koinegames.sayname.close", "«%s» ἐγγύς ἐστιν!", guess).withStyle(ChatFormatting.YELLOW));
+            return false;
+        }
+        return true; // a wrong guess: everyone sees it
     }
 
     @Override
@@ -92,8 +114,8 @@ public final class SayNameSession extends Session {
                 if (ticksLeft == 5 * 20) bar.setColor(BossEvent.BossBarColor.RED);
                 int secs = ticksLeft / 20;
                 if (ticksLeft % 20 == 0 && secs >= 1 && secs <= 3)
-                    for (ServerPlayer p : active) if (!answers.containsKey(p.getUUID())) sound(p, SoundEvents.NOTE_BLOCK_HAT.value(), 1.0f);
-                boolean everyone = !active.isEmpty() && active.stream().allMatch(p -> answers.containsKey(p.getUUID()));
+                    for (ServerPlayer p : active) if (!solved.contains(p.getUUID())) sound(p, SoundEvents.NOTE_BLOCK_HAT.value(), 1.0f);
+                boolean everyone = !active.isEmpty() && active.stream().allMatch(p -> solved.contains(p.getUUID()));
                 if (ticksLeft <= 0 || everyone) startJudging();
             }
             case JUDGING -> { /* waiting for the panel; reveal() moves on */ }
@@ -103,6 +125,7 @@ public final class SayNameSession extends Session {
     private void beginRound() {
         round++;
         answers.clear();
+        solved.clear();
         hinted = false;
         enrolOnlinePlayers();
         word = pickWord();
@@ -142,7 +165,7 @@ public final class SayNameSession extends Session {
         int letters = bare.replace(" ", "").length();
         Component hint = Msg.t("koinegames.sayname.hint", "Βοήθεια· ἄρχεται ἀπὸ τοῦ %1$s, γράμματα %2$s.",
             String.valueOf(GreekLetters.upper(first)), letters).withStyle(ChatFormatting.LIGHT_PURPLE);
-        for (ServerPlayer p : active) if (!answers.containsKey(p.getUUID())) p.sendSystemMessage(hint);
+        for (ServerPlayer p : active) if (!solved.contains(p.getUUID())) p.sendSystemMessage(hint);
     }
 
     private void startJudging() {

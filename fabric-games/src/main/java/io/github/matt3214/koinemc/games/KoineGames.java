@@ -13,6 +13,7 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -52,24 +53,35 @@ public final class KoineGames implements ModInitializer {
     }
 
     static LiteralArgumentBuilder<CommandSourceStack> command() {
-        LiteralArgumentBuilder<CommandSourceStack> start = literal("start");
+        LiteralArgumentBuilder<CommandSourceStack> start = literal("start").requires(KoineGames::canRun);
         for (GameMode mode : Modes.ALL) start.then(mode.command(literal(mode.id()), KoineGames::launch));
         return literal("session")
             .executes(KoineGames::listModes)
             .then(start)
             .then(literal("modes").executes(KoineGames::listModes))
             .then(helpNode())
-            .then(literal("stop").executes(c -> {
+            .then(literal("stop").requires(KoineGames::canRun).executes(c -> {
                 if (session == null) return noSession(c);
                 session.stop();
                 session = null;
                 return 1;
             }))
-            .then(literal("skip").executes(c -> {
+            .then(literal("skip").requires(KoineGames::canRun).executes(c -> {
                 if (session == null) return noSession(c);
                 session.skip();
                 return 1;
             }));
+    }
+
+    /**
+     * Starting, stopping and skipping need op (permission level 2) on a server. In single
+     * player the world's owner can always run them, even with cheats off. Help, the mode
+     * list and playing (answers in chat) are open to everyone.
+     */
+    static boolean canRun(CommandSourceStack src) {
+        if (Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(src)) return true;
+        ServerPlayer p = src.getPlayer();
+        return p != null && src.getServer().isSingleplayer() && src.getServer().isSingleplayerOwner(p.nameAndId());
     }
 
     private static int launch(CommandContext<CommandSourceStack> c, Session next) {
