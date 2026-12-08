@@ -75,10 +75,10 @@ public final class FirstLetterSession extends Session {
         ticksLeft--;
         bar.setProgress(Math.max(0f, ticksLeft / (float) roundTicks));
         if (ticksLeft == 5 * 20) bar.setColor(BossEvent.BossBarColor.RED);
-        int secs = ticksLeft / 20;
-        if (ticksLeft % 20 == 0 && secs >= 1 && secs <= 3) {
-            for (ServerPlayer p : active) if (!found.contains(p.getUUID())) sound(p, SoundEvents.NOTE_BLOCK_HAT.value(), 1.0f);
-        }
+        List<ServerPlayer> searching = new ArrayList<>();
+        for (ServerPlayer p : active) if (!found.contains(p.getUUID())) searching.add(p);
+        String upper = String.valueOf(GreekLetters.upper(letter));
+        countdown(ticksLeft, searching, Component.literal(upper + " " + letter).withStyle(ChatFormatting.GOLD), null);
 
         boolean everyone = !active.isEmpty() && active.stream().allMatch(p -> found.contains(p.getUUID()));
         if (ticksLeft <= 0 || everyone) endRound();
@@ -97,7 +97,7 @@ public final class FirstLetterSession extends Session {
         bar.setName(Msg.t("koinegames.firstletter.bar", "Ζήτει κύβον ἀπὸ τοῦ %1$s ἀρχόμενον (%2$s/%3$s)", upper, round, rounds));
         bar.setColor(BossEvent.BossBarColor.YELLOW);
         bar.setProgress(1f);
-        Component title = Component.literal(upper + " " + letter).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
+        Component title = Component.literal(upper + " " + letter).withStyle(ChatFormatting.GOLD);
         Component subtitle = Component.literal(GreekLetters.name(letter)).withStyle(ChatFormatting.YELLOW);
         for (ServerPlayer p : activePlayers()) {
             bar.addPlayer(p);
@@ -127,6 +127,7 @@ public final class FirstLetterSession extends Session {
         actionBar(p, Msg.t("koinegames.firstletter.found", "Εὖγε! %1$s (+%2$s)", BlockNames.component(shown), pts)
             .withStyle(ChatFormatting.GREEN));
         sound(p, SoundEvents.PLAYER_LEVELUP, 1.4f);
+        foundTitle(p, Component.empty().append(BlockNames.component(shown)).append(Component.literal("  +" + pts).withStyle(ChatFormatting.YELLOW)));
         broadcast(Msg.t("koinegames.firstletter.found_by", "%1$s εὗρεν· %2$s", p.getDisplayName(), BlockNames.component(shown))
             .withStyle(ChatFormatting.GREEN));
     }

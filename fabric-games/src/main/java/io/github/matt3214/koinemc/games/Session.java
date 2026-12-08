@@ -64,6 +64,7 @@ public abstract class Session {
     /** /session stop. Subclasses clean up (boss bars etc.) and call super. */
     public void stop() {
         finished = true;
+        Sidebar.close();
         broadcast(Msg.t("koinegames.stopped", "Ἐπαύσατο ὁ ἀγών.").withStyle(ChatFormatting.GRAY));
     }
 
@@ -78,6 +79,7 @@ public abstract class Session {
             participants.add(p.getUUID());
             scores.putIfAbsent(p.getUUID(), 0);
             playerNames.put(p.getUUID(), p.getGameProfile().name());
+            Sidebar.set(playerNames.get(p.getUUID()), scores.get(p.getUUID()));
         }
     }
 
@@ -91,6 +93,62 @@ public abstract class Session {
 
     protected void addPoints(ServerPlayer p, int points) {
         scores.merge(p.getUUID(), points, Integer::sum);
+        playerNames.putIfAbsent(p.getUUID(), p.getGameProfile().name());
+        Sidebar.set(playerNames.get(p.getUUID()), scores.get(p.getUUID()));
+    }
+
+    // ---- big text in the middle of the screen ----
+
+    /** Greek numerals 1-3 for the countdown, with the keraia (U+0374). */
+    private static final String[] COUNT = {"", "αʹ", "βʹ", "γʹ"};
+
+    /**
+     * The last three seconds of a timed call: the call stays as the big title and a red
+     * γʹ βʹ αʹ ticks under it, with a click. Call every tick with the ticks left.
+     */
+    protected void countdown(int ticksLeft, Collection<ServerPlayer> players, Component call, Component extra) {
+        if (ticksLeft % 20 != 0) return;
+        int s = ticksLeft / 20;
+        if (s < 1 || s > 3) return;
+        MutableComponent sub = Component.empty();
+        if (extra != null) sub.append(extra).append(Component.literal("   "));
+        sub.append(Component.literal(COUNT[s]).withStyle(ChatFormatting.RED));
+        for (ServerPlayer p : players) {
+            title(p, call, sub, 0, 25, 0);
+            sound(p, SoundEvents.NOTE_BLOCK_HAT.value(), 0.8f + 0.2f * (3 - s));
+        }
+    }
+
+    /** "Εὖγε!" big and green, with what you found under it. */
+    protected static void foundTitle(ServerPlayer p, Component what) {
+        title(p, Msg.t("koinegames.well_done", "Εὖγε!").withStyle(ChatFormatting.GREEN),
+            what.copy().withStyle(ChatFormatting.WHITE), 0, 30, 10);
+    }
+
+    /** Shown to everyone when a session begins: the game's name and a short line. */
+    void intro(Component modeTitle) {
+        Component sub = Msg.t("koinegames.begin", "Ἄρχεται ὁ ἀγών").withStyle(ChatFormatting.YELLOW);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) if (!p.isSpectator()) title(p, modeTitle.copy().withStyle(ChatFormatting.GOLD), sub, 5, 40, 10);
+    }
+
+    private static String ordinal(int place) {
+        String[] g = {"αʹ", "βʹ", "γʹ", "δʹ", "εʹ", "ϛʹ", "ζʹ", "ηʹ", "θʹ", "ιʹ"};
+        return place <= g.length ? g[place - 1] : String.valueOf(place);
+    }
+
+    /** Final standings in chat, one line per player, best first. */
+    private void standings() {
+        List<Map.Entry<UUID, Integer>> sorted = new ArrayList<>(scores.entrySet());
+        sorted.sort((a, b) -> b.getValue() - a.getValue());
+        int place = 0, last = Integer.MIN_VALUE;
+        for (int i = 0; i < sorted.size(); i++) {
+            int s = sorted.get(i).getValue();
+            if (s != last) { place = i + 1; last = s; }
+            ChatFormatting colour = place == 1 ? ChatFormatting.GOLD : place == 2 ? ChatFormatting.WHITE : place == 3 ? ChatFormatting.RED : ChatFormatting.GRAY;
+            broadcast(Component.literal(ordinal(place) + "  ").withStyle(colour)
+                .append(Component.literal(playerNames.get(sorted.get(i).getKey())).withStyle(ChatFormatting.WHITE))
+                .append(Component.literal("  " + s).withStyle(ChatFormatting.YELLOW)));
+        }
     }
 
     protected Component scoreLine() {
@@ -112,18 +170,20 @@ public abstract class Session {
         List<String> winners = new ArrayList<>();
         scores.forEach((id, s) -> { if (s == best && best > 0) winners.add(playerNames.get(id)); });
         broadcast(Msg.t("koinegames.end", "Τέλος τοῦ ἀγῶνος.").withStyle(ChatFormatting.GOLD));
-        broadcast(scoreLine());
+        standings();
+        Sidebar.heading(Msg.t("koinegames.final", "Τέλος τοῦ ἀγῶνος").withStyle(ChatFormatting.GOLD));
+        Sidebar.closeAfter(20 * 20);
         MutableComponent result;
         boolean solo = participants.size() == 1;
         if (solo) result = Msg.t("koinegames.solo", "Ἔλαβες %s.", best);
         else if (winners.isEmpty()) result = Msg.t("koinegames.nobody", "Οὐδεὶς ἐνίκησεν.");
         else if (winners.size() == 1) result = Msg.t("koinegames.winner", "Ἐνίκησεν %s!", winners.get(0));
         else result = Msg.t("koinegames.winners", "Ἐνίκησαν %s!", String.join(", ", winners));
-        result.withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
+        result.withStyle(ChatFormatting.GOLD);
         broadcast(result);
         // Title: the winner's name big, the verb small, so long names still fit.
         Component big = solo || winners.isEmpty() ? result
-            : Component.literal(String.join(", ", winners)).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
+            : Component.literal(String.join(", ", winners)).withStyle(ChatFormatting.GOLD);
         Component small = solo || winners.isEmpty() ? Component.empty()
             : Msg.t(winners.size() == 1 ? "koinegames.won" : "koinegames.won_plural", winners.size() == 1 ? "ἐνίκησεν" : "ἐνίκησαν")
                 .withStyle(ChatFormatting.YELLOW);
@@ -171,6 +231,8 @@ public abstract class Session {
         p.setHealth(p.getMaxHealth());
         p.clearFire();
         broadcast(Msg.t("koinegames.out", "%s ἐξέπεσεν.", p.getDisplayName()).withStyle(ChatFormatting.RED));
+        title(p, Msg.t("koinegames.you_out", "Ἐξέπεσες").withStyle(ChatFormatting.RED),
+            Msg.t("koinegames.watch", "θεώρει τοὺς λοιπούς").withStyle(ChatFormatting.GRAY), 0, 40, 10);
         sound(p, SoundEvents.ITEM_BREAK.value(), 0.8f);
     }
 

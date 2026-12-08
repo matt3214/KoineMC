@@ -52,6 +52,7 @@ public final class BlockPartySession extends Session {
     private int callTicks;
     private PartyCategories.Category called, previous;
     private boolean hinted;
+    private Component hintLine;
     private boolean multiplayer;
 
     BlockPartySession(MinecraftServer server, ServerLevel level, Vec3 center, int maxRounds, double startSeconds) {
@@ -116,6 +117,7 @@ public final class BlockPartySession extends Session {
             case CALL -> {
                 bar.setProgress(Math.max(0f, ticks / (float) callTicks));
                 if (!hinted && ticks <= callTicks / 2) hint();
+                countdown(ticks, alivePlayers(), called.name().copy().withStyle(ChatFormatting.WHITE), hintLine);
                 if (ticks <= 0) drop();
             }
             case DROP -> {
@@ -184,6 +186,7 @@ public final class BlockPartySession extends Session {
         round++;
         phase = Phase.CALL;
         hinted = false;
+        hintLine = null;
         double secs = Math.max(2.0, startSeconds * Math.pow(0.92, round - 1));
         callTicks = ticks = (int) Math.round(secs * 20);
         Component name = called.name();
@@ -191,7 +194,7 @@ public final class BlockPartySession extends Session {
         bar.setColor(BossEvent.BossBarColor.WHITE);
         bar.setProgress(1f);
         for (ServerPlayer p : activePlayers()) {
-            title(p, name.copy().withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD), Component.empty(), 0, callTicks + 10, 5);
+            title(p, name.copy().withStyle(ChatFormatting.WHITE), Component.empty(), 0, callTicks + 10, 5);
             sound(p, SoundEvents.NOTE_BLOCK_PLING.value(), 1.0f + round * 0.03f);
         }
         KoineGames.LOG.info("Koine Games: blockparty round {}, {}", round, called.id());
@@ -210,8 +213,9 @@ public final class BlockPartySession extends Session {
             names.append(BlockNames.component(list.get(i)));
         }
         names.withStyle(ChatFormatting.YELLOW);
+        hintLine = names;
         for (ServerPlayer p : activePlayers())
-            title(p, called.name().copy().withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD), names, 0, ticks + 10, 5);
+            title(p, called.name().copy().withStyle(ChatFormatting.WHITE), names, 0, ticks + 10, 5);
     }
 
     private void drop() {
@@ -225,7 +229,10 @@ public final class BlockPartySession extends Session {
                             for (int dz = 0; dz < TILE; dz++)
                                 changes.set(pos.set(x0 + tx * TILE + dx, layerY(l), z0 + tz * TILE + dz), Blocks.AIR.defaultBlockState());
         bar.setColor(BossEvent.BossBarColor.RED);
-        for (ServerPlayer p : activePlayers()) sound(p, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 0.6f);
+        for (ServerPlayer p : activePlayers()) {
+            sound(p, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 0.6f);
+            title(p, Component.empty(), Msg.t("koinegames.blockparty.drop", "Πίπτουσιν!").withStyle(ChatFormatting.RED), 0, 25, 5);
+        }
         previous = called;
         phase = Phase.DROP;
         ticks = DROP_TICKS;

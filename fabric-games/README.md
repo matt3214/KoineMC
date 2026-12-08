@@ -38,6 +38,18 @@ One session (one game) runs at a time.
 | `/session skip` | End the current round early |
 | `/session stop` | Stop the session (arenas are cleaned up) |
 
+
+### On screen
+
+Every game shows its name in big text when it starts. Calls (the letter, the
+category, "Τί ἐστιν τοῦτο;", the wanted item) come up as titles, with a red
+γʹ βʹ αʹ under them for the last three seconds. "Εὖγε!" flashes when you find
+it, "Ἐξέπεσες" when you're knocked out, and the winner's name at the end. A
+sidebar scoreboard shows live points; at the end it shows the final standings
+for 20 seconds, the chat lists them ranked, and the world's own sidebar comes
+back. No fake bold is used, since it doubles Greek accents. The console's chat
+name shows as Ὑπηρέτης.
+
 ## Options at a glance
 
 Options are optional but positional: to set the second, give the first.

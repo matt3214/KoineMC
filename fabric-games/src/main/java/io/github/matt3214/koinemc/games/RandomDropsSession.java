@@ -129,9 +129,12 @@ public final class RandomDropsSession extends Session {
     private void callWanted() {
         wantedIn = WANTED_EVERY;
         wanted = link(COMMON[random.nextInt(COMMON.length)]);
-        Component name = wantedName().copy().withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
+        Component name = wantedName().copy().withStyle(ChatFormatting.GOLD);
         broadcast(Msg.t("koinegames.randomdrops.wanted", "Ζητεῖται· %s. Ὁ πρῶτος ἔχων λαμβάνει εʹ.", name).withStyle(ChatFormatting.YELLOW));
-        for (ServerPlayer p : activePlayers()) sound(p, SoundEvents.NOTE_BLOCK_BELL.value(), 1.2f);
+        for (ServerPlayer p : activePlayers()) {
+            sound(p, SoundEvents.NOTE_BLOCK_BELL.value(), 1.2f);
+            title(p, Msg.t("koinegames.randomdrops.wanted_title", "Ζητεῖται").withStyle(ChatFormatting.YELLOW), name, 5, 50, 10);
+        }
     }
 
     private void checkWanted() {
@@ -142,6 +145,7 @@ public final class RandomDropsSession extends Session {
                 broadcast(Msg.t("koinegames.randomdrops.got_wanted", "%1$s ἔχει %2$s (+5)", p.getDisplayName(), wantedName())
                     .withStyle(ChatFormatting.GREEN));
                 sound(p, SoundEvents.PLAYER_LEVELUP, 1.2f);
+                foundTitle(p, Component.empty().append(wantedName()).append(Component.literal("  +5").withStyle(ChatFormatting.YELLOW)));
                 wanted = null;
                 return;
             }

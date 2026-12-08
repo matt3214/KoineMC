@@ -121,6 +121,7 @@ public final class LavaRiseSession extends Session {
         }
         p.getInventory().add(new ItemStack(block.asItem(), 1));
         actionBar(p, Msg.t("koinegames.lavarise.reward", "Εὖγε! +αʹ %s", BlockNames.component(block)).withStyle(ChatFormatting.GREEN));
+        foundTitle(p, Component.literal("+αʹ ").append(BlockNames.component(block)));
         sound(p, SoundEvents.EXPERIENCE_ORB_PICKUP, 1.2f);
         return false;
     }
@@ -141,7 +142,13 @@ public final class LavaRiseSession extends Session {
             int secs = (ticks + 19) / 20;
             bar.setName(withLetter(Msg.t("koinegames.lavarise.prep", "Ἑτοιμάσθητε· ὁ ῥύαξ ἀναβαίνει μετὰ %s", secs)));
             bar.setProgress(Math.max(0f, ticks / (float) prepTicks));
-            if (ticks <= 0) { phase = Phase.RISE; ticks = 0; }
+            countdown(ticks, alivePlayers(), Msg.t("koinegames.lavarise.coming", "Ὁ ῥύαξ ἔρχεται").withStyle(ChatFormatting.GOLD), null);
+            if (ticks <= 0) {
+                phase = Phase.RISE;
+                ticks = 0;
+                for (ServerPlayer p : alivePlayers())
+                    title(p, Msg.t("koinegames.lavarise.rising", "Ὁ ῥύαξ ἀναβαίνει!").withStyle(ChatFormatting.RED), Component.empty(), 0, 40, 10);
+            }
             return;
         }
         bar.setProgress(Math.max(0f, ticks / (float) layerTicks));
@@ -189,7 +196,7 @@ public final class LavaRiseSession extends Session {
 
     private Component withLetter(Component c) {
         if (letter == 0) return c;
-        return c.copy().append(Component.literal("  ·  " + GreekLetters.upper(letter)).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        return c.copy().append(Component.literal("  ·  " + GreekLetters.upper(letter)).withStyle(ChatFormatting.GOLD));
     }
 
     private void callLetter() {
@@ -201,10 +208,11 @@ public final class LavaRiseSession extends Session {
         String upper = String.valueOf(GreekLetters.upper(letter));
         broadcast(Msg.t("koinegames.lavarise.letter",
                 "Γράμμα %1$s (%2$s)· γράψον ὄνομα κύβου ἀπὸ τοῦ %1$s ἀρχομένου καὶ λήμψῃ ἕνα.",
-                Component.literal(upper).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), GreekLetters.name(letter))
+                Component.literal(upper).withStyle(ChatFormatting.GOLD), GreekLetters.name(letter))
             .withStyle(ChatFormatting.YELLOW));
         for (ServerPlayer p : activePlayers()) {
-            actionBar(p, Component.literal(upper + " " + letter).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+            title(p, Component.literal(upper + " " + letter).withStyle(ChatFormatting.GOLD),
+                Msg.t("koinegames.lavarise.letter_sub", "γράψον ὄνομα κύβου").withStyle(ChatFormatting.YELLOW), 5, 40, 10);
             sound(p, SoundEvents.NOTE_BLOCK_BELL.value(), 1.0f);
         }
     }

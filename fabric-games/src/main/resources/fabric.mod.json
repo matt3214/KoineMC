@@ -4,16 +4,25 @@
   "version": "${version}",
   "name": "Koine Games",
   "description": "Party games on the Koine names of things, for the KoineMC Koine Greek resource pack. /session start <mode> starts a session; first mode: firstletter (a Greek letter is called, race to stand on a block whose Koine name begins with it). Install on the server, or just your own game for single player.",
-  "authors": ["matt3214"],
-  "contact": { "sources": "https://github.com/matt3214/KoineMC" },
+  "authors": [
+    "matt3214"
+  ],
+  "contact": {
+    "sources": "https://github.com/matt3214/KoineMC"
+  },
   "environment": "*",
   "entrypoints": {
-    "main": ["io.github.matt3214.koinemc.games.KoineGames"]
+    "main": [
+      "io.github.matt3214.koinemc.games.KoineGames"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.17.3",
     "fabric-api": "*",
     "minecraft": "~1.21.11",
     "java": ">=21"
-  }
+  },
+  "mixins": [
+    "koinegames.mixins.json"
+  ]
 }

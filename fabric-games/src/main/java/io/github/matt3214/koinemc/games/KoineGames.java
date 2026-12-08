@@ -33,13 +33,15 @@ public final class KoineGames implements ModInitializer {
     @Override
     public void onInitialize() {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            Sidebar.tick();
             if (session == null) return;
             session.tick();
             if (session.finished()) session = null;
         });
-        ServerLifecycleEvents.SERVER_STARTED.register(server -> FloorBlocks.dumpIfAsked());
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> { Sidebar.removeStale(server); FloorBlocks.dumpIfAsked(); });
         // Put arenas and players back if the server stops mid-game.
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            Sidebar.close();
             if (session != null) session.stop();
             session = null;
         });
@@ -55,7 +57,7 @@ public final class KoineGames implements ModInitializer {
 
     static LiteralArgumentBuilder<CommandSourceStack> command() {
         LiteralArgumentBuilder<CommandSourceStack> start = literal("start").requires(KoineGames::canRun);
-        for (GameMode mode : Modes.ALL) start.then(mode.command(literal(mode.id()), KoineGames::launch));
+        for (GameMode mode : Modes.ALL) start.then(mode.command(literal(mode.id()), (c, next) -> launch(c, next, mode)));
         return literal("session")
             .executes(KoineGames::listModes)
             .then(start)
@@ -85,14 +87,16 @@ public final class KoineGames implements ModInitializer {
         return p != null && src.getServer().isSingleplayer() && src.getServer().isSingleplayerOwner(p.nameAndId());
     }
 
-    private static int launch(CommandContext<CommandSourceStack> c, Session next) {
+    private static int launch(CommandContext<CommandSourceStack> c, Session next, GameMode mode) {
         if (session != null) {
             c.getSource().sendFailure(Msg.t("koinegames.running", "Ἤδη ἀγωνίζεσθε. Τὸ /session stop παύει τὸν ἀγῶνα."));
             return 0;
         }
         GamesConfig.reload();
         session = next;
+        Sidebar.open(c.getSource().getServer(), mode.title().copy().withStyle(ChatFormatting.GOLD));
         session.start();
+        session.intro(mode.title());
         return 1;
     }
 
@@ -120,7 +124,7 @@ public final class KoineGames implements ModInitializer {
 
     private static int generalHelp(CommandContext<CommandSourceStack> c) {
         var src = c.getSource();
-        src.sendSystemMessage(Component.literal("Koine Games").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        src.sendSystemMessage(Component.literal("Koine Games").withStyle(ChatFormatting.GOLD));
         String[][] lines = {
             {"/session start <ὄνομα> [...]", "ἄρχει ἀγῶνα", "start a game"},
             {"/session help <ὄνομα>", "κανόνες καὶ ἐπιλογαί", "rules and options for one game"},
@@ -140,7 +144,7 @@ public final class KoineGames implements ModInitializer {
         var src = c.getSource();
         StringBuilder usage = new StringBuilder("/session start " + m.id());
         for (GameMode.Option o : m.options()) usage.append(" [").append(o.name()).append("]");
-        src.sendSystemMessage(m.title().copy().withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+        src.sendSystemMessage(m.title().copy().withStyle(ChatFormatting.GOLD)
             .append(Component.literal("  (" + m.id() + ")").withStyle(ChatFormatting.GRAY)));
         src.sendSystemMessage(m.rules().copy().withStyle(ChatFormatting.WHITE));
         src.sendSystemMessage(Component.literal(usage.toString()).withStyle(ChatFormatting.YELLOW));

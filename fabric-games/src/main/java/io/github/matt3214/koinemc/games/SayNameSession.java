@@ -86,6 +86,7 @@ public final class SayNameSession extends Session {
             solved.add(id);
             sound(p, SoundEvents.PLAYER_LEVELUP, 1.4f);
             actionBar(p, Msg.t("koinegames.sayname.you_found", "Εὖγε! «%s»", guess).withStyle(ChatFormatting.GREEN));
+            foundTitle(p, Component.literal("«" + guess + "»"));
             broadcast(Msg.t("koinegames.sayname.found_by", "%s εὗρεν τὸ ὄνομα!", p.getDisplayName()).withStyle(ChatFormatting.GREEN));
             return false;
         }
@@ -112,9 +113,9 @@ public final class SayNameSession extends Session {
                 List<ServerPlayer> active = activePlayers();
                 if (!hinted && ticksLeft <= roundTicks / 2) giveHint(active);
                 if (ticksLeft == 5 * 20) bar.setColor(BossEvent.BossBarColor.RED);
-                int secs = ticksLeft / 20;
-                if (ticksLeft % 20 == 0 && secs >= 1 && secs <= 3)
-                    for (ServerPlayer p : active) if (!solved.contains(p.getUUID())) sound(p, SoundEvents.NOTE_BLOCK_HAT.value(), 1.0f);
+                List<ServerPlayer> guessing = new ArrayList<>();
+                for (ServerPlayer p : active) if (!solved.contains(p.getUUID())) guessing.add(p);
+                countdown(ticksLeft, guessing, Msg.t("koinegames.sayname.what", "Τί ἐστιν τοῦτο;").withStyle(ChatFormatting.GOLD), null);
                 boolean everyone = !active.isEmpty() && active.stream().allMatch(p -> solved.contains(p.getUUID()));
                 if (ticksLeft <= 0 || everyone) startJudging();
             }
@@ -138,7 +139,7 @@ public final class SayNameSession extends Session {
         bar.setProgress(1f);
         killDisplays();
         String itemId = BuiltInRegistries.ITEM.getKey(word.item()).toString();
-        Component title = Msg.t("koinegames.sayname.what", "Τί ἐστιν τοῦτο;").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
+        Component title = Msg.t("koinegames.sayname.what", "Τί ἐστιν τοῦτο;").withStyle(ChatFormatting.GOLD);
         Component subtitle = Msg.t("koinegames.sayname.write", "Γράψον τὸ ὄνομα").withStyle(ChatFormatting.YELLOW);
         for (ServerPlayer p : activePlayers()) {
             bar.addPlayer(p);
@@ -197,7 +198,7 @@ public final class SayNameSession extends Session {
         bar.removeAllPlayers();
         killDisplays();
         broadcast(Msg.t("koinegames.sayname.answer", "Τὸ ὄνομα· %1$s (%2$s)",
-                Component.literal(word.lemma()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), word.name())
+                Component.literal(word.lemma()).withStyle(ChatFormatting.GOLD), word.name())
             .withStyle(ChatFormatting.YELLOW));
         if (all.isEmpty()) {
             broadcast(Msg.t("koinegames.sayname.noanswers", "Οὐδεὶς ἀπεκρίθη.").withStyle(ChatFormatting.GRAY));
