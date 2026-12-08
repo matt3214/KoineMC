@@ -68,7 +68,7 @@ CATEGORIES = [
     ("crafted", "quality", "Κύβος χειροποίητος", "made by hand", "Players make it by crafting, smelting or cutting; it does not generate naturally as found in the world (planks, bricks, polished or chiseled blocks, concrete, glass, metal blocks)."),
     ("natural", "quality", "Κύβος αὐτοφυής", "found in nature", "It generates naturally in the world as it is, without crafting (stone, dirt, logs, ores, sand-free natural rock, netherrack, end stone)."),
     ("nether", "quality", "Κύβος τῶν κατωτέρων", "from the Nether", "It comes from the Nether dimension (netherrack, nether bricks, crimson and warped wood, soul soil, blackstone, basalt, glowstone, quartz, shroomlight, wart blocks)."),
-    ("end", "quality", "Κύβος ἐσχατιαῖος", "from the End", "It comes from the End dimension (end stone, end stone bricks, purpur)."),
+    ("end", "quality", "Κύβος ἐσχάτιος", "from the End", "It comes from the End dimension (end stone, end stone bricks, purpur)."),
     ("sea", "quality", "Κύβος θαλάσσιος", "from the sea", "It comes from the ocean (prismarine, sea lantern, coral blocks, dried kelp, sponge)."),
     ("burns", "quality", "Κύβος ὃς καίεται", "burns", "It can catch fire and burn away (wood, planks, wool, leaves, hay, bookshelves and similar)."),
     ("cold", "quality", "Κύβος ψυχρός", "cold", "It is icy or snowy (ice, packed ice, blue ice, snow block)."),
