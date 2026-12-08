@@ -53,6 +53,7 @@ public final class BlockPartySession extends Session {
     private PartyCategories.Category called, previous;
     private boolean hinted;
     private Component hintLine;
+    private Component examples;
     private boolean multiplayer;
 
     BlockPartySession(MinecraftServer server, ServerLevel level, Vec3 center, int maxRounds, double startSeconds) {
@@ -118,6 +119,7 @@ public final class BlockPartySession extends Session {
                 bar.setProgress(Math.max(0f, ticks / (float) callTicks));
                 if (!hinted && ticks <= callTicks / 2) hint();
                 countdown(ticks, alivePlayers(), called.name().copy().withStyle(ChatFormatting.WHITE), hintLine);
+                if (examples != null && ticks % 20 == 0) for (ServerPlayer p : alivePlayers()) actionBar(p, examples);
                 if (ticks <= 0) drop();
             }
             case DROP -> {
@@ -158,6 +160,7 @@ public final class BlockPartySession extends Session {
         for (Block b : pool) (PartyCategories.fits(b, called) ? yes : no).add(b);
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int n = SIZE / TILE;
+        clearBetween(pos);
         for (int l = 0; l < LAYERS; l++) {
             int kinds = 5 + random.nextInt(6);
             int fitting = Math.min(yes.size(), 1 + random.nextInt(3));
@@ -182,11 +185,26 @@ public final class BlockPartySession extends Session {
         }
     }
 
+    /**
+     * Empties the air between and around the floors (anything that flowed or grew there,
+     * e.g. water), one block beyond the edges.
+     */
+    private void clearBetween(BlockPos.MutableBlockPos pos) {
+        BlockState air = Blocks.AIR.defaultBlockState();
+        for (int y = layerY(LAYERS - 1) - 3; y <= top + 4; y++) {
+            if ((top - y) % SPACING == 0 && y >= layerY(LAYERS - 1) && y <= top) continue;
+            for (int x = x0 - 1; x <= x0 + SIZE; x++)
+                for (int z = z0 - 1; z <= z0 + SIZE; z++)
+                    if (!level.getBlockState(pos.set(x, y, z)).isAir()) changes.set(pos, air);
+        }
+    }
+
     private void call() {
         round++;
         phase = Phase.CALL;
         hinted = false;
         hintLine = null;
+        examples = null;
         double secs = Math.max(2.0, startSeconds * Math.pow(0.92, round - 1));
         callTicks = ticks = (int) Math.round(secs * 20);
         Component name = called.name();
@@ -213,9 +231,13 @@ public final class BlockPartySession extends Session {
             names.append(BlockNames.component(list.get(i)));
         }
         names.withStyle(ChatFormatting.YELLOW);
-        hintLine = names;
-        for (ServerPlayer p : activePlayers())
-            title(p, called.name().copy().withStyle(ChatFormatting.WHITE), names, 0, ticks + 10, 5);
+        // "Παραδείγματα" on the subtitle line; the examples themselves, smaller, on the line below.
+        hintLine = Msg.t("koinegames.blockparty.examples", "Παραδείγματα·").withStyle(ChatFormatting.YELLOW);
+        examples = names;
+        for (ServerPlayer p : activePlayers()) {
+            title(p, called.name().copy().withStyle(ChatFormatting.WHITE), hintLine, 0, ticks + 10, 5);
+            actionBar(p, examples);
+        }
     }
 
     private void drop() {

@@ -2,6 +2,7 @@
   "koinegames.begin": "Ἄρχεται ὁ ἀγών",
   "koinegames.blockparty.bar": "%1$s (%2$s)",
   "koinegames.blockparty.drop": "Πίπτουσιν!",
+  "koinegames.blockparty.examples": "Παραδείγματα·",
   "koinegames.blockparty.floor": "Ἔδαφος %1$s · +%1$s",
   "koinegames.blockparty.ready": "Ἑτοιμάσθητε…",
   "koinegames.blockparty.rules": "Πέντε ἔδαφη ἀλλήλων ἐπάνω. Καλεῖται γένος (χρῶμα, ὕλη, ποιότης)· στῆθι ἐπὶ κύβου τοῦ γένους, εἰ δὲ μή, πεσῇ. Ἕκαστος κύκλος δίδωσιν τὸν ἀριθμὸν τοῦ ἐδάφους.",

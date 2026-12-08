@@ -2,6 +2,7 @@
   "koinegames.begin": "The game begins",
   "koinegames.blockparty.bar": "%1$s (%2$s)",
   "koinegames.blockparty.drop": "They fall!",
+  "koinegames.blockparty.examples": "For example:",
   "koinegames.blockparty.floor": "Floor %1$s · +%1$s",
   "koinegames.blockparty.ready": "Get ready…",
   "koinegames.blockparty.rules": "Five floors stacked up. A category is called (colour, material, quality): stand on a fitting block or fall. Each round scores the number of the floor you're on.",

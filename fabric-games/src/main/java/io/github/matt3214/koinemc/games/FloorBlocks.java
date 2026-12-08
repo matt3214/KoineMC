@@ -24,7 +24,7 @@ final class FloorBlocks {
         "spawner", "trial_spawner", "vault", "reinforced_deepslate", "end_portal_frame", "light",
         "budding_amethyst", "sculk_shrieker", "sculk_catalyst", "respawn_anchor", "bee_nest", "beehive",
         "dispenser", "dropper", "observer", "crafter", "piston", "sticky_piston", "slime_block",
-        "frosted_ice", "petrified_oak_slab", "creaking_heart");
+        "frosted_ice", "ice", "petrified_oak_slab", "creaking_heart");
 
     private FloorBlocks() {}
 
