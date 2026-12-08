@@ -20,7 +20,7 @@
   "koinegames.lavarise.start": "Ἄρχεται ὁ ἀγὼν τοῦ ῥύακος. Συνάγετε λίθους καὶ ἀνάβητε· ὁ ῥύαξ ἀναβήσεται καθ᾿ ἕνα ὄροφον.",
   "koinegames.lavarise.title": "Ὁ ῥύαξ ἀναβαίνει",
   "koinegames.lavarise.word": "Γράψον ταχέως· %s",
-  "koinegames.modes": "Ἀγῶνες· ἄρξαι διὰ τοῦ /session start <ὄνομα>",
+  "koinegames.modes": "Ἀγῶνες· ἄρξαι διὰ τοῦ /session start <ὄνομα>, ἐπιλογαὶ διὰ τοῦ /session help <ὄνομα>",
   "koinegames.nobody": "Οὐδεὶς ἐνίκησεν.",
   "koinegames.none": "Οὐκ ἔστιν ἀγών. Τὸ /session start ἄρχει.",
   "koinegames.out": "%s ἐξέπεσεν.",

@@ -23,6 +23,12 @@ public final class SayNameMode implements GameMode {
             "Φαίνεταί τι· γράψον τὸ ὄνομα αὐτοῦ ἐν τῇ ὁμιλίᾳ. Κριταὶ κρίνουσιν πόσον ἐγγύς ἐστιν (αʹ–δʹ), καὶ ὁ ἐγγύτατος λαμβάνει ἔτι αʹ.");
     }
 
+    @Override public java.util.List<GameMode.Option> options() {
+        return java.util.List.of(
+            new GameMode.Option("rounds", "1–100", "10", "πόσα πράγματα", "how many items"),
+            new GameMode.Option("seconds", "5–600", "30", "χρόνος τοῦ γράψαι", "time to type an answer"));
+    }
+
     @Override
     public LiteralArgumentBuilder<CommandSourceStack> command(LiteralArgumentBuilder<CommandSourceStack> node, Launcher launcher) {
         return node

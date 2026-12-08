@@ -14,9 +14,26 @@ One session (one game) runs at a time.
 | Command | What it does |
 |---|---|
 | `/session` or `/session modes` | List the game modes and their rules |
+| `/session help` | Commands, in Koine with an English gloss |
+| `/session help <mode>` | One mode's rules, options, ranges and defaults |
 | `/session start <mode> ...` | Start a session of that mode |
 | `/session skip` | End the current round early |
 | `/session stop` | Stop the session (arenas are cleaned up) |
+
+## Options at a glance
+
+Options are optional but positional: to set the second, give the first.
+
+| Mode | Command | Options (range, default) |
+|---|---|---|
+| firstletter | `/session start firstletter [rounds] [seconds]` | rounds 1–100, 10 · seconds per letter 5–600, 30 |
+| sayname | `/session start sayname [rounds] [seconds]` | rounds 1–100, 10 · seconds to answer 5–600, 30 |
+| blockparty | `/session start blockparty [rounds] [seconds]` | rounds 1–200, 25 · first-round seconds 1.5–30, 5 (10% faster each round) |
+| lavarise | `/session start lavarise [size] [secondsPerLayer] [headStart]` | size 8–128, 32 · seconds per layer 1–120, 8 · head start 0–600, 60 |
+| randomdrops | `/session start randomdrops [minutes] [doubling]` | minutes 1–240, 10 · doubling true/false, false |
+
+Examples: `/session start blockparty 15 4`, `/session start lavarise 48 10 90`,
+`/session start randomdrops 20 true`.
 
 ## Modes
 
@@ -135,7 +152,8 @@ it for the session and back afterwards.
 1. Write a `Session` subclass with the rules (`start`, `tick`, optionally
    `skip`/`stop`). `Session` already has players, scores, titles, sounds and
    the final winner screen.
-2. Write a `GameMode` with its id, title, rules and command options.
+2. Write a `GameMode` with its id, title, rules, command options and `options()`
+   (so `/session help <mode>` describes them).
 3. Add it to `Modes.ALL`.
 4. Put its text in `assets/koinegames/lang/grc.json` and `en_us.json`.
 

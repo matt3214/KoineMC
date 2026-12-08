@@ -25,6 +25,12 @@ public interface GameMode {
      */
     LiteralArgumentBuilder<CommandSourceStack> command(LiteralArgumentBuilder<CommandSourceStack> node, Launcher launcher);
 
+    /** Options after /session start &lt;id&gt;, in order, for /session help. */
+    default java.util.List<Option> options() { return java.util.List.of(); }
+
+    /** One option: its name, allowed values, default, and meaning in Koine with an English gloss. */
+    record Option(String name, String range, String fallback, String koine, String english) {}
+
     @FunctionalInterface
     interface Launcher {
         int launch(CommandContext<CommandSourceStack> context, Session session);

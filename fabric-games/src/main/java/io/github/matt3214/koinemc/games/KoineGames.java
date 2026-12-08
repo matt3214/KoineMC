@@ -16,6 +16,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import java.util.StringJoiner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -57,6 +58,7 @@ public final class KoineGames implements ModInitializer {
             .executes(KoineGames::listModes)
             .then(start)
             .then(literal("modes").executes(KoineGames::listModes))
+            .then(helpNode())
             .then(literal("stop").executes(c -> {
                 if (session == null) return noSession(c);
                 session.stop();
@@ -82,7 +84,7 @@ public final class KoineGames implements ModInitializer {
     }
 
     private static int listModes(CommandContext<CommandSourceStack> c) {
-        c.getSource().sendSystemMessage(Msg.t("koinegames.modes", "Ἀγῶνες· ἄρξαι διὰ τοῦ /session start <ὄνομα>").withStyle(ChatFormatting.GOLD));
+        c.getSource().sendSystemMessage(Msg.t("koinegames.modes", "Ἀγῶνες· ἄρξαι διὰ τοῦ /session start <ὄνομα>, ἐπιλογαὶ διὰ τοῦ /session help <ὄνομα>").withStyle(ChatFormatting.GOLD));
         for (GameMode m : Modes.ALL) {
             c.getSource().sendSystemMessage(Component.literal(m.id()).withStyle(ChatFormatting.YELLOW)
                 .append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
@@ -90,6 +92,51 @@ public final class KoineGames implements ModInitializer {
                 .append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
                 .append(m.rules().copy().withStyle(ChatFormatting.GRAY)));
         }
+        return 1;
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> helpNode() {
+        LiteralArgumentBuilder<CommandSourceStack> help = literal("help").executes(KoineGames::generalHelp);
+        for (GameMode m : Modes.ALL) help.then(literal(m.id()).executes(c -> modeHelp(c, m)));
+        return help;
+    }
+
+    private static Component gloss(String english) {
+        return Component.literal(" — " + english).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+    }
+
+    private static int generalHelp(CommandContext<CommandSourceStack> c) {
+        var src = c.getSource();
+        src.sendSystemMessage(Component.literal("Koine Games").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        String[][] lines = {
+            {"/session start <ὄνομα> [...]", "ἄρχει ἀγῶνα", "start a game"},
+            {"/session help <ὄνομα>", "κανόνες καὶ ἐπιλογαί", "rules and options for one game"},
+            {"/session modes", "πάντες οἱ ἀγῶνες", "list every game"},
+            {"/session skip", "παύει τὸν κύκλον", "end the current round early"},
+            {"/session stop", "παύει τὸν ἀγῶνα", "stop the game and clean up"}};
+        for (String[] l : lines)
+            src.sendSystemMessage(Component.literal(l[0]).withStyle(ChatFormatting.YELLOW)
+                .append(Component.literal("  " + l[1]).withStyle(ChatFormatting.WHITE)).append(gloss(l[2])));
+        StringJoiner ids = new StringJoiner(", ");
+        for (GameMode m : Modes.ALL) ids.add(m.id());
+        src.sendSystemMessage(Component.literal("Ἀγῶνες: " + ids).withStyle(ChatFormatting.GRAY).append(gloss("games")));
+        return 1;
+    }
+
+    private static int modeHelp(CommandContext<CommandSourceStack> c, GameMode m) {
+        var src = c.getSource();
+        StringBuilder usage = new StringBuilder("/session start " + m.id());
+        for (GameMode.Option o : m.options()) usage.append(" [").append(o.name()).append("]");
+        src.sendSystemMessage(m.title().copy().withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+            .append(Component.literal("  (" + m.id() + ")").withStyle(ChatFormatting.GRAY)));
+        src.sendSystemMessage(m.rules().copy().withStyle(ChatFormatting.WHITE));
+        src.sendSystemMessage(Component.literal(usage.toString()).withStyle(ChatFormatting.YELLOW));
+        for (GameMode.Option o : m.options())
+            src.sendSystemMessage(Component.literal("  " + o.name()).withStyle(ChatFormatting.AQUA)
+                .append(Component.literal(" " + o.range() + ", ⟨" + o.fallback() + "⟩ ").withStyle(ChatFormatting.GRAY))
+                .append(Component.literal(o.koine()).withStyle(ChatFormatting.WHITE))
+                .append(gloss(o.english())));
+        src.sendSystemMessage(Component.literal("⟨ ⟩ = προκαθωρισμένον").withStyle(ChatFormatting.DARK_GRAY).append(gloss("default")));
         return 1;
     }
 

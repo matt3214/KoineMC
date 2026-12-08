@@ -18,6 +18,12 @@ final class ArenaModes {
     static final class BlockParty implements GameMode {
         @Override public String id() { return "blockparty"; }
 
+        @Override public java.util.List<GameMode.Option> options() {
+            return java.util.List.of(
+                new GameMode.Option("rounds", "1–200", "25", "πλεῖστοι κύκλοι", "most rounds"),
+                new GameMode.Option("seconds", "1.5–30", "5", "χρόνος τοῦ πρώτου κύκλου (ἔπειτα θᾶσσον)", "time in round 1, 10% faster each round"));
+        }
+
         @Override public Component title() { return Msg.t("koinegames.blockparty.title", "Ὁ χορὸς τῶν χρωμάτων"); }
 
         @Override public Component rules() {
@@ -45,6 +51,13 @@ final class ArenaModes {
     /** /session start lavarise [size] [secondsPerLayer] [headStartSeconds] */
     static final class LavaRise implements GameMode {
         @Override public String id() { return "lavarise"; }
+
+        @Override public java.util.List<GameMode.Option> options() {
+            return java.util.List.of(
+                new GameMode.Option("size", "8–128", "32", "πλάτος τοῦ τόπου", "width of the walled area in blocks"),
+                new GameMode.Option("secondsPerLayer", "1–120", "8", "χρόνος μεταξὺ ὀρόφων", "seconds between lava rises"),
+                new GameMode.Option("headStart", "0–600", "60", "χρόνος ἑτοιμασίας", "seconds to gather blocks first"));
+        }
 
         @Override public Component title() { return Msg.t("koinegames.lavarise.title", "Ὁ ῥύαξ ἀναβαίνει"); }
 
@@ -76,6 +89,12 @@ final class ArenaModes {
     /** /session start randomdrops [minutes] [doubling]; doubling is off unless asked for. */
     static final class RandomDrops implements GameMode {
         @Override public String id() { return "randomdrops"; }
+
+        @Override public java.util.List<GameMode.Option> options() {
+            return java.util.List.of(
+                new GameMode.Option("minutes", "1–240", "10", "μῆκος τοῦ ἀγῶνος", "length of the game"),
+                new GameMode.Option("doubling", "true/false", "false", "διπλάσιον ἑκάστοτε", "each kind of block drops twice as many every time"));
+        }
 
         @Override public Component title() { return Msg.t("koinegames.randomdrops.title", "Τύχη τῶν κύβων"); }
 

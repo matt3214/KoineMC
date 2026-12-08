@@ -20,7 +20,7 @@
   "koinegames.lavarise.start": "Lava Rises begins. Gather blocks and climb; the lava will rise one layer at a time.",
   "koinegames.lavarise.title": "Lava Rises",
   "koinegames.lavarise.word": "Type it fast: %s",
-  "koinegames.modes": "Games: start one with /session start <name>",
+  "koinegames.modes": "Games: start one with /session start <name>; options with /session help <name>",
   "koinegames.nobody": "Nobody won.",
   "koinegames.none": "No game is running. /session start begins one.",
   "koinegames.out": "%s is out.",

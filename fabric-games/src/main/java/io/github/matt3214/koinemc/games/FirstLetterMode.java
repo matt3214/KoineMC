@@ -23,6 +23,12 @@ public final class FirstLetterMode implements GameMode {
             "Δίδοται γράμμα· στῆθι ἐπὶ κύβου οὗ τὸ ὄνομα ἄρχεται ἀπ᾿ αὐτοῦ. Ὁ πρῶτος λαμβάνει γʹ, ὁ δεύτερος βʹ, οἱ λοιποὶ αʹ.");
     }
 
+    @Override public java.util.List<GameMode.Option> options() {
+        return java.util.List.of(
+            new GameMode.Option("rounds", "1–100", "10", "πόσα γράμματα", "how many letters"),
+            new GameMode.Option("seconds", "5–600", "30", "χρόνος ἑκάστου γράμματος", "time per letter"));
+    }
+
     @Override
     public LiteralArgumentBuilder<CommandSourceStack> command(LiteralArgumentBuilder<CommandSourceStack> node, Launcher launcher) {
         return node
