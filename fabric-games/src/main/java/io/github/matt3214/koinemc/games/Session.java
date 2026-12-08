@@ -112,7 +112,7 @@ public abstract class Session {
         if (s < 1 || s > 3) return;
         MutableComponent sub = Component.empty();
         if (extra != null) sub.append(extra).append(Component.literal("   "));
-        sub.append(Component.literal(COUNT[s]).withStyle(ChatFormatting.RED));
+        sub.append(Msg.bold(Component.literal(COUNT[s]).withStyle(ChatFormatting.RED)));
         for (ServerPlayer p : players) {
             title(p, call, sub, 0, 25, 0);
             sound(p, SoundEvents.NOTE_BLOCK_HAT.value(), 0.8f + 0.2f * (3 - s));
@@ -128,7 +128,12 @@ public abstract class Session {
     /** Shown to everyone when a session begins: the game's name and a short line. */
     void intro(Component modeTitle) {
         Component sub = Msg.t("koinegames.begin", "Ἄρχεται ὁ ἀγών").withStyle(ChatFormatting.YELLOW);
-        for (ServerPlayer p : server.getPlayerList().getPlayers()) if (!p.isSpectator()) title(p, modeTitle.copy().withStyle(ChatFormatting.GOLD), sub, 5, 40, 10);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) if (!p.isSpectator()) {
+            // Game names are long: regular weight so they fit across the screen.
+            p.connection.send(new ClientboundSetTitlesAnimationPacket(5, 40, 10));
+            p.connection.send(new ClientboundSetTitleTextPacket(modeTitle.copy().withStyle(ChatFormatting.GOLD)));
+            p.connection.send(new ClientboundSetSubtitleTextPacket(sub));
+        }
     }
 
     private static String ordinal(int place) {
@@ -251,7 +256,7 @@ public abstract class Session {
 
     protected static void title(ServerPlayer p, Component title, Component subtitle, int fadeIn, int stay, int fadeOut) {
         p.connection.send(new ClientboundSetTitlesAnimationPacket(fadeIn, stay, fadeOut));
-        p.connection.send(new ClientboundSetTitleTextPacket(title));
+        p.connection.send(new ClientboundSetTitleTextPacket(Msg.bold(title)));
         p.connection.send(new ClientboundSetSubtitleTextPacket(subtitle));
     }
 

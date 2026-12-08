@@ -30,7 +30,7 @@ final class Sidebar {
         previous = shown == null ? null : shown.getName();
         Objective stale = sb.getObjective(NAME);
         if (stale != null) sb.removeObjective(stale);
-        objective = sb.addObjective(NAME, ObjectiveCriteria.DUMMY, heading, ObjectiveCriteria.RenderType.INTEGER, true, null);
+        objective = sb.addObjective(NAME, ObjectiveCriteria.DUMMY, Msg.bold(heading), ObjectiveCriteria.RenderType.INTEGER, true, null);
         sb.setDisplayObjective(DisplaySlot.SIDEBAR, objective);
     }
 
@@ -40,7 +40,7 @@ final class Sidebar {
     }
 
     static void heading(Component c) {
-        if (objective != null) objective.setDisplayName(c);
+        if (objective != null) objective.setDisplayName(Msg.bold(c));
     }
 
     static void closeAfter(int ticks) { closeIn = ticks; }

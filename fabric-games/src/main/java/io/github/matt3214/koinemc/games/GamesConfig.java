@@ -34,6 +34,11 @@ public final class GamesConfig {
         new Judge("Sonnet", "anthropic/claude-sonnet-5.5", "chat"),
         new Judge("Gemini", "~google/gemini-hydrogen-latest", "chat"));
     public int judgeTimeoutSeconds = 25;
+    /**
+     * Titles use the KoineMC pack's real bold face (font koinemc:bold). Turn off if players
+     * join without the pack, since they'd see boxes instead.
+     */
+    public boolean boldFont = true;
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static GamesConfig instance;
