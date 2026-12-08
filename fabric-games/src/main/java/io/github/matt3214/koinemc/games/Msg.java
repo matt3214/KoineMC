@@ -14,6 +14,20 @@ final class Msg {
     }
 
     private static final FontDescription BOLD = new FontDescription.Resource(Identifier.fromNamespaceAndPath("koinemc", "bold"));
+    private static final FontDescription TITLE = new FontDescription.Resource(Identifier.fromNamespaceAndPath("koinemc", "title"));
+    private static final FontDescription SMALL = new FontDescription.Resource(Identifier.fromNamespaceAndPath("koinemc", "small"));
+
+    /** Bold at about two thirds of title size, for long titles (pack font koinemc:title). */
+    static MutableComponent titleSize(Component c) { return font(c, TITLE); }
+
+    /** Regular at about two thirds of subtitle size (pack font koinemc:small). */
+    static MutableComponent small(Component c) { return font(c, SMALL); }
+
+    private static MutableComponent font(Component c, FontDescription f) {
+        MutableComponent out = c.copy();
+        if (GamesConfig.get().boldFont) out.withStyle(s -> s.withFont(f));
+        return out;
+    }
 
     /**
      * Real bold from the KoineMC pack (font koinemc:bold). Vanilla bold draws each glyph twice

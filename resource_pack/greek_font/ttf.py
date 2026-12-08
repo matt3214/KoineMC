@@ -58,6 +58,13 @@ def default_font_json(provider=PROVIDER):
 
 BOLD_PROVIDER = dict(PROVIDER, file=BOLD_ID)
 
+# Smaller faces for titles. Minecraft draws titles 4x and subtitles 2x with no size control,
+# so a long title asks for one of these instead (font id -> provider).
+SIZED_FONTS = {
+    "assets/koinemc/font/title.json": dict(BOLD_PROVIDER, size=6.0, oversample=12.0, shift=[0, 0.5]),
+    "assets/koinemc/font/small.json": dict(PROVIDER, size=5.5, oversample=12.0, shift=[0, 0.5]),
+}
+
 
 def add_to_pack(pack_dir: Path) -> str:
     """Copy the font and its licence into a pack folder and write default.json."""
@@ -70,6 +77,8 @@ def add_to_pack(pack_dir: Path) -> str:
     font_json.write_text(json.dumps(default_font_json(), indent=1) + "\n", encoding="utf-8")
     bold_json = pack_dir / BOLD_FONT_JSON
     bold_json.write_text(json.dumps(default_font_json(BOLD_PROVIDER), indent=1) + "\n", encoding="utf-8")
+    for rel, provider in SIZED_FONTS.items():
+        (pack_dir / rel).write_text(json.dumps(default_font_json(provider), indent=1) + "\n", encoding="utf-8")
     return f"smooth TTF font (KoineMC Sans, size {PROVIDER['size']}, bold as koinemc:bold)"
 
 

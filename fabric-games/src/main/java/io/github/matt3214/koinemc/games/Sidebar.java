@@ -1,6 +1,9 @@
 package io.github.matt3214.koinemc.games;
 
+import java.util.List;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.numbers.BlankFormat;
+import net.minecraft.world.scores.ScoreAccess;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ServerScoreboard;
 import net.minecraft.world.scores.DisplaySlot;
@@ -39,6 +42,35 @@ final class Sidebar {
         server.getScoreboard().getOrCreatePlayerScore(ScoreHolder.forNameOnly(player), objective).set(score);
     }
 
+    private static int extraLines = 0;
+
+    /**
+     * Extra lines under the scores (a blank line, then each given line), with no number shown.
+     * Negative values keep them below every player.
+     */
+    static void extra(List<Component> lines) {
+        clearExtra();
+        if (objective == null) return;
+        int v = -1;
+        line(v--, Component.literal(" "));
+        for (Component c : lines) line(v--, c);
+        extraLines = lines.size() + 1;
+    }
+
+    private static void line(int value, Component text) {
+        ScoreAccess a = server.getScoreboard().getOrCreatePlayerScore(ScoreHolder.forNameOnly("·kg" + (-value)), objective);
+        a.set(value);
+        a.display(text);
+        a.numberFormatOverride(BlankFormat.INSTANCE);
+    }
+
+    static void clearExtra() {
+        if (objective == null) { extraLines = 0; return; }
+        for (int i = 1; i <= extraLines; i++)
+            server.getScoreboard().resetSinglePlayerScore(ScoreHolder.forNameOnly("·kg" + i), objective);
+        extraLines = 0;
+    }
+
     static void heading(Component c) {
         if (objective != null) objective.setDisplayName(Msg.bold(c));
     }
@@ -51,6 +83,7 @@ final class Sidebar {
 
     static void close() {
         closeIn = -1;
+        extraLines = 0;
         if (objective == null) return;
         ServerScoreboard sb = server.getScoreboard();
         sb.removeObjective(objective);

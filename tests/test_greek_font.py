@@ -107,3 +107,5 @@ def test_bold_face_is_its_own_font(tmp_path):
     bold = json.loads((tmp_path / ttf.BOLD_FONT_JSON).read_text(encoding="utf-8"))
     assert any(p.get("file") == ttf.BOLD_ID for p in bold["providers"])
     assert (tmp_path / ttf.BOLD_PATH).exists()
+    for rel in ttf.SIZED_FONTS:
+        assert (tmp_path / rel).exists()

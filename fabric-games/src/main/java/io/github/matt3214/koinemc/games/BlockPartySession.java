@@ -53,7 +53,6 @@ public final class BlockPartySession extends Session {
     private PartyCategories.Category called, previous;
     private boolean hinted;
     private Component hintLine;
-    private Component examples;
     private boolean multiplayer;
 
     BlockPartySession(MinecraftServer server, ServerLevel level, Vec3 center, int maxRounds, double startSeconds) {
@@ -118,8 +117,7 @@ public final class BlockPartySession extends Session {
             case CALL -> {
                 bar.setProgress(Math.max(0f, ticks / (float) callTicks));
                 if (!hinted && ticks <= callTicks / 2) hint();
-                countdown(ticks, alivePlayers(), called.name().copy().withStyle(ChatFormatting.WHITE), hintLine);
-                if (examples != null && ticks % 20 == 0) for (ServerPlayer p : alivePlayers()) actionBar(p, examples);
+                countdown(ticks, alivePlayers(), callTitle(), hintLine);
                 if (ticks <= 0) drop();
             }
             case DROP -> {
@@ -199,12 +197,17 @@ public final class BlockPartySession extends Session {
         }
     }
 
+    /** Category names are long: bold at the smaller title size. */
+    private Component callTitle() {
+        return Msg.titleSize(called.name().copy().withStyle(ChatFormatting.WHITE));
+    }
+
     private void call() {
         round++;
         phase = Phase.CALL;
         hinted = false;
         hintLine = null;
-        examples = null;
+        Sidebar.clearExtra();
         double secs = Math.max(2.0, startSeconds * Math.pow(0.92, round - 1));
         callTicks = ticks = (int) Math.round(secs * 20);
         Component name = called.name();
@@ -212,7 +215,7 @@ public final class BlockPartySession extends Session {
         bar.setColor(BossEvent.BossBarColor.WHITE);
         bar.setProgress(1f);
         for (ServerPlayer p : activePlayers()) {
-            title(p, name.copy().withStyle(ChatFormatting.WHITE), Component.empty(), 0, callTicks + 10, 5);
+            title(p, callTitle(), Component.empty(), 0, callTicks + 10, 5);
             sound(p, SoundEvents.NOTE_BLOCK_PLING.value(), 1.0f + round * 0.03f);
         }
         KoineGames.LOG.info("Koine Games: blockparty round {}, {}", round, called.id());
@@ -231,12 +234,15 @@ public final class BlockPartySession extends Session {
             names.append(BlockNames.component(list.get(i)));
         }
         names.withStyle(ChatFormatting.YELLOW);
-        // "Παραδείγματα" on the subtitle line; the examples themselves, smaller, on the line below.
-        hintLine = Msg.t("koinegames.blockparty.examples", "Παραδείγματα·").withStyle(ChatFormatting.YELLOW);
-        examples = names;
+        // The examples go on the scoreboard: small, close together, under "Παραδείγματα".
+        hintLine = Msg.small(Msg.t("koinegames.blockparty.see_examples", "παραδείγματα ἐν δεξιᾷ").withStyle(ChatFormatting.YELLOW));
+        List<Component> lines = new ArrayList<>();
+        lines.add(Msg.t("koinegames.blockparty.examples", "Παραδείγματα·").withStyle(ChatFormatting.YELLOW));
+        for (int i = 0; i < Math.min(2, list.size()); i++)
+            lines.add(Component.literal(" ").append(BlockNames.component(list.get(i))).withStyle(ChatFormatting.WHITE));
+        Sidebar.extra(lines);
         for (ServerPlayer p : activePlayers()) {
-            title(p, called.name().copy().withStyle(ChatFormatting.WHITE), hintLine, 0, ticks + 10, 5);
-            actionBar(p, examples);
+            title(p, callTitle(), hintLine, 0, ticks + 10, 5);
         }
     }
 

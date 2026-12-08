@@ -176,6 +176,7 @@ public abstract class Session {
         scores.forEach((id, s) -> { if (s == best && best > 0) winners.add(playerNames.get(id)); });
         broadcast(Msg.t("koinegames.end", "Τέλος τοῦ ἀγῶνος.").withStyle(ChatFormatting.GOLD));
         standings();
+        Sidebar.clearExtra();
         Sidebar.heading(Msg.t("koinegames.final", "Τέλος τοῦ ἀγῶνος").withStyle(ChatFormatting.GOLD));
         Sidebar.closeAfter(20 * 20);
         MutableComponent result;
@@ -256,7 +257,7 @@ public abstract class Session {
 
     protected static void title(ServerPlayer p, Component title, Component subtitle, int fadeIn, int stay, int fadeOut) {
         p.connection.send(new ClientboundSetTitlesAnimationPacket(fadeIn, stay, fadeOut));
-        p.connection.send(new ClientboundSetTitleTextPacket(Msg.bold(title)));
+        p.connection.send(new ClientboundSetTitleTextPacket(title.getStyle().getFont().equals(net.minecraft.network.chat.FontDescription.DEFAULT) ? Msg.bold(title) : title));
         p.connection.send(new ClientboundSetSubtitleTextPacket(subtitle));
     }
 
