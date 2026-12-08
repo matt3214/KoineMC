@@ -26,6 +26,7 @@ public final class BlockNames {
     private static Map<String, String> names;
     private static Map<Character, List<Block>> byLetter;
     private static Map<Block, Character> letterOf;
+    private static Map<String, Block> byAnswer;
 
     private BlockNames() {}
 
@@ -54,6 +55,9 @@ public final class BlockNames {
         }
         byLetter = groups;
         letterOf = letters;
+        Map<String, Block> answers = new HashMap<>();
+        for (Block b : letters.keySet()) answers.putIfAbsent(Answers.normalize(map.get(b.getDescriptionId())), b);
+        byAnswer = answers;
         KoineGames.LOG.info("Koine Games: {} named blocks, {} usable across {} letters",
             map.size(), letters.size(), groups.size());
     }
@@ -76,6 +80,13 @@ public final class BlockNames {
         if (block == Blocks.AIR) return 0;
         Character c = letterOf.get(block);
         return c == null ? 0 : c;
+    }
+
+    /** The block whose Koine name a typed answer spells (accents, case, article ignored), or null. */
+    public static Block fromAnswer(String typed) {
+        load();
+        String key = Answers.normalize(typed);
+        return key.isEmpty() ? null : byAnswer.get(key);
     }
 
     public static List<Block> blocksFor(char letter) {

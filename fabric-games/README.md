@@ -125,8 +125,10 @@ mode, when the session ends.
 A size×size square of the world around whoever started it is walled in with
 barriers. After the head start, lava fills it one layer at a time from the
 lowest ground up. Dying is elimination (spectator) instead of death, so nobody
-loses items. Every third layer a Koine word is called in chat: type it exactly
-for cobblestone (16 for the first, 8 after). +1 per layer survived, +5 for the
+loses items. Every 30 seconds (head start included) a Greek letter is called:
+type the Koine name of any block starting with it and you get one of that block,
+each block once per player per letter. Answers are hidden from chat; a block name
+with the wrong letter gets a private "doesn't start with" note. +1 per layer survived, +5 for the
 last one alive.
 
 Every lava and barrier block is recorded and put back afterwards, and fire spread

@@ -14,6 +14,7 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -23,13 +24,13 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Lava Rises. A walled square of the world around the starter fills with lava one layer
  * at a time. Gather and build up during the head start; last one alive wins. Now and then
- * a Koine word is called: type it in chat for free blocks. Every changed block (lava,
+ * every 30 seconds a Greek letter is called: type the Koine name of any block starting
+ * with it and you get one of that block (each block once per player per letter). Every changed block (lava,
  * barrier wall) is put back when the session ends.
  */
 public final class LavaRiseSession extends Session {
     static final int WALL_AHEAD = 12;
-    static final int WORD_EVERY = 3;
-    static final int WORD_TICKS = 300;
+    static final int LETTER_EVERY = 30 * 20;
 
     private enum Phase { PREP, RISE }
 
@@ -38,7 +39,7 @@ public final class LavaRiseSession extends Session {
     private final int size, layerTicks, prepTicks;
     private final int x0, z0;
     private final ServerBossEvent bar = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
-    private final Set<UUID> rewarded = new HashSet<>();
+    private final Map<UUID, Set<Block>> claimed = new HashMap<>();
     private final int fireSpread;
 
     private Phase phase = Phase.PREP;
@@ -47,8 +48,8 @@ public final class LavaRiseSession extends Session {
     private int wallTop;
     private int layers = 0;
     private boolean multiplayer;
-    private Lexicon.Word word;
-    private int wordTicks;
+    private char letter = 0;
+    private int letterIn = 100;
 
     LavaRiseSession(MinecraftServer server, ServerLevel level, Vec3 center, int size, int layerSeconds, int prepSeconds) {
         super(server);
@@ -106,12 +107,20 @@ public final class LavaRiseSession extends Session {
 
     @Override
     public boolean onChat(ServerPlayer p, String text) {
-        if (word == null || eliminated.contains(p.getUUID()) || !participants.contains(p.getUUID())) return true;
-        if (!Answers.exact(text, word.references())) return true;
-        if (!rewarded.add(p.getUUID())) return false;
-        int n = rewarded.size() == 1 ? 16 : 8;
-        p.getInventory().add(new ItemStack(Items.COBBLESTONE, n));
-        actionBar(p, Msg.t("koinegames.lavarise.reward", "Εὖγε! +%s λίθοι", n).withStyle(ChatFormatting.GREEN));
+        if (letter == 0 || eliminated.contains(p.getUUID()) || !participants.contains(p.getUUID())) return true;
+        Block block = BlockNames.fromAnswer(text);
+        if (block == null) return true; // ordinary chat
+        if (BlockNames.letter(block) != letter) {
+            actionBar(p, Msg.t("koinegames.lavarise.wrong_letter", "%1$s οὐκ ἄρχεται ἀπὸ τοῦ %2$s",
+                BlockNames.component(block), String.valueOf(GreekLetters.upper(letter))).withStyle(ChatFormatting.RED));
+            return false;
+        }
+        if (!claimed.computeIfAbsent(p.getUUID(), k -> new HashSet<>()).add(block)) {
+            actionBar(p, Msg.t("koinegames.lavarise.already", "Ἤδη ἔλαβες %s", BlockNames.component(block)).withStyle(ChatFormatting.GRAY));
+            return false;
+        }
+        p.getInventory().add(new ItemStack(block.asItem(), 1));
+        actionBar(p, Msg.t("koinegames.lavarise.reward", "Εὖγε! +αʹ %s", BlockNames.component(block)).withStyle(ChatFormatting.GREEN));
         sound(p, SoundEvents.EXPERIENCE_ORB_PICKUP, 1.2f);
         return false;
     }
@@ -126,11 +135,11 @@ public final class LavaRiseSession extends Session {
             finish();
             return;
         }
-        if (word != null && --wordTicks <= 0) word = null;
+        if (--letterIn <= 0) callLetter();
         ticks--;
         if (phase == Phase.PREP) {
             int secs = (ticks + 19) / 20;
-            bar.setName(Msg.t("koinegames.lavarise.prep", "Ἑτοιμάσθητε· ὁ ῥύαξ ἀναβαίνει μετὰ %s", secs));
+            bar.setName(withLetter(Msg.t("koinegames.lavarise.prep", "Ἑτοιμάσθητε· ὁ ῥύαξ ἀναβαίνει μετὰ %s", secs)));
             bar.setProgress(Math.max(0f, ticks / (float) prepTicks));
             if (ticks <= 0) { phase = Phase.RISE; ticks = 0; }
             return;
@@ -139,7 +148,7 @@ public final class LavaRiseSession extends Session {
         if (ticks > 0) return;
         rise();
         ticks = layerTicks;
-        bar.setName(Msg.t("koinegames.lavarise.bar", "Ὁ ῥύαξ· ὄροφος %1$s (Y %2$s)", layers, lavaY));
+        bar.setName(withLetter(Msg.t("koinegames.lavarise.bar", "Ὁ ῥύαξ· ὄροφος %1$s (Y %2$s)", layers, lavaY)));
     }
 
     /** Fills the next layer: every empty or replaceable spot becomes a lava source. */
@@ -161,7 +170,6 @@ public final class LavaRiseSession extends Session {
             addPoints(p, 1);
             sound(p, SoundEvents.LAVA_POP, 0.8f);
         }
-        if (layers % WORD_EVERY == 0) callWord();
     }
 
     /** A barrier ring just outside the arena keeps lava and players in. */
@@ -179,14 +187,26 @@ public final class LavaRiseSession extends Session {
         wallTop = Math.max(wallTop, upTo);
     }
 
-    private void callWord() {
-        List<Lexicon.Word> pool = Lexicon.items();
-        if (pool.isEmpty()) return;
-        word = pool.get(random.nextInt(pool.size()));
-        wordTicks = WORD_TICKS;
-        rewarded.clear();
-        broadcast(Msg.t("koinegames.lavarise.word", "Γράψον ταχέως· %s", Component.literal(word.lemma()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
+    private Component withLetter(Component c) {
+        if (letter == 0) return c;
+        return c.copy().append(Component.literal("  ·  " + GreekLetters.upper(letter)).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+    }
+
+    private void callLetter() {
+        letterIn = LETTER_EVERY;
+        List<Character> pool = new ArrayList<>(BlockNames.letters(4));
+        if (pool.size() > 1) pool.remove((Character) letter);
+        letter = pool.get(random.nextInt(pool.size()));
+        claimed.clear();
+        String upper = String.valueOf(GreekLetters.upper(letter));
+        broadcast(Msg.t("koinegames.lavarise.letter",
+                "Γράμμα %1$s (%2$s)· γράψον ὄνομα κύβου ἀπὸ τοῦ %1$s ἀρχομένου καὶ λήμψῃ ἕνα.",
+                Component.literal(upper).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), GreekLetters.name(letter))
             .withStyle(ChatFormatting.YELLOW));
+        for (ServerPlayer p : activePlayers()) {
+            actionBar(p, Component.literal(upper + " " + letter).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+            sound(p, SoundEvents.NOTE_BLOCK_BELL.value(), 1.0f);
+        }
     }
 
     private void cleanUp() {
