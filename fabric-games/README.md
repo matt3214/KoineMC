@@ -118,12 +118,12 @@ somewhere you don't mind changing.
 
 ### `randomdrops` (Τύχη τῶν κύβων)
 
-`/session start randomdrops [minutes=10] [multiply=true]`
+`/session start randomdrops [minutes=10] [doubling=false]`
 
 After Dream's "Item Drops Are Random And Multiplied". For the session, every
-kind of block drops its own random item (any item in the game), and each time
-anyone breaks that kind the amount doubles (capped at 256 per break; turn off
-with `multiply false`). The action bar names each drop in Koine, and the first
+kind of block drops its own random item (any item in the game). Doubling is off
+by default; `/session start randomdrops 10 true` turns it on, so each time anyone
+breaks a kind of block it drops twice as many (capped at 256 per break). The action bar names each drop in Koine, and the first
 time anyone finds a link (Χόρτος → ...) it is announced: +1. Every two minutes
 an item is "wanted" (Ζητεῖται), named only in Koine; it is what one of the common
 blocks (stone, dirt, logs, sand...) drops, so it is findable. First to hold it

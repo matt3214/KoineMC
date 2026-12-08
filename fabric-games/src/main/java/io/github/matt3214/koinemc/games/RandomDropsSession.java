@@ -22,8 +22,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Random drops (after Dream's "Item Drops Are Random And Multiplied"). For this session
- * every kind of block drops its own random item, and each time anyone breaks that kind
- * the amount doubles. Drops are announced by their Koine names only. Points for each new
+ * every kind of block drops its own random item (with the optional doubling, twice as
+ * many each time anyone breaks that kind). Drops are announced by their Koine names only. Points for each new
  * block-to-item link you find, and +5 for the first to hold each "wanted" item.
  */
 public final class RandomDropsSession extends Session {
@@ -71,8 +71,10 @@ public final class RandomDropsSession extends Session {
             if (p.gameMode() != GameType.SURVIVAL) { oldModes.put(p.getUUID(), p.gameMode()); p.setGameMode(GameType.SURVIVAL); }
         }
         broadcast(Msg.t("koinegames.randomdrops.start",
-            "Ἄρχεται ὁ ἀγὼν τῶν τυχαίων. Ἕκαστος κύβος δίδωσιν ἄλλο τι, καὶ πλέον ἑκάστοτε. Εὑρὲ ὅσα δύνασαι.")
+            "Ἄρχεται ὁ ἀγὼν τῶν τυχαίων. Ἕκαστος κύβος δίδωσιν ἄλλο τι. Εὑρὲ ὅσα δύνασαι.")
             .withStyle(ChatFormatting.GOLD));
+        if (multiply)
+            broadcast(Msg.t("koinegames.randomdrops.doubling", "Διπλασιάζεται· ἕκαστος κύβος δίδωσιν διπλάσιον ἑκάστοτε.").withStyle(ChatFormatting.YELLOW));
     }
 
     @Override

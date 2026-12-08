@@ -73,7 +73,7 @@ final class ArenaModes {
         }
     }
 
-    /** /session start randomdrops [minutes] [multiply] */
+    /** /session start randomdrops [minutes] [doubling]; doubling is off unless asked for. */
     static final class RandomDrops implements GameMode {
         @Override public String id() { return "randomdrops"; }
 
@@ -81,19 +81,19 @@ final class ArenaModes {
 
         @Override public Component rules() {
             return Msg.t("koinegames.randomdrops.rules",
-                "Ἕκαστον γένος κύβου δίδωσιν τυχαῖόν τι, διπλάσιον ἑκάστοτε. Εὑρὲ νέα (+αʹ) καὶ ἔχε τὸ ζητούμενον πρῶτος (+εʹ).");
+                "Ἕκαστον γένος κύβου δίδωσιν τυχαῖόν τι, Εὑρὲ νέα (+αʹ) καὶ ἔχε τὸ ζητούμενον πρῶτος (+εʹ).");
         }
 
         @Override
         public LiteralArgumentBuilder<CommandSourceStack> command(LiteralArgumentBuilder<CommandSourceStack> node, Launcher launcher) {
             return node
-                .executes(c -> launcher.launch(c, new RandomDropsSession(c.getSource().getServer(), 10, true)))
+                .executes(c -> launcher.launch(c, new RandomDropsSession(c.getSource().getServer(), 10, false)))
                 .then(argument("minutes", IntegerArgumentType.integer(1, 240))
                     .executes(c -> launcher.launch(c, new RandomDropsSession(c.getSource().getServer(),
-                        IntegerArgumentType.getInteger(c, "minutes"), true)))
-                    .then(argument("multiply", BoolArgumentType.bool())
+                        IntegerArgumentType.getInteger(c, "minutes"), false)))
+                    .then(argument("doubling", BoolArgumentType.bool())
                         .executes(c -> launcher.launch(c, new RandomDropsSession(c.getSource().getServer(),
-                            IntegerArgumentType.getInteger(c, "minutes"), BoolArgumentType.getBool(c, "multiply"))))));
+                            IntegerArgumentType.getInteger(c, "minutes"), BoolArgumentType.getBool(c, "doubling"))))));
         }
     }
 }
