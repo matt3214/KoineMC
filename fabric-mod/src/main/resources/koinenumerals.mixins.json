@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.matt3214.koinemc.numerals.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "DebugScreenOverlayMixin",
+    "GuiGraphicsMixin",
+    "GuiMixin",
+    "InputConstantsMixin",
+    "KeyboardHandlerAccessor",
+    "KeyboardHandlerMixin",
+    "MinecraftMixin",
+    "TranslatableContentsMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

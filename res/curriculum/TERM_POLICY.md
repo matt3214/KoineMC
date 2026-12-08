@@ -1,6 +1,6 @@
 # How KoineMC chooses a Koine word for a game term
 
-This is the policy behind `res/curriculum/phase2.csv` (516 words) and
+This is the policy behind `res/curriculum/phase2.csv` (517 words) and
 `phase1.csv` (50 words). Every row in those files is locked: the deck shows
 it and the translator must use it in game (see `koine_study/overrides.py`).
 

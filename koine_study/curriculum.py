@@ -1,7 +1,7 @@
 """Unit-by-unit Anki decks with pictures pulled from your own Minecraft jar.
 
 res/curriculum/*.csv list the words, one unit after another, in the order to
-learn them: phase1.csv (50 words), then phase2.csv (516 more, in topic units).
+learn them: phase1.csv (50 words), then phase2.csv (517 more, in topic units).
 Decks are built from every file in name order. TERM_POLICY.md there explains
 how each Greek word was chosen. Columns:
 
