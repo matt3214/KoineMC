@@ -20,20 +20,27 @@ That is harmless: the card only opens in screens, and Pick Block only works in
 the world. Rebind it if the red bothers you.
 
 
-## The lamp (λύχνος)
+## The lamp (λύχνος) and lens modes
 
-Peeking costs something while the world is running. The lens border is the lamp: its amber stroke drains from the top centre down both sides to
-the bottom as oil burns, turns red on an empty lamp, and pulses each time a peek costs
-something. (With no screen open, a small meter in the bottom right shows it instead.) It burns
-while you hold the lens or Right Alt: a full lamp lasts about 30 seconds of peeking, and starting a peek
-costs a second's worth. It refills slowly (empty to full in about 10 minutes) while you play in
-Greek. The title screen, pause menu and options are always free.
+Peeking costs something while the world is running (the title screen, pause menu and options
+are always free). The lens border is the lamp: its amber stroke drains from the top centre down
+both sides as the lamp burns, turns red when the lamp is empty, and pulses each time a peek costs
+something. With no screen open, a small meter in the bottom right shows it instead.
 
-When the lamp is empty:
-- in singleplayer, or on a server that also runs this mod, peeking keeps working but costs
-  7 XP points, or half a heart once you're out of XP, at the start and every 5 seconds held
-  (it never takes you below one heart; creative is free);
-- on any other server, the lens simply refuses until the lamp has oil again.
+| Mode | Needs the mod on the server? | What it costs |
+|---|---|---|
+| `level` (default) | yes (singleplayer counts) | Pressing the lens on an empty lamp takes **1 level** and fills it with `secondsPerLevel` (5) seconds of lens. It burns while held, then goes out until the next press buys again. Out of levels: `whenBroke` = `hunger` (default: `hungerCost` food points, then `heartCost` once the food bar is empty), `hearts`, or `refuse`. |
+| `toll` | yes | The lamp (`lampSeconds` 30 of lens) refills over `refillMinutes` (10) of Greek play; each peek costs `startSeconds` (1). Empty: `tollXp` (7) XP every `tollEvery` (5) seconds, then `heartCost`. |
+| `lamp` | no | Same lamp, but empty means the lens refuses. |
+| `free` | no | Nothing. |
+
+Health costs never take you below one heart; creative and spectator are free.
+
+**Changing settings.** A server running the mod owns the settings and sends them to everyone:
+ops (and the owner of a singleplayer world, cheats or not) use `/koinelens` to list them,
+`/koinelens mode <level|toll|lamp|free>`, or `/koinelens set <setting> <value>`. They're saved to
+`config/koinelens.properties`. On a server without the mod your own settings apply: `/lens` lists
+them and `/lens set <setting> <value>` changes them (`level` and `toll` act as `lamp` there).
 
 ## Lookup log
 
@@ -80,7 +87,7 @@ update the cards; the columns are read by name.
 ## Install
 
 Needs Fabric Loader 0.17.3+ and Fabric API (which Jade already needs). Drop
-`koine-lens-0.7.1+mc1.21.11.jar` into your instance's `mods` folder. It works
+`koine-lens-0.8.0+mc1.21.11.jar` into your instance's `mods` folder. It works
 next to Koine Numerals.
 
 ## Build

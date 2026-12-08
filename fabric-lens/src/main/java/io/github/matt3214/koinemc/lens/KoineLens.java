@@ -36,6 +36,7 @@ public final class KoineLens implements ClientModInitializer {
         lexiconKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.koinelens.lexicon", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, cat));
 
+        LensClient.init();
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "lamp"), (g, t) -> Lamp.render(g));
         // Left Alt + E is the lens: don't let that E also open the inventory.
         ClientTickEvents.START_CLIENT_TICK.register(mc -> {

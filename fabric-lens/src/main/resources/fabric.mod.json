@@ -8,7 +8,7 @@
   "contact": { "sources": "https://github.com/matt3214/KoineMC" },
   "environment": "*",
   "entrypoints": {
-    "main": ["io.github.matt3214.koinemc.lens.LensToll"],
+    "main": ["io.github.matt3214.koinemc.lens.LensServer"],
     "client": ["io.github.matt3214.koinemc.lens.KoineLens"]
   },
   "mixins": ["koinelens.mixins.json"],
