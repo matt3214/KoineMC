@@ -1,0 +1,130 @@
+package io.github.matt3214.koinemc.games;
+
+import java.util.*;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+
+/**
+ * One running game: a mode's rules plus the shared parts every mode needs (players,
+ * scores, titles, sounds, the final result). Only one session runs at a time.
+ */
+public abstract class Session {
+    protected final MinecraftServer server;
+    protected final Random random = new Random();
+    protected final Map<UUID, Integer> scores = new LinkedHashMap<>();
+    protected final Map<UUID, String> playerNames = new HashMap<>();
+    protected final Set<UUID> participants = new LinkedHashSet<>();
+    private boolean finished;
+
+    protected Session(MinecraftServer server) {
+        this.server = server;
+    }
+
+    /** Called once when the session starts. */
+    public abstract void start();
+
+    /** Called every server tick until {@link #finished()}. */
+    public abstract void tick();
+
+    /** /session skip: end the current round early. Modes without rounds may ignore it. */
+    public void skip() {}
+
+    /** /session stop. Subclasses clean up (boss bars etc.) and call super. */
+    public void stop() {
+        finished = true;
+        broadcast(Msg.t("koinegames.stopped", "Ἐπαύσατο ὁ ἀγών.").withStyle(ChatFormatting.GRAY));
+    }
+
+    public final boolean finished() { return finished; }
+
+    // ---- players and scores ----
+
+    /** Adds everyone online who isn't spectating; call at the start of each round so late joiners can play. */
+    protected void enrolOnlinePlayers() {
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (p.isSpectator()) continue;
+            participants.add(p.getUUID());
+            scores.putIfAbsent(p.getUUID(), 0);
+            playerNames.put(p.getUUID(), p.getGameProfile().name());
+        }
+    }
+
+    /** Participants who are online and not spectating. */
+    protected List<ServerPlayer> activePlayers() {
+        List<ServerPlayer> out = new ArrayList<>();
+        for (ServerPlayer p : server.getPlayerList().getPlayers())
+            if (participants.contains(p.getUUID()) && !p.isSpectator()) out.add(p);
+        return out;
+    }
+
+    protected void addPoints(ServerPlayer p, int points) {
+        scores.merge(p.getUUID(), points, Integer::sum);
+    }
+
+    protected Component scoreLine() {
+        List<Map.Entry<UUID, Integer>> sorted = new ArrayList<>(scores.entrySet());
+        sorted.sort((a, b) -> b.getValue() - a.getValue());
+        MutableComponent line = Component.empty().withStyle(ChatFormatting.YELLOW);
+        for (int i = 0; i < sorted.size(); i++) {
+            if (i > 0) line.append(Component.literal("  ·  ").withStyle(ChatFormatting.DARK_GRAY));
+            line.append(Component.literal(playerNames.get(sorted.get(i).getKey()) + " ").withStyle(ChatFormatting.WHITE));
+            line.append(Msg.t("koinegames.points", "%s", sorted.get(i).getValue()));
+        }
+        return line;
+    }
+
+    /** Ends the session: scores, the winner as a title, a fanfare. */
+    protected void finish() {
+        finished = true;
+        int best = scores.values().stream().max(Integer::compare).orElse(0);
+        List<String> winners = new ArrayList<>();
+        scores.forEach((id, s) -> { if (s == best && best > 0) winners.add(playerNames.get(id)); });
+        broadcast(Msg.t("koinegames.end", "Τέλος τοῦ ἀγῶνος.").withStyle(ChatFormatting.GOLD));
+        broadcast(scoreLine());
+        MutableComponent result;
+        if (winners.isEmpty()) result = Msg.t("koinegames.nobody", "Οὐδεὶς ἐνίκησεν.");
+        else if (winners.size() == 1) result = Msg.t("koinegames.winner", "Ἐνίκησεν %s!", winners.get(0));
+        else result = Msg.t("koinegames.winners", "Ἐνίκησαν %s!", String.join(", ", winners));
+        result.withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
+        broadcast(result);
+        // Title: the winner's name big, the verb small, so long names still fit.
+        Component big = winners.isEmpty() ? result
+            : Component.literal(String.join(", ", winners)).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
+        Component small = winners.isEmpty() ? Component.empty()
+            : Msg.t(winners.size() == 1 ? "koinegames.won" : "koinegames.won_plural", winners.size() == 1 ? "ἐνίκησεν" : "ἐνίκησαν")
+                .withStyle(ChatFormatting.YELLOW);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            title(p, big, small, 10, 60, 20);
+            sound(p, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f);
+        }
+    }
+
+    // ---- output helpers ----
+
+    protected void broadcast(Component c) {
+        server.getPlayerList().broadcastSystemMessage(c, false);
+    }
+
+    protected static void title(ServerPlayer p, Component title, Component subtitle, int fadeIn, int stay, int fadeOut) {
+        p.connection.send(new ClientboundSetTitlesAnimationPacket(fadeIn, stay, fadeOut));
+        p.connection.send(new ClientboundSetTitleTextPacket(title));
+        p.connection.send(new ClientboundSetSubtitleTextPacket(subtitle));
+    }
+
+    protected static void actionBar(ServerPlayer p, Component c) {
+        p.displayClientMessage(c, true);
+    }
+
+    protected static void sound(ServerPlayer p, SoundEvent s, float pitch) {
+        p.level().playSound(null, p.getX(), p.getY(), p.getZ(), s, SoundSource.PLAYERS, 0.8f, pitch);
+    }
+}

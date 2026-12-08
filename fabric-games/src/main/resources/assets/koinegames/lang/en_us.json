@@ -1,0 +1,21 @@
+{
+  "koinegames.end": "Game over.",
+  "koinegames.firstletter.bar": "Find a block starting with %1$s (%2$s/%3$s)",
+  "koinegames.firstletter.examples": "These would also have worked: %s",
+  "koinegames.firstletter.found": "Well done! %1$s (+%2$s)",
+  "koinegames.firstletter.found_by": "%1$s found %2$s",
+  "koinegames.firstletter.missed": "Time's up: you didn't find one.",
+  "koinegames.firstletter.rules": "A letter is called: stand on a block whose name begins with it. First finder scores 3, second 2, the rest 1.",
+  "koinegames.firstletter.start": "The letter game begins. Stand on a block whose name begins with the letter called.",
+  "koinegames.firstletter.title": "First Letter",
+  "koinegames.modes": "Games: start one with /session start <name>",
+  "koinegames.nobody": "Nobody won.",
+  "koinegames.none": "No game is running. /session start begins one.",
+  "koinegames.points": "%s",
+  "koinegames.running": "A game is already running. /session stop ends it.",
+  "koinegames.stopped": "The game was stopped.",
+  "koinegames.winner": "%s wins!",
+  "koinegames.winners": "%s win!",
+  "koinegames.won": "wins",
+  "koinegames.won_plural": "win"
+}

@@ -1,0 +1,21 @@
+{
+  "koinegames.end": "Τέλος τοῦ ἀγῶνος.",
+  "koinegames.firstletter.bar": "Ζήτει κύβον ἀπὸ τοῦ %1$s ἀρχόμενον (%2$s/%3$s)",
+  "koinegames.firstletter.examples": "Ἐξῆν καὶ ταῦτα: %s",
+  "koinegames.firstletter.found": "Εὖγε! %1$s (+%2$s)",
+  "koinegames.firstletter.found_by": "%1$s εὗρεν· %2$s",
+  "koinegames.firstletter.missed": "Ἐπαύσατο ὁ χρόνος· οὐχ εὗρες.",
+  "koinegames.firstletter.rules": "Δίδοται γράμμα· στῆθι ἐπὶ κύβου οὗ τὸ ὄνομα ἄρχεται ἀπ᾿ αὐτοῦ. Ὁ πρῶτος λαμβάνει γʹ, ὁ δεύτερος βʹ, οἱ λοιποὶ αʹ.",
+  "koinegames.firstletter.start": "Ἄρχεται ὁ ἀγὼν τῶν γραμμάτων. Στῆθι ἐπὶ κύβου οὗ τὸ ὄνομα ἄρχεται ἀπὸ τοῦ δοθέντος γράμματος.",
+  "koinegames.firstletter.title": "Τὸ πρῶτον γράμμα",
+  "koinegames.modes": "Ἀγῶνες· ἄρξαι διὰ τοῦ /session start <ὄνομα>",
+  "koinegames.nobody": "Οὐδεὶς ἐνίκησεν.",
+  "koinegames.none": "Οὐκ ἔστιν ἀγών. Τὸ /session start ἄρχει.",
+  "koinegames.points": "%s",
+  "koinegames.running": "Ἤδη ἀγωνίζεσθε. Τὸ /session stop παύει τὸν ἀγῶνα.",
+  "koinegames.stopped": "Ἐπαύσατο ὁ ἀγών.",
+  "koinegames.winner": "Ἐνίκησεν %s!",
+  "koinegames.winners": "Ἐνίκησαν %s!",
+  "koinegames.won": "ἐνίκησεν",
+  "koinegames.won_plural": "ἐνίκησαν"
+}
