@@ -8,7 +8,10 @@ import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -43,6 +46,12 @@ public abstract class Session {
      * public chat (e.g. a typed answer others shouldn't see).
      */
     public boolean onChat(ServerPlayer player, String text) { return true; }
+
+    /**
+     * A player is about to die while this session runs. Return false to cancel the death
+     * (e.g. to turn it into an elimination).
+     */
+    public boolean allowDeath(ServerPlayer player) { return true; }
 
     /** /session stop. Subclasses clean up (boss bars etc.) and call super. */
     public void stop() {
@@ -97,21 +106,69 @@ public abstract class Session {
         broadcast(Msg.t("koinegames.end", "Τέλος τοῦ ἀγῶνος.").withStyle(ChatFormatting.GOLD));
         broadcast(scoreLine());
         MutableComponent result;
-        if (winners.isEmpty()) result = Msg.t("koinegames.nobody", "Οὐδεὶς ἐνίκησεν.");
+        boolean solo = participants.size() == 1;
+        if (solo) result = Msg.t("koinegames.solo", "Ἔλαβες %s.", best);
+        else if (winners.isEmpty()) result = Msg.t("koinegames.nobody", "Οὐδεὶς ἐνίκησεν.");
         else if (winners.size() == 1) result = Msg.t("koinegames.winner", "Ἐνίκησεν %s!", winners.get(0));
         else result = Msg.t("koinegames.winners", "Ἐνίκησαν %s!", String.join(", ", winners));
         result.withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
         broadcast(result);
         // Title: the winner's name big, the verb small, so long names still fit.
-        Component big = winners.isEmpty() ? result
+        Component big = solo || winners.isEmpty() ? result
             : Component.literal(String.join(", ", winners)).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
-        Component small = winners.isEmpty() ? Component.empty()
+        Component small = solo || winners.isEmpty() ? Component.empty()
             : Msg.t(winners.size() == 1 ? "koinegames.won" : "koinegames.won_plural", winners.size() == 1 ? "ἐνίκησεν" : "ἐνίκησαν")
                 .withStyle(ChatFormatting.YELLOW);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             title(p, big, small, 10, 60, 20);
             sound(p, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f);
         }
+    }
+
+    // ---- arena modes: player state and eliminations ----
+
+    private record SavedPlayer(GameType mode, ServerLevel level, Vec3 pos, float yRot, float xRot) {}
+
+    private final Map<UUID, SavedPlayer> saved = new HashMap<>();
+    protected final Set<UUID> eliminated = new HashSet<>();
+
+    /** Remembers where a player was and their game mode, for {@link #restorePlayers()}. */
+    protected void remember(ServerPlayer p) {
+        saved.putIfAbsent(p.getUUID(), new SavedPlayer(p.gameMode(), p.level(), p.position(), p.getYRot(), p.getXRot()));
+    }
+
+    /** Puts every remembered player back where they were, in their old game mode. */
+    protected void restorePlayers() {
+        saved.forEach((id, s) -> {
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p == null) return;
+            p.setGameMode(s.mode());
+            p.teleportTo(s.level(), s.pos().x, s.pos().y, s.pos().z, Set.of(), s.yRot(), s.xRot(), false);
+            p.setHealth(p.getMaxHealth());
+            p.clearFire();
+        });
+        saved.clear();
+    }
+
+    protected void teleport(ServerPlayer p, ServerLevel level, double x, double y, double z) {
+        p.teleportTo(level, x, y, z, Set.of(), p.getYRot(), p.getXRot(), false);
+    }
+
+    /** Takes a player out of the round: spectator mode, announced to everyone. */
+    protected void eliminate(ServerPlayer p) {
+        if (!eliminated.add(p.getUUID())) return;
+        p.setGameMode(GameType.SPECTATOR);
+        p.setHealth(p.getMaxHealth());
+        p.clearFire();
+        broadcast(Msg.t("koinegames.out", "%s ἐξέπεσεν.", p.getDisplayName()).withStyle(ChatFormatting.RED));
+        sound(p, SoundEvents.ITEM_BREAK.value(), 0.8f);
+    }
+
+    /** Participants still in the game. */
+    protected List<ServerPlayer> alivePlayers() {
+        List<ServerPlayer> out = new ArrayList<>();
+        for (ServerPlayer p : activePlayers()) if (!eliminated.contains(p.getUUID())) out.add(p);
+        return out;
     }
 
     // ---- output helpers ----

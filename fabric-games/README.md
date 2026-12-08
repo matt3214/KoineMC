@@ -16,7 +16,7 @@ One session (one game) runs at a time.
 | `/session` or `/session modes` | List the game modes and their rules |
 | `/session start <mode> ...` | Start a session of that mode |
 | `/session skip` | End the current round early |
-| `/session stop` | Stop the session |
+| `/session stop` | Stop the session (arenas are cleaned up) |
 
 ## Modes
 
@@ -87,6 +87,34 @@ goes through OpenRouter's decision endpoint (a `score` question per answer);
 the others through chat completions. A judge that fails or times out is left
 out and named in the reveal. With no key, or if every judge fails, a local
 spelling-only judge stands in. A round costs about $0.003 with this panel.
+
+### `blockparty` (Ὁ χορὸς τῶν χρωμάτων)
+
+`/session start blockparty [rounds=25] [seconds=5]`
+
+A 30×30 floor of coloured wool appears in the sky above whoever started it, and
+everyone is moved onto it in adventure mode. A colour is called by its Koine
+wool name only (Ἔριον ἐρυθρόν...); half way through the timer, a swatch of the
+colour appears as a hint. When time runs out every other colour vanishes;
+anyone who falls is out (spectator). Rounds speed up by 10% each (down to 1.5 s)
+and more colours join. +1 per round survived, +5 for the last one standing.
+The floor is removed and players go back where they were, in their old game
+mode, when the session ends.
+
+### `lavarise` (Ὁ ῥύαξ ἀναβαίνει)
+
+`/session start lavarise [size=32] [secondsPerLayer=8] [headStart=60]`
+
+A size×size square of the world around whoever started it is walled in with
+barriers. After the head start, lava fills it one layer at a time from the
+lowest ground up. Dying is elimination (spectator) instead of death, so nobody
+loses items. Every third layer a Koine word is called in chat: type it exactly
+for cobblestone (16 for the first, 8 after). +1 per layer survived, +5 for the
+last one alive.
+
+Every lava and barrier block is recorded and put back afterwards, and fire spread
+is off while it runs. Blocks players dig or place stay as they are, so play it
+somewhere you don't mind changing.
 
 ## Adding a mode
 

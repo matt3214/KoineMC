@@ -6,7 +6,9 @@ import java.util.List;
 public final class Modes {
     public static final List<GameMode> ALL = List.of(
         new FirstLetterMode(),
-        new SayNameMode()
+        new SayNameMode(),
+        new ArenaModes.BlockParty(),
+        new ArenaModes.LavaRise()
     );
 
     private Modes() {}
