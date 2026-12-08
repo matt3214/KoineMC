@@ -2,6 +2,7 @@ package io.github.matt3214.koinemc.games;
 
 import static net.minecraft.commands.Commands.argument;
 
+import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -9,7 +10,7 @@ import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 
-/** Block Party and Lava Rises: the arena modes. Both start around whoever ran the command. */
+/** Block Party, Lava Rises and Random Drops: modes played in the world. Both start around whoever ran the command. */
 final class ArenaModes {
     private ArenaModes() {}
 
@@ -69,6 +70,30 @@ final class ArenaModes {
         private static Session make(CommandContext<CommandSourceStack> c, int size, int layerSeconds, int headStart) {
             var s = c.getSource();
             return new LavaRiseSession(s.getServer(), s.getLevel(), s.getPosition(), size, layerSeconds, headStart);
+        }
+    }
+
+    /** /session start randomdrops [minutes] [multiply] */
+    static final class RandomDrops implements GameMode {
+        @Override public String id() { return "randomdrops"; }
+
+        @Override public Component title() { return Msg.t("koinegames.randomdrops.title", "Τύχη τῶν κύβων"); }
+
+        @Override public Component rules() {
+            return Msg.t("koinegames.randomdrops.rules",
+                "Ἕκαστον γένος κύβου δίδωσιν τυχαῖόν τι, διπλάσιον ἑκάστοτε. Εὑρὲ νέα (+αʹ) καὶ ἔχε τὸ ζητούμενον πρῶτος (+εʹ).");
+        }
+
+        @Override
+        public LiteralArgumentBuilder<CommandSourceStack> command(LiteralArgumentBuilder<CommandSourceStack> node, Launcher launcher) {
+            return node
+                .executes(c -> launcher.launch(c, new RandomDropsSession(c.getSource().getServer(), 10, true)))
+                .then(argument("minutes", IntegerArgumentType.integer(1, 240))
+                    .executes(c -> launcher.launch(c, new RandomDropsSession(c.getSource().getServer(),
+                        IntegerArgumentType.getInteger(c, "minutes"), true)))
+                    .then(argument("multiply", BoolArgumentType.bool())
+                        .executes(c -> launcher.launch(c, new RandomDropsSession(c.getSource().getServer(),
+                            IntegerArgumentType.getInteger(c, "minutes"), BoolArgumentType.getBool(c, "multiply"))))));
         }
     }
 }

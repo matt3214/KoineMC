@@ -9,10 +9,12 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -42,6 +44,9 @@ public final class KoineGames implements ModInitializer {
             session == null || session.onChat(sender, message.signedContent()));
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) ->
             !(entity instanceof ServerPlayer p) || session == null || session.allowDeath(p));
+        PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, blockEntity) ->
+            session == null || !(player instanceof ServerPlayer p) || !(world instanceof ServerLevel level)
+                || session.beforeBreak(p, level, pos, state));
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, env) -> dispatcher.register(command()));
     }
 

@@ -8,7 +8,8 @@ public final class Modes {
         new FirstLetterMode(),
         new SayNameMode(),
         new ArenaModes.BlockParty(),
-        new ArenaModes.LavaRise()
+        new ArenaModes.LavaRise(),
+        new ArenaModes.RandomDrops()
     );
 
     private Modes() {}

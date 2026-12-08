@@ -8,7 +8,9 @@ import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
@@ -52,6 +54,12 @@ public abstract class Session {
      * (e.g. to turn it into an elimination).
      */
     public boolean allowDeath(ServerPlayer player) { return true; }
+
+    /**
+     * A player is about to break a block while this session runs. Return false to cancel
+     * vanilla breaking (the session may break it itself).
+     */
+    public boolean beforeBreak(ServerPlayer player, ServerLevel level, BlockPos pos, BlockState state) { return true; }
 
     /** /session stop. Subclasses clean up (boss bars etc.) and call super. */
     public void stop() {

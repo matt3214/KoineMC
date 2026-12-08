@@ -116,6 +116,20 @@ Every lava and barrier block is recorded and put back afterwards, and fire sprea
 is off while it runs. Blocks players dig or place stay as they are, so play it
 somewhere you don't mind changing.
 
+### `randomdrops` (Τύχη τῶν κύβων)
+
+`/session start randomdrops [minutes=10] [multiply=true]`
+
+After Dream's "Item Drops Are Random And Multiplied". For the session, every
+kind of block drops its own random item (any item in the game), and each time
+anyone breaks that kind the amount doubles (capped at 256 per break; turn off
+with `multiply false`). The action bar names each drop in Koine, and the first
+time anyone finds a link (Χόρτος → ...) it is announced: +1. Every two minutes
+an item is "wanted" (Ζητεῖται), named only in Koine; it is what one of the common
+blocks (stone, dirt, logs, sand...) drops, so it is findable. First to hold it
+gets +5. Players keep what they collect; anyone not in survival is switched to
+it for the session and back afterwards.
+
 ## Adding a mode
 
 1. Write a `Session` subclass with the rules (`start`, `tick`, optionally
