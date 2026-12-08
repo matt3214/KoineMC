@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "koinenumerals",
+  "version": "${version}",
+  "name": "Koine Numerals",
+  "description": "Shows numbers as Greek alphabetic numerals (αʹ βʹ γʹ … ϛʹ ϙʹ ϡʹ ͵α). Companion to the KoineMC Koine Greek resource pack. Toggle with N.",
+  "authors": ["matt3214"],
+  "contact": { "sources": "https://github.com/matt3214/KoineMC" },
+  "environment": "client",
+  "entrypoints": {
+    "client": ["io.github.matt3214.koinemc.numerals.KoineNumerals"],
+    "modmenu": ["io.github.matt3214.koinemc.numerals.compat.ModMenuIntegration"]
+  },
+  "mixins": ["koinenumerals.mixins.json", "koinenumerals.compat.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.3",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  },
+  "suggests": { "modmenu": "*" }
+}
