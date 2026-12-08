@@ -42,6 +42,52 @@ have worked, nearby ones first.
 - Block names are sent as translation keys with the Koine as fallback, so the
   Koine Lens shows them in English.
 
+### `sayname` (Εἰπὲ τὸ ὄνομα)
+
+`/session start sayname [rounds=10] [seconds=30]`
+
+An item from the study word list (the Anki deck's words that are items) floats
+in front of every player. Type its Koine name in chat; answers are hidden from
+the others until the reveal, and you can change yours until time runs out. At
+half time players who haven't answered get a hint (first letter and length).
+
+Scoring: an answer that matches the lexicon form or the in-game name (ignoring
+accents, breathings, case and a leading article) scores 4 straight away. Every
+other answer goes to a **judge panel** that scores closeness on 0-4:
+
+| | |
+|---|---|
+| 0 | wrong, empty, or not Greek |
+| 1 | loosely related idea |
+| 2 | related word or right root but a different word (Modern Greek at most 2) |
+| 3 | right word with spelling, accent or form mistakes, or a Koine synonym |
+| 4 | the reference word |
+
+Points are the panel average, rounded, plus 1 for the closest answer when two or
+more people answered. The reveal shows the right name, every answer and each
+judge's score.
+
+The panel lives in `config/koinegames.json` (written on first start, re-read at
+each `/session start`):
+
+```json
+{
+  "openrouterKey": "",
+  "judges": [
+    { "name": "Jev",    "model": "~typesafe/jev-latest",            "kind": "jev"  },
+    { "name": "Sonnet", "model": "anthropic/claude-sonnet-5.5",     "kind": "chat" },
+    { "name": "Gemini", "model": "~google/gemini-hydrogen-latest",  "kind": "chat" }
+  ],
+  "judgeTimeoutSeconds": 25
+}
+```
+
+The key can also come from the `OPENROUTER_API_KEY` environment variable. Jev
+goes through OpenRouter's decision endpoint (a `score` question per answer);
+the others through chat completions. A judge that fails or times out is left
+out and named in the reveal. With no key, or if every judge fails, a local
+spelling-only judge stands in. A round costs about $0.003 with this panel.
+
 ## Adding a mode
 
 1. Write a `Session` subclass with the rules (`start`, `tick`, optionally

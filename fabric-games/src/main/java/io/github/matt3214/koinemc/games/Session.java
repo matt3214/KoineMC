@@ -38,6 +38,12 @@ public abstract class Session {
     /** /session skip: end the current round early. Modes without rounds may ignore it. */
     public void skip() {}
 
+    /**
+     * A chat line from a player while this session runs. Return false to keep it out of
+     * public chat (e.g. a typed answer others shouldn't see).
+     */
+    public boolean onChat(ServerPlayer player, String text) { return true; }
+
     /** /session stop. Subclasses clean up (boss bars etc.) and call super. */
     public void stop() {
         finished = true;

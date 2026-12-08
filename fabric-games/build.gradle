@@ -29,8 +29,8 @@ dependencies {
 test { useJUnitPlatform() }
 
 // The Koine block names come from the repository's master translation, so the
-// game always matches what the KoineMC resource pack shows. Only block.minecraft.*
-// keys are copied into the jar.
+// game always matches what the KoineMC resource pack shows. Only block.minecraft.* and
+// item.minecraft.* keys are copied into the jar.
 def grcSource = file("../translations/grc.json")
 def blockNamesDir = layout.buildDirectory.dir("generated/blocknames")
 tasks.register('blockNames') {
@@ -38,7 +38,7 @@ tasks.register('blockNames') {
     outputs.dir blockNamesDir
     doLast {
         def all = new JsonSlurper().parse(grcSource, 'UTF-8')
-        def blocks = new TreeMap(all.findAll { k, v -> k.startsWith('block.minecraft.') && k.count('.') == 2 })
+        def blocks = new TreeMap(all.findAll { k, v -> (k.startsWith('block.minecraft.') || k.startsWith('item.minecraft.')) && k.count('.') == 2 })
         def out = blockNamesDir.get().file("data/koinegames/block_names.json").asFile
         out.parentFile.mkdirs()
         out.setText(JsonOutput.prettyPrint(JsonOutput.toJson(blocks)), 'UTF-8')
@@ -46,12 +46,22 @@ tasks.register('blockNames') {
 }
 sourceSets.main.resources.srcDir(blockNamesDir)
 
+// The study word list (the Anki deck's 566 words) is the item pool for "sayname".
+def lexiconSource = file("../res/curriculum/phase2.csv")
+def lexiconDir = layout.buildDirectory.dir("generated/lexicon")
+tasks.register('lexicon', Copy) {
+    from lexiconSource
+    into lexiconDir.map { it.dir("data/koinegames") }
+    rename { 'lexicon.csv' }
+}
+sourceSets.main.resources.srcDir(lexiconDir)
+
 processResources {
-    dependsOn 'blockNames'
+    dependsOn 'blockNames', 'lexicon'
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") { expand "version": project.version }
 }
-tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn 'blockNames' }
+tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn 'blockNames', 'lexicon' }
 
 tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = "UTF-8" }
 

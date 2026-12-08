@@ -8,6 +8,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
@@ -31,6 +32,8 @@ public final class KoineGames implements ModInitializer {
             if (session.finished()) session = null;
         });
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> session = null);
+        ServerMessageEvents.ALLOW_CHAT_MESSAGE.register((message, sender, params) ->
+            session == null || session.onChat(sender, message.signedContent()));
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, env) -> dispatcher.register(command()));
     }
 
@@ -59,6 +62,7 @@ public final class KoineGames implements ModInitializer {
             c.getSource().sendFailure(Msg.t("koinegames.running", "Ἤδη ἀγωνίζεσθε. Τὸ /session stop παύει τὸν ἀγῶνα."));
             return 0;
         }
+        GamesConfig.reload();
         session = next;
         session.start();
         return 1;

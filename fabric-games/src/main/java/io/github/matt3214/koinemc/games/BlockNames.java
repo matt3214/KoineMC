@@ -58,6 +58,12 @@ public final class BlockNames {
             map.size(), letters.size(), groups.size());
     }
 
+    /** Koine text for any lang key copied from the translation (blocks and items), or null. */
+    public static String name(String langKey) {
+        load();
+        return names.get(langKey);
+    }
+
     /** The Koine name from the translation, or null when the block has none. */
     public static String greek(Block block) {
         load();
