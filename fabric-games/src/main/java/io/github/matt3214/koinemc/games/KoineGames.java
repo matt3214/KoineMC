@@ -37,6 +37,7 @@ public final class KoineGames implements ModInitializer {
             session.tick();
             if (session.finished()) session = null;
         });
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> FloorBlocks.dumpIfAsked());
         // Put arenas and players back if the server stops mid-game.
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             if (session != null) session.stop();

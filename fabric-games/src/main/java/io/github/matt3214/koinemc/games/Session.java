@@ -152,6 +152,7 @@ public abstract class Session {
             if (p == null) return;
             p.setGameMode(s.mode());
             p.teleportTo(s.level(), s.pos().x, s.pos().y, s.pos().z, Set.of(), s.yRot(), s.xRot(), false);
+            p.resetFallDistance();
             p.setHealth(p.getMaxHealth());
             p.clearFire();
         });
@@ -160,6 +161,7 @@ public abstract class Session {
 
     protected void teleport(ServerPlayer p, ServerLevel level, double x, double y, double z) {
         p.teleportTo(level, x, y, z, Set.of(), p.getYRot(), p.getXRot(), false);
+        p.resetFallDistance();
     }
 
     /** Takes a player out of the round: spectator mode, announced to everyone. */

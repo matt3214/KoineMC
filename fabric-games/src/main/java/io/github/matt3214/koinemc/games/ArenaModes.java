@@ -21,23 +21,23 @@ final class ArenaModes {
         @Override public java.util.List<GameMode.Option> options() {
             return java.util.List.of(
                 new GameMode.Option("rounds", "1–200", "25", "πλεῖστοι κύκλοι", "most rounds"),
-                new GameMode.Option("seconds", "1.5–30", "5", "χρόνος τοῦ πρώτου κύκλου (ἔπειτα θᾶσσον)", "time in round 1, 10% faster each round"));
+                new GameMode.Option("seconds", "2–30", "6", "χρόνος τοῦ πρώτου κύκλου (ἔπειτα θᾶσσον)", "time in round 1, 8% faster each round"));
         }
 
-        @Override public Component title() { return Msg.t("koinegames.blockparty.title", "Ὁ χορὸς τῶν χρωμάτων"); }
+        @Override public Component title() { return Msg.t("koinegames.blockparty.title", "Ὁ χορὸς τῶν κύβων"); }
 
         @Override public Component rules() {
             return Msg.t("koinegames.blockparty.rules",
-                "Καλεῖται χρῶμα· στῆθι ἐπὶ ἐρίου τοῦ χρώματος τούτου πρὶν ἀφανισθῇ τὰ λοιπά. Ὁ τελευταῖος ἑστὼς νικᾷ.");
+                "Πέντε ἔδαφη ἀλλήλων ἐπάνω. Καλεῖται γένος (χρῶμα, ὕλη, ποιότης)· στῆθι ἐπὶ κύβου τοῦ γένους, εἰ δὲ μή, πεσῇ. Ἕκαστος κύκλος δίδωσιν τὸν ἀριθμὸν τοῦ ἐδάφους.");
         }
 
         @Override
         public LiteralArgumentBuilder<CommandSourceStack> command(LiteralArgumentBuilder<CommandSourceStack> node, Launcher launcher) {
             return node
-                .executes(c -> launcher.launch(c, make(c, 25, 5)))
+                .executes(c -> launcher.launch(c, make(c, 25, 6)))
                 .then(argument("rounds", IntegerArgumentType.integer(1, 200))
-                    .executes(c -> launcher.launch(c, make(c, IntegerArgumentType.getInteger(c, "rounds"), 5)))
-                    .then(argument("seconds", DoubleArgumentType.doubleArg(1.5, 30))
+                    .executes(c -> launcher.launch(c, make(c, IntegerArgumentType.getInteger(c, "rounds"), 6)))
+                    .then(argument("seconds", DoubleArgumentType.doubleArg(2, 30))
                         .executes(c -> launcher.launch(c, make(c, IntegerArgumentType.getInteger(c, "rounds"),
                             DoubleArgumentType.getDouble(c, "seconds"))))));
         }

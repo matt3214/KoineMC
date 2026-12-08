@@ -56,12 +56,21 @@ tasks.register('lexicon', Copy) {
 }
 sourceSets.main.resources.srcDir(lexiconDir)
 
+// Block Party categories from the offline Jev run (tools/blockparty_categories.py).
+def partyDir = layout.buildDirectory.dir("generated/blockparty")
+tasks.register('blockParty', Copy) {
+    from file("../res/blockparty/categories.json")
+    into partyDir.map { it.dir("data/koinegames") }
+    rename { 'blockparty.json' }
+}
+sourceSets.main.resources.srcDir(partyDir)
+
 processResources {
-    dependsOn 'blockNames', 'lexicon'
+    dependsOn 'blockNames', 'lexicon', 'blockParty'
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") { expand "version": project.version }
 }
-tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn 'blockNames', 'lexicon' }
+tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn 'blockNames', 'lexicon', 'blockParty' }
 
 tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = "UTF-8" }
 

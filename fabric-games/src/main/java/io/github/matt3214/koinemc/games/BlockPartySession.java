@@ -4,36 +4,36 @@ import java.util.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Block Party. A floor of coloured wool hangs in the sky. A colour is called by its Koine
- * name only; when time runs out every other colour vanishes and anyone not on the right
- * colour falls out. Each round is faster. Last one standing wins.
+ * Block Party. Five floors hang in the sky, one above the other, each a random patchwork
+ * of 5-10 kinds of block. A category is called in Koine (a colour, a material or a
+ * quality, sorted offline by Jev); when time runs out every block that doesn't fit
+ * vanishes on every floor, and anyone not on a fitting block falls, maybe through several
+ * floors. Each round you score the number of the floor you're on (top = 5). Fall below
+ * the bottom floor and you're out. Rounds speed up; last one standing wins.
  */
 public final class BlockPartySession extends Session {
-    static final int SIZE = 30;
+    static final int LAYERS = 5;
+    static final int SPACING = 6;
+    static final int SIZE = 24;
     static final int TILE = 3;
-    static final int DROP_TICKS = 50;
-    static final int REBUILD_TICKS = 30;
-    static final Block[] WOOL = {
-        Blocks.WHITE_WOOL, Blocks.ORANGE_WOOL, Blocks.MAGENTA_WOOL, Blocks.LIGHT_BLUE_WOOL,
-        Blocks.YELLOW_WOOL, Blocks.LIME_WOOL, Blocks.PINK_WOOL, Blocks.GRAY_WOOL,
-        Blocks.LIGHT_GRAY_WOOL, Blocks.CYAN_WOOL, Blocks.PURPLE_WOOL, Blocks.BLUE_WOOL,
-        Blocks.BROWN_WOOL, Blocks.GREEN_WOOL, Blocks.RED_WOOL, Blocks.BLACK_WOOL
-    };
-    /** Easy, clearly different colours first; the rest join as rounds go on. */
-    static final int[] ORDER = {14, 11, 4, 13, 0, 15, 1, 10, 6, 3, 5, 12, 7, 9, 2, 8};
+    static final int REBUILD_TICKS = 50;
+    static final int DROP_TICKS = 70;
 
     private enum Phase { WAIT, CALL, DROP }
 
@@ -41,15 +41,16 @@ public final class BlockPartySession extends Session {
     private final double startSeconds;
     private final ServerLevel level;
     private final BlockChanges changes;
-    private final int x0, z0, y;
+    private final int x0, z0, top;
     private final ServerBossEvent bar = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.PROGRESS);
-    private final int[][] tiles = new int[SIZE / TILE][SIZE / TILE];
+    private final Block[][][] tiles = new Block[LAYERS][SIZE / TILE][SIZE / TILE];
+    private final boolean fallDamage;
 
     private Phase phase = Phase.WAIT;
     private int round = 0;
-    private int ticks = 60;
+    private int ticks = REBUILD_TICKS;
     private int callTicks;
-    private int called;
+    private PartyCategories.Category called, previous;
     private boolean hinted;
     private boolean multiplayer;
 
@@ -61,22 +62,26 @@ public final class BlockPartySession extends Session {
         this.startSeconds = startSeconds;
         this.x0 = (int) Math.floor(center.x) - SIZE / 2;
         this.z0 = (int) Math.floor(center.z) - SIZE / 2;
-        this.y = Math.min(level.getMaxY() - 20, Math.max((int) center.y + 40, 200));
+        this.top = Math.min(level.getMaxY() - 10, Math.max((int) center.y + 60, 220));
+        this.fallDamage = level.getGameRules().get(GameRules.FALL_DAMAGE);
     }
+
+    private int layerY(int layer) { return top - layer * SPACING; }
 
     @Override
     public void start() {
         enrolOnlinePlayers();
         multiplayer = activePlayers().size() > 1;
-        paint(Math.min(WOOL.length, 6));
+        level.getGameRules().set(GameRules.FALL_DAMAGE, false, server);
+        build();
         for (ServerPlayer p : activePlayers()) {
             remember(p);
             p.setGameMode(GameType.ADVENTURE);
-            teleport(p, level, x0 + 2 + random.nextInt(SIZE - 4) + 0.5, y + 1, z0 + 2 + random.nextInt(SIZE - 4) + 0.5);
+            teleport(p, level, x0 + 2 + random.nextInt(SIZE - 4) + 0.5, top + 1, z0 + 2 + random.nextInt(SIZE - 4) + 0.5);
             bar.addPlayer(p);
         }
         broadcast(Msg.t("koinegames.blockparty.start",
-            "Ἄρχεται ὁ χορὸς τῶν χρωμάτων. Ὅταν κληθῇ χρῶμα, στῆθι ἐπ᾿ αὐτοῦ· τὰ λοιπὰ ἀφανισθήσεται.")
+            "Ἄρχεται ὁ χορὸς τῶν κύβων. Πέντε ἔδαφη· ὅταν κληθῇ γένος, στῆθι ἐπὶ κύβου τοῦ γένους τούτου· τὰ λοιπὰ ἀφανισθήσεται.")
             .withStyle(ChatFormatting.GOLD));
         bar.setName(Msg.t("koinegames.blockparty.ready", "Ἑτοιμάσθητε…"));
     }
@@ -97,9 +102,9 @@ public final class BlockPartySession extends Session {
     @Override
     public void tick() {
         if (finished()) return;
-        for (ServerPlayer p : alivePlayers()) if (p.getY() < y - 3) fallOut(p);
+        for (ServerPlayer p : alivePlayers()) if (p.getY() < layerY(LAYERS - 1) - 3) fallOut(p);
         List<ServerPlayer> alive = alivePlayers();
-        if (alive.isEmpty() || (multiplayer && alive.size() == 1) || (phase == Phase.WAIT && round >= maxRounds && ticks <= 0)) {
+        if (alive.isEmpty() || (multiplayer && alive.size() == 1) || (phase == Phase.WAIT && round >= maxRounds && ticks <= 1)) {
             for (ServerPlayer p : alive) addPoints(p, 5);
             cleanUp();
             finish();
@@ -115,23 +120,73 @@ public final class BlockPartySession extends Session {
             }
             case DROP -> {
                 if (ticks <= 0) {
-                    for (ServerPlayer p : alivePlayers()) addPoints(p, 1);
+                    for (ServerPlayer p : alivePlayers()) {
+                        int floor = floorNumber(p);
+                        addPoints(p, floor);
+                        actionBar(p, Msg.t("koinegames.blockparty.floor", "Ἔδαφος %1$s · +%1$s", floor).withStyle(ChatFormatting.AQUA));
+                    }
                     phase = Phase.WAIT;
                     ticks = REBUILD_TICKS;
-                    if (round < maxRounds) paint(Math.min(WOOL.length, 6 + round));
+                    if (round < maxRounds) build();
                 }
             }
         }
     }
 
+    /** Floor 5 is the top, 1 the bottom. */
+    private int floorNumber(ServerPlayer p) {
+        for (int l = 0; l < LAYERS; l++) if (p.getY() >= layerY(l) - 0.5) return LAYERS - l;
+        return 0;
+    }
+
+    /**
+     * Picks the next category, then lays every floor: 5-10 kinds of block per floor, at least
+     * one and at most three of which fit the category, so every floor has somewhere to stand.
+     */
+    private void build() {
+        List<PartyCategories.Category> cats = new ArrayList<>(PartyCategories.all());
+        Collections.shuffle(cats, random);
+        List<Block> pool = PartyCategories.floorBlocks();
+        for (PartyCategories.Category c : cats) {
+            if (c.equals(previous)) continue;
+            long yes = pool.stream().filter(b -> PartyCategories.fits(b, c)).count();
+            if (yes >= 2 && pool.size() - yes >= 6) { called = c; break; }
+        }
+        List<Block> yes = new ArrayList<>(), no = new ArrayList<>();
+        for (Block b : pool) (PartyCategories.fits(b, called) ? yes : no).add(b);
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int n = SIZE / TILE;
+        for (int l = 0; l < LAYERS; l++) {
+            int kinds = 5 + random.nextInt(6);
+            int fitting = Math.min(yes.size(), 1 + random.nextInt(3));
+            Collections.shuffle(yes, random);
+            Collections.shuffle(no, random);
+            List<Block> mix = new ArrayList<>(yes.subList(0, fitting));
+            mix.addAll(no.subList(0, Math.min(no.size(), kinds - fitting)));
+            // Every kind appears at least once; the rest of the tiles are random.
+            List<Block> deck = new ArrayList<>(mix);
+            while (deck.size() < n * n) deck.add(mix.get(random.nextInt(mix.size())));
+            Collections.shuffle(deck, random);
+            for (int tx = 0; tx < n; tx++)
+                for (int tz = 0; tz < n; tz++) {
+                    Block b = deck.get(tx * n + tz);
+                    tiles[l][tx][tz] = b;
+                    BlockState s = b.defaultBlockState();
+                    if (s.hasProperty(LeavesBlock.PERSISTENT)) s = s.setValue(LeavesBlock.PERSISTENT, true);
+                    for (int dx = 0; dx < TILE; dx++)
+                        for (int dz = 0; dz < TILE; dz++)
+                            changes.set(pos.set(x0 + tx * TILE + dx, layerY(l), z0 + tz * TILE + dz), s);
+                }
+        }
+    }
+
     private void call() {
         round++;
+        phase = Phase.CALL;
         hinted = false;
-        double secs = Math.max(1.5, startSeconds * Math.pow(0.9, round - 1));
+        double secs = Math.max(2.0, startSeconds * Math.pow(0.92, round - 1));
         callTicks = ticks = (int) Math.round(secs * 20);
-        // Call a colour that is on the floor.
-        called = tiles[random.nextInt(tiles.length)][random.nextInt(tiles.length)];
-        Component name = BlockNames.component(WOOL[called]);
+        Component name = called.name();
         bar.setName(Msg.t("koinegames.blockparty.bar", "%1$s (%2$s)", name, round));
         bar.setColor(BossEvent.BossBarColor.WHITE);
         bar.setProgress(1f);
@@ -139,54 +194,53 @@ public final class BlockPartySession extends Session {
             title(p, name.copy().withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD), Component.empty(), 0, callTicks + 10, 5);
             sound(p, SoundEvents.NOTE_BLOCK_PLING.value(), 1.0f + round * 0.03f);
         }
-        phase = Phase.CALL;
+        KoineGames.LOG.info("Koine Games: blockparty round {}, {}", round, called.id());
     }
 
-    /** Half way through, show the colour itself for anyone still searching. */
+    /** Half way through, name a couple of fitting blocks on the floors. */
     private void hint() {
         hinted = true;
-        int rgb = DyeColor.values()[called].getTextColor();
-        Component name = BlockNames.component(WOOL[called]);
-        Component swatch = Component.literal("■ ■ ■").withColor(rgb);
+        Set<Block> fitting = new LinkedHashSet<>();
+        for (Block[][] layer : tiles) for (Block[] row : layer) for (Block b : row) if (PartyCategories.fits(b, called)) fitting.add(b);
+        List<Block> list = new ArrayList<>(fitting);
+        Collections.shuffle(list, random);
+        MutableComponent names = Component.empty();
+        for (int i = 0; i < Math.min(2, list.size()); i++) {
+            if (i > 0) names.append(Component.literal(" · "));
+            names.append(BlockNames.component(list.get(i)));
+        }
+        names.withStyle(ChatFormatting.YELLOW);
         for (ServerPlayer p : activePlayers())
-            title(p, name.copy().withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD), swatch, 0, ticks + 10, 5);
+            title(p, called.name().copy().withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD), names, 0, ticks + 10, 5);
     }
 
     private void drop() {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int tx = 0; tx < tiles.length; tx++)
-            for (int tz = 0; tz < tiles.length; tz++)
-                if (tiles[tx][tz] != called)
-                    for (int dx = 0; dx < TILE; dx++)
-                        for (int dz = 0; dz < TILE; dz++)
-                            changes.set(pos.set(x0 + tx * TILE + dx, y, z0 + tz * TILE + dz), Blocks.AIR.defaultBlockState());
+        int n = SIZE / TILE;
+        for (int l = 0; l < LAYERS; l++)
+            for (int tx = 0; tx < n; tx++)
+                for (int tz = 0; tz < n; tz++)
+                    if (!PartyCategories.fits(tiles[l][tx][tz], called))
+                        for (int dx = 0; dx < TILE; dx++)
+                            for (int dz = 0; dz < TILE; dz++)
+                                changes.set(pos.set(x0 + tx * TILE + dx, layerY(l), z0 + tz * TILE + dz), Blocks.AIR.defaultBlockState());
         bar.setColor(BossEvent.BossBarColor.RED);
         for (ServerPlayer p : activePlayers()) sound(p, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 0.6f);
+        previous = called;
         phase = Phase.DROP;
         ticks = DROP_TICKS;
     }
 
-    /** Lays a fresh random pattern using the first {@code colours} colours of {@link #ORDER}. */
-    private void paint(int colours) {
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int tx = 0; tx < tiles.length; tx++)
-            for (int tz = 0; tz < tiles.length; tz++) {
-                int c = ORDER[random.nextInt(colours)];
-                tiles[tx][tz] = c;
-                for (int dx = 0; dx < TILE; dx++)
-                    for (int dz = 0; dz < TILE; dz++)
-                        changes.set(pos.set(x0 + tx * TILE + dx, y, z0 + tz * TILE + dz), WOOL[c].defaultBlockState());
-            }
-    }
-
     private void fallOut(ServerPlayer p) {
         eliminate(p);
-        teleport(p, level, x0 + SIZE / 2.0, y + 8, z0 + SIZE / 2.0);
+        teleport(p, level, x0 + SIZE / 2.0, top + 8, z0 + SIZE / 2.0);
     }
 
     private void cleanUp() {
         bar.removeAllPlayers();
         changes.restore();
         restorePlayers();
+        // Put fall damage back a moment later, so nobody still mid-air is hurt by it.
+        server.execute(() -> level.getGameRules().set(GameRules.FALL_DAMAGE, fallDamage, server));
     }
 }

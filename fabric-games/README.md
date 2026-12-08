@@ -46,7 +46,7 @@ Options are optional but positional: to set the second, give the first.
 |---|---|---|
 | firstletter | `/session start firstletter [rounds] [seconds]` | rounds 1–100, 10 · seconds per letter 5–600, 30 |
 | sayname | `/session start sayname [rounds] [seconds]` | rounds 1–100, 10 · seconds to answer 5–600, 30 |
-| blockparty | `/session start blockparty [rounds] [seconds]` | rounds 1–200, 25 · first-round seconds 1.5–30, 5 (10% faster each round) |
+| blockparty | `/session start blockparty [rounds] [seconds]` | rounds 1–200, 25 · first-round seconds 2–30, 6 (8% faster each round) |
 | lavarise | `/session start lavarise [size] [secondsPerLayer] [headStart]` | size 8–128, 32 · seconds per layer 1–120, 8 · head start 0–600, 60 |
 | randomdrops | `/session start randomdrops [minutes] [doubling]` | minutes 1–240, 10 · doubling true/false, false |
 
@@ -126,18 +126,28 @@ the others through chat completions. A judge that fails or times out is left
 out and named in the reveal. With no key, or if every judge fails, a local
 spelling-only judge stands in. A round costs about $0.003 with this panel.
 
-### `blockparty` (Ὁ χορὸς τῶν χρωμάτων)
+### `blockparty` (Ὁ χορὸς τῶν κύβων)
 
-`/session start blockparty [rounds=25] [seconds=5]`
+`/session start blockparty [rounds=25] [seconds=6]`
 
-A 30×30 floor of coloured wool appears in the sky above whoever started it, and
-everyone is moved onto it in adventure mode. A colour is called by its Koine
-wool name only (Ἔριον ἐρυθρόν...); half way through the timer, a swatch of the
-colour appears as a hint. When time runs out every other colour vanishes;
-anyone who falls is out (spectator). Rounds speed up by 10% each (down to 1.5 s)
-and more colours join. +1 per round survived, +5 for the last one standing.
-The floor is removed and players go back where they were, in their old game
-mode, when the session ends.
+Five 24×24 floors hang in the sky above whoever started it, six blocks apart,
+and everyone starts on the top one in adventure mode with fall damage off. Each
+floor is a patchwork of 3×3 tiles of 5–10 kinds of block. Each round a category
+is called in Koine: a colour (Κύβος ἐρυθρός), a material (Κύβος ξύλινος,
+Μέταλλον ἐν λίθῳ) or a quality (Κύβος ὃς καίεται, Κύβος τῶν κατωτέρων). Half way
+through the timer two fitting blocks on the floors are named as a hint. When
+time runs out every tile that doesn't fit vanishes on every floor, so a wrong
+guess drops you a floor or several. Each round scores the number of the floor
+you end on (top 5, bottom 1); fall below the bottom floor and you're out. The
+floors are rebuilt each round, which brings everyone left back to safety on
+whichever floor they reached. Rounds speed up by 8% (down to 2 s); +5 for the
+last one standing. Everything is restored when the session ends.
+
+Which blocks fit which category was decided once, offline, by Jev: 382 floor
+blocks × 35 categories, one yes/no question each, cut at 0.5
+(`tools/blockparty_categories.py`, output in `res/blockparty/`). The result
+ships in the jar, so a game makes no API calls. Every floor holds 1–3 kinds of
+fitting block, so there is always somewhere to stand.
 
 ### `lavarise` (Ὁ ῥύαξ ἀναβαίνει)
 
