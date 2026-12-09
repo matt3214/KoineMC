@@ -60,6 +60,8 @@ public final class KeyFallback {
 
     private static int[] buildKeys() {
         java.util.List<Integer> k = new java.util.ArrayList<>();
+        // Keyman sends Space as a Unicode packet too, so jump never registered.
+        k.add(GLFW.GLFW_KEY_SPACE);
         k.add(GLFW.GLFW_KEY_APOSTROPHE);
         for (int c = GLFW.GLFW_KEY_COMMA; c <= GLFW.GLFW_KEY_9; c++) k.add(c);
         k.add(GLFW.GLFW_KEY_SEMICOLON);
@@ -196,7 +198,7 @@ public final class KeyFallback {
             logged++;
             KoineNumerals.LOG.info("Keyman key fix: sending {} {} (scancode {})",
                     action == GLFW.GLFW_PRESS ? "press" : action == GLFW.GLFW_REPEAT ? "repeat" : "release",
-                    key == GLFW.GLFW_KEY_BACKSPACE ? "backspace" : GLFW.glfwGetKeyName(key, scancode), scancode);
+                    key == GLFW.GLFW_KEY_BACKSPACE ? "backspace" : key == GLFW.GLFW_KEY_SPACE ? "space" : GLFW.glfwGetKeyName(key, scancode), scancode);
         }
         injecting = true;
         try {
@@ -244,6 +246,7 @@ public final class KeyFallback {
             case GLFW.GLFW_KEY_APOSTROPHE -> 0xDE;
             case GLFW.GLFW_KEY_WORLD_2 -> 0xE2;
             case GLFW.GLFW_KEY_BACKSPACE -> 0x08;
+            case GLFW.GLFW_KEY_SPACE -> 0x20;
             default -> 0;
         };
     }
