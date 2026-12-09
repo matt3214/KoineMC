@@ -1,0 +1,77 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+version = "${project.mod_version}+mc${project.minecraft_version}"
+group = project.maven_group
+
+base { archivesName = project.archives_base_name }
+
+repositories {
+    maven { name = 'CentralMirror'; url = 'https://maven-central.storage-download.googleapis.com/maven2/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    // Fabric API (commands, tick events, networking) is required at runtime; not bundled.
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    testImplementation platform('org.junit:junit-bom:5.11.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test { useJUnitPlatform() }
+
+// The Koine block names come from the repository's master translation, so the
+// game always matches what the KoineMC resource pack shows. Only block.minecraft.* and
+// item.minecraft.* keys are copied into the jar.
+def grcSource = file("../translations/grc.json")
+def blockNamesDir = layout.buildDirectory.dir("generated/blocknames")
+tasks.register('blockNames') {
+    inputs.file grcSource
+    outputs.dir blockNamesDir
+    doLast {
+        def all = new JsonSlurper().parse(grcSource, 'UTF-8')
+        def blocks = new TreeMap(all.findAll { k, v -> (k.startsWith('block.minecraft.') || k.startsWith('item.minecraft.')) && k.count('.') == 2 })
+        def out = blockNamesDir.get().file("data/koinegames/block_names.json").asFile
+        out.parentFile.mkdirs()
+        out.setText(JsonOutput.prettyPrint(JsonOutput.toJson(blocks)), 'UTF-8')
+    }
+}
+sourceSets.main.resources.srcDir(blockNamesDir)
+
+// The study word list (the Anki deck's 566 words) is the item pool for "sayname".
+def lexiconSource = file("../res/curriculum/phase2.csv")
+def lexiconDir = layout.buildDirectory.dir("generated/lexicon")
+tasks.register('lexicon', Copy) {
+    from lexiconSource
+    into lexiconDir.map { it.dir("data/koinegames") }
+    rename { 'lexicon.csv' }
+}
+sourceSets.main.resources.srcDir(lexiconDir)
+
+// Block Party categories from the offline Jev run (tools/blockparty_categories.py).
+def partyDir = layout.buildDirectory.dir("generated/blockparty")
+tasks.register('blockParty', Copy) {
+    from file("../res/blockparty/categories.json")
+    into partyDir.map { it.dir("data/koinegames") }
+    rename { 'blockparty.json' }
+}
+sourceSets.main.resources.srcDir(partyDir)
+
+processResources {
+    dependsOn 'blockNames', 'lexicon', 'blockParty'
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand "version": project.version }
+}
+tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn 'blockNames', 'lexicon', 'blockParty' }
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = "UTF-8" }
+
+java { withSourcesJar() }

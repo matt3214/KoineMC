@@ -94,3 +94,18 @@ def test_ttf_font_is_renamed_subset_with_greek():
         assert ch == " " or ord(ch) in cmap, ch
     family = font["name"].getDebugName(1)
     assert family == "KoineMC Sans" and "Vera" not in family
+
+
+def test_bold_face_is_its_own_font(tmp_path):
+    from fontTools.ttLib import TTFont
+    from resource_pack.greek_font import ttf
+    font = TTFont(ttf.BOLD_FILE)
+    names = {r.nameID: r.toUnicode() for r in font["name"].names}
+    assert names[4] == "KoineMC Sans Bold" and "DejaVu" not in names[4]
+    assert ord("ἄ") in font.getBestCmap()
+    ttf.add_to_pack(tmp_path)
+    bold = json.loads((tmp_path / ttf.BOLD_FONT_JSON).read_text(encoding="utf-8"))
+    assert any(p.get("file") == ttf.BOLD_ID for p in bold["providers"])
+    assert (tmp_path / ttf.BOLD_PATH).exists()
+    for rel in ttf.SIZED_FONTS:
+        assert (tmp_path / rel).exists()
