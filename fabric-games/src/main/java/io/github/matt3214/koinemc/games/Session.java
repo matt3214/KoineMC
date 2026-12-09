@@ -131,8 +131,8 @@ public abstract class Session {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) if (!p.isSpectator()) {
             // Game names are long: regular weight so they fit across the screen.
             p.connection.send(new ClientboundSetTitlesAnimationPacket(5, 40, 10));
-            p.connection.send(new ClientboundSetTitleTextPacket(modeTitle.copy().withStyle(ChatFormatting.GOLD)));
-            p.connection.send(new ClientboundSetSubtitleTextPacket(sub));
+            p.connection.send(new ClientboundSetTitleTextPacket(noShadow(modeTitle.copy().withStyle(ChatFormatting.GOLD))));
+            p.connection.send(new ClientboundSetSubtitleTextPacket(noShadow(sub)));
         }
     }
 
@@ -257,8 +257,13 @@ public abstract class Session {
 
     protected static void title(ServerPlayer p, Component title, Component subtitle, int fadeIn, int stay, int fadeOut) {
         p.connection.send(new ClientboundSetTitlesAnimationPacket(fadeIn, stay, fadeOut));
-        p.connection.send(new ClientboundSetTitleTextPacket(title.getStyle().getFont().equals(net.minecraft.network.chat.FontDescription.DEFAULT) ? Msg.bold(title) : title));
-        p.connection.send(new ClientboundSetSubtitleTextPacket(subtitle));
+        p.connection.send(new ClientboundSetTitleTextPacket(noShadow(title.getStyle().getFont().equals(net.minecraft.network.chat.FontDescription.DEFAULT) ? Msg.bold(title) : title)));
+        p.connection.send(new ClientboundSetSubtitleTextPacket(noShadow(subtitle)));
+    }
+
+    /** Titles without the drop shadow (Matthew's choice); children inherit it from the wrapper. */
+    protected static Component noShadow(Component c) {
+        return Component.empty().append(c).withStyle(s -> s.withoutShadow());
     }
 
     protected static void actionBar(ServerPlayer p, Component c) {

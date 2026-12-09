@@ -47,7 +47,7 @@ category, "Τί ἐστιν τοῦτο;", the wanted item) come up as titles, w
 it, "Ἐξέπεσες" when you're knocked out, and the winner's name at the end. A
 sidebar scoreboard shows live points; at the end it shows the final standings
 for 20 seconds, the chat lists them ranked, and the world's own sidebar comes
-back. No fake bold is used, since it doubles Greek accents. The console's chat
+back. Titles have no drop shadow and no fake bold (it doubles Greek accents); bold and smaller sizes come from the KoineMC pack's fonts koinemc:bold, koinemc:title and koinemc:small. The console's chat
 name shows as Ὑπηρέτης.
 
 ## Options at a glance
@@ -146,8 +146,7 @@ Five 24×24 floors hang in the sky above whoever started it, six blocks apart,
 and everyone starts on the top one in adventure mode with fall damage off. Each
 floor is a patchwork of 3×3 tiles of 5–10 kinds of block. Each round a category
 is called in Koine: a colour (Κύβος ἐρυθρός), a material (Κύβος ξύλινος,
-Μέταλλον ἐν λίθῳ) or a quality (Κύβος ὃς καίεται, Κύβος τῶν κατωτέρων). Half way
-through the timer two fitting blocks on the floors are named as a hint. When
+Μέταλλον ἐν λίθῳ) or a quality (Κύβος ὃς καίεται, Κύβος τῶν κατωτέρων). When
 time runs out every tile that doesn't fit vanishes on every floor, so a wrong
 guess drops you a floor or several. Each round scores the number of the floor
 you end on (top 5, bottom 1); fall below the bottom floor and you're out. The
