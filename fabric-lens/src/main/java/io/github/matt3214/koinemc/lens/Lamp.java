@@ -36,7 +36,9 @@ public final class Lamp {
 
     /** May the lens / all-English work right now? */
     public static boolean lit() {
-        return !running || (!out && !waiting);
+        // While the world runs, English only once the tick has accepted (and charged for) this
+        // peek: a frame drawn between the key press and the next tick stays Greek.
+        return !running || (peeking && !out && !waiting);
     }
 
     /** The lamp is empty and each moment costs XP / hearts (toll mode). */

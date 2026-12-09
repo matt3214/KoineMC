@@ -87,7 +87,7 @@ update the cards; the columns are read by name.
 ## Install
 
 Needs Fabric Loader 0.17.3+ and Fabric API (which Jade already needs). Drop
-`koine-lens-0.8.0+mc1.21.11.jar` into your instance's `mods` folder. It works
+`koine-lens-0.8.1+mc1.21.11.jar` into your instance's `mods` folder. It works
 next to Koine Numerals.
 
 ## Build

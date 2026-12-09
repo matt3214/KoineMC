@@ -23,6 +23,11 @@ public final class LensLanguage {
         greekToKey = null;
     }
 
+    /** The game is drawing in English right now (lens pass, all-English frame, HUD English). */
+    public static boolean active() {
+        return depth > 0;
+    }
+
     public static boolean usable() {
         return !"en_us".equals(Minecraft.getInstance().getLanguageManager().getSelected());
     }
