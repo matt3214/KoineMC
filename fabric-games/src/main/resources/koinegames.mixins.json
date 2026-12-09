@@ -2,6 +2,13 @@
   "required": true,
   "package": "io.github.matt3214.koinemc.games.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ServerNameMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "mixins": [
+    "ServerNameMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "ChatAccessor"
+  ]
 }

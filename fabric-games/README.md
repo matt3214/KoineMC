@@ -39,6 +39,13 @@ One session (one game) runs at a time.
 | `/session stop` | Stop the session (arenas are cleaned up) |
 
 
+### Chat clean-up
+
+With Koine Games installed on your client too (single player always), every
+line that reached your chat during a session, and the guesses you typed (the
+up-arrow history), are removed when the session's scoreboard closes, 20 s after
+the end. Clients without the mod keep their chat as usual.
+
 ### On screen
 
 Every game shows its name in big text when it starts. Calls (the letter, the
@@ -101,7 +108,7 @@ skribbl.io style: wrong guesses show in public chat; an exact guess is hidden an
 announced as "X found the name!"; a very close one (a couple of letters off) is
 hidden and only the guesser is told it's close. The round ends when everyone has
 found it or time runs out; your last guess is what gets scored. At half time
-players still guessing get a hint (first letter and length).
+players still guessing see the answer as blanks on the action bar (skribbl.io style); letters are uncovered one by one from a quarter of the way in, up to half of them.
 
 Scoring: an answer that matches the lexicon form or the in-game name (ignoring
 accents, breathings, case and a leading article) scores 4 straight away. Every

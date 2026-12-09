@@ -14,6 +14,9 @@
   "entrypoints": {
     "main": [
       "io.github.matt3214.koinemc.games.KoineGames"
+    ],
+    "client": [
+      "io.github.matt3214.koinemc.games.KoineGamesClient"
     ]
   },
   "depends": {

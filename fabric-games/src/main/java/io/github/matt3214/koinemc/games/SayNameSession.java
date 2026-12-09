@@ -37,6 +37,10 @@ public final class SayNameSession extends Session {
     private int ticksLeft = 0;
     private int pauseLeft = 40;
     private boolean hinted;
+    /** The answer as shown letter by letter (article dropped), and which letters are showing. */
+    private String shown = "";
+    private boolean[] revealed = new boolean[0];
+    private List<Integer> revealOrder = new ArrayList<>();
 
     SayNameSession(MinecraftServer server, int rounds, int seconds) {
         super(server);
@@ -111,7 +115,7 @@ public final class SayNameSession extends Session {
                 ticksLeft--;
                 bar.setProgress(Math.max(0f, ticksLeft / (float) roundTicks));
                 List<ServerPlayer> active = activePlayers();
-                if (!hinted && ticksLeft <= roundTicks / 2) giveHint(active);
+                if (ticksLeft % 20 == 0) showLetters(active);
                 if (ticksLeft == 5 * 20) bar.setColor(BossEvent.BossBarColor.RED);
                 List<ServerPlayer> guessing = new ArrayList<>();
                 for (ServerPlayer p : active) if (!solved.contains(p.getUUID())) guessing.add(p);
@@ -131,6 +135,7 @@ public final class SayNameSession extends Session {
         enrolOnlinePlayers();
         word = pickWord();
         if (word == null) { cleanUp(); finish(); return; }
+        prepareLetters();
         KoineGames.LOG.info("Koine Games: sayname round {}/{}, {} = {}", round, rounds, word.english(), word.lemma());
         phase = Phase.ASK;
         ticksLeft = roundTicks;
@@ -159,14 +164,45 @@ public final class SayNameSession extends Session {
         return w;
     }
 
-    private void giveHint(List<ServerPlayer> active) {
-        hinted = true;
-        String bare = Answers.normalize(word.lemma());
-        char first = GreekLetters.initial(bare);
-        int letters = bare.replace(" ", "").length();
-        Component hint = Msg.t("koinegames.sayname.hint", "Βοήθεια· ἄρχεται ἀπὸ τοῦ %1$s, γράμματα %2$s.",
-            String.valueOf(GreekLetters.upper(first)), letters).withStyle(ChatFormatting.LIGHT_PURPLE);
-        for (ServerPlayer p : active) if (!solved.contains(p.getUUID())) p.sendSystemMessage(hint);
+    /**
+     * skribbl.io style: the answer's letters show as blanks from the start, and letters are
+     * uncovered one by one from a quarter of the way in, up to half of them by the end.
+     */
+    private void prepareLetters() {
+        String lemma = java.text.Normalizer.normalize(word.lemma(), java.text.Normalizer.Form.NFC).trim();
+        String[] parts = lemma.split(" +");
+        if (parts.length > 1 && Set.of("ο", "η", "το", "οι", "αι", "τα").contains(Answers.normalize(parts[0])))
+            lemma = lemma.substring(parts[0].length()).trim();
+        shown = lemma;
+        revealed = new boolean[shown.length()];
+        revealOrder = new ArrayList<>();
+        for (int i = 0; i < shown.length(); i++) if (Character.isLetter(shown.charAt(i))) revealOrder.add(i);
+        Collections.shuffle(revealOrder, random);
+        if (!revealOrder.isEmpty()) { // the first letter comes first
+            revealOrder.remove((Integer) firstLetterIndex());
+            revealOrder.add(0, firstLetterIndex());
+        }
+    }
+
+    private int firstLetterIndex() {
+        for (int i = 0; i < shown.length(); i++) if (Character.isLetter(shown.charAt(i))) return i;
+        return 0;
+    }
+
+    private void showLetters(List<ServerPlayer> active) {
+        double elapsed = 1.0 - ticksLeft / (double) roundTicks;
+        int max = (revealOrder.size() + 1) / 2;
+        int want = elapsed < 0.25 ? 0 : (int) Math.min(max, Math.floor((elapsed - 0.25) / 0.6 * max) + 1);
+        for (int i = 0; i < want && i < revealOrder.size(); i++) revealed[revealOrder.get(i)] = true;
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < shown.length(); i++) {
+            char c = shown.charAt(i);
+            if (c == ' ') b.append("   ");
+            else if (!Character.isLetter(c)) b.append(c).append(' ');
+            else b.append(revealed[i] ? c : '_').append(' ');
+        }
+        Component line = Component.literal(b.toString().trim()).withStyle(ChatFormatting.YELLOW);
+        for (ServerPlayer p : active) if (!solved.contains(p.getUUID())) actionBar(p, line);
     }
 
     private void startJudging() {
@@ -243,7 +279,7 @@ public final class SayNameSession extends Session {
         flat = flat.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : flat.normalize();
         Vec3 at = p.getEyePosition().add(flat.scale(2.5)).add(0, 0.2, 0);
         run(String.format(Locale.ROOT,
-            "execute in %s run summon minecraft:item_display %.3f %.3f %.3f {item:{id:\"%s\",count:1},billboard:\"center\","
+            "execute in %s run summon minecraft:item_display %.3f %.3f %.3f {item:{id:\"%s\",count:1,components:{\"minecraft:custom_name\":\"?\"}},CustomName:\"?\",billboard:\"center\","
                 + "brightness:{sky:15,block:15},Tags:[\"%s\"],transformation:{left_rotation:[0f,0f,0f,1f],"
                 + "right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.4f,1.4f,1.4f]}}",
             p.level().dimension().identifier(), at.x, at.y, at.z, itemId, TAG));

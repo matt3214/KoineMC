@@ -84,6 +84,7 @@ final class Sidebar {
     static void close() {
         closeIn = -1;
         extraLines = 0;
+        if (server != null) KoineGames.tellClients(server, false);
         if (objective == null) return;
         ServerScoreboard sb = server.getScoreboard();
         sb.removeObjective(objective);

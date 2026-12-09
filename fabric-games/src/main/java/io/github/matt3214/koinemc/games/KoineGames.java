@@ -18,6 +18,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import java.util.StringJoiner;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.server.MinecraftServer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -32,6 +35,7 @@ public final class KoineGames implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        PayloadTypeRegistry.playS2C().register(SessionPayload.TYPE, SessionPayload.CODEC);
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             Sidebar.tick();
             if (session == null) return;
@@ -95,6 +99,7 @@ public final class KoineGames implements ModInitializer {
         GamesConfig.reload();
         session = next;
         Sidebar.open(c.getSource().getServer(), mode.title().copy().withStyle(ChatFormatting.GOLD));
+        tellClients(c.getSource().getServer(), true);
         session.start();
         session.intro(mode.title());
         return 1;
@@ -160,5 +165,11 @@ public final class KoineGames implements ModInitializer {
     private static int noSession(CommandContext<CommandSourceStack> c) {
         c.getSource().sendFailure(Msg.t("koinegames.none", "Οὐκ ἔστιν ἀγών. Τὸ /session start ἄρχει."));
         return 0;
+    }
+
+    /** Session start/end to every client that has the mod (they tidy their chat afterwards). */
+    static void tellClients(MinecraftServer server, boolean active) {
+        for (ServerPlayer p : server.getPlayerList().getPlayers())
+            if (ServerPlayNetworking.canSend(p, SessionPayload.TYPE)) ServerPlayNetworking.send(p, new SessionPayload(active));
     }
 }
