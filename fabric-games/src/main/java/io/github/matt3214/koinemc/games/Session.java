@@ -129,9 +129,9 @@ public abstract class Session {
     void intro(Component modeTitle) {
         Component sub = Msg.t("koinegames.begin", "Ἄρχεται ὁ ἀγών").withStyle(ChatFormatting.YELLOW);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) if (!p.isSpectator()) {
-            // Game names are long: regular weight so they fit across the screen.
+            // Game names are long: the smaller title face so they fit across the screen.
             p.connection.send(new ClientboundSetTitlesAnimationPacket(5, 40, 10));
-            p.connection.send(new ClientboundSetTitleTextPacket(noShadow(modeTitle.copy().withStyle(ChatFormatting.GOLD))));
+            p.connection.send(new ClientboundSetTitleTextPacket(noShadow(Msg.titleSize(modeTitle.copy().withStyle(ChatFormatting.GOLD)))));
             p.connection.send(new ClientboundSetSubtitleTextPacket(noShadow(sub)));
         }
     }

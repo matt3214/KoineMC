@@ -56,13 +56,15 @@ def default_font_json(provider=PROVIDER):
     ]}
 
 
-BOLD_PROVIDER = dict(PROVIDER, file=BOLD_ID)
+# Bold is drawn large (titles, countdown), so it gets a finer texture than the default font.
+BOLD_PROVIDER = dict(PROVIDER, file=BOLD_ID, oversample=16.0)
 
 # Smaller faces for titles. Minecraft draws titles 4x and subtitles 2x with no size control,
-# so a long title asks for one of these instead (font id -> provider).
+# so a long title asks for one of these instead (font id -> provider). Oversample 16 keeps
+# edges smooth at 4x title scale on GUI scale 4; lower values look jagged when blown up.
 SIZED_FONTS = {
-    "assets/koinemc/font/title.json": dict(BOLD_PROVIDER, size=6.0, oversample=12.0, shift=[0, 0.5]),
-    "assets/koinemc/font/small.json": dict(PROVIDER, size=5.5, oversample=12.0, shift=[0, 0.5]),
+    "assets/koinemc/font/title.json": dict(BOLD_PROVIDER, size=6.0, oversample=16.0, shift=[0, 0.5]),
+    "assets/koinemc/font/small.json": dict(PROVIDER, size=5.5, oversample=16.0, shift=[0, 0.5]),
 }
 
 
