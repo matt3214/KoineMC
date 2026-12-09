@@ -111,8 +111,9 @@ public final class FirstLetterSession extends Session {
         if (under.isEmpty()) return;
         // A thin cover (snow layer, carpet) and the block beneath both count.
         Block shown = under.get(0);
-        for (Block b : under) if (BlockNames.letter(b) == letter) { shown = b; break; }
-        boolean match = BlockNames.letter(shown) == letter;
+        // Any word of the name counts: Πλίνθοι ἐσχατίου λίθου is good for Π, Ε and Λ.
+        for (Block b : under) if (BlockNames.hasLetter(b, letter)) { shown = b; break; }
+        boolean match = BlockNames.hasLetter(shown, letter);
         UUID id = p.getUUID();
         if (found.contains(id) || !match) {
             // Always show what you're standing on: free vocabulary while you search.
@@ -158,7 +159,7 @@ public final class FirstLetterSession extends Session {
         // Teach a few more words for the letter, nearby blocks first.
         List<Block> examples = new ArrayList<>();
         List<Block> close = new ArrayList<>();
-        for (Block b : nearby) if (BlockNames.letter(b) == letter) close.add(b);
+        for (Block b : nearby) if (BlockNames.hasLetter(b, letter)) close.add(b);
         Collections.shuffle(close, random);
         for (Block b : close) if (examples.size() < 3) examples.add(b);
         List<Block> all = new ArrayList<>(BlockNames.blocksFor(letter));
@@ -185,7 +186,7 @@ public final class FirstLetterSession extends Session {
             Set<Block> blocks = scan(p);
             nearby.addAll(blocks);
             Set<Character> mine = new HashSet<>();
-            for (Block b : blocks) mine.add(BlockNames.letter(b));
+            for (Block b : blocks) mine.addAll(BlockNames.lettersOf(b));
             mine.remove((char) 0);
             if (common == null) common = mine; else common.retainAll(mine);
         }

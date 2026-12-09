@@ -26,6 +26,7 @@ public final class BlockNames {
     private static Map<String, String> names;
     private static Map<Character, List<Block>> byLetter;
     private static Map<Block, Character> letterOf;
+    private static Map<Block, Set<Character>> wordLetters;
     private static Map<String, Block> byAnswer;
 
     private BlockNames() {}
@@ -43,6 +44,7 @@ public final class BlockNames {
 
         Map<Character, List<Block>> groups = new TreeMap<>();
         Map<Block, Character> letters = new HashMap<>();
+        Map<Block, Set<Character>> words = new HashMap<>();
         for (Block block : BuiltInRegistries.BLOCK) {
             var id = BuiltInRegistries.BLOCK.getKey(block);
             if (!id.getNamespace().equals("minecraft") || EXCLUDED.contains(id.getPath())) continue;
@@ -50,11 +52,15 @@ public final class BlockNames {
             String greek = map.get(block.getDescriptionId());
             char letter = GreekLetters.initial(greek);
             if (letter == 0) continue;
-            groups.computeIfAbsent(letter, k -> new ArrayList<>()).add(block);
             letters.put(block, letter);
+            Set<Character> initials = initials(greek);
+            initials.add(letter);
+            words.put(block, initials);
+            for (char c : initials) groups.computeIfAbsent(c, k -> new ArrayList<>()).add(block);
         }
         byLetter = groups;
         letterOf = letters;
+        wordLetters = words;
         Map<String, Block> answers = new HashMap<>();
         for (Block b : letters.keySet()) answers.putIfAbsent(Answers.normalize(map.get(b.getDescriptionId())), b);
         byAnswer = answers;
@@ -80,6 +86,36 @@ public final class BlockNames {
         if (block == Blocks.AIR) return 0;
         Character c = letterOf.get(block);
         return c == null ? 0 : c;
+    }
+
+    /** Little words that never count for a letter: articles, prepositions, "and". */
+    private static final Set<String> SMALL_WORDS = Set.of(
+        "ο", "η", "το", "του", "τησ", "των", "τω", "τη", "τον", "την", "οι", "αι", "τα", "τουσ", "τασ", "τοισ", "ταισ",
+        "εκ", "εξ", "εν", "επι", "απο", "μετα", "συν", "υπο", "περι", "προσ", "παρα", "δια", "κατα", "εισ", "και", "δε");
+
+    /** Initials of every word in a name except the little words. */
+    private static Set<Character> initials(String name) {
+        Set<Character> out = new HashSet<>();
+        for (String w : Answers.normalize(name).split(" ")) {
+            if (w.isEmpty() || SMALL_WORDS.contains(w)) continue;
+            char c = GreekLetters.initial(w);
+            if (c != 0) out.add(c);
+        }
+        return out;
+    }
+
+    /** True when any word of the block's Koine name (not counting little words) starts with the letter. */
+    public static boolean hasLetter(Block block, char letter) {
+        load();
+        if (block == Blocks.AIR || letter == 0) return false;
+        Set<Character> s = wordLetters.get(block);
+        return s != null && s.contains(letter);
+    }
+
+    /** Every letter the block counts for (see {@link #hasLetter}). */
+    public static Set<Character> lettersOf(Block block) {
+        load();
+        return wordLetters.getOrDefault(block, Set.of());
     }
 
     /** The block whose Koine name a typed answer spells (accents, case, article ignored), or null. */

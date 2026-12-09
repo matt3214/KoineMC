@@ -72,7 +72,9 @@ Examples: `/session start blockparty 15 4`, `/session start lavarise 48 10 90`,
 `/session start firstletter [rounds=10] [seconds=30]`
 
 A random Greek letter is called (big title, letter name, boss bar timer).
-Race to stand on a block whose Koine name begins with it. The first finder
+Race to stand on a block with a word in its Koine name that begins with it
+(any word except articles, prepositions and καί: Πλίνθοι ἐσχατίου λίθου counts
+for Π, Ε and Λ). It counts the moment you land on it. The first finder
 scores 3, the second 2, everyone else 1. The round ends when everyone has
 found one or time runs out, and the chat then lists other blocks that would
 have worked, nearby ones first.
