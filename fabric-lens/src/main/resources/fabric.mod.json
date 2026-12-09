@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "koinelens",
+  "version": "${version}",
+  "name": "Koine Lens",
+  "description": "English lens and word lookup for the KoineMC Koine Greek resource pack. Hold Left Alt + E for an English lens over any screen (the HUD and Jade switch to English when no screen is open), middle-click a Greek word for a definition card, press K for the lexicon. Peeking burns lamp oil; on an empty lamp it costs XP, then hearts (where the server has the mod).",
+  "authors": ["matt3214"],
+  "contact": { "sources": "https://github.com/matt3214/KoineMC" },
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.matt3214.koinemc.lens.LensServer"],
+    "client": ["io.github.matt3214.koinemc.lens.KoineLens"]
+  },
+  "mixins": ["koinelens.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.3",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}
