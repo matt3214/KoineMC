@@ -11,6 +11,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayDeque;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.LinkedBlockingDeque;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
@@ -31,12 +34,12 @@ import org.lwjgl.glfw.GLFW;
 /**
  * Client side: microphone, Whisper, verdict, on-screen feedback, and the report to the server.
  *
- * <p>Sound flows mic thread -> sentence queue -> checker thread (Whisper) -> render thread
- * (HUD, buzzer, damage request). Sentences are dropped while no world is open, while the game
- * is paused (pauseInMenus), and while the mod is switched off.
+ * <p>Sound flows mic thread -> sentence queue -> checker thread (Whisper language ID, instant)
+ * -> render thread (HUD, buzzer, damage request). Sentences Whisper lets pass also go to the
+ * listening judge (AudioJudge), which catches single English words inside Greek sentences, and
+ * every sentence is written to the transcript. Paused or in a menu: transcribed, not charged.
  */
 public final class KoineVoiceClient implements ClientModInitializer {
-    private static final LinkedBlockingDeque<float[]> SENTENCES = new LinkedBlockingDeque<>();
     private static final WhisperEngine ENGINE = new WhisperEngine();
     private static final Microphone MIC = new Microphone(KoineVoiceClient::heard);
     private static volatile boolean listeningAllowed;   // updated every client tick
@@ -65,6 +68,7 @@ public final class KoineVoiceClient implements ClientModInitializer {
             while (practiceKey.consumeClick()) setPractice(VoiceConfig.get().damage);
             VoiceConfig c = VoiceConfig.get();
             boolean menu = mc.screen != null && !(mc.screen instanceof ChatScreen);
+            inWorld = mc.player != null;
             listeningAllowed = c.enabled && mc.player != null && !(c.pauseInMenus && (mc.isPaused() || menu));
         });
         ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> {
@@ -121,16 +125,32 @@ public final class KoineVoiceClient implements ClientModInitializer {
     static String status() {
         if (!ENGINE.status().isEmpty()) return ENGINE.status();
         if (!engineError.isEmpty()) return engineError;
+        if (!judgeError.isEmpty()) return judgeError;
         return MIC.status();
     }
 
     // --- the pipeline -----------------------------------------------------------------------
 
+    /** One sentence from the microphone. chargeable = said while playing (not paused). */
+    private record Sentence(float[] samples, boolean chargeable, LocalDateTime at) {
+        double seconds() { return samples.length / (double) Microphone.RATE; }
+    }
+
+    /** Judge and transcript calls run here so a slow model never holds up Whisper. */
+    private static final ExecutorService POOL = Executors.newFixedThreadPool(4, r -> {
+        Thread t = new Thread(r, "KoineVoice-judge");
+        t.setDaemon(true);
+        return t;
+    });
+    private static final LinkedBlockingDeque<Sentence> QUEUE = new LinkedBlockingDeque<>();
+    private static volatile boolean inWorld;
+
     private static void heard(float[] samples) {
-        if (!listeningAllowed) return;
-        SENTENCES.addLast(samples);
+        // Paused or in a menu: still transcribed, never charged.
+        if (!inWorld || !VoiceConfig.get().enabled) return;
+        QUEUE.addLast(new Sentence(samples, listeningAllowed, LocalDateTime.now()));
         // Never fall far behind: old sentences are dropped rather than charged late.
-        while (SENTENCES.size() > 3) SENTENCES.pollFirst();
+        while (QUEUE.size() > 4) QUEUE.pollFirst();
     }
 
     private static void checkLoop() {
@@ -142,19 +162,23 @@ public final class KoineVoiceClient implements ClientModInitializer {
             KoineVoice.LOG.error("Could not start whisper-server", e);
         }
         while (true) {
-            float[] s;
+            Sentence s;
             try {
-                s = SENTENCES.takeFirst();
+                s = QUEUE.takeFirst();
             } catch (InterruptedException e) {
                 return;
             }
             checking = true;
             try {
-                WhisperEngine.Heard h = ENGINE.listen(s);
+                WhisperEngine.Heard h = ENGINE.listen(s.samples());
                 engineError = "";
-                double seconds = s.length / (double) Microphone.RATE;
-                Judge.Verdict v = Judge.judge(h, seconds, VoiceConfig.get());
-                Minecraft.getInstance().execute(() -> result(h, v, s, seconds));
+                Judge.Verdict v = Judge.judge(h, s.seconds(), VoiceConfig.get());
+                Minecraft.getInstance().execute(() -> {
+                    overlay(v.caught() ? "§c✗" : "§a✓", String.format(Locale.ROOT, "%.2f/%.2f %.1fs %s §7%s",
+                        h.english(), v.threshold(), s.seconds(), shortLang(h.language()), h.text()));
+                    if (v.caught() && s.chargeable()) charge(v.english(), s.samples());
+                });
+                followUp(s, h, v);
             } catch (Exception e) {
                 engineError = "Whisper: " + e.getMessage();
                 KoineVoice.LOG.warn("Speech check failed", e);
@@ -165,34 +189,76 @@ public final class KoineVoiceClient implements ClientModInitializer {
         }
     }
 
-    /** Render thread: show, buzz, charge, log. */
-    private static void result(WhisperEngine.Heard h, Judge.Verdict v, float[] samples, double seconds) {
+    /** Listening judge (if Whisper let it pass) and AI transcript, then the log lines. */
+    private static void followUp(Sentence s, WhisperEngine.Heard h, Judge.Verdict v) {
+        VoiceConfig c = VoiceConfig.get();
+        boolean judge = !v.caught() && s.chargeable() && AudioJudge.available();
+        boolean ai = c.transcript && c.aiTranscript && !AudioJudge.key().isEmpty();
+        CompletableFuture<List<String>> judged = judge
+            ? CompletableFuture.supplyAsync(() -> {
+                try { return AudioJudge.englishWords(s.samples()); }
+                catch (Exception e) { judgeError = "Judge: " + e.getMessage(); KoineVoice.LOG.warn("Judge failed", e); return List.<String>of(); }
+            }, POOL)
+            : CompletableFuture.completedFuture(List.of());
+        CompletableFuture<String> written = ai
+            ? CompletableFuture.supplyAsync(() -> {
+                try { return AudioJudge.transcript(s.samples()); }
+                catch (Exception e) { KoineVoice.LOG.warn("Transcript failed", e); return ""; }
+            }, POOL)
+            : CompletableFuture.completedFuture("");
+        judged.thenAcceptBoth(written, (slips, text) -> {
+            if (judge && !slips.isEmpty()) judgeError = "";
+            Minecraft.getInstance().execute(() -> {
+                if (judge) overlay(slips.isEmpty() ? "§a✓" : "§c✗", "judge: " + (slips.isEmpty() ? "no English" : String.join(", ", slips)));
+                double hearts = 0;
+                if (!slips.isEmpty() && listeningAllowed) hearts = charge(slips, s.samples());
+                else if (v.caught() && s.chargeable()) hearts = heartsFor(v.english().size());
+                List<String> english = v.caught() ? v.english() : slips;
+                String best = text.isBlank() ? h.text() : text;
+                if (c.transcript) Transcript.write(s.at(), best, english, hearts, s.chargeable());
+                if (c.log) log(s, h, v, slips, hearts, text);
+            });
+        });
+    }
+
+    static volatile String judgeError = "";
+
+    private static void overlay(String mark, String line) {
+        TRANSCRIPT.addLast(mark + " " + line);
+        while (TRANSCRIPT.size() > 6) TRANSCRIPT.pollFirst();
+    }
+
+    private static double heartsFor(int words) {
+        VoiceConfig c = VoiceConfig.get();
+        if (!c.damage || !ClientPlayNetworking.canSend(EnglishPayload.TYPE)) return 0;
+        int n = Math.min(words, 32);
+        if (c.maxHeartsPerSentence > 0 && c.heartsPerWord > 0) {
+            n = Math.min(n, (int) Math.max(1, Math.floor(c.maxHeartsPerSentence / c.heartsPerWord)));
+        }
+        return n * Math.max(0, c.heartsPerWord);
+    }
+
+    /** Render thread: show, buzz, charge. Returns the hearts charged. */
+    private static double charge(List<String> english, float[] samples) {
         VoiceConfig c = VoiceConfig.get();
         Minecraft mc = Minecraft.getInstance();
-        TRANSCRIPT.addLast(String.format(Locale.ROOT, "%s %.2f/%.2f %.1fs %s%s", v.caught() ? "§c✗" : "§a✓",
-            h.english(), v.threshold(), seconds, shortLang(h.language()), " §7" + h.text()));
-        while (TRANSCRIPT.size() > 6) TRANSCRIPT.pollFirst();
-
-        double hearts = 0;
         boolean serverHasMod = ClientPlayNetworking.canSend(EnglishPayload.TYPE);
-        if (v.caught() && listeningAllowed) {
-            List<String> words = v.english();
-            if (c.maxHeartsPerSentence > 0 && c.heartsPerWord > 0) {
-                int maxWords = (int) Math.max(1, Math.floor(c.maxHeartsPerSentence / c.heartsPerWord));
-                if (words.size() > maxWords) words = words.subList(0, maxWords);
-            }
-            if (words.size() > 32) words = words.subList(0, 32); // one packet holds at most 32
-            boolean charge = c.damage && serverHasMod && c.heartsPerWord > 0;
-            hearts = charge ? words.size() * c.heartsPerWord : 0;
-            VoiceHud.caught(v.english(), charge ? words.size() * c.heartsPerWord : 0,
-                c.damage && !serverHasMod);
-            if (c.buzzer && mc.getSoundManager() != null) {
-                mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 0.6f, 1.0f));
-            }
-            if (charge) ClientPlayNetworking.send(new EnglishPayload(List.copyOf(words), (float) c.heartsPerWord));
-            if (c.saveClips) saveClip(samples);
+        List<String> words = english;
+        if (c.maxHeartsPerSentence > 0 && c.heartsPerWord > 0) {
+            int maxWords = (int) Math.max(1, Math.floor(c.maxHeartsPerSentence / c.heartsPerWord));
+            if (words.size() > maxWords) words = words.subList(0, maxWords);
         }
-        if (c.log) log(h, v, seconds, hearts);
+        if (words.size() > 32) words = words.subList(0, 32); // one packet holds at most 32
+        boolean charge = c.damage && serverHasMod && c.heartsPerWord > 0;
+        double hearts = charge ? words.size() * c.heartsPerWord : 0;
+        Transcript.countSlips(english);
+        VoiceHud.caught(english, hearts, c.damage && !serverHasMod);
+        if (c.buzzer && mc.getSoundManager() != null) {
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 0.6f, 1.0f));
+        }
+        if (charge) ClientPlayNetworking.send(new EnglishPayload(List.copyOf(words), (float) c.heartsPerWord));
+        if (c.saveClips) saveClip(samples);
+        return hearts;
     }
 
     private static String shortLang(String l) {
@@ -201,17 +267,18 @@ public final class KoineVoiceClient implements ClientModInitializer {
 
     private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
-    private static void log(WhisperEngine.Heard h, Judge.Verdict v, double seconds, double hearts) {
+    private static void log(Sentence s, WhisperEngine.Heard h, Judge.Verdict v, List<String> slips, double hearts, String aiText) {
         try {
             Path f = VoiceConfig.dir().resolve("log.csv");
             Files.createDirectories(f.getParent());
             boolean fresh = !Files.exists(f);
             try (Writer w = Files.newBufferedWriter(f, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
-                if (fresh) w.write("time,seconds,check_ms,language,english_score,english_words,hearts,text\n");
-                w.write(String.join(",", LocalDateTime.now().format(STAMP),
-                    String.format(Locale.ROOT, "%.2f", seconds), Long.toString(h.millis()), csv(h.language()),
+                if (fresh) w.write("time,seconds,check_ms,language,english_score,whisper_english,judge_english,hearts,charged,whisper_text,ai_text\n");
+                w.write(String.join(",", s.at().format(STAMP),
+                    String.format(Locale.ROOT, "%.2f", s.seconds()), Long.toString(h.millis()), csv(h.language()),
                     String.format(Locale.ROOT, "%.3f", h.english()), csv(String.join(" ", v.english())),
-                    String.format(Locale.ROOT, "%.1f", hearts), csv(h.text())) + "\n");
+                    csv(String.join(" ", slips)), String.format(Locale.ROOT, "%.1f", hearts),
+                    Boolean.toString(s.chargeable()), csv(h.text()), csv(aiText)) + "\n");
             }
         } catch (Exception e) {
             KoineVoice.LOG.warn("Could not write koinevoice/log.csv", e);

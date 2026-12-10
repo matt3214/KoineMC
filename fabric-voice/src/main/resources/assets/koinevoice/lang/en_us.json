@@ -11,5 +11,6 @@
   "koinevoice.hud.free": "practice: free",
   "koinevoice.hud.noserver": "server lacks Koine Voice: no damage",
   "death.attack.koinevoice.english": "%1$s spoke English",
-  "death.attack.koinevoice.english.player": "%1$s spoke English while fighting %2$s"
+  "death.attack.koinevoice.english.player": "%1$s spoke English while fighting %2$s",
+  "koinevoice.hud.slips": "slips: %s (%s)"
 }

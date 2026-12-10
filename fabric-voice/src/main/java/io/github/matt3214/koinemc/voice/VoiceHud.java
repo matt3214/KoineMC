@@ -56,6 +56,10 @@ public final class VoiceHud {
             String st = KoineVoiceClient.status();
             int ty = y + 10;
             if (!st.isEmpty()) { g.drawString(font, st, x, ty, 0xFFFF8080, true); ty += 10; }
+            if (Transcript.sessionTotal() > 0) {
+                g.drawString(font, Component.translatable("koinevoice.hud.slips", Transcript.sessionDistinct(), Transcript.sessionTotal()), x, ty, 0xFFFFB0B0, true);
+                ty += 10;
+            }
             if (c.enabled && !c.damage) { g.drawString(font, Component.translatable("koinevoice.hud.practice"), x, ty, 0xFFAAAAAA, true); ty += 10; }
             if (c.showTranscript) {
                 for (String line : KoineVoiceClient.TRANSCRIPT) {

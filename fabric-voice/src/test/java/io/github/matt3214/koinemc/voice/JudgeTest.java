@@ -77,6 +77,14 @@ class JudgeTest {
     }
 
     @Test
+    void judgeAnswerGivesEachDistinctSlipOnce() {
+        VoiceConfig c = new VoiceConfig();
+        assertEquals(List.of("creeper", "okay", "let's", "go"),
+            AudioJudge.parseEnglish("```json\n{\"english\": [\"creeper\", \"Okay\", \"creeper\", \"um\", \"let's go\", \"λόγος\"]}\n```", c));
+        assertEquals(List.of(), AudioJudge.parseEnglish("{\"english\": []}", c));
+    }
+
+    @Test
     void wavHeaderIsSixteenKilohertzMono() {
         byte[] w = Wav.encode(new float[16000]);
         assertEquals(44 + 32000, w.length);

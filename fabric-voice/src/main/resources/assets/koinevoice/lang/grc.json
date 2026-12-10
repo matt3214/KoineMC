@@ -11,5 +11,6 @@
   "koinevoice.hud.free": "δωρεάν· γυμνασία",
   "koinevoice.hud.noserver": "ὁ ὑπηρέτης οὐκ ἔχει τὸ Koine Voice· οὐδεμία ζημία",
   "death.attack.koinevoice.english": "%1$s ἀγγλιστὶ ἐλάλησεν",
-  "death.attack.koinevoice.english.player": "%1$s ἀγγλιστὶ ἐλάλησεν μαχόμενος πρὸς %2$s"
+  "death.attack.koinevoice.english.player": "%1$s ἀγγλιστὶ ἐλάλησεν μαχόμενος πρὸς %2$s",
+  "koinevoice.hud.slips": "σφάλματα· %s (%s)"
 }

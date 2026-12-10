@@ -10,7 +10,7 @@ your microphone and takes a heart for every English word you say, so you have to
 
 1. The microphone is cut into sentences: speech louder than the room's background noise,
    ended by a 0.6 s pause.
-2. Each sentence goes to [whisper.cpp](https://github.com/ggml-org/whisper.cpp) running **on
+2. Each sentence first goes to [whisper.cpp](https://github.com/ggml-org/whisper.cpp) running **on
    your own computer** (`whisper-server`, listening on 127.0.0.1 only). Nothing is sent to the
    internet.
 3. Whisper's language detector says how sure it is that the sentence is English. If it is sure
@@ -33,11 +33,40 @@ checking, red problem).
 
 A check takes about 0.6 s on a 4-core CPU (whisper.cpp with a context sized to the sentence).
 
-**What it can't catch:** a single English word in the middle of a Greek sentence with no pause
-("… ὁ creeper ἔρχεται …"). Whisper hears the whole sentence as Greek and writes the word in Greek
-letters too (0 of 40 caught in tests), so no setting can catch these without charging for Greek.
-An English word said on its own, after a breath, is its own sentence and *is* caught (short
-sentences need more certainty: 0.9 under 1 s, 0.7 under 2 s).
+**Single English words inside a Greek sentence** ("… ὁ creeper ἔρχεται …"): Whisper hears the
+whole sentence as Greek and can't transcribe Ancient Greek, so it never shows the word (0 of 40
+in tests, also with the small and large-v3-turbo models). These go to the **listening judge**:
+an audio model on OpenRouter hears the sentence itself and names the English words in it. Each
+distinct word (σφάλμα) counts once per sentence.
+
+| Judge model (`judgeModel`) | Slips caught (of 50) | Greek sentences flagged (of 50) | Delay | Cost per sentence |
+|---|---|---|---|---|
+| `typesafe/jev-router` (default) | 34 | 0 | ~7 s | ~$0.013 |
+| `google/gemini-3.5-flash-lite` | 27 | 1 | ~1.5 s | ~$0.0002 |
+
+(Real LibriVox Greek sentences with one real English word spliced in.) Whisper's verdict lands
+first; the judge only hears sentences Whisper let pass. The key comes from `openrouterKey`, the
+`OPENROUTER_API_KEY` environment variable, or Koine Games' `config/koinegames.json`. Without a key
+the judge is skipped.
+
+![judge](https://github.com/matt3214/KoineMC/raw/claude/project-thread-ylevgq/fabric-voice/docs/judge.png)
+
+## Transcript
+
+Everything you say is written to `.minecraft/koinevoice/transcripts/YYYY-MM-DD.txt`, also while
+paused (marked "(paused)", never charged):
+
+```
+[03:08:13] Δαρεῖου καὶ Παρυσάτιδος γίγνονται παῖδες δύο
+[03:07:53] ἰὰν ἄνιμεν πρότερον περὶ ἐκείνου λόγος ἐγεν- [season] ἐν τῷ … δικαστηρίῳ   ⟨English: in, season · −2 ❤⟩
+```
+
+The Greek is written by an audio model (`transcriptModel`, Gemini 3.5 Flash-Lite, ~$0.0001 a
+sentence), because Whisper turns Attic Greek into Modern-Greek-looking nonsense. Set
+`aiTranscript` false to keep Whisper's attempt instead. Lines are written when a sentence's
+checks finish, so a slow judge can put a line slightly out of order (the time is when you spoke).
+`.minecraft/koinevoice/sphalmata.csv` keeps every distinct English word ever caught with its
+count; the corner shows this session's tally ("σφάλματα· distinct (total)").
 
 Very short sounds are the weak spot in both directions. Tune with `/voice transcript`, which
 shows each sentence with its English score, the bar it had to clear, its length, and what
@@ -92,9 +121,15 @@ The light shows the download progress. On Linux/macOS build whisper.cpp yourself
 | `showTranscript` | false | tuning overlay |
 | `wordScale`, `wordSeconds` | 3.0, 2.5 | size and time of the big word |
 | `buzzer` | true | buzzer sound when caught |
-| `log` | true | `.minecraft/koinevoice/log.csv`: every sentence, score, words, hearts |
+| `log` | true | `.minecraft/koinevoice/log.csv`: every sentence, score, Whisper and judge words, hearts, both transcripts |
 | `saveClips` | false | keep a .wav of every sentence that cost hearts |
 | `pauseInMenus` | true | free while paused or in a menu (chat still counts) |
+| `judge` | true | listening judge for English inside Greek sentences (`/voice judge` toggles) |
+| `judgeModel` | typesafe/jev-router | OpenRouter audio model for the judge |
+| `openrouterKey` | "" | key; empty = env OPENROUTER_API_KEY or Koine Games' key |
+| `transcript` | true | daily transcript files |
+| `aiTranscript` | true | Greek transcript by an audio model |
+| `transcriptModel` | google/gemini-3.5-flash-lite | model for the transcript |
 
 ## Build and test
 

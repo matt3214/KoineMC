@@ -43,6 +43,20 @@ public final class VoiceConfig {
     public double shortThreshold = 0.9;
     /** Bar for sentences of 1 to 2 seconds (Greek never reached 0.7 in the tests). */
     public double mediumThreshold = 0.7;
+    /**
+     * Listening judge: when Whisper doesn't call a sentence English, an audio model hears it and
+     * names any English words in it, so a single English word inside a Greek sentence is caught
+     * too. Needs an OpenRouter key (openrouterKey, OPENROUTER_API_KEY, or Koine Games' key).
+     */
+    public boolean judge = true;
+    /**
+     * OpenRouter model for the judge. Tested (50 slips / 50 Greek sentences):
+     * typesafe/jev-router 34 caught, 0 Greek flagged, ~7 s, ~$0.013 a sentence;
+     * google/gemini-3.5-flash-lite 27 caught, 1 flagged, ~1.5 s, ~$0.0002 a sentence.
+     */
+    public String judgeModel = "typesafe/jev-router";
+    /** OpenRouter API key; empty = use OPENROUTER_API_KEY or config/koinegames.json. */
+    public String openrouterKey = "";
     /** Words in an English sentence below this confidence are not charged (Whisper guesses). */
     public double wordConfidence = 0.2;
     /** Never charged: fillers and noises. */
@@ -99,6 +113,18 @@ public final class VoiceConfig {
     public boolean buzzer = true;
     /** Small microphone meter in the corner. */
     public boolean meter = true;
+    /**
+     * Keep a transcript of everything you say: .minecraft/koinevoice/transcripts/YYYY-MM-DD.txt,
+     * one line per sentence with the time, the words, and any English caught.
+     */
+    public boolean transcript = true;
+    /**
+     * Have an audio model write the transcript in proper Greek letters (Whisper can't transcribe
+     * Ancient Greek). Costs about $0.0001 a sentence; off = Whisper's attempt is kept instead.
+     */
+    public boolean aiTranscript = true;
+    /** OpenRouter model for the transcript. */
+    public String transcriptModel = "google/gemini-3.5-flash-lite";
     /** Write every checked sentence to .minecraft/koinevoice/log.csv (handy for editing videos). */
     public boolean log = true;
     /** Keep a .wav of every sentence that cost hearts in .minecraft/koinevoice/clips/. */

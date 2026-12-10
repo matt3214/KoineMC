@@ -40,6 +40,13 @@ public final class VoiceCommands {
                     reply(ctx, "showTranscript = " + VoiceConfig.get().showTranscript);
                     return 1;
                 }))
+                .then(literal("judge").executes(ctx -> {
+                    VoiceConfig.get().judge = !VoiceConfig.get().judge;
+                    VoiceConfig.save();
+                    reply(ctx, "judge = " + VoiceConfig.get().judge + " (" + VoiceConfig.get().judgeModel + ")"
+                        + (AudioJudge.key().isEmpty() ? " §cno OpenRouter key" : ""));
+                    return 1;
+                }))
                 .then(literal("mics").executes(ctx -> {
                     List<String> all = Microphone.devices();
                     reply(ctx, "§6Microphones§r (now: " + KoineVoiceClient.mic().deviceName() + ")");
@@ -74,6 +81,8 @@ public final class VoiceCommands {
             + (c.damage ? ", " + c.heartsPerWord + " ❤ per English word" : ", practice (no damage)")
             + ", model " + c.model + ", English when sure ≥ " + c.englishThreshold
             + " (short: " + c.mediumThreshold + "/" + c.shortThreshold + ")");
+        reply(ctx, "judge: " + (c.judge ? c.judgeModel : "off") + (AudioJudge.key().isEmpty() ? " §c(no OpenRouter key)§r" : "")
+            + " · slips this session: " + Transcript.sessionDistinct() + " distinct, " + Transcript.sessionTotal() + " total");
         reply(ctx, "microphone: " + KoineVoiceClient.mic().deviceName()
             + (KoineVoiceClient.status().isEmpty() ? "" : " §c" + KoineVoiceClient.status()));
         return 1;
