@@ -281,6 +281,12 @@ public final class WhisperEngine {
      * Whisper sometimes gets stuck repeating a phrase ("a house that stood ... a house that
      * stood ..."). Keeps one copy of any run of words that immediately repeats itself.
      */
+    private static String key(Word w) {
+        StringBuilder b = new StringBuilder();
+        for (char ch : w.text().toLowerCase(Locale.ROOT).toCharArray()) if (Character.isLetterOrDigit(ch)) b.append(ch);
+        return b.toString();
+    }
+
     static List<Word> collapseRepeats(List<Word> in) {
         List<Word> w = new ArrayList<>(in);
         boolean changed = true;
@@ -290,9 +296,9 @@ public final class WhisperEngine {
                 for (int i = 0; i + 2 * n <= w.size(); i++) {
                     boolean same = true;
                     for (int k = 0; k < n && same; k++) {
-                        same = Judge.clean(w.get(i + k).text()).equals(Judge.clean(w.get(i + n + k).text()));
+                        same = key(w.get(i + k)).equals(key(w.get(i + n + k)));
                     }
-                    if (same && (n > 1 || !Judge.clean(w.get(i).text()).isEmpty())) {
+                    if (same && !key(w.get(i)).isEmpty()) {
                         w.subList(i + n, i + 2 * n).clear();
                         changed = true;
                         break;
