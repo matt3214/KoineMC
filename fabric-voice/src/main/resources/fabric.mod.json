@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "koinevoice",
+  "version": "${version}",
+  "name": "Koine Voice",
+  "description": "\"Minecraft, but I can't speak English.\" Listens to your microphone and costs you hearts for every English word you say, so you have to talk in Koine Greek. Speech is checked on your own computer with whisper.cpp (downloaded on first use). Install on the server too in multiplayer, so it can apply the damage.",
+  "authors": [
+    "matt3214"
+  ],
+  "contact": {
+    "sources": "https://github.com/matt3214/KoineMC"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.matt3214.koinemc.voice.KoineVoice"
+    ],
+    "client": [
+      "io.github.matt3214.koinemc.voice.KoineVoiceClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.3",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}

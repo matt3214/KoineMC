@@ -1,0 +1,15 @@
+{
+  "key.category.koinevoice.main": "Koine Voice",
+  "key.koinevoice.toggle": "Ἀκούειν ἢ μή",
+  "key.koinevoice.practice": "Γυμνασία (ἄνευ ζημίας)",
+  "koinevoice.on": "Ἀκούω· πᾶσα λέξις ἀγγλικὴ καρδίαν ἀφαιρεῖ!",
+  "koinevoice.off": "Οὐκέτι ἀκούω",
+  "koinevoice.practice.on": "Γυμνασία· ἡ ἀγγλικὴ λέξις δείκνυται, οὐ βλάπτει",
+  "koinevoice.practice.off": "Ἀγών· πᾶσα λέξις ἀγγλικὴ καρδίαν ἀφαιρεῖ",
+  "koinevoice.hud.caught": "Ἀγγλιστί!",
+  "koinevoice.hud.practice": "γυμνασία",
+  "koinevoice.hud.free": "δωρεάν· γυμνασία",
+  "koinevoice.hud.noserver": "ὁ ὑπηρέτης οὐκ ἔχει τὸ Koine Voice· οὐδεμία ζημία",
+  "death.attack.koinevoice.english": "%1$s ἀγγλιστὶ ἐλάλησεν",
+  "death.attack.koinevoice.english.player": "%1$s ἀγγλιστὶ ἐλάλησεν μαχόμενος πρὸς %2$s"
+}
