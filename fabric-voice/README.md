@@ -60,6 +60,35 @@ the judge is skipped.
 
 ![judge](https://github.com/matt3214/KoineMC/raw/claude/project-thread-ylevgq/fabric-voice/docs/judge.png)
 
+## Voice detector (0.4.0): trained on your own voice, runs on your computer
+
+Whisper judges whole sentences, so one English word inside a Greek sentence slips past it. The
+voice detector closes that gap without the internet: Whisper-base's encoder (fine-tuned) plus a
+small head that gives an English score for every 20 ms of sound, trained on Matthew's own Greek
+Reader podcast audio (about 30 min of his Greek, 5 min of his English) with his English words
+spliced into his Greek, plus Greek decoy splices, other readers' English, and mic/EQ variation so
+it learns language rather than cut marks or microphones. It runs through ONNX Runtime (bundled)
+in about 0.25 s per 8 s sentence on a CPU, and charges at once. It can't spell the word, so the
+big word shows "?" until a judge names it in the transcript.
+
+The judges now only hear sentences where the detector sensed at least a hint of English
+(`judgeGate`, 0.1): on Matthew's voice the fast judge alone flagged a quarter of his Greek.
+
+Held-out tests (sentences never used in training):
+
+| Test | English words inside Greek, caught | Greek sentences flagged |
+|---|---|---|
+| Matthew's voice, detector (0.8) | 47 / 60 | 1 / 60 |
+| Matthew's voice, fast judge alone (any word named) | 42 / 60 | 15 / 60 |
+| Matthew's voice, detector + gated judge (default) | 53 / 60 | 2 / 60 |
+| Other readers (LibriVox), detector (0.8) | 26 / 50 | 0 / 50 |
+| Other readers (LibriVox), detector + gated judge | 39 / 50 | 0 / 50 |
+
+The model file goes in `.minecraft/koinevoice/detector.onnx` (84 MB; without it the detector is
+off and everything works as in 0.3.0). Every sentence's audio is kept in `koinevoice/audio/`
+(`keepAudio`), named like its row in `koinevoice/log2.csv`, so the detector can be retrained on
+real play. Training scripts: [`tools/detector/`](tools/detector/).
+
 ## Transcript
 
 Everything you say is written to `.minecraft/koinevoice/transcripts/YYYY-MM-DD.txt`, also while
@@ -130,9 +159,15 @@ The light shows the download progress. On Linux/macOS build whisper.cpp yourself
 | `showTranscript` | false | tuning overlay |
 | `wordScale`, `wordSeconds` | 3.0, 2.5 | size and time of the big word |
 | `buzzer` | true | buzzer sound when caught |
-| `log` | true | `.minecraft/koinevoice/log.csv`: every sentence, score, Whisper and judge words, hearts, both transcripts |
+| `log` | true | `.minecraft/koinevoice/log2.csv`: every sentence, score, Whisper, detector and judge words, hearts, both transcripts, audio file |
+| `keepAudio` | true | keep every sentence's .wav in `koinevoice/audio/` (≈115 MB per hour of talking) |
 | `saveClips` | false | keep a .wav of every sentence that cost hearts |
 | `pauseInMenus` | true | free while paused or in a menu (chat still counts) |
+| `detector` | true | voice detector (needs `koinevoice/detector.onnx`) |
+| `detectorThreshold` | 0.8 | English score a stretch needs |
+| `detectorMinMs` | 160 | shortest stretch charged |
+| `judgeGate` | 0.1 | judges only hear sentences where the detector's top score reached this (0 = always) |
+| `detectorModel` | "" | other model path |
 | `judge` | true | listening judge for English inside Greek sentences (`/voice judge` toggles) |
 | `judgeModel` | gemini-3.5-flash-lite + jev-router | OpenRouter audio model(s), comma-separated, racing |
 | `openrouterKey` | "" | key; empty = env OPENROUTER_API_KEY or Koine Games' key |

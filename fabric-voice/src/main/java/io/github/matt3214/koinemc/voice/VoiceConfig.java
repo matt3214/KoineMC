@@ -57,6 +57,27 @@ public final class VoiceConfig {
      * google/gemini-3.5-flash-lite alone 27 caught, 1 flagged, ~1.5 s, ~$0.0002 a sentence.
      */
     public String judgeModel = "google/gemini-3.5-flash-lite,typesafe/jev-router";
+    /**
+     * Voice detector: a small model trained on your own voice (your Greek with your English words
+     * spliced in) that marks English moment by moment, on this computer, in about 0.1 s.
+     * It needs koinevoice/detector.onnx; without that file it stays off.
+     */
+    public boolean detector = true;
+    /**
+     * The detector calls a stretch English when its score stays above this. Held-out tests on your
+     * voice at 0.8: 47 of 60 single English words inside Greek caught, 1 of 60 Greek sentences flagged.
+     */
+    public double detectorThreshold = 0.8;
+    /**
+     * The judges are only asked about a sentence when the detector's top score reached this (0 =
+     * always ask). On your voice the fast judge alone flagged 15 of 60 Greek sentences; gated at
+     * 0.1 the detector + judge caught 53 of 60 slips and flagged 2 of 60 Greek sentences.
+     */
+    public double judgeGate = 0.1;
+    /** Shortest English stretch the detector charges (ms). */
+    public int detectorMinMs = 160;
+    /** Path of the detector model; empty = koinevoice/detector.onnx. */
+    public String detectorModel = "";
     /** OpenRouter API key; empty = use OPENROUTER_API_KEY or config/koinegames.json. */
     public String openrouterKey = "";
     /** Words in an English sentence below this confidence are not charged (Whisper guesses). */
@@ -129,6 +150,11 @@ public final class VoiceConfig {
     public String transcriptModel = "google/gemini-3.5-flash-lite";
     /** Write every checked sentence to .minecraft/koinevoice/log.csv (handy for editing videos). */
     public boolean log = true;
+    /**
+     * Keep a .wav of every sentence in .minecraft/koinevoice/audio/ (named like its log2.csv row),
+     * so the voice detector can be retrained on real play. About 115 MB per hour of talking.
+     */
+    public boolean keepAudio = true;
     /** Keep a .wav of every sentence that cost hearts in .minecraft/koinevoice/clips/. */
     public boolean saveClips = false;
     /** Don't charge while the game is paused or a menu covers the world. */
