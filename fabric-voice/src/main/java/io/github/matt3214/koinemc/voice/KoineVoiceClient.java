@@ -189,36 +189,52 @@ public final class KoineVoiceClient implements ClientModInitializer {
         }
     }
 
-    /** Listening judge (if Whisper let it pass) and AI transcript, then the log lines. */
+    /**
+     * Listening judges (if Whisper let the sentence pass) and AI transcript, then the log lines.
+     * Several judges race: each one's new words are charged as soon as it answers, so a fast
+     * model's catch lands in ~1.5 s and a slower model can still add what it missed.
+     */
     private static void followUp(Sentence s, WhisperEngine.Heard h, Judge.Verdict v) {
         VoiceConfig c = VoiceConfig.get();
         boolean judge = !v.caught() && s.chargeable() && AudioJudge.available();
         boolean ai = c.transcript && c.aiTranscript && !AudioJudge.key().isEmpty();
-        CompletableFuture<List<String>> judged = judge
-            ? CompletableFuture.supplyAsync(() -> {
-                try { return AudioJudge.englishWords(s.samples()); }
-                catch (Exception e) { judgeError = "Judge: " + e.getMessage(); KoineVoice.LOG.warn("Judge failed", e); return List.<String>of(); }
-            }, POOL)
-            : CompletableFuture.completedFuture(List.of());
+        java.util.Set<String> charged = java.util.Collections.synchronizedSet(new java.util.LinkedHashSet<>());
+        double[] hearts = {0};
+        List<CompletableFuture<Void>> judges = new java.util.ArrayList<>();
+        if (judge) {
+            for (String model : AudioJudge.models()) {
+                judges.add(CompletableFuture.supplyAsync(() -> {
+                    try { return AudioJudge.englishWords(model, s.samples()); }
+                    catch (Exception e) { judgeError = "Judge: " + e.getMessage(); KoineVoice.LOG.warn("Judge {} failed", model, e); return List.<String>of(); }
+                }, POOL).thenAccept(words -> Minecraft.getInstance().execute(() -> {
+                    String name = model.contains("/") ? model.substring(model.indexOf('/') + 1) : model;
+                    overlay(words.isEmpty() ? "§a✓" : "§c✗", name + ": " + (words.isEmpty() ? "no English" : String.join(", ", words)));
+                    // Judges spell the same slip differently ("better" / "verb, bear"): a later
+                    // judge only adds words beyond the count already charged for this sentence.
+                    int room = words.size() - charged.size();
+                    List<String> fresh = new java.util.ArrayList<>();
+                    for (String w : words) if (fresh.size() < room && !charged.contains(w)) fresh.add(w);
+                    charged.addAll(fresh);
+                    if (!fresh.isEmpty() && listeningAllowed) { judgeError = ""; hearts[0] += charge(fresh, s.samples()); }
+                })));
+            }
+        }
         CompletableFuture<String> written = ai
             ? CompletableFuture.supplyAsync(() -> {
                 try { return AudioJudge.transcript(s.samples()); }
                 catch (Exception e) { KoineVoice.LOG.warn("Transcript failed", e); return ""; }
             }, POOL)
             : CompletableFuture.completedFuture("");
-        judged.thenAcceptBoth(written, (slips, text) -> {
-            if (judge && !slips.isEmpty()) judgeError = "";
-            Minecraft.getInstance().execute(() -> {
-                if (judge) overlay(slips.isEmpty() ? "§a✓" : "§c✗", "judge: " + (slips.isEmpty() ? "no English" : String.join(", ", slips)));
-                double hearts = 0;
-                if (!slips.isEmpty() && listeningAllowed) hearts = charge(slips, s.samples());
-                else if (v.caught() && s.chargeable()) hearts = heartsFor(v.english().size());
+        CompletableFuture.allOf(judges.toArray(new CompletableFuture[0])).thenCombine(written, (x, text) -> text)
+            .thenAccept(text -> Minecraft.getInstance().execute(() -> {
+                List<String> slips = new java.util.ArrayList<>(charged);
+                double total = hearts[0];
+                if (v.caught() && s.chargeable()) total = heartsFor(v.english().size());
                 List<String> english = v.caught() ? v.english() : slips;
                 String best = text.isBlank() ? h.text() : text;
-                if (c.transcript) Transcript.write(s.at(), best, english, hearts, s.chargeable());
-                if (c.log) log(s, h, v, slips, hearts, text);
-            });
-        });
+                if (c.transcript) Transcript.write(s.at(), best, english, total, s.chargeable());
+                if (c.log) log(s, h, v, slips, total, text);
+            }));
     }
 
     static volatile String judgeError = "";

@@ -39,10 +39,19 @@ in tests, also with the small and large-v3-turbo models). These go to the **list
 an audio model on OpenRouter hears the sentence itself and names the English words in it. Each
 distinct word (σφάλμα) counts once per sentence.
 
-| Judge model (`judgeModel`) | Slips caught (of 50) | Greek sentences flagged (of 50) | Delay | Cost per sentence |
+| Judge (`judgeModel`) | Slips caught (of 50) | Greek sentences flagged (of 50) | Delay | Cost per sentence |
 |---|---|---|---|---|
-| `typesafe/jev-router` (default) | 34 | 0 | ~7 s | ~$0.013 |
-| `google/gemini-3.5-flash-lite` | 27 | 1 | ~1.5 s | ~$0.0002 |
+| `google/gemini-3.5-flash-lite,typesafe/jev-router` racing (default) | 35 | 1 | most ~1.5 s, rest ~7 s | ~$0.013 |
+| `typesafe/jev-router` alone (routes to Gemini 4 Neon with reasoning) | 34 | 0 | ~7 s | ~$0.013 |
+| `google/gemini-4-neon` with minimal reasoning | 32 | 1 | ~5.4 s | ~$0.006 |
+| `google/gemini-3.5-flash-lite` alone | 27 | 1 | ~1.5 s | ~$0.0002 |
+| `google/gemini-3.1-flash-lite` | 30 | 8 | ~1.5 s | ~$0.0001 |
+| Jev decisions reading 4 transcripts (not an option in the mod) | 22 | 6 | ~0.5 s | — |
+
+Racing: each model's words are charged as soon as it answers; a later model only adds words
+beyond the count already charged for that sentence (models spell one slip differently).
+Reading transcripts instead of audio doesn't work well here: across Whisper (auto, English-forced,
+Greek-forced) and OpenAI gpt-4o-transcribe the English word was visible in at most 9 of 50 clips.
 
 (Real LibriVox Greek sentences with one real English word spliced in.) Whisper's verdict lands
 first; the judge only hears sentences Whisper let pass. The key comes from `openrouterKey`, the
@@ -125,7 +134,7 @@ The light shows the download progress. On Linux/macOS build whisper.cpp yourself
 | `saveClips` | false | keep a .wav of every sentence that cost hearts |
 | `pauseInMenus` | true | free while paused or in a menu (chat still counts) |
 | `judge` | true | listening judge for English inside Greek sentences (`/voice judge` toggles) |
-| `judgeModel` | typesafe/jev-router | OpenRouter audio model for the judge |
+| `judgeModel` | gemini-3.5-flash-lite + jev-router | OpenRouter audio model(s), comma-separated, racing |
 | `openrouterKey` | "" | key; empty = env OPENROUTER_API_KEY or Koine Games' key |
 | `transcript` | true | daily transcript files |
 | `aiTranscript` | true | Greek transcript by an audio model |

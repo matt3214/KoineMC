@@ -50,11 +50,13 @@ public final class VoiceConfig {
      */
     public boolean judge = true;
     /**
-     * OpenRouter model for the judge. Tested (50 slips / 50 Greek sentences):
-     * typesafe/jev-router 34 caught, 0 Greek flagged, ~7 s, ~$0.013 a sentence;
-     * google/gemini-3.5-flash-lite 27 caught, 1 flagged, ~1.5 s, ~$0.0002 a sentence.
+     * OpenRouter audio model(s) for the judge, comma-separated; several race and each word is
+     * charged by whichever names it first. Tested (50 slips / 50 Greek sentences):
+     * flash-lite + jev-router racing 35 caught, 1 flagged, most within ~1.5 s;
+     * typesafe/jev-router alone 34 caught, 0 flagged, ~7 s, ~$0.013 a sentence;
+     * google/gemini-3.5-flash-lite alone 27 caught, 1 flagged, ~1.5 s, ~$0.0002 a sentence.
      */
-    public String judgeModel = "typesafe/jev-router";
+    public String judgeModel = "google/gemini-3.5-flash-lite,typesafe/jev-router";
     /** OpenRouter API key; empty = use OPENROUTER_API_KEY or config/koinegames.json. */
     public String openrouterKey = "";
     /** Words in an English sentence below this confidence are not charged (Whisper guesses). */

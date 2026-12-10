@@ -26,6 +26,10 @@ import net.fabricmc.loader.api.FabricLoader;
  * every English word in it, including a single word inside a Greek sentence, which Whisper
  * cannot catch because it can't transcribe Ancient Greek.
  *
+ * <p>Several models can race (judgeModel is a comma-separated list); each distinct word is
+ * charged once, by whichever model names it first. Flash-Lite + Jev router together caught 35
+ * of 50 with 1 false flag, most within ~1.5 s.
+ *
  * <p>Tested on 50 real Greek sentences with one English word spliced in and 50 plain Greek
  * sentences: Jev router caught 34 and flagged no Greek (about 7 s per sentence); Gemini 3.5
  * Flash-Lite caught 27 and flagged 1 (about 1.5 s). Asking the same call for a transcript made
@@ -79,8 +83,15 @@ public final class AudioJudge {
     }
 
     /** The English words the judge heard (distinct, lowercase), or throws on failure. Blocks. */
-    public static List<String> englishWords(float[] samples) throws Exception {
-        String answer = ask(VoiceConfig.get().judgeModel, JUDGE_PROMPT, samples, 60);
+    /** The judge models from judgeModel (comma-separated: they race). */
+    public static List<String> models() {
+        List<String> out = new ArrayList<>();
+        for (String m : VoiceConfig.get().judgeModel.split(",")) if (!m.isBlank()) out.add(m.strip());
+        return out;
+    }
+
+    public static List<String> englishWords(String model, float[] samples) throws Exception {
+        String answer = ask(model, JUDGE_PROMPT, samples, 60);
         return parseEnglish(answer, VoiceConfig.get());
     }
 
