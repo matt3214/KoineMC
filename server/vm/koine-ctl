@@ -4,6 +4,7 @@
 set -uo pipefail
 ROOT=/opt/minecraft
 case "${1:-status}" in
+  stats) $ROOT/bin/koine-stats ;;
   status)
     echo "pack: $(cat $ROOT/current-pack 2>/dev/null || echo none)"
     echo "service: $(systemctl is-active minecraft)"

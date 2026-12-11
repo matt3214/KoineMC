@@ -13,7 +13,7 @@ command -v java >/dev/null || { apt-get update -q; apt-get install -yq openjdk-2
 id minecraft >/dev/null 2>&1 || useradd --system --home $ROOT --shell /usr/sbin/nologin minecraft
 mkdir -p $ROOT/bin $ROOT/server $ROOT/backups
 
-for f in rcon.py koine-apply-pack koine-ctl koine-idle-stop; do
+for f in rcon.py koine-apply-pack koine-ctl koine-idle-stop koine-stats; do
   curl -fsSL -o "$ROOT/bin/$f" "$RAW/$f"; chmod 755 "$ROOT/bin/$f"
 done
 ln -sf $ROOT/bin/koine-ctl /usr/local/bin/koine-ctl
