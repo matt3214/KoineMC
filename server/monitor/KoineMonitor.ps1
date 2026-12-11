@@ -190,7 +190,7 @@ $ActionScript = {
     'console' {
       $c = ''
       if ($Arg) { $c = "echo '>>RESP'; koine-ctl cmd $Arg 2>&1 | head -c 900; echo; " }
-      RunShell ($c + "echo '>>LOG'; tail -n 60 /opt/minecraft/server/logs/latest.log | tail -c 2800")
+      RunShell ($c + "echo '>>LOG'; tail -n 60 /opt/minecraft/server/logs/latest.log | tail -c 2800 | tail -n +2")
     }
   }
 }
@@ -296,6 +296,7 @@ if ($Test) {
   $mc = Get-McStatus
   if ($mc.Online) { "Minecraft: $($mc.Players)/$($mc.Max) online [$($mc.Names -join ', ')] $($mc.Version) $($mc.PingMs) ms" }
   else { "Minecraft: offline ($($mc.Error))" }
+  if ($env:KOINE_TEST_CONSOLE) { & $ActionScript 'console' (Get-Token) $VmUri $ApiVer ([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($env:KOINE_TEST_CONSOLE))); return }
   $stats = $null
   if ($env:KOINE_TEST_STATS) { $stats = Get-Content $env:KOINE_TEST_STATS -Raw | ConvertFrom-Json }
   elseif ($vm.Power -eq 'running') { $raw = & $ActionScript 'stats' (Get-Token) $VmUri $ApiVer; $raw; $stats = $raw | ConvertFrom-Json }

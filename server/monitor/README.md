@@ -3,7 +3,8 @@
 A tray app for the Azure server. Grey = stopped, amber = starting/stopping, green = running.
 Tabs: Overview (players, time until auto-stop, nightly stop, uptime and cost, tick time, ping),
 Players (online now, last seen, play time and sessions over 14 days), History (each VM run with
-players and cost, hours per day chart), Server (pack, CPU, memory, disk, world size, backups), Log.
+players and cost, hours per day chart), Server (pack, CPU, memory, disk, world size, backups),
+Console (live server log with chat highlighted; type /commands, or plain text to chat), Log.
 Buttons: Start, Stop (saves the world first), Refresh, Back up now, Copy address.
 A pop-up when a friend joins, and an optional "Start monitor with Windows" in the tray menu.
 Server stats come from `koine-ctl stats` on the VM every 3 minutes and are cached for when it is off.
