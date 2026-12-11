@@ -125,7 +125,7 @@ def main():
 
     print("Modrinth mods:")
     for m in cfg["modrinth"]:
-        if m["side"] == "off":
+        if m["side"] == "off" or (args.server_only and m["side"] == "client"):
             continue
         ver, fname, url, sha1 = modrinth_file(m["project"], m["version"], mc)
         data = get(url)
