@@ -235,6 +235,20 @@ def build_lang(en_us: dict, source: dict, translations: dict) -> tuple[dict, int
     return lang, stale
 
 
+MOD_LANG_DIR = Path(__file__).resolve().parent.parent / "res" / "mod_lang"
+
+
+def add_mod_langs(pack_dir: Path) -> None:
+    """Copy Koine lang files for other mods (Jade, Sodium, Xaero, ...) into the pack.
+
+    res/mod_lang/<namespace>.grc.json becomes assets/<namespace>/lang/grc.json.
+    Made with tools/mod_lang_translate.py from each mod jar's en_us.json.
+    """
+    for f in sorted(MOD_LANG_DIR.glob(f"*.{LANG_CODE}.json")):
+        ns = f.name[: -len(f".{LANG_CODE}.json")]
+        write_json(pack_dir / "assets" / ns / "lang" / f"{LANG_CODE}.json", load_json(f))
+
+
 def cmd_build(args) -> None:
     vdir = Path(args.versions_dir) / args.version
     en_us = load_json(vdir / "en_us.json")
@@ -248,6 +262,7 @@ def cmd_build(args) -> None:
     pack_dir = Path(args.out) / name
     write_json(pack_dir / "pack.mcmeta", pack_mcmeta(major, minor, args.version))
     write_json(pack_dir / "assets" / "minecraft" / "lang" / f"{LANG_CODE}.json", lang)
+    add_mod_langs(pack_dir)
 
     zip_path = Path(args.out) / f"{name}.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:

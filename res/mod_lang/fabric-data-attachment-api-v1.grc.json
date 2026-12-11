@@ -1,0 +1,13 @@
+{
+ "fabric-data-attachment-api-v1.unknown-target.attachment-identifier": "Γνώρισμα τοῦ προσηρτημένου: %s",
+ "fabric-data-attachment-api-v1.unknown-target.block-entity-position": "Τόπος τῆς τοῦ κύβου ὀντότητος: %s",
+ "fabric-data-attachment-api-v1.unknown-target.chunk-position": "Τόπος τοῦ τμήματος: %s",
+ "fabric-data-attachment-api-v1.unknown-target.entity-network-id": "Γνώρισμα τῆς ὀντότητος ἐν τῷ δικτύῳ: %s",
+ "fabric-data-attachment-api-v1.unknown-target.target-type": "Εἶδος τοῦ σκοποῦ: %s",
+ "fabric-data-attachment-api-v1.unknown-target.target-type.block-entity": "Ὀντότης κύβου",
+ "fabric-data-attachment-api-v1.unknown-target.target-type.chunk": "Τμῆμα",
+ "fabric-data-attachment-api-v1.unknown-target.target-type.entity": "Ὀντότης",
+ "fabric-data-attachment-api-v1.unknown-target.target-type.world": "Κόσμος",
+ "fabric-data-attachment-api-v1.unknown-target.title": "Ἠγγέλθη μεταβολὴ τοῦ προσηρτημένου, ὁ δὲ σκοπὸς ἄγνωστος!",
+ "fabric-data-attachment-api-v1.unknown-target.world": "Κόσμος: %s"
+}
