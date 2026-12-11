@@ -11,6 +11,7 @@ LABEL=${2:-koinemc}
 REF=${3:-main}
 RG=${AZURE_RG:-koinemc-server}
 VM=${AZURE_VM:-koinemc-mc}
+SIZE=${AZURE_VM_SIZE:-Standard_D2as_v5}   # new subscriptions may have 0 quota for a family: try Standard_D2as_v4
 HERE=$(cd "$(dirname "$0")" && pwd)
 
 CID=${AZURE_CLIENT_ID:-${ARM_CLIENT_ID:-}}
@@ -30,7 +31,7 @@ ssh-keygen -q -t ed25519 -N '' -C koinemc-emergency -f "$KEY"   # only needed if
 
 deploy() {
   az deployment group create -g "$RG" -n koinemc -f "$HERE/infra/main.bicep" \
-    -p dnsLabel="$LABEL" vmName="$VM" scriptsRef="$REF" adminSshPublicKey="$(cat "$KEY.pub")" "$@" \
+    -p dnsLabel="$LABEL" vmName="$VM" vmSize="$SIZE" scriptsRef="$REF" adminSshPublicKey="$(cat "$KEY.pub")" "$@" \
     --query properties.outputs.address.value -o tsv
 }
 if ! ADDR=$(deploy); then
