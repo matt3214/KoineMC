@@ -1,0 +1,78 @@
+#!/bin/bash
+# Build the KoineMC server pack from a git ref of the repo (server/pack.json + server/jars/),
+# install it and restart the server. Usage: koine-apply-pack [git ref] [repo]
+set -euo pipefail
+REF=${1:-main}
+REPO=${2:-matt3214/KoineMC}
+ROOT=/opt/minecraft
+SRV=$ROOT/server
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+
+echo "== building pack from $REPO@$REF"
+git clone -q --depth 1 --branch "$REF" "https://github.com/$REPO.git" "$WORK/repo"
+SHA=$(git -C "$WORK/repo" rev-parse HEAD)
+TAG="$REF@${SHA:0:7}"
+python3 -I "$WORK/repo/server/tools/build_pack.py" --tag "$TAG" --repo "$REPO" --server-only \
+  --rp-base "https://raw.githubusercontent.com/$REPO/$SHA/server/jars/" --out "$WORK/dist"
+mkdir "$WORK/pack" && tar -xzf "$WORK/dist/server-pack.tar.gz" -C "$WORK/pack"
+INFO="$WORK/pack/pack-info.json"
+MC=$(jq -r .minecraft "$INFO"); LOADER=$(jq -r .fabric_loader "$INFO")
+
+was_running=0
+if systemctl is-active --quiet minecraft; then
+  was_running=1
+  $ROOT/bin/rcon.py "say §eΤὸ πακέτο ἀνανεοῦται — server restarting for an update in 10 s" >/dev/null 2>&1 || true
+  sleep 10
+  systemctl stop minecraft
+fi
+
+if [ -d "$SRV/world" ]; then
+  echo "== backing up world"
+  mkdir -p $ROOT/backups
+  tar -czf "$ROOT/backups/world-$(date +%Y%m%d-%H%M%S)-before-${TAG//\//_}.tar.gz" -C "$SRV" world
+  ls -1t $ROOT/backups/world-*.tar.gz | tail -n +8 | xargs -r rm -f   # keep 7
+fi
+
+# Fabric server launcher for this Minecraft + loader version
+want="$MC/$LOADER"
+if [ "$(cat $SRV/.fabric-version 2>/dev/null)" != "$want" ]; then
+  echo "== installing Fabric $LOADER for Minecraft $MC"
+  INSTALLER=$(curl -fsSL https://meta.fabricmc.net/v2/versions/installer | jq -r '[.[]|select(.stable)][0].version')
+  curl -fsSL -o "$SRV/fabric-server-launch.jar" \
+    "https://meta.fabricmc.net/v2/versions/loader/$MC/$LOADER/$INSTALLER/server/jar"
+  echo "$want" > $SRV/.fabric-version
+fi
+
+echo "== installing mods"
+rm -rf "$SRV/mods.old"; [ -d "$SRV/mods" ] && mv "$SRV/mods" "$SRV/mods.old"
+cp -r "$WORK/pack/mods" "$SRV/mods"
+cp "$INFO" "$SRV/pack-info.json"
+
+# server.properties: resource pack + motd from the pack (other settings are left alone)
+setprop() { local k=$1 v=$2
+  if grep -q "^$k=" $SRV/server.properties; then
+    python3 - "$SRV/server.properties" "$k" "$v" <<'PY'
+import sys
+path, k, v = sys.argv[1:]
+lines = open(path, encoding="utf-8").read().splitlines()
+lines = [f"{k}={v}" if l.startswith(k + "=") else l for l in lines]
+open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+PY
+  else echo "$k=$v" >> $SRV/server.properties; fi; }
+setprop resource-pack "$(jq -r .resource_pack.url "$INFO")"
+setprop resource-pack-sha1 "$(jq -r .resource_pack.sha1 "$INFO")"
+setprop motd "$(jq -r '.server.motd // "KoineMC"' "$INFO" | python3 -c 'import sys;print("".join(c if ord(c)<128 else "\\u%04x"%ord(c) for c in sys.stdin.read().strip()))')"
+mem=$(jq -r '.server.memory_mb // 5120' "$INFO")
+sed -i "s/^MC_MEMORY_MB=.*/MC_MEMORY_MB=$mem/" $ROOT/server.env
+
+chown -R minecraft:minecraft $SRV
+echo "$TAG" > $ROOT/current-pack
+echo "== starting server"
+systemctl start minecraft
+for i in $(seq 1 60); do
+  sleep 5
+  if $ROOT/bin/rcon.py list >/dev/null 2>&1; then echo "server is up with $TAG"; exit 0; fi
+  systemctl is-active --quiet minecraft || { journalctl -u minecraft -n 60 --no-pager; echo "server failed to start"; exit 1; }
+done
+echo "server still starting after 5 min (first world generation can be slow); check: koine-ctl logs"

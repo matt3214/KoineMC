@@ -1,0 +1,6 @@
+[Unit]
+Description=Deallocate the VM when nobody has played for a while
+
+[Service]
+Type=oneshot
+ExecStart=/opt/minecraft/bin/koine-idle-stop
