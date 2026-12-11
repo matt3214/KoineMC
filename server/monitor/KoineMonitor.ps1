@@ -3,7 +3,8 @@
     grey  = server stopped (deallocated, no compute cost)
     amber = starting / stopping
     green = running (shows players, version, ping, running time, rough cost)
-  Tabs: Overview (players, auto-stop countdown, uptime, cost), Players, History (VM runs, hours per day), Server, Log.
+  Tabs: Overview (players, auto-stop countdown, uptime, cost), Players, History (VM runs, hours per day), Server,
+  Console (live server log and chat, type /commands or chat), Log.
   Buttons: Start, Stop (saves the world, then deallocates), Refresh, Back up now, Copy address.
 
   Sign-in: its own limited service principal (role "KoineMC Monitor": read/start/stop/run status on this VM only).
@@ -149,7 +150,7 @@ function Get-McStatus {
 
 # ---------------------------------------------------------------- background actions (separate process, keeps the window responsive)
 $ActionScript = {
-  param($Action, $Token, $VmUri, $ApiVer)
+  param($Action, $Token, $VmUri, $ApiVer, $Arg)
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
   $h = @{ Authorization = "Bearer $Token" }
   function Wait-Op($resp) {
@@ -186,6 +187,11 @@ $ActionScript = {
     }
     'stats' { RunShell 'koine-ctl stats 2>/dev/null || echo "{}"' }
     'backup' { RunShell 'koine-ctl backup 2>&1 | tail -3' }
+    'console' {
+      $c = ''
+      if ($Arg) { $c = "echo '>>RESP'; koine-ctl cmd $Arg 2>&1 | head -c 900; echo; " }
+      RunShell ($c + "echo '>>LOG'; tail -n 60 /opt/minecraft/server/logs/latest.log | tail -c 2800")
+    }
   }
 }
 
@@ -378,6 +384,52 @@ if ($HaveChart) {
   $tabHist.Controls.Add($chart); $chart.SendToBack(); $lvHist.BringToFront()
 }
 $tabSrv = New-Tab 'Server'; $lvSrv = New-List $tabSrv @('', '') @(140, 420); $lvSrv.HeaderStyle = 'None'
+$tabCon = New-Tab 'Console'
+$conIn = New-Object Windows.Forms.TextBox; $conIn.Dock = 'Fill'; $conIn.Font = Font 'Consolas' 10
+$conSend = New-Object Windows.Forms.Button; $conSend.Text = 'Send'; $conSend.Dock = 'Right'; $conSend.Width = 70
+$conBar = New-Object Windows.Forms.Panel; $conBar.Dock = 'Bottom'; $conBar.Height = 28
+$conBar.Controls.Add($conIn); $conBar.Controls.Add($conSend)
+$conHelp = New-Object Windows.Forms.Label; $conHelp.Dock = 'Bottom'; $conHelp.Height = 20; $conHelp.ForeColor = [Drawing.Color]::DimGray
+$conHelp.Font = Font 'Segoe UI' 8.5; $conHelp.Text = 'Commands start with / (e.g. /list, /time set day). Other text is sent as chat. Each round trip takes ~10-20 s.'
+$conOut = New-Object Windows.Forms.RichTextBox; $conOut.Dock = 'Fill'; $conOut.ReadOnly = $true; $conOut.Font = Font 'Consolas' 9
+$conOut.BackColor = [Drawing.Color]::FromArgb(24, 24, 28); $conOut.ForeColor = [Drawing.Color]::FromArgb(210, 210, 210); $conOut.BorderStyle = 'None'; $conOut.WordWrap = $true
+$tabCon.Controls.Add($conOut); $tabCon.Controls.Add($conHelp); $tabCon.Controls.Add($conBar)
+$script:ConLog = ''; $script:Transcript = New-Object System.Collections.ArrayList; $script:Hist = New-Object System.Collections.ArrayList; $script:HistI = 0
+$script:Pending = New-Object System.Collections.Queue
+function Add-ConLine([string]$line) {
+  $c = [Drawing.Color]::FromArgb(210, 210, 210)
+  if ($line -match '^\[[\d:]+\] \[Server thread/INFO\]: (\[Not Secure\] )?<') { $c = [Drawing.Color]::FromArgb(255, 214, 102) }      # chat
+  elseif ($line -match 'joined the game|left the game') { $c = [Drawing.Color]::FromArgb(120, 200, 120) }
+  elseif ($line -match '/WARN\]|/ERROR\]') { $c = [Drawing.Color]::FromArgb(240, 120, 100) }
+  elseif ($line -like '> *') { $c = [Drawing.Color]::FromArgb(120, 180, 255) }
+  $conOut.SelectionStart = $conOut.TextLength; $conOut.SelectionLength = 0; $conOut.SelectionColor = $c
+  $conOut.AppendText($line + "`n")
+}
+function Render-Console {
+  $conOut.SuspendLayout(); $conOut.Clear()
+  foreach ($l in ($script:ConLog -split "`r?`n")) { if ($l) { Add-ConLine $l } }
+  if ($script:Transcript.Count) {
+    Add-ConLine ''; Add-ConLine '----- your commands -----'
+    foreach ($l in $script:Transcript) { Add-ConLine $l }
+  }
+  $conOut.ResumeLayout(); $conOut.SelectionStart = $conOut.TextLength; $conOut.ScrollToCaret()
+}
+function Send-Console {
+  $text = $conIn.Text.Trim(); if (-not $text) { return }
+  if ($script:State -ne 'running') { [void]$script:Transcript.Add("(server is off: start it first)"); Render-Console; return }
+  [void]$script:Hist.Add($text); $script:HistI = $script:Hist.Count; $conIn.Text = ''
+  if ($text.StartsWith('/')) { $cmd = $text.Substring(1) } else { $cmd = "say $text" }
+  [void]$script:Transcript.Add("> $text")
+  while ($script:Transcript.Count -gt 60) { $script:Transcript.RemoveAt(0) }
+  Render-Console
+  Start-Action 'console' ([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($cmd)))
+}
+$conSend.Add_Click({ Send-Console })
+$conIn.Add_KeyDown({ param($s, $e)
+  if ($e.KeyCode -eq 'Enter') { $e.SuppressKeyPress = $true; Send-Console }
+  elseif ($e.KeyCode -eq 'Up' -and $script:HistI -gt 0) { $script:HistI--; $conIn.Text = $script:Hist[$script:HistI]; $conIn.SelectionStart = $conIn.TextLength; $e.SuppressKeyPress = $true }
+  elseif ($e.KeyCode -eq 'Down' -and $script:HistI -lt $script:Hist.Count) { $script:HistI++; $conIn.Text = if ($script:HistI -lt $script:Hist.Count) { $script:Hist[$script:HistI] } else { '' }; $e.SuppressKeyPress = $true }
+})
 $tabLog = New-Tab 'Log'
 $log = New-Object Windows.Forms.TextBox; $log.Multiline = $true; $log.ReadOnly = $true; $log.ScrollBars = 'Vertical'; $log.Dock = 'Fill'
 $log.Font = Font 'Consolas' 9; $log.BackColor = [Drawing.Color]::FromArgb(248, 248, 248); $tabLog.Controls.Add($log)
@@ -405,7 +457,7 @@ $miBoot.Add_Click({
   }
 })
 
-$script:State = 'unknown'; $script:Job = $null; $script:JobName = ''; $script:LastNames = $null; $script:ReallyExit = $false
+$script:QueuedNext = $null; $script:State = 'unknown'; $script:Job = $null; $script:JobName = ''; $script:LastNames = $null; $script:ReallyExit = $false
 $script:Stats = Load-Stats; $script:StatsAt = [datetime]::MinValue; $script:Vm = $null; $script:Mc = $null
 function Show-Form { $form.Show(); $form.WindowState = 'Normal'; $form.Activate() }
 function Set-Look([string]$color, [string]$head, [string]$tip) {
@@ -434,24 +486,26 @@ function Update-Tabs {
   if (-not $s) { return }
   $now = ToUnix (Get-Date)
   $onNames = @(); if ($script:Mc -and $script:Mc.Online) { $onNames = @($script:Mc.Names) }
-  $rows = foreach ($p in @($s.pl)) {
+  $rows = New-Object System.Collections.ArrayList
+  foreach ($p in @($s.pl)) {
     if (-not $p) { continue }
     $o = @($s.on | Where-Object { $_ -and $_[0] -eq $p[0] }) | Select-Object -First 1
     if ($live -and $onNames -contains $p[0]) {
       $st = if ($o -and $o[1]) { "online for $(Fmt-Span ($now - [long]$o[1]))" } else { 'online' }
     } else { $st = "last seen $(Fmt-Time (FromUnix $p[1]))" }
-    , @($p[0], $st, (Fmt-Span ([double]$p[2] * 60)), $p[3])
+    [void]$rows.Add(@($p[0], $st, (Fmt-Span ([double]$p[2] * 60)), $p[3]))
   }
-  Fill-List $lvPl @($rows)
-  $hrows = foreach ($b in @($s.bt)) {
+  Fill-List $lvPl $rows
+  $hrows = New-Object System.Collections.ArrayList
+  foreach ($b in @($s.bt)) {
     if (-not $b) { continue }
     $st = FromUnix $b[0]; $en = if ($b[1] -eq $null) { $null } else { FromUnix $b[1] }
     $endU = if ($b[1] -eq $null) { $now } else { [long]$b[1] }
     $len = $endU - [long]$b[0]
     $stopTxt = if ($b[1] -eq $null) { if ($script:State -eq 'running') { 'running' } else { '?' } } else { $en.ToString('h:mm tt') }
-    , @($st.ToString('ddd MMM d'), $st.ToString('h:mm tt'), $stopTxt, (Fmt-Span $len), $b[2], (@($b[3]) -join ', '), (Fmt-Money ($len / 3600 * $Cfg.PricePerHour)))
+    [void]$hrows.Add(@($st.ToString('ddd MMM d'), $st.ToString('h:mm tt'), $stopTxt, (Fmt-Span $len), $b[2], (@($b[3]) -join ', '), (Fmt-Money ($len / 3600 * $Cfg.PricePerHour))))
   }
-  Fill-List $lvHist @($hrows)
+  Fill-List $lvHist $hrows
   if ($HaveChart) {
     $series.Points.Clear()
     for ($d = 13; $d -ge 0; $d--) {
@@ -526,12 +580,15 @@ function Refresh-Status {
   try { Set-AuthText } catch { }
 }
 
-function Start-Action([string]$action) {
-  if ($script:Job) { return }
+function Start-Action([string]$action, [string]$arg = '') {
+  if ($script:Job) {
+    if ($action -eq 'console' -and $arg) { $script:Pending.Enqueue(@($action, $arg)) }   # run-command is one at a time per VM
+    return
+  }
   try { $tok = Get-Token } catch { Refresh-Status; return }
   $script:JobName = $action
-  $script:Job = Start-Job -ScriptBlock $ActionScript -ArgumentList $action, $tok, $VmUri, $ApiVer
-  if ($action -ne 'stats') { Log "$action..." }
+  $script:Job = Start-Job -ScriptBlock $ActionScript -ArgumentList $action, $tok, $VmUri, $ApiVer, $arg
+  if ($action -notin 'stats', 'console') { Log "$action..." }
   if ($action -eq 'start') { Set-Look 'amber' 'Starting...' 'Koine: starting' }
   if ($action -eq 'stop') { Set-Look 'amber' 'Stopping (saving the world)...' 'Koine: stopping' }
   Set-Buttons
@@ -584,6 +641,7 @@ $jobTimer.Add_Tick({
       $out = Receive-Job $script:Job -ErrorAction SilentlyContinue -ErrorVariable jerr
       $name = $script:JobName
       Remove-Job $script:Job -Force; $script:Job = $null; $poll.Interval = 30000
+      if ($script:Pending.Count) { $nx = $script:Pending.Dequeue(); $script:QueuedNext = $nx }
       if ($jerr) { Log "$name failed: $($jerr[0])" }
       $txt = ($out | Out-String).Trim()
       if ($name -eq 'stats') {
@@ -592,17 +650,34 @@ $jobTimer.Add_Tick({
           try { $script:Stats = $txt.Substring($i) | ConvertFrom-Json; $script:StatsAt = Get-Date; Save-Stats $txt.Substring($i) } catch { Log "stats: $($_.Exception.Message)" }
         }
         Update-Tabs; Set-Buttons
+      } elseif ($name -eq 'console') {
+        $li = $txt.IndexOf('>>LOG')
+        if ($li -ge 0) { $script:ConLog = $txt.Substring($li + 5).Trim() }
+        $ri = $txt.IndexOf('>>RESP')
+        if ($ri -ge 0) {
+          $end = if ($li -gt $ri) { $li } else { $txt.Length }
+          $resp = $txt.Substring($ri + 6, $end - $ri - 6).Trim()
+          if (-not $resp) { $resp = '(done)' }
+          foreach ($l in ($resp -split "`r?`n")) { [void]$script:Transcript.Add("  $l") }
+        } elseif ($jerr) { [void]$script:Transcript.Add("  (failed: $($jerr[0]))") }
+        Render-Console
       } else {
         if ($txt) { Log $txt }
         $script:StatsAt = [datetime]::MinValue
         Refresh-Status
       }
     }
+    if (-not $script:Job -and $script:QueuedNext) { $nx = $script:QueuedNext; $script:QueuedNext = $null; Start-Action $nx[0] $nx[1] }
   } catch { Log "error (line $($_.InvocationInfo.ScriptLineNumber)): $($_.Exception.Message)" }
 })
+$conTimer = New-Object Windows.Forms.Timer; $conTimer.Interval = 15000
+$conTimer.Add_Tick({   # live log while the Console tab is open
+  try { if ($form.Visible -and $tabs.SelectedTab -eq $tabCon -and $script:State -eq 'running' -and -not $script:Job) { Start-Action 'console' } } catch { }
+})
+$tabs.Add_SelectedIndexChanged({ if ($tabs.SelectedTab -eq $tabCon) { if ($script:State -eq 'running' -and -not $script:Job) { Start-Action 'console' }; $conIn.Focus() } })
 $minuteTimer = New-Object Windows.Forms.Timer; $minuteTimer.Interval = 60000
 $minuteTimer.Add_Tick({ try { Update-Tabs } catch { } })   # keeps countdowns current between polls
-$form.Add_Shown({ Refresh-Status; $poll.Start(); $jobTimer.Start(); $minuteTimer.Start() })
+$form.Add_Shown({ Refresh-Status; $poll.Start(); $jobTimer.Start(); $minuteTimer.Start(); $conTimer.Start() })
 
 if ($Minimized) {
   $form.WindowState = 'Minimized'; $form.ShowInTaskbar = $false
