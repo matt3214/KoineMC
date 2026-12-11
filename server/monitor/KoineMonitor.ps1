@@ -301,8 +301,10 @@ if ($Test) {
 # ---------------------------------------------------------------- window + tray
 # Hide our own console window if one is showing (Windows Terminal ignores -WindowStyle Hidden)
 try {
-  Add-Type -Namespace KoineWin -Name Native -MemberDefinition '[DllImport("kernel32.dll")] public static extern System.IntPtr GetConsoleWindow(); [DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr h, int n);'
+  Add-Type -Namespace KoineWin -Name Native -MemberDefinition '[DllImport("kernel32.dll")] public static extern System.IntPtr GetConsoleWindow(); [DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr h, int n); [DllImport("shell32.dll", CharSet = CharSet.Unicode)] public static extern int SetCurrentProcessExplicitAppUserModelID(string id);'
   $cw = [KoineWin.Native]::GetConsoleWindow(); if ($cw -ne [IntPtr]::Zero) { [void][KoineWin.Native]::ShowWindow($cw, 0) }
+  # Own taskbar identity, so the taskbar shows our window icon instead of grouping under PowerShell
+  [void][KoineWin.Native]::SetCurrentProcessExplicitAppUserModelID('KoineMC.ServerMonitor')
 } catch { }
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $HaveChart = $true
