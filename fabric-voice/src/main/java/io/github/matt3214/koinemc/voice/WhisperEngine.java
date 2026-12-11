@@ -110,6 +110,13 @@ public final class WhisperEngine {
         stop();
     }
 
+    /** Windows CPU builds of whisper-server, newest first (tried in order). */
+    static final List<String> SERVER_URLS = List.of(
+        "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
+        "https://github.com/ggml-org/whisper.cpp/releases/download/b5454/whisper-bin-x64.zip",
+        "https://github.com/ggml-org/whisper.cpp/releases/download/b5130/whisper-bin-x64.zip",
+        "https://github.com/ggml-org/whisper.cpp/releases/latest/download/whisper-bin-x64.zip");
+
     private Path findServer(VoiceConfig c, Path dir) throws Exception {
         if (c.serverPath != null && !c.serverPath.isBlank()) {
             Path p = Path.of(c.serverPath);
@@ -125,7 +132,15 @@ public final class WhisperEngine {
         }
         if (!c.autoDownload) throw new IllegalStateException("whisper-server missing in " + home);
         Path zip = dir.resolve("whisper-bin.zip");
-        download(c.serverUrl, zip, "whisper.cpp");
+        List<String> urls = new java.util.ArrayList<>();
+        if (c.serverUrl != null && !c.serverUrl.isBlank()) urls.add(c.serverUrl);
+        for (String u : SERVER_URLS) if (!urls.contains(u)) urls.add(u);
+        Exception last = null;
+        for (String u : urls) {
+            try { download(u, zip, "whisper.cpp"); last = null; break; }
+            catch (Exception e) { last = e; KoineVoice.LOG.warn("whisper.cpp download from {} failed: {}", u, e.getMessage()); }
+        }
+        if (last != null) throw last;
         unzip(zip, home);
         Files.deleteIfExists(zip);
         found = searchServer(home);

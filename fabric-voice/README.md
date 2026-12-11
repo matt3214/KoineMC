@@ -116,7 +116,7 @@ Put the jar in `mods/` together with Fabric API. In multiplayer the server needs
 applies the damage); without it the words still show, but no damage ("server lacks Koine Voice").
 
 On first use (Windows) it downloads, into `.minecraft/koinevoice/`:
-- the whisper.cpp Windows build (`whisper-bin-x64.zip` from the latest GitHub release, ~5 MB)
+- the whisper.cpp Windows build (`whisper-bin-x64.zip` from a recent bNNNN GitHub release, ~5 MB)
 - the Whisper model (`ggml-base.bin` from Hugging Face, 148 MB)
 
 The light shows the download progress. On Linux/macOS build whisper.cpp yourself and point

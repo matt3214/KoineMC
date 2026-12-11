@@ -112,8 +112,12 @@ public final class VoiceConfig {
     public String serverPath = "";
     /** Download whisper.cpp and the model automatically when missing. */
     public boolean autoDownload = true;
-    /** Where the Windows whisper.cpp build is downloaded from. */
-    public String serverUrl = "https://github.com/ggml-org/whisper.cpp/releases/latest/download/whisper-bin-x64.zip";
+    /**
+     * Where the Windows whisper.cpp build is downloaded from. Empty = the built-in list
+     * (WhisperEngine.SERVER_URLS). whisper.cpp's "latest" v1.x releases carry no binaries; the
+     * Windows builds are on the bNNNN releases.
+     */
+    public String serverUrl = "";
     /** Where models are downloaded from; {model} is replaced by the model name. */
     public String modelUrl = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-{model}.bin";
     /** CPU threads for Whisper. */
