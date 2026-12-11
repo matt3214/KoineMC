@@ -1,0 +1,107 @@
+# KoineMC server on Azure: deploy the latest modpack, start/stop, run commands.
+# Run it from the Actions tab (or the GitHub phone app): Actions > KoineMC server > Run workflow.
+#
+# Repository variables (Settings > Secrets and variables > Actions > Variables):
+#   AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID   service principal / app registration
+#   AZURE_RG (default koinemc-server), AZURE_VM (default koinemc-mc), SERVER_ADDRESS (DNS name)
+# Secrets (optional):
+#   AZURE_CLIENT_SECRET  if set, used instead of GitHub OIDC (federated credential, environment "minecraft")
+#   OPENROUTER_API_KEY   if set, written to the server's koinegames.json on deploy (Say-the-name judges)
+name: KoineMC server
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do
+        type: choice
+        default: status
+        options: [status, start, stop, restart, deploy, command, logs, backup, idle-minutes, update-scripts]
+      arg:
+        description: "command: a server command (e.g. whitelist add Steve) · idle-minutes: number (0 = never) · logs: line count"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: koine-server
+  cancel-in-progress: false
+
+env:
+  RG: ${{ vars.AZURE_RG || 'koinemc-server' }}
+  VM: ${{ vars.AZURE_VM || 'koinemc-mc' }}
+
+jobs:
+  pack:
+    if: inputs.action == 'deploy'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: tag
+        run: echo "tag=pack-$(date -u +%Y%m%d-%H%M)" >> "$GITHUB_OUTPUT"
+      - name: Build server + friends pack
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
+        run: python3 server/tools/build_pack.py --tag "${{ steps.tag.outputs.tag }}" --out dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rp=$(jq -r .resource_pack.file dist/pack-info.json)
+          {
+            echo "KoineMC modpack for friends: download **KoineMC-friends-MultiMC.zip**, then in Prism Launcher or MultiMC choose Add Instance > Import."
+            echo
+            echo "Server: \`$(jq -r .address dist/pack-info.json)\`"
+            echo
+            echo "| mod | version | side |"; echo "|---|---|---|"
+            jq -r '.mods[] | "| \(.file) | \(.version) | \(.side) |"' dist/pack-info.json
+          } > notes.md
+          gh release create "${{ steps.tag.outputs.tag }}" --target "${{ github.sha }}" \
+            --title "KoineMC pack ${{ steps.tag.outputs.tag }}" --notes-file notes.md --latest=false \
+            dist/server-pack.tar.gz dist/KoineMC-friends-MultiMC.zip "dist/$rp" dist/pack-info.json
+
+  server:
+    needs: [pack]
+    if: always() && (needs.pack.result == 'success' || needs.pack.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment: minecraft
+    env:
+      CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+    steps:
+      - name: Azure login (client secret)
+        if: env.CLIENT_SECRET != ''
+        uses: azure/login@v2
+        with:
+          creds: '{"clientId":"${{ vars.AZURE_CLIENT_ID }}","clientSecret":"${{ secrets.AZURE_CLIENT_SECRET }}","subscriptionId":"${{ vars.AZURE_SUBSCRIPTION_ID }}","tenantId":"${{ vars.AZURE_TENANT_ID }}"}'
+      - name: Azure login (OIDC)
+        if: env.CLIENT_SECRET == ''
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - uses: actions/checkout@v4
+      - name: Run
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AZURE_RG: ${{ env.RG }}
+          AZURE_VM: ${{ env.VM }}
+          REPO: ${{ github.repository }}
+          ACTION: ${{ inputs.action }}
+          ARG: ${{ inputs.arg }}
+          REF: ${{ github.ref_name }}
+          PACK_TAG: ${{ needs.pack.outputs.tag }}
+        run: |
+          set -o pipefail
+          case "$ACTION" in deploy|update-scripts) ARG="$REF" ;; esac
+          bash server/tools/koine-server.sh "$ACTION" "$ARG" | tee out.txt
+          { echo "### $ACTION"
+            [ -n "$PACK_TAG" ] && echo "Friends' pack: [$PACK_TAG]($GITHUB_SERVER_URL/$REPO/releases/tag/$PACK_TAG)"
+            echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

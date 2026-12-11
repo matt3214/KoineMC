@@ -1,0 +1,27 @@
+{
+  "_comment": "What goes on the server and in the friends' client pack. side: both | server | client | off. Koine mods: the newest jar of each name in server/jars/. Add a new jar there and run the deploy action to roll it out.",
+  "minecraft": "1.21.11",
+  "fabric_loader": "0.20.1",
+  "koine_mods": {
+    "koine-games": "both",
+    "koine-lens": "both",
+    "koine-numerals": "client",
+    "koine-voice": "off"
+  },
+  "modrinth": [
+    {"project": "fabric-api", "version": "0.141.7+1.21.11", "side": "both"},
+    {"project": "sodium", "version": "mc1.21.11-0.8.15-fabric", "side": "client"},
+    {"project": "jade", "version": "21.1.6+fabric", "side": "client"}
+  ],
+  "resource_pack": "KoineMC-1.21.11-smooth-font.zip",
+  "server": {
+    "address": "koinemc.eastus.cloudapp.azure.com",
+    "motd": "§6Κοινὴ §r— KoineMC",
+    "memory_mb": 5120
+  },
+  "client": {
+    "name": "KoineMC",
+    "memory_mb": 4096,
+    "options": {"lang": "grc"}
+  }
+}

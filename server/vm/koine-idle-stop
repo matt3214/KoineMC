@@ -1,0 +1,29 @@
+#!/bin/bash
+# Deallocates this VM (stops billing for compute) after IDLE_MINUTES with no players.
+# Uses the VM's managed identity, which needs Virtual Machine Contributor on the VM.
+set -u
+source /opt/minecraft/server.env 2>/dev/null || true
+IDLE_MINUTES=${IDLE_MINUTES:-30}
+STATE=/opt/minecraft/idle-since
+[ "$IDLE_MINUTES" = "0" ] && exit 0   # 0 = never auto-stop
+
+players=$(/opt/minecraft/bin/rcon.py list 2>/dev/null | sed -nE 's/.*There are ([0-9]+) of.*/\1/p')
+now=$(date +%s)
+if [ -n "$players" ] && [ "$players" -gt 0 ]; then
+  rm -f "$STATE"; exit 0
+fi
+[ -f "$STATE" ] || { echo "$now" > "$STATE"; exit 0; }
+since=$(cat "$STATE")
+idle=$(( (now - since) / 60 ))
+echo "idle ${idle} min (limit ${IDLE_MINUTES})"
+[ "$idle" -lt "$IDLE_MINUTES" ] && exit 0
+
+rm -f "$STATE"
+logger -t koine-idle "No players for ${idle} min: saving and deallocating"
+/opt/minecraft/bin/rcon.py "save-all flush" >/dev/null 2>&1 || true
+systemctl stop minecraft
+meta=$(curl -s -H Metadata:true "http://169.254.169.254/metadata/instance/compute?api-version=2021-02-01")
+id=$(echo "$meta" | jq -r .resourceId)
+token=$(curl -s -H Metadata:true "http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://management.azure.com/" | jq -r .access_token)
+curl -s -X POST -H "Authorization: Bearer $token" -H "Content-Length: 0" \
+  "https://management.azure.com${id}/deallocate?api-version=2024-07-01"

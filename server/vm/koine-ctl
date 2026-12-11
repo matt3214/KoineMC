@@ -1,0 +1,31 @@
+#!/bin/bash
+# Server helper used by the GitHub Actions workflow through az vm run-command.
+#   koine-ctl status | logs [n] | cmd <base64 command> | restart | backup | idle <min> | set-key <base64 key>
+set -uo pipefail
+ROOT=/opt/minecraft
+case "${1:-status}" in
+  status)
+    echo "pack: $(cat $ROOT/current-pack 2>/dev/null || echo none)"
+    echo "service: $(systemctl is-active minecraft)"
+    $ROOT/bin/rcon.py list 2>/dev/null || echo "(rcon not answering yet)"
+    echo "idle auto-stop: $(grep -oP '^IDLE_MINUTES=\K.*' $ROOT/server.env) min"
+    df -h --output=used,avail / | tail -1 | awk '{print "disk used " $1 ", free " $2}'
+    ;;
+  logs) tail -n "${2:-80}" $ROOT/server/logs/latest.log 2>/dev/null || journalctl -u minecraft -n "${2:-80}" --no-pager ;;
+  cmd) $ROOT/bin/rcon.py "$(echo "$2" | base64 -d)" ;;
+  restart) systemctl restart minecraft && echo restarted ;;
+  backup)
+    $ROOT/bin/rcon.py "save-off" >/dev/null 2>&1; $ROOT/bin/rcon.py "save-all flush" >/dev/null 2>&1; sleep 3
+    f="$ROOT/backups/world-$(date +%Y%m%d-%H%M%S)-manual.tar.gz"
+    tar -czf "$f" -C $ROOT/server world; $ROOT/bin/rcon.py "save-on" >/dev/null 2>&1
+    ls -lh $ROOT/backups | tail -8 ;;
+  idle) sed -i "s/^IDLE_MINUTES=.*/IDLE_MINUTES=$2/" $ROOT/server.env; echo "idle auto-stop set to $2 min" ;;
+  set-key)
+    mkdir -p $ROOT/server/config
+    f=$ROOT/server/config/koinegames.json; key=$(echo "$2" | base64 -d)
+    [ -s "$f" ] || echo '{}' > "$f"
+    jq --arg k "$key" '.openrouterKey=$k' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+    chown minecraft:minecraft "$f"; chmod 600 "$f"
+    echo "OpenRouter key set in koinegames.json" ;;
+  *) echo "unknown: $1"; exit 2 ;;
+esac
