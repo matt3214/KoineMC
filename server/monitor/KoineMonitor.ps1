@@ -241,7 +241,7 @@ function Set-AuthText {
   if ($script:AuthMode -eq 'sp') { $t = 'Signed in with the koinemc-monitor principal.  Change...' }
   elseif ($script:AuthMode -eq 'az') { $t = 'Signed in with your az login.  Use the service principal...' }
   else { $t = 'Not signed in.  Sign in...' }
-  $auth.Text = $t; $i = $t.IndexOf('  ') + 2; $auth.LinkArea = New-Object Windows.Forms.LinkArea($i, $t.Length - $i)
+  $auth.Text = $t; $i = $t.IndexOf('  ') + 2; $n = $t.Length - $i; $auth.LinkArea = New-Object Windows.Forms.LinkArea -ArgumentList $i, $n
 }
 $log = New-Object Windows.Forms.TextBox; $log.Multiline = $true; $log.ReadOnly = $true; $log.ScrollBars = 'Vertical'
 $log.SetBounds(14, 256, 352, 62); $log.Font = New-Object Drawing.Font('Consolas', 8.5); $log.BackColor = [Drawing.Color]::FromArgb(246, 246, 246)
@@ -284,7 +284,7 @@ function Set-Buttons {
 }
 
 function Refresh-Status {
-  try { Refresh-Core } finally { Set-AuthText }
+  try { Refresh-Core; Set-AuthText } catch { Log "error (line $($_.InvocationInfo.ScriptLineNumber)): $($_.Exception.Message)" }
 }
 function Refresh-Core {
   try { $vm = Get-VmState }
