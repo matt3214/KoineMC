@@ -1,0 +1,16 @@
+{
+  "key.category.koinevoice.main": "Koine Voice",
+  "key.koinevoice.toggle": "Listen on/off",
+  "key.koinevoice.practice": "Practice mode (no damage)",
+  "koinevoice.on": "Koine Voice: listening. English costs hearts!",
+  "koinevoice.off": "Koine Voice: off",
+  "koinevoice.practice.on": "Koine Voice: practice, English is shown but costs nothing",
+  "koinevoice.practice.off": "Koine Voice: every English word costs hearts",
+  "koinevoice.hud.caught": "English!",
+  "koinevoice.hud.practice": "practice",
+  "koinevoice.hud.free": "practice: free",
+  "koinevoice.hud.noserver": "server lacks Koine Voice: no damage",
+  "death.attack.koinevoice.english": "%1$s spoke English",
+  "death.attack.koinevoice.english.player": "%1$s spoke English while fighting %2$s",
+  "koinevoice.hud.slips": "slips: %s (%s)"
+}
