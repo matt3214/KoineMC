@@ -7,5 +7,9 @@
   "koinelens.card.line": "Ἀγγλιστί:",
   "koinelens.card.notfound": "Οὔπω ἐστὶν ἐν τῷ καταλόγῳ.",
   "koinelens.lexicon.title": "Λεξικόν",
-  "koinelens.lexicon.search": "Ζήτει ἑλληνιστὶ ἢ ἀγγλιστί"
+  "koinelens.lexicon.search": "Ζήτει ἑλληνιστὶ ἢ ἀγγλιστί",
+  "koinelens.cost.level": "−1 βαθμός",
+  "koinelens.cost.hunger": "−%s τροφῆς",
+  "koinelens.cost.broke": "Ὁ λύχνος· οὐκ ἔχεις βαθμούς",
+  "koinelens.cost.xp": "−%s ἐμπειρίας"
 }

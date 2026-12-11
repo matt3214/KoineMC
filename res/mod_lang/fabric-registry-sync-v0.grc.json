@@ -1,0 +1,12 @@
+{
+ "fabric-registry-sync-v0.unknown-registry.footer": "Καὶ ἄλλοι %d...",
+ "fabric-registry-sync-v0.unknown-registry.subtitle.1": "Τοῦτο ὡς ἐπὶ τὸ πολὺ γίνεται ὅταν ὁ αἰτῶν καὶ ὁ ὑπηρέτης μὴ τὰς αὐτὰς προσθήκας ἔχωσιν.",
+ "fabric-registry-sync-v0.unknown-registry.subtitle.2": " Βλέπε τὰ ὑπομνήματα τοῦ αἰτοῦντος, ἵνα πλείω γνῷς.\nΟἱ ἑξῆς κατάλογοι οὐ πάρεισι παρὰ τῷ αἰτοῦντι:\n\n",
+ "fabric-registry-sync-v0.unknown-registry.title.plural": "Ὁ αἰτῶν οὗτος ἔλαβε %d καταλόγους ἀγνώστους αὐτῷ.\n",
+ "fabric-registry-sync-v0.unknown-registry.title.singular": "Ὁ αἰτῶν οὗτος ἔλαβε κατάλογον ἄγνωστον αὐτῷ.\n",
+ "fabric-registry-sync-v0.unknown-remote.footer": "Καὶ ἄλλαι %d...",
+ "fabric-registry-sync-v0.unknown-remote.subtitle.1": "Τοῦτο ὡς ἐπὶ τὸ πολὺ γίνεται ὅταν ὁ αἰτῶν καὶ ὁ ὑπηρέτης μὴ τὰς αὐτὰς προσθήκας ἔχωσιν.",
+ "fabric-registry-sync-v0.unknown-remote.subtitle.2": " Βλέπε τὰ ὑπομνήματα τοῦ αἰτοῦντος, ἵνα πλείω γνῷς.\nΑἱ ἑξῆς χῶραι ὀνομάτων τῶν ἐν τοῖς καταλόγοις ἀναγραφῶν ἴσως πρὸς τοῦτο συνάπτουσιν:\n\n",
+ "fabric-registry-sync-v0.unknown-remote.title.plural": "Ὁ αἰτῶν οὗτος ἔλαβε %d ἀναγραφὰς καταλόγου ἀγνώστους αὐτῷ.\n",
+ "fabric-registry-sync-v0.unknown-remote.title.singular": "Ὁ αἰτῶν οὗτος ἔλαβεν ἀναγραφὴν καταλόγου ἄγνωστον αὐτῷ.\n"
+}

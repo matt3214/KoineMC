@@ -120,19 +120,19 @@ public final class LensServer implements ModInitializer {
         if (free(p)) ok = true;
         else if (p.experienceLevel >= 1) {
             p.giveExperienceLevels(-1);
-            p.displayClientMessage(Component.literal("−1 level").withStyle(ChatFormatting.GREEN), true);
+            p.displayClientMessage(Component.translatableWithFallback("koinelens.cost.level", "−1 level").withStyle(ChatFormatting.GREEN), true);
             ok = true;
         } else if (settings.whenBroke == LensSettings.WhenBroke.HUNGER && p.getFoodData().getFoodLevel() > 0) {
             var food = p.getFoodData();
             int take = Math.min(settings.hungerCost, food.getFoodLevel());
             food.setFoodLevel(food.getFoodLevel() - take);
             food.setSaturation(Math.min(food.getSaturationLevel(), food.getFoodLevel()));
-            p.displayClientMessage(Component.literal("−" + fmtHearts(take) + " hunger").withStyle(ChatFormatting.GOLD), true);
+            p.displayClientMessage(Component.translatableWithFallback("koinelens.cost.hunger", "−%s hunger", fmtHearts(take)).withStyle(ChatFormatting.GOLD), true);
             ok = true;
         } else if (settings.whenBroke != LensSettings.WhenBroke.REFUSE) {
             ok = hurt(p);
         } else {
-            p.displayClientMessage(Component.literal("λύχνος: no levels").withStyle(ChatFormatting.DARK_RED), true);
+            p.displayClientMessage(Component.translatableWithFallback("koinelens.cost.broke", "Lamp: no levels").withStyle(ChatFormatting.DARK_RED), true);
             ok = false;
         }
         ServerPlayNetworking.send(p, new LensNet.Grant(ok));
@@ -143,7 +143,7 @@ public final class LensServer implements ModInitializer {
         if (settings.mode != LensSettings.Mode.TOLL || free(p) || !p.isAlive()) return;
         if (p.totalExperience >= settings.tollXp) {
             p.giveExperiencePoints(-settings.tollXp);
-            p.displayClientMessage(Component.literal("−" + settings.tollXp + " XP").withStyle(ChatFormatting.GREEN), true);
+            p.displayClientMessage(Component.translatableWithFallback("koinelens.cost.xp", "−%s XP", String.valueOf(settings.tollXp)).withStyle(ChatFormatting.GREEN), true);
         } else {
             hurt(p);
         }

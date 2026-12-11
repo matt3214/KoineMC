@@ -7,5 +7,9 @@
   "koinelens.card.line": "In English:",
   "koinelens.card.notfound": "Not in the word list yet.",
   "koinelens.lexicon.title": "Lexicon",
-  "koinelens.lexicon.search": "Search (Greek or English)"
+  "koinelens.lexicon.search": "Search (Greek or English)",
+  "koinelens.cost.level": "−1 level",
+  "koinelens.cost.hunger": "−%s hunger",
+  "koinelens.cost.broke": "Lamp: no levels",
+  "koinelens.cost.xp": "−%s XP"
 }
