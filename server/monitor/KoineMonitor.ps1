@@ -3,7 +3,8 @@
     grey  = server stopped (deallocated, no compute cost)
     amber = starting / stopping
     green = running (shows players, version, ping, running time, rough cost)
-  Buttons: Start, Stop (saves the world, then deallocates), Details (runs koine-ctl status on the VM).
+  Tabs: Overview (players, auto-stop countdown, uptime, cost), Players, History (VM runs, hours per day), Server, Log.
+  Buttons: Start, Stop (saves the world, then deallocates), Refresh, Back up now, Copy address.
 
   Sign-in: its own limited service principal (role "KoineMC Monitor": read/start/stop/run status on this VM only).
   On first run, paste the output of the Cloud Shell command from README.md; it is saved DPAPI-encrypted under
@@ -145,6 +146,7 @@ function Get-McStatus {
   } finally { $tcp.Close() }
 }
 
+
 # ---------------------------------------------------------------- background actions (separate process, keeps the window responsive)
 $ActionScript = {
   param($Action, $Token, $VmUri, $ApiVer)
@@ -182,78 +184,206 @@ $ActionScript = {
       [void](Wait-Op (Post "/deallocate?api-version=$ApiVer" ''))
       'Server stopped and deallocated (no compute cost).'
     }
-    'boot' { RunShell 'date -u -d "$(uptime -s)" +%Y-%m-%dT%H:%M:%SZ' }
-    'details' { RunShell 'koine-ctl status; echo; echo "uptime: $(uptime -p)"; free -m | awk ''/Mem/ {print "memory: " $3 " MB used of " $2 " MB"}''; echo "load: $(cut -d" " -f1-3 /proc/loadavg)"' }
+    'stats' { RunShell 'koine-ctl stats 2>/dev/null || echo "{}"' }
+    'backup' { RunShell 'koine-ctl backup 2>&1 | tail -3' }
   }
+}
+
+# ---------------------------------------------------------------- numbers for the window (pure functions, testable with -Test)
+$Epoch = New-Object DateTime -ArgumentList 1970, 1, 1, 0, 0, 0, ([DateTimeKind]::Utc)
+function FromUnix($s) { if ($s -eq $null) { return $null }; return $Epoch.AddSeconds([double]$s).ToLocalTime() }
+function ToUnix([datetime]$d) { return [long]($d.ToUniversalTime() - $Epoch).TotalSeconds }
+function Fmt-Span([double]$sec) {
+  if ($sec -lt 0) { $sec = 0 }
+  $ts = [TimeSpan]::FromSeconds($sec)
+  if ($ts.TotalDays -ge 1) { return '{0}d {1}h' -f [math]::Floor($ts.TotalDays), $ts.Hours }
+  if ($ts.TotalHours -ge 1) { return '{0}h {1}m' -f [math]::Floor($ts.TotalHours), $ts.Minutes }
+  return '{0} min' -f [math]::Max(0, [math]::Round($ts.TotalMinutes))
+}
+function Fmt-Time($d) {
+  if ($d -eq $null) { return '-' }
+  if ($d.Date -eq (Get-Date).Date) { return $d.ToString('h:mm tt') }
+  if ($d.Date -eq (Get-Date).Date.AddDays(-1)) { return 'yesterday ' + $d.ToString('h:mm tt') }
+  return $d.ToString('ddd MMM d, h:mm tt')
+}
+function Fmt-Money([double]$x) { return '$' + ('{0:N2}' -f $x) }
+
+function Get-NightlyStop {
+  # Azure auto-shutdown: 04:00 Eastern every day
+  try { $tz = [TimeZoneInfo]::FindSystemTimeZoneById('Eastern Standard Time') } catch { $tz = [TimeZoneInfo]::FindSystemTimeZoneById('America/New_York') }
+  $nowEt = [TimeZoneInfo]::ConvertTime((Get-Date), $tz)
+  $t = $nowEt.Date.AddHours(4); if ($t -le $nowEt) { $t = $t.AddDays(1) }
+  $utc = [TimeZoneInfo]::ConvertTimeToUtc([DateTime]::SpecifyKind($t, [DateTimeKind]::Unspecified), $tz)
+  return $utc.ToLocalTime()
+}
+function Get-IdleStop($stats, [int]$playersNow) {
+  # When the idle timer will deallocate the VM (it checks every 5 minutes). $null while people are online.
+  if ($playersNow -gt 0 -or -not $stats -or -not $stats.idle -or [int]$stats.idle.limit -eq 0) { return $null }
+  $now = ToUnix (Get-Date)
+  $next = $stats.idle.next_check; if (-not $next) { $next = $now + 300 }
+  $next = [long]$next; while ($next -lt $now) { $next += 300 }
+  $limit = [long]$stats.idle.limit * 60
+  if ($stats.idle.since) { $target = [long]$stats.idle.since + $limit } else { $target = $next + $limit }
+  $t = $next; while ($t -lt $target) { $t += 300 }
+  return FromUnix $t
+}
+function Get-RunCost($stats) {
+  # VM runs in the last 14 days: hours and cost
+  $sec = 0.0; $now = ToUnix (Get-Date)
+  foreach ($b in @($stats.bt)) { if ($b) { $end = $b[1]; if ($end -eq $null) { $end = $now }; $sec += [double]$end - [double]$b[0] } }
+  return @{ Hours = $sec / 3600; Cost = $sec / 3600 * $Cfg.PricePerHour }
+}
+function Get-Overview($vm, $mc, $stats, $statsLive) {
+  $L = New-Object System.Collections.ArrayList
+  $now = Get-Date
+  if ($vm.Power -eq 'running') {
+    if ($mc.Online) {
+      $names = if ($mc.Names.Count) { $mc.Names -join ', ' } else { 'nobody' }
+      [void]$L.Add(@('Players', "$($mc.Players) of $($mc.Max) online: $names"))
+      $on = @($stats.on | Where-Object { $_ -and $_[1] })
+      foreach ($o in $on) { [void]$L.Add(@('', "$($o[0]) on for $(Fmt-Span ((ToUnix $now) - [long]$o[1]))")) }
+    } else { [void]$L.Add(@('Players', "Minecraft not answering yet ($($mc.Error))")) }
+    $idle = Get-IdleStop $stats ([int]$mc.Players)
+    $lim = 30; if ($stats -and $stats.idle) { $lim = $stats.idle.limit }
+    if ($mc.Online -and $mc.Players -gt 0) { [void]$L.Add(@('Auto-stop', "$lim min after the last player leaves")) }
+    elseif ($idle) {
+      $since = if ($stats.idle.since) { " (empty since $(Fmt-Time (FromUnix $stats.idle.since)))" } else { '' }
+      [void]$L.Add(@('Auto-stop', "in about $(Fmt-Span (($idle - $now).TotalSeconds)), at $(Fmt-Time $idle)$since"))
+    } elseif (-not $stats) { [void]$L.Add(@('Auto-stop', 'waiting for server stats...')) }
+    $night = Get-NightlyStop
+    [void]$L.Add(@('Nightly stop', "$(Fmt-Time $night) (in $(Fmt-Span (($night - $now).TotalSeconds)))"))
+    if ($stats -and $stats.boot) {
+      $boot = FromUnix $stats.boot; $run = ($now - $boot).TotalSeconds
+      [void]$L.Add(@('Up', "$(Fmt-Span $run) (since $(Fmt-Time $boot)), this run about $(Fmt-Money ($run / 3600 * $Cfg.PricePerHour))"))
+    }
+    if ($stats -and $stats.mc.mspt -ne $null) {
+      $tick = "tick $($stats.mc.mspt) ms avg, P95 $($stats.mc.p95) ms (limit 50)"
+      if ($stats.on.Count -eq 0) { $tick += ', paused while empty' }
+      [void]$L.Add(@('Performance', "$tick; ping $($mc.PingMs) ms"))
+    } elseif ($mc.Online) { [void]$L.Add(@('Ping', "$($mc.PingMs) ms")) }
+    if ($mc.Online) { [void]$L.Add(@('Version', "Minecraft $($mc.Version)   $($mc.Motd)")) }
+  } else {
+    [void]$L.Add(@('Status', 'Off (deallocated): no compute cost. Disk and address are about $6/month.'))
+    if ($stats -and $stats.t) { [void]$L.Add(@('Last seen on', (Fmt-Time (FromUnix $stats.t)))) }
+    [void]$L.Add(@('To play', 'Click Start; friends can join about two minutes later.'))
+  }
+  if ($stats) {
+    $rc = Get-RunCost $stats
+    [void]$L.Add(@('Last 14 days', "$('{0:N1}' -f $rc.Hours) h running, about $(Fmt-Money $rc.Cost) compute + storage"))
+    $top = @($stats.pl | Select-Object -First 3 | ForEach-Object { "$($_[0]) $(Fmt-Span ([double]$_[2] * 60))" })
+    if ($top.Count) { [void]$L.Add(@('Top players', ($top -join ', '))) }
+    if (-not $statsLive) { [void]$L.Add(@('', "(server stats as of $(Fmt-Time (FromUnix $stats.t)))")) }
+  }
+  return $L
+}
+
+# ---------------------------------------------------------------- local cache of the last server stats
+$StatsFile = Join-Path $CredDir 'last-stats.json'
+function Load-Stats { try { if (Test-Path $StatsFile) { return (Get-Content $StatsFile -Raw | ConvertFrom-Json) } } catch { }; return $null }
+function Save-Stats([string]$json) {
+  try { if (-not (Test-Path $CredDir)) { [void](New-Item -ItemType Directory $CredDir) }; Set-Content -Path $StatsFile -Value $json -Encoding UTF8 } catch { }
 }
 
 # ---------------------------------------------------------------- console test mode
 if ($Test) {
-  try { $vm = Get-VmState; "VM: $($vm.Power)" } catch { "Azure: $($_.Exception.Message)" }
+  try { $vm = Get-VmState; "VM: $($vm.Power)" } catch { "Azure: $($_.Exception.Message)"; $vm = [pscustomobject]@{ Power = 'unknown' } }
   $mc = Get-McStatus
-  if ($mc.Online) { "Minecraft: $($mc.Players)/$($mc.Max) online [$($mc.Names -join ', ')] $($mc.Version) $($mc.PingMs) ms  '$($mc.Motd)'" }
+  if ($mc.Online) { "Minecraft: $($mc.Players)/$($mc.Max) online [$($mc.Names -join ', ')] $($mc.Version) $($mc.PingMs) ms" }
   else { "Minecraft: offline ($($mc.Error))" }
-  if ($env:KOINE_TEST_DETAILS) {
-    "booted: " + ([datetime](& $ActionScript 'boot' (Get-Token) $VmUri $ApiVer)).ToLocalTime()
-    & $ActionScript 'details' (Get-Token) $VmUri $ApiVer
-  }
+  $stats = $null
+  if ($env:KOINE_TEST_STATS) { $stats = Get-Content $env:KOINE_TEST_STATS -Raw | ConvertFrom-Json }
+  elseif ($vm.Power -eq 'running') { $raw = & $ActionScript 'stats' (Get-Token) $VmUri $ApiVer; $raw; $stats = $raw | ConvertFrom-Json }
+  if ($env:KOINE_TEST_PLAYERS) { $mc = [pscustomobject]@{ Online = $true; Players = [int]$env:KOINE_TEST_PLAYERS; Max = 12; Names = @(); PingMs = 30; Version = '1.21.11'; Motd = 'KoineMC' } }
+  foreach ($r in (Get-Overview $vm $mc $stats $true)) { '{0,-14} {1}' -f $r[0], $r[1] }
   return
 }
 
 # ---------------------------------------------------------------- window + tray
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+$HaveChart = $true
+try { Add-Type -AssemblyName System.Windows.Forms.DataVisualization } catch { $HaveChart = $false }
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
 $Grey = [Drawing.Color]::FromArgb(140, 140, 140); $Green = [Drawing.Color]::FromArgb(46, 160, 67)
 $Amber = [Drawing.Color]::FromArgb(219, 154, 4); $Red = [Drawing.Color]::FromArgb(200, 60, 50)
 function New-DotIcon([Drawing.Color]$c) {
-  $bmp = New-Object Drawing.Bitmap 32, 32
+  $bmp = New-Object Drawing.Bitmap -ArgumentList 32, 32
   $g = [Drawing.Graphics]::FromImage($bmp); $g.SmoothingMode = 'AntiAlias'; $g.Clear([Drawing.Color]::Transparent)
-  $g.FillEllipse((New-Object Drawing.SolidBrush $c), 2, 2, 28, 28)
-  $f = New-Object Drawing.Font('Times New Roman', 17, [Drawing.FontStyle]::Bold)
+  $g.FillEllipse((New-Object Drawing.SolidBrush -ArgumentList $c), 2, 2, 28, 28)
+  $f = New-Object Drawing.Font -ArgumentList 'Times New Roman', 17, ([Drawing.FontStyle]::Bold)
   $sf = New-Object Drawing.StringFormat; $sf.Alignment = 'Center'; $sf.LineAlignment = 'Center'
-  $g.DrawString([string][char]0x039A, $f, [Drawing.Brushes]::White, (New-Object Drawing.RectangleF(0, 1, 32, 32)), $sf)   # Kappa
+  $g.DrawString([string][char]0x039A, $f, [Drawing.Brushes]::White, (New-Object Drawing.RectangleF -ArgumentList 0, 1, 32, 32), $sf)   # Kappa
   $g.Dispose(); return [Drawing.Icon]::FromHandle($bmp.GetHicon())
 }
 $Icons = @{ grey = New-DotIcon $Grey; green = New-DotIcon $Green; amber = New-DotIcon $Amber; red = New-DotIcon $Red }
+function Font([string]$name, [double]$size) { return New-Object Drawing.Font -ArgumentList $name, $size }
 
+$W = 600
 $form = New-Object Windows.Forms.Form
-$form.Text = 'Koine Server'; $form.ClientSize = New-Object Drawing.Size(380, 330)
-$form.FormBorderStyle = 'FixedSingle'; $form.MaximizeBox = $false; $form.StartPosition = 'CenterScreen'
-$form.Font = New-Object Drawing.Font('Segoe UI', 9.5); $form.Icon = $Icons.grey; $form.BackColor = [Drawing.Color]::White
+$form.Text = 'Koine Server'; $form.ClientSize = New-Object Drawing.Size -ArgumentList $W, 560
+$form.FormBorderStyle = 'Sizable'; $form.MinimumSize = New-Object Drawing.Size -ArgumentList 560, 480
+$form.StartPosition = 'CenterScreen'; $form.Font = Font 'Segoe UI' 9.5; $form.Icon = $Icons.grey; $form.BackColor = [Drawing.Color]::White
 
-$banner = New-Object Windows.Forms.Panel; $banner.SetBounds(0, 0, 380, 64); $banner.BackColor = $Grey
-$title = New-Object Windows.Forms.Label; $title.SetBounds(14, 8, 360, 28); $title.ForeColor = 'White'
-$title.Font = New-Object Drawing.Font('Segoe UI Semibold', 14); $title.Text = 'Checking...'
-$sub = New-Object Windows.Forms.Label; $sub.SetBounds(15, 38, 360, 20); $sub.ForeColor = 'White'; $sub.Text = $Cfg.Host
-$banner.Controls.AddRange(@($title, $sub)); $form.Controls.Add($banner)
+$banner = New-Object Windows.Forms.Panel; $banner.Dock = 'Top'; $banner.Height = 66; $banner.BackColor = $Grey
+$title = New-Object Windows.Forms.Label; $title.SetBounds(14, 8, 560, 28); $title.ForeColor = 'White'; $title.Font = Font 'Segoe UI Semibold' 14; $title.Text = 'Checking...'
+$sub = New-Object Windows.Forms.Label; $sub.SetBounds(15, 38, 560, 20); $sub.ForeColor = 'White'; $sub.Text = $Cfg.Host
+$banner.Controls.AddRange(@($title, $sub))
 
-$info = New-Object Windows.Forms.Label; $info.SetBounds(14, 74, 352, 116); $info.Font = New-Object Drawing.Font('Segoe UI', 10)
-$form.Controls.Add($info)
+$bar = New-Object Windows.Forms.FlowLayoutPanel; $bar.Dock = 'Top'; $bar.Height = 44; $bar.Padding = New-Object Windows.Forms.Padding -ArgumentList 8, 6, 8, 0
+function New-Btn($text, $w) { $b = New-Object Windows.Forms.Button; $b.Text = $text; $b.Width = $w; $b.Height = 32; $bar.Controls.Add($b); $b }
+$btnStart = New-Btn 'Start' 80; $btnStop = New-Btn 'Stop' 80; $btnRefresh = New-Btn 'Refresh' 80; $btnBackup = New-Btn 'Back up now' 100; $btnCopy = New-Btn 'Copy address' 105
+$btnSignin = New-Btn 'Sign in...' 85; $btnSignin.Visible = $false
 
-function New-Btn($text, $x, $w) { $b = New-Object Windows.Forms.Button; $b.Text = $text; $b.SetBounds($x, 214, $w, 34); $form.Controls.Add($b); $b }
-$btnStart = New-Btn 'Start' 14 84; $btnStop = New-Btn 'Stop' 104 84; $btnDetails = New-Btn 'Details' 194 84; $btnCopy = New-Btn 'Copy address' 284 84
-$btnSignin = New-Object Windows.Forms.Button; $btnSignin.Text = 'Sign in...'; $btnSignin.SetBounds(266, 170, 100, 30); $btnSignin.Visible = $false
-$form.Controls.Add($btnSignin); $btnSignin.BringToFront()
-$auth = New-Object Windows.Forms.LinkLabel; $auth.SetBounds(14, 192, 352, 18); $auth.Font = New-Object Drawing.Font('Segoe UI', 8.5)
-$auth.LinkColor = [Drawing.Color]::FromArgb(0, 102, 204); $form.Controls.Add($auth)
-function Set-AuthText {
-  if ($script:AuthMode -eq 'sp') { $t = 'Signed in with the koinemc-monitor principal.  Change...' }
-  elseif ($script:AuthMode -eq 'az') { $t = 'Signed in with your az login.  Use the service principal...' }
-  else { $t = 'Not signed in.  Sign in...' }
-  $auth.Text = $t; $i = $t.IndexOf('  ') + 2; $n = $t.Length - $i; $auth.LinkArea = New-Object Windows.Forms.LinkArea -ArgumentList $i, $n
+$auth = New-Object Windows.Forms.LinkLabel; $auth.Dock = 'Bottom'; $auth.Height = 22; $auth.Padding = New-Object Windows.Forms.Padding -ArgumentList 10, 3, 0, 0
+$auth.Font = Font 'Segoe UI' 8.5; $auth.LinkColor = [Drawing.Color]::FromArgb(0, 102, 204)
+
+$tabs = New-Object Windows.Forms.TabControl; $tabs.Dock = 'Fill'
+function New-Tab($name) { $t = New-Object Windows.Forms.TabPage; $t.Text = $name; $t.BackColor = [Drawing.Color]::White; $t.Padding = New-Object Windows.Forms.Padding -ArgumentList 6; $tabs.TabPages.Add($t); $t }
+function New-List($parent, [string[]]$cols, [int[]]$widths) {
+  $lv = New-Object Windows.Forms.ListView; $lv.View = 'Details'; $lv.FullRowSelect = $true; $lv.Dock = 'Fill'; $lv.BorderStyle = 'None'
+  $lv.HeaderStyle = 'Nonclickable'
+  for ($i = 0; $i -lt $cols.Count; $i++) { [void]$lv.Columns.Add($cols[$i], $widths[$i]) }
+  $parent.Controls.Add($lv); $lv
 }
-$log = New-Object Windows.Forms.TextBox; $log.Multiline = $true; $log.ReadOnly = $true; $log.ScrollBars = 'Vertical'
-$log.SetBounds(14, 256, 352, 62); $log.Font = New-Object Drawing.Font('Consolas', 8.5); $log.BackColor = [Drawing.Color]::FromArgb(246, 246, 246)
-$form.Controls.Add($log)
+function Fill-List($lv, $rows) {
+  $lv.BeginUpdate(); $lv.Items.Clear()
+  foreach ($r in $rows) {
+    $it = New-Object Windows.Forms.ListViewItem -ArgumentList ([string]$r[0])
+    for ($i = 1; $i -lt $r.Count; $i++) { [void]$it.SubItems.Add([string]$r[$i]) }
+    [void]$lv.Items.Add($it)
+  }
+  $lv.EndUpdate()
+}
+
+$tabOver = New-Tab 'Overview'; $lvOver = New-List $tabOver @('', '') @(110, 450); $lvOver.HeaderStyle = 'None'; $lvOver.Font = Font 'Segoe UI' 10
+$tabPl = New-Tab 'Players'; $lvPl = New-List $tabPl @('Player', 'Status', 'Play time (14 days)', 'Sessions') @(130, 210, 130, 70)
+$tabHist = New-Tab 'History'
+$lvHist = New-List $tabHist @('Day', 'Started', 'Stopped', 'Length', 'Peak', 'Players', 'Cost') @(90, 75, 75, 65, 45, 150, 55)
+if ($HaveChart) {
+  $chart = New-Object Windows.Forms.DataVisualization.Charting.Chart; $chart.Dock = 'Top'; $chart.Height = 170
+  $area = New-Object Windows.Forms.DataVisualization.Charting.ChartArea -ArgumentList 'a'
+  $area.AxisX.MajorGrid.Enabled = $false; $area.AxisY.MajorGrid.LineColor = [Drawing.Color]::FromArgb(230, 230, 230)
+  $area.AxisY.Title = 'hours running'; $area.AxisX.Interval = 1; $area.AxisX.LabelStyle.Font = Font 'Segoe UI' 7.5
+  $chart.ChartAreas.Add($area)
+  $series = New-Object Windows.Forms.DataVisualization.Charting.Series -ArgumentList 'hours'
+  $series.ChartType = 'Column'; $series.Color = $Green; $series.IsValueShownAsLabel = $false
+  $chart.Series.Add($series)
+  $tabHist.Controls.Add($chart); $chart.SendToBack(); $lvHist.BringToFront()
+}
+$tabSrv = New-Tab 'Server'; $lvSrv = New-List $tabSrv @('', '') @(140, 420); $lvSrv.HeaderStyle = 'None'
+$tabLog = New-Tab 'Log'
+$log = New-Object Windows.Forms.TextBox; $log.Multiline = $true; $log.ReadOnly = $true; $log.ScrollBars = 'Vertical'; $log.Dock = 'Fill'
+$log.Font = Font 'Consolas' 9; $log.BackColor = [Drawing.Color]::FromArgb(248, 248, 248); $tabLog.Controls.Add($log)
 function Log($m) { $log.AppendText("$(Get-Date -Format 'HH:mm') $m`r`n") }
+
+$form.Controls.Add($tabs); $form.Controls.Add($auth); $form.Controls.Add($bar); $form.Controls.Add($banner)
 
 $tray = New-Object Windows.Forms.NotifyIcon; $tray.Icon = $Icons.grey; $tray.Text = 'Koine Server'; $tray.Visible = $true
 $menu = New-Object Windows.Forms.ContextMenuStrip
 $miOpen = $menu.Items.Add('Open'); $miStart = $menu.Items.Add('Start server'); $miStop = $menu.Items.Add('Stop server')
 [void]$menu.Items.Add('-')
 $miSignin = $menu.Items.Add('Sign in (service principal)...')
-$miBoot = New-Object Windows.Forms.ToolStripMenuItem 'Start monitor with Windows'; [void]$menu.Items.Add($miBoot)
+$miBoot = New-Object Windows.Forms.ToolStripMenuItem -ArgumentList 'Start monitor with Windows'; [void]$menu.Items.Add($miBoot)
 $miExit = $menu.Items.Add('Exit'); $tray.ContextMenuStrip = $menu
 
 $startupLnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'Koine Server Monitor.lnk'
@@ -268,61 +398,125 @@ $miBoot.Add_Click({
   }
 })
 
-$script:BootTime = $null; $script:State = 'unknown'; $script:Job = $null; $script:JobName = ''; $script:LastNames = $null; $script:ReallyExit = $false
+$script:State = 'unknown'; $script:Job = $null; $script:JobName = ''; $script:LastNames = $null; $script:ReallyExit = $false
+$script:Stats = Load-Stats; $script:StatsAt = [datetime]::MinValue; $script:Vm = $null; $script:Mc = $null
 function Show-Form { $form.Show(); $form.WindowState = 'Normal'; $form.Activate() }
-function Set-Look([string]$color, [string]$head, [string]$body, [string]$tip) {
+function Set-Look([string]$color, [string]$head, [string]$tip) {
   $banner.BackColor = switch ($color) { 'green' { $Green } 'amber' { $Amber } 'red' { $Red } default { $Grey } }
-  $title.Text = $head; $info.Text = $body; $form.Icon = $Icons[$color]; $tray.Icon = $Icons[$color]
+  $title.Text = $head; $form.Icon = $Icons[$color]; $tray.Icon = $Icons[$color]
   if ($tip.Length -gt 63) { $tip = $tip.Substring(0, 63) }; $tray.Text = $tip
 }
 function Set-Buttons {
-  $busy = $script:Job -ne $null
+  $busy = ($script:Job -ne $null) -and ($script:JobName -ne 'stats')
   $btnStart.Enabled = (-not $busy) -and ($script:State -in 'deallocated', 'stopped')
   $btnStop.Enabled = (-not $busy) -and ($script:State -eq 'running')
-  $btnDetails.Enabled = (-not $busy) -and ($script:State -eq 'running')
+  $btnBackup.Enabled = (-not $busy) -and ($script:State -eq 'running')
   $miStart.Enabled = $btnStart.Enabled; $miStop.Enabled = $btnStop.Enabled
 }
-
-function Refresh-Status {
-  try { Refresh-Core; Set-AuthText } catch { Log "error (line $($_.InvocationInfo.ScriptLineNumber)): $($_.Exception.Message)" }
+function Set-AuthText {
+  if ($script:AuthMode -eq 'sp') { $t = 'Signed in with the koinemc-monitor principal.  Change...' }
+  elseif ($script:AuthMode -eq 'az') { $t = 'Signed in with your az login.  Use the service principal...' }
+  else { $t = 'Not signed in.  Sign in...' }
+  $auth.Text = $t; $i = $t.IndexOf('  ') + 2; $n = $t.Length - $i
+  $auth.LinkArea = New-Object Windows.Forms.LinkArea -ArgumentList $i, $n
 }
+
+function Update-Tabs {
+  $s = $script:Stats; $live = ((Get-Date) - $script:StatsAt).TotalMinutes -lt 10 -and $script:State -eq 'running'
+  if ($script:Vm) { Fill-List $lvOver (Get-Overview $script:Vm $script:Mc $s $live) }
+  if (-not $s) { return }
+  $now = ToUnix (Get-Date)
+  $onNames = @(); if ($script:Mc -and $script:Mc.Online) { $onNames = @($script:Mc.Names) }
+  $rows = foreach ($p in @($s.pl)) {
+    if (-not $p) { continue }
+    $o = @($s.on | Where-Object { $_ -and $_[0] -eq $p[0] }) | Select-Object -First 1
+    if ($live -and $onNames -contains $p[0]) {
+      $st = if ($o -and $o[1]) { "online for $(Fmt-Span ($now - [long]$o[1]))" } else { 'online' }
+    } else { $st = "last seen $(Fmt-Time (FromUnix $p[1]))" }
+    , @($p[0], $st, (Fmt-Span ([double]$p[2] * 60)), $p[3])
+  }
+  Fill-List $lvPl @($rows)
+  $hrows = foreach ($b in @($s.bt)) {
+    if (-not $b) { continue }
+    $st = FromUnix $b[0]; $en = if ($b[1] -eq $null) { $null } else { FromUnix $b[1] }
+    $endU = if ($b[1] -eq $null) { $now } else { [long]$b[1] }
+    $len = $endU - [long]$b[0]
+    $stopTxt = if ($b[1] -eq $null) { if ($script:State -eq 'running') { 'running' } else { '?' } } else { $en.ToString('h:mm tt') }
+    , @($st.ToString('ddd MMM d'), $st.ToString('h:mm tt'), $stopTxt, (Fmt-Span $len), $b[2], (@($b[3]) -join ', '), (Fmt-Money ($len / 3600 * $Cfg.PricePerHour)))
+  }
+  Fill-List $lvHist @($hrows)
+  if ($HaveChart) {
+    $series.Points.Clear()
+    for ($d = 13; $d -ge 0; $d--) {
+      $day = (Get-Date).Date.AddDays(-$d); $dayEnd = $day.AddDays(1); $sec = 0.0
+      foreach ($b in @($s.bt)) {
+        if (-not $b) { continue }
+        $a = FromUnix $b[0]; $z = if ($b[1] -eq $null) { Get-Date } else { FromUnix $b[1] }
+        $lo = if ($a -gt $day) { $a } else { $day }; $hi = if ($z -lt $dayEnd) { $z } else { $dayEnd }
+        if ($hi -gt $lo) { $sec += ($hi - $lo).TotalSeconds }
+      }
+      $pi = $series.Points.AddXY($day.ToString('ddd d'), [math]::Round($sec / 3600, 2))
+    }
+  }
+  $sy = $s.sys
+  $srv = New-Object System.Collections.ArrayList
+  [void]$srv.Add(@('Address', "$($Cfg.Host):$($Cfg.Port)"))
+  [void]$srv.Add(@('Azure', "$($Cfg.VmName) in $($Cfg.ResourceGroup), $($Cfg.PricePerHour)/h while running"))
+  [void]$srv.Add(@('Minecraft service', "$($s.mc.state), since $(Fmt-Time (FromUnix $s.mc.since))"))
+  [void]$srv.Add(@('Mod pack', $s.mc.pack))
+  if ($sy) {
+    [void]$srv.Add(@('CPU load', "$(@($sy.load) -join ' / ') (1/5/15 min) on $($sy.cpus) cores"))
+    if ($sy.mem) { [void]$srv.Add(@('Memory', "$($sy.mem[0]) MB used of $($sy.mem[1]) MB")) }
+    if ($sy.disk) { [void]$srv.Add(@('Disk', "$($sy.disk[0]) GB used, $($sy.disk[1]) GB free")) }
+    [void]$srv.Add(@('World size', "$($sy.world) MB"))
+  }
+  $bkTxt = if ($s.bk.last) { "$($s.bk.n) backups, latest $(Fmt-Time (FromUnix $s.bk.last))" } else { "$($s.bk.n) backups" }
+  [void]$srv.Add(@('Backups', $bkTxt))
+  [void]$srv.Add(@('Idle auto-stop', "after $($s.idle.limit) min with nobody online (checked every 5 min)"))
+  [void]$srv.Add(@('Nightly stop', '4:00 AM Eastern'))
+  [void]$srv.Add(@('Stats as of', (Fmt-Time (FromUnix $s.t))))
+  Fill-List $lvSrv $srv
+}
+
 function Refresh-Core {
   try { $vm = Get-VmState }
   catch {
     $m = $_.Exception.Message
-    if ($m -eq 'NOCRED') { Set-Look 'red' 'Not set up yet' "Right-click the tray icon (or click Sign in) and paste the`nservice principal text from Azure Cloud Shell.`nSee README.md for the one command to run." 'Koine Server: not set up'; $btnSignin.Visible = $true }
-    elseif ($m -like 'SPFAIL*') { Set-Look 'red' 'Sign-in failed' "The saved service principal didn't work (secret expired or deleted?).`nClick Sign in to paste a new one.`n`n$($m.Substring(8))" 'Koine Server: sign-in failed'; $btnSignin.Visible = $true }
-    else { Set-Look 'red' 'Cannot reach Azure' $m 'Koine Server: Azure error' }
+    if ($m -eq 'NOCRED') { Set-Look 'red' 'Not set up yet' 'Koine Server: not set up'; Log 'Not signed in: click Sign in and paste the service principal text (see README.md).'; $btnSignin.Visible = $true }
+    elseif ($m -like 'SPFAIL*') { Set-Look 'red' 'Sign-in failed' 'Koine Server: sign-in failed'; Log "Saved service principal failed: $($m.Substring(8))"; $btnSignin.Visible = $true }
+    else { Set-Look 'red' 'Cannot reach Azure' 'Koine Server: Azure error'; Log $m }
     $script:State = 'unknown'; Set-Buttons; return
   }
-  $btnSignin.Visible = $false; $auth.BringToFront()
-  $script:State = $vm.Power
-  if ($vm.Power -ne 'running') { $script:BootTime = $null }
+  $btnSignin.Visible = $false
+  $script:Vm = $vm; $script:State = $vm.Power
   if ($vm.Power -eq 'running') {
-    $mc = Get-McStatus
-    $hrs = 0; $sinceTxt = ''
-    if (-not $script:BootTime -and -not $script:Job) { Start-Action 'boot' }
-    if ($script:BootTime) { $hrs = ((Get-Date) - $script:BootTime).TotalHours; $sinceTxt = "Running since $($script:BootTime.ToString('h:mm tt')) ($([math]::Floor($hrs))h $([int](($hrs % 1) * 60))m, about `$$('{0:N2}' -f ($hrs * $Cfg.PricePerHour)))" }
+    $mc = Get-McStatus; $script:Mc = $mc
     if ($mc.Online) {
-      $names = if ($mc.Names.Count) { $mc.Names -join ', ' } else { 'nobody yet' }
-      $body = "Players: $($mc.Players) / $($mc.Max)  ($names)`nMinecraft $($mc.Version)   ping $($mc.PingMs) ms`n$($mc.Motd)`n`n$sinceTxt`nStops by itself after 30 min with nobody online."
-      Set-Look 'green' "Running - $($mc.Players) online" $body "Koine: $($mc.Players) online ($names)"
+      $names = if ($mc.Names.Count) { $mc.Names -join ', ' } else { 'nobody' }
+      $idle = Get-IdleStop $script:Stats ([int]$mc.Players)
+      $head = "Running - $($mc.Players) online"
+      if ($idle) { $head += "  (auto-stop in $(Fmt-Span (($idle - (Get-Date)).TotalSeconds)))" }
+      Set-Look 'green' $head "Koine: $($mc.Players) online ($names)"
       $now = @($mc.Names)
       if ($script:LastNames -ne $null) {
         $joined = @($now | Where-Object { $script:LastNames -notcontains $_ })
         if ($joined.Count) { $tray.ShowBalloonTip(4000, 'Koine Server', "$($joined -join ', ') joined", 'Info') }
       }
       $script:LastNames = $now
-    } else {
-      Set-Look 'amber' 'VM on, Minecraft starting' "The VM is running but Minecraft isn't answering yet ($($mc.Error)).`nIt usually takes about a minute after Start.`n`n$sinceTxt" 'Koine: Minecraft starting'
-    }
+    } else { Set-Look 'amber' 'VM on, Minecraft starting' 'Koine: Minecraft starting' }
+    $age = ((Get-Date) - $script:StatsAt).TotalMinutes
+    if (($age -ge 3) -and -not $script:Job) { Start-Action 'stats' }
   } elseif ($vm.Power -in 'starting', 'deallocating', 'stopping') {
-    Set-Look 'amber' ((Get-Culture).TextInfo.ToTitleCase($vm.Power) + '...') 'Azure is working on it.' "Koine: $($vm.Power)"; $script:LastNames = $null
+    Set-Look 'amber' ((Get-Culture).TextInfo.ToTitleCase($vm.Power) + '...') "Koine: $($vm.Power)"; $script:LastNames = $null
   } else {
-    Set-Look 'grey' 'Stopped' "The server is off (deallocated), so it isn't costing compute.`nOnly the disk and address cost money (about `$6/month).`n`nClick Start to bring it up; friends can join about two minutes later." 'Koine Server: stopped'
-    $script:LastNames = $null
+    Set-Look 'grey' 'Stopped' 'Koine Server: stopped'; $script:LastNames = $null; $script:Mc = $null
   }
   Set-Buttons
+  Update-Tabs
+}
+function Refresh-Status {
+  try { Refresh-Core } catch { Log "error (line $($_.InvocationInfo.ScriptLineNumber)): $($_.Exception.Message)" }
+  try { Set-AuthText } catch { }
 }
 
 function Start-Action([string]$action) {
@@ -330,24 +524,24 @@ function Start-Action([string]$action) {
   try { $tok = Get-Token } catch { Refresh-Status; return }
   $script:JobName = $action
   $script:Job = Start-Job -ScriptBlock $ActionScript -ArgumentList $action, $tok, $VmUri, $ApiVer
-  if ($action -ne 'boot') { Log "$action..." }
-  if ($action -eq 'start') { Set-Look 'amber' 'Starting...' 'Starting the VM. Minecraft comes up about a minute after.' 'Koine: starting' }
-  if ($action -eq 'stop') { Set-Look 'amber' 'Stopping...' 'Saving the world, then deallocating the VM.' 'Koine: stopping' }
+  if ($action -ne 'stats') { Log "$action..." }
+  if ($action -eq 'start') { Set-Look 'amber' 'Starting...' 'Koine: starting' }
+  if ($action -eq 'stop') { Set-Look 'amber' 'Stopping (saving the world)...' 'Koine: stopping' }
   Set-Buttons
 }
 function Show-Signin {
-  $d = New-Object Windows.Forms.Form; $d.Text = 'Koine Server - sign in'; $d.ClientSize = New-Object Drawing.Size(460, 250)
+  $d = New-Object Windows.Forms.Form; $d.Text = 'Koine Server - sign in'; $d.ClientSize = New-Object Drawing.Size -ArgumentList 460, 250
   $d.FormBorderStyle = 'FixedDialog'; $d.StartPosition = 'CenterParent'; $d.MaximizeBox = $false; $d.MinimizeBox = $false; $d.Font = $form.Font
   $l = New-Object Windows.Forms.Label; $l.SetBounds(12, 10, 436, 40)
   $l.Text = 'Paste the text that the Cloud Shell command printed (the block with appId, password and tenant). It is saved encrypted for your Windows account only.'
-  $t = New-Object Windows.Forms.TextBox; $t.Multiline = $true; $t.SetBounds(12, 54, 436, 140); $t.Font = New-Object Drawing.Font('Consolas', 9)
+  $t = New-Object Windows.Forms.TextBox; $t.Multiline = $true; $t.SetBounds(12, 54, 436, 140); $t.Font = Font 'Consolas' 9
   $ok = New-Object Windows.Forms.Button; $ok.Text = 'Save'; $ok.SetBounds(276, 206, 82, 30)
   $cancel = New-Object Windows.Forms.Button; $cancel.Text = 'Cancel'; $cancel.SetBounds(366, 206, 82, 30); $cancel.DialogResult = 'Cancel'
   $ok.Add_Click({
     try { Save-Sp $t.Text; $d.DialogResult = 'OK'; $d.Close() }
     catch { [Windows.Forms.MessageBox]::Show("That didn't work: $($_.Exception.Message)", 'Koine Server', 'OK', 'Warning') | Out-Null }
   })
-  $d.Controls.AddRange(@($l, $t, $ok, $cancel)); $d.AcceptButton = $null; $d.CancelButton = $cancel
+  $d.Controls.AddRange(@($l, $t, $ok, $cancel)); $d.CancelButton = $cancel
   if ($d.ShowDialog($form) -eq 'OK') { $btnSignin.Visible = $false; $t.Text = ''; Log 'signed in'; Refresh-Status }
   $d.Dispose()
 }
@@ -356,10 +550,14 @@ $btnStart.Add_Click({ Start-Action 'start' }); $miStart.Add_Click({ Start-Action
 $btnStop.Add_Click({
   $n = 0; if ($script:LastNames) { $n = $script:LastNames.Count }
   $q = if ($n) { "$n player(s) are online. Stop the server anyway?" } else { 'Stop the server?' }
-  if ([Windows.Forms.MessageBox]::Show($q, 'Koine Server', 'YesNo', 'Question') -eq 'Yes') { Start-Action 'stop' }
+  if ([Windows.Forms.MessageBox]::Show($q, 'Koine Server', 'YesNo', 'Question') -eq 'Yes') {
+    if ($script:Job -and $script:JobName -eq 'stats') { Stop-Job $script:Job; Remove-Job $script:Job -Force; $script:Job = $null }
+    Start-Action 'stop'
+  }
 })
 $miStop.Add_Click({ Show-Form; $btnStop.PerformClick() })
-$btnDetails.Add_Click({ Start-Action 'details' })
+$btnBackup.Add_Click({ Start-Action 'backup' })
+$btnRefresh.Add_Click({ $script:StatsAt = [datetime]::MinValue; Refresh-Status })
 $btnCopy.Add_Click({ [Windows.Forms.Clipboard]::SetText($Cfg.Host); Log 'address copied' })
 $miOpen.Add_Click({ Show-Form }); $tray.Add_DoubleClick({ Show-Form })
 $miExit.Add_Click({ $script:ReallyExit = $true; $form.Close() })
@@ -372,19 +570,32 @@ $poll = New-Object Windows.Forms.Timer; $poll.Interval = 30000
 $poll.Add_Tick({ Refresh-Status })
 $jobTimer = New-Object Windows.Forms.Timer; $jobTimer.Interval = 2000
 $jobTimer.Add_Tick({
-  if (-not $script:Job) { return }
-  if ($script:JobName -in 'start', 'stop' -and $poll.Interval -ne 10000) { $poll.Interval = 10000 }
-  if ($script:Job.State -in 'Completed', 'Failed', 'Stopped') {
-    $out = Receive-Job $script:Job -ErrorAction SilentlyContinue -ErrorVariable jerr
-    if ($jerr) { Log "$($script:JobName) failed: $($jerr[0])" }
-    if ($script:JobName -eq 'boot') { try { $script:BootTime = ([datetime](($out | Out-String).Trim())).ToLocalTime() } catch { } }
-    elseif ($script:JobName -eq 'details' -and $out) { $log.Clear(); $log.AppendText((($out | Out-String).Trim() -replace "`r?`n", "`r`n")) }
-    elseif ($out) { Log (($out | Out-String).Trim()) }
-    Remove-Job $script:Job -Force; $script:Job = $null; $poll.Interval = 30000
-    Refresh-Status
-  }
+  try {
+    if (-not $script:Job) { return }
+    if ($script:JobName -in 'start', 'stop' -and $poll.Interval -ne 10000) { $poll.Interval = 10000 }
+    if ($script:Job.State -in 'Completed', 'Failed', 'Stopped') {
+      $out = Receive-Job $script:Job -ErrorAction SilentlyContinue -ErrorVariable jerr
+      $name = $script:JobName
+      Remove-Job $script:Job -Force; $script:Job = $null; $poll.Interval = 30000
+      if ($jerr) { Log "$name failed: $($jerr[0])" }
+      $txt = ($out | Out-String).Trim()
+      if ($name -eq 'stats') {
+        $i = $txt.IndexOf('{')
+        if ($i -ge 0) {
+          try { $script:Stats = $txt.Substring($i) | ConvertFrom-Json; $script:StatsAt = Get-Date; Save-Stats $txt.Substring($i) } catch { Log "stats: $($_.Exception.Message)" }
+        }
+        Update-Tabs; Set-Buttons
+      } else {
+        if ($txt) { Log $txt }
+        $script:StatsAt = [datetime]::MinValue
+        Refresh-Status
+      }
+    }
+  } catch { Log "error (line $($_.InvocationInfo.ScriptLineNumber)): $($_.Exception.Message)" }
 })
-$form.Add_Shown({ Refresh-Status; $poll.Start(); $jobTimer.Start() })
+$minuteTimer = New-Object Windows.Forms.Timer; $minuteTimer.Interval = 60000
+$minuteTimer.Add_Tick({ try { Update-Tabs } catch { } })   # keeps countdowns current between polls
+$form.Add_Shown({ Refresh-Status; $poll.Start(); $jobTimer.Start(); $minuteTimer.Start() })
 
 if ($Minimized) {
   $form.WindowState = 'Minimized'; $form.ShowInTaskbar = $false
