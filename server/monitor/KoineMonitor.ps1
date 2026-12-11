@@ -31,7 +31,7 @@ $ApiVer = '2024-07-01'
 $VmUri = "https://management.azure.com/subscriptions/$($Cfg.Subscription)/resourceGroups/$($Cfg.ResourceGroup)/providers/Microsoft.Compute/virtualMachines/$($Cfg.VmName)"
 
 # ---------------------------------------------------------------- Azure
-$script:Token = $null; $script:TokenExp = [datetime]::MinValue
+$script:Token = $null; $script:TokenExp = [datetime]::MinValue; $script:AuthMode = ''
 function Find-Az {
   $c = Get-Command az -ErrorAction SilentlyContinue
   if ($c) { return $c.Source }
@@ -68,7 +68,7 @@ function Get-Token {
   $sp = Get-SavedSp
   if ($sp) {
     try { $t = Get-SpToken $sp } catch { throw "SPFAIL: $($_.Exception.Message)" }
-    $script:Token = $t.Token; $script:TokenExp = $t.Exp; return $script:Token
+    $script:Token = $t.Token; $script:TokenExp = $t.Exp; $script:AuthMode = 'sp'; return $script:Token
   }
   $az = Find-Az
   if (-not $az) { throw 'NOCRED' }
@@ -77,6 +77,7 @@ function Get-Token {
   $t = ($out | Out-String) | ConvertFrom-Json
   $script:Token = $t.accessToken
   $script:TokenExp = [datetime]$t.expiresOn
+  $script:AuthMode = 'az'
   return $script:Token
 }
 function Invoke-Arm([string]$Method, [string]$Path, $Body = $null) {
@@ -227,13 +228,21 @@ $title.Font = New-Object Drawing.Font('Segoe UI Semibold', 14); $title.Text = 'C
 $sub = New-Object Windows.Forms.Label; $sub.SetBounds(15, 38, 360, 20); $sub.ForeColor = 'White'; $sub.Text = $Cfg.Host
 $banner.Controls.AddRange(@($title, $sub)); $form.Controls.Add($banner)
 
-$info = New-Object Windows.Forms.Label; $info.SetBounds(14, 74, 352, 132); $info.Font = New-Object Drawing.Font('Segoe UI', 10)
+$info = New-Object Windows.Forms.Label; $info.SetBounds(14, 74, 352, 116); $info.Font = New-Object Drawing.Font('Segoe UI', 10)
 $form.Controls.Add($info)
 
 function New-Btn($text, $x, $w) { $b = New-Object Windows.Forms.Button; $b.Text = $text; $b.SetBounds($x, 214, $w, 34); $form.Controls.Add($b); $b }
 $btnStart = New-Btn 'Start' 14 84; $btnStop = New-Btn 'Stop' 104 84; $btnDetails = New-Btn 'Details' 194 84; $btnCopy = New-Btn 'Copy address' 284 84
 $btnSignin = New-Object Windows.Forms.Button; $btnSignin.Text = 'Sign in...'; $btnSignin.SetBounds(266, 170, 100, 30); $btnSignin.Visible = $false
 $form.Controls.Add($btnSignin); $btnSignin.BringToFront()
+$auth = New-Object Windows.Forms.LinkLabel; $auth.SetBounds(14, 192, 352, 18); $auth.Font = New-Object Drawing.Font('Segoe UI', 8.5)
+$auth.LinkColor = [Drawing.Color]::FromArgb(0, 102, 204); $form.Controls.Add($auth)
+function Set-AuthText {
+  if ($script:AuthMode -eq 'sp') { $t = 'Signed in with the koinemc-monitor principal.  Change...' }
+  elseif ($script:AuthMode -eq 'az') { $t = 'Signed in with your az login.  Use the service principal...' }
+  else { $t = 'Not signed in.  Sign in...' }
+  $auth.Text = $t; $i = $t.IndexOf('  ') + 2; $auth.LinkArea = New-Object Windows.Forms.LinkArea($i, $t.Length - $i)
+}
 $log = New-Object Windows.Forms.TextBox; $log.Multiline = $true; $log.ReadOnly = $true; $log.ScrollBars = 'Vertical'
 $log.SetBounds(14, 256, 352, 62); $log.Font = New-Object Drawing.Font('Consolas', 8.5); $log.BackColor = [Drawing.Color]::FromArgb(246, 246, 246)
 $form.Controls.Add($log)
@@ -275,6 +284,9 @@ function Set-Buttons {
 }
 
 function Refresh-Status {
+  try { Refresh-Core } finally { Set-AuthText }
+}
+function Refresh-Core {
   try { $vm = Get-VmState }
   catch {
     $m = $_.Exception.Message
@@ -283,7 +295,7 @@ function Refresh-Status {
     else { Set-Look 'red' 'Cannot reach Azure' $m 'Koine Server: Azure error' }
     $script:State = 'unknown'; Set-Buttons; return
   }
-  $btnSignin.Visible = $false
+  $btnSignin.Visible = $false; $auth.BringToFront()
   $script:State = $vm.Power
   if ($vm.Power -ne 'running') { $script:BootTime = $null }
   if ($vm.Power -eq 'running') {
@@ -339,7 +351,7 @@ function Show-Signin {
   if ($d.ShowDialog($form) -eq 'OK') { $btnSignin.Visible = $false; $t.Text = ''; Log 'signed in'; Refresh-Status }
   $d.Dispose()
 }
-$btnSignin.Add_Click({ Show-Signin }); $miSignin.Add_Click({ Show-Form; Show-Signin })
+$auth.Add_LinkClicked({ Show-Signin }); $btnSignin.Add_Click({ Show-Signin }); $miSignin.Add_Click({ Show-Form; Show-Signin })
 $btnStart.Add_Click({ Start-Action 'start' }); $miStart.Add_Click({ Start-Action 'start' })
 $btnStop.Add_Click({
   $n = 0; if ($script:LastNames) { $n = $script:LastNames.Count }
