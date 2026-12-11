@@ -9,7 +9,7 @@
   Sign-in: its own limited service principal (role "KoineMC Monitor": read/start/stop/run status on this VM only).
   On first run, paste the output of the Cloud Shell command from README.md; it is saved DPAPI-encrypted under
   %APPDATA%\KoineMonitor (only your Windows account can read it). Falls back to `az login` if that is set up instead.
-  Run KoineMonitor.cmd, or:  powershell -ExecutionPolicy Bypass -File KoineMonitor.ps1
+  Run KoineMonitor.vbs (no console window), or:  powershell -ExecutionPolicy Bypass -File KoineMonitor.ps1
   Check from a console without the window:  KoineMonitor.ps1 -Test
 #>
 param([switch]$Test, [switch]$Minimized)
@@ -299,6 +299,11 @@ if ($Test) {
 }
 
 # ---------------------------------------------------------------- window + tray
+# Hide our own console window if one is showing (Windows Terminal ignores -WindowStyle Hidden)
+try {
+  Add-Type -Namespace KoineWin -Name Native -MemberDefinition '[DllImport("kernel32.dll")] public static extern System.IntPtr GetConsoleWindow(); [DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr h, int n);'
+  $cw = [KoineWin.Native]::GetConsoleWindow(); if ($cw -ne [IntPtr]::Zero) { [void][KoineWin.Native]::ShowWindow($cw, 0) }
+} catch { }
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $HaveChart = $true
 try { Add-Type -AssemblyName System.Windows.Forms.DataVisualization } catch { $HaveChart = $false }
@@ -392,8 +397,8 @@ $miBoot.Add_Click({
   if (Test-Path $startupLnk) { Remove-Item $startupLnk; $miBoot.Checked = $false }
   else {
     $ws = New-Object -ComObject WScript.Shell; $l = $ws.CreateShortcut($startupLnk)
-    $l.TargetPath = 'powershell.exe'; $l.WorkingDirectory = $PSScriptRoot; $l.WindowStyle = 7
-    $l.Arguments = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Minimized"
+    $l.TargetPath = 'wscript.exe'; $l.WorkingDirectory = $PSScriptRoot
+    $l.Arguments = "`"$(Join-Path $PSScriptRoot 'KoineMonitor.vbs')`" -Minimized"
     $l.Save(); $miBoot.Checked = $true
   }
 })

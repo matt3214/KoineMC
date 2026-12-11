@@ -15,7 +15,7 @@ Server stats come from `koine-ctl stats` on the VM every 3 minutes and are cache
          --scopes /subscriptions/2f776ce6-da54-4ec5-9d43-0fc26c36c375/resourceGroups/koinemc-server
 
    It prints a block with `appId`, `password` and `tenant`. Copy the whole block.
-2. Double-click `KoineMonitor.cmd`, click **Sign in...**, paste, Save.
+2. Double-click `KoineMonitor.vbs`, click **Sign in...**, paste, Save.
 
 The "KoineMC Monitor" role can only read, start, stop and run status commands on the Koine
 server's resource group, nothing else in the subscription. The secret is saved encrypted
