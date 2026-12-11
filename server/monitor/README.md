@@ -6,10 +6,19 @@ Start and Stop buttons (Stop saves the world first), Details (pack, memory, load
 a pop-up when a friend joins, and an optional "Start monitor with Windows" in the tray menu.
 
 ## Setup (once)
-1. Install the Azure CLI: `winget install -e --id Microsoft.AzureCLI`
-2. Open a new terminal and run `az login`, signing in with the account that owns the subscription.
-3. Double-click `KoineMonitor.cmd`.
+1. In the Azure portal open Cloud Shell (the `>_` icon, Bash) and run:
 
-It uses your own Azure CLI sign-in, so nothing secret is stored in these files.
+       az ad sp create-for-rbac --name koinemc-monitor --role "KoineMC Monitor" --years 2 \
+         --scopes /subscriptions/2f776ce6-da54-4ec5-9d43-0fc26c36c375/resourceGroups/koinemc-server
+
+   It prints a block with `appId`, `password` and `tenant`. Copy the whole block.
+2. Double-click `KoineMonitor.cmd`, click **Sign in...**, paste, Save.
+
+The "KoineMC Monitor" role can only read, start, stop and run status commands on the Koine
+server's resource group, nothing else in the subscription. The secret is saved encrypted
+(Windows DPAPI) in `%APPDATA%\KoineMonitor`, readable only by your Windows account on this PC.
+To revoke it: `az ad sp delete --id <appId>`. The secret expires after 2 years; run step 1 again then.
+
+If there is no saved principal, the monitor falls back to your own `az login`, if you have the Azure CLI.
 Closing the window hides it in the tray; right-click the tray icon to exit.
 Settings (address, VM, price) can be overridden in a `monitor-config.json` next to the script.

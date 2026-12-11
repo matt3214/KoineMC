@@ -5,7 +5,9 @@
     green = running (shows players, version, ping, running time, rough cost)
   Buttons: Start, Stop (saves the world, then deallocates), Details (runs koine-ctl status on the VM).
 
-  Sign-in: uses your own Azure CLI login (`az login`), so no secrets are stored here.
+  Sign-in: its own limited service principal (role "KoineMC Monitor": read/start/stop/run status on this VM only).
+  On first run, paste the output of the Cloud Shell command from README.md; it is saved DPAPI-encrypted under
+  %APPDATA%\KoineMonitor (only your Windows account can read it). Falls back to `az login` if that is set up instead.
   Run KoineMonitor.cmd, or:  powershell -ExecutionPolicy Bypass -File KoineMonitor.ps1
   Check from a console without the window:  KoineMonitor.ps1 -Test
 #>
@@ -38,12 +40,40 @@ function Find-Az {
   }
   return $null
 }
+$CredDir = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'KoineMonitor'
+$CredFile = Join-Path $CredDir 'service-principal.xml'   # DPAPI-encrypted: only your Windows account on this PC can read it
+function Get-SavedSp {
+  if ($env:KOINE_SP_JSON) { return ($env:KOINE_SP_JSON | ConvertFrom-Json) }   # for testing
+  if (-not (Test-Path $CredFile)) { return $null }
+  $c = Import-Clixml $CredFile
+  $parts = $c.UserName -split '\|'
+  [pscustomobject]@{ appId = $parts[0]; tenant = $parts[1]; password = $c.GetNetworkCredential().Password }
+}
+function Get-SpToken($sp) {
+  $body = @{ grant_type = 'client_credentials'; client_id = $sp.appId; client_secret = $sp.password; scope = 'https://management.azure.com/.default' }
+  $r = Invoke-RestMethod -Method POST -Uri "https://login.microsoftonline.com/$($sp.tenant)/oauth2/v2.0/token" -Body $body -UseBasicParsing
+  return @{ Token = $r.access_token; Exp = (Get-Date).AddSeconds([int]$r.expires_in) }
+}
+function Save-Sp([string]$pasted) {
+  $j = $pasted | ConvertFrom-Json
+  if (-not ($j.appId -and $j.password -and $j.tenant)) { throw 'The pasted text needs appId, password and tenant.' }
+  [void](Get-SpToken $j)   # proves the secret works before saving it
+  if (-not (Test-Path $CredDir)) { [void](New-Item -ItemType Directory $CredDir) }
+  $sec = ConvertTo-SecureString $j.password -AsPlainText -Force
+  New-Object System.Management.Automation.PSCredential("$($j.appId)|$($j.tenant)", $sec) | Export-Clixml $CredFile
+  $script:Token = $null
+}
 function Get-Token {
   if ($script:Token -and (Get-Date) -lt $script:TokenExp.AddMinutes(-5)) { return $script:Token }
+  $sp = Get-SavedSp
+  if ($sp) {
+    try { $t = Get-SpToken $sp } catch { throw "SPFAIL: $($_.Exception.Message)" }
+    $script:Token = $t.Token; $script:TokenExp = $t.Exp; return $script:Token
+  }
   $az = Find-Az
-  if (-not $az) { throw 'NOAZ' }
+  if (-not $az) { throw 'NOCRED' }
   $out = & $az account get-access-token --resource https://management.azure.com/ --subscription $Cfg.Subscription -o json 2>&1
-  if ($LASTEXITCODE -ne 0) { throw "NOLOGIN: $out" }
+  if ($LASTEXITCODE -ne 0) { throw 'NOCRED' }
   $t = ($out | Out-String) | ConvertFrom-Json
   $script:Token = $t.accessToken
   $script:TokenExp = [datetime]$t.expiresOn
@@ -202,6 +232,8 @@ $form.Controls.Add($info)
 
 function New-Btn($text, $x, $w) { $b = New-Object Windows.Forms.Button; $b.Text = $text; $b.SetBounds($x, 214, $w, 34); $form.Controls.Add($b); $b }
 $btnStart = New-Btn 'Start' 14 84; $btnStop = New-Btn 'Stop' 104 84; $btnDetails = New-Btn 'Details' 194 84; $btnCopy = New-Btn 'Copy address' 284 84
+$btnSignin = New-Object Windows.Forms.Button; $btnSignin.Text = 'Sign in...'; $btnSignin.SetBounds(266, 170, 100, 30); $btnSignin.Visible = $false
+$form.Controls.Add($btnSignin); $btnSignin.BringToFront()
 $log = New-Object Windows.Forms.TextBox; $log.Multiline = $true; $log.ReadOnly = $true; $log.ScrollBars = 'Vertical'
 $log.SetBounds(14, 256, 352, 62); $log.Font = New-Object Drawing.Font('Consolas', 8.5); $log.BackColor = [Drawing.Color]::FromArgb(246, 246, 246)
 $form.Controls.Add($log)
@@ -211,6 +243,7 @@ $tray = New-Object Windows.Forms.NotifyIcon; $tray.Icon = $Icons.grey; $tray.Tex
 $menu = New-Object Windows.Forms.ContextMenuStrip
 $miOpen = $menu.Items.Add('Open'); $miStart = $menu.Items.Add('Start server'); $miStop = $menu.Items.Add('Stop server')
 [void]$menu.Items.Add('-')
+$miSignin = $menu.Items.Add('Sign in (service principal)...')
 $miBoot = New-Object Windows.Forms.ToolStripMenuItem 'Start monitor with Windows'; [void]$menu.Items.Add($miBoot)
 $miExit = $menu.Items.Add('Exit'); $tray.ContextMenuStrip = $menu
 
@@ -245,11 +278,12 @@ function Refresh-Status {
   try { $vm = Get-VmState }
   catch {
     $m = $_.Exception.Message
-    if ($m -eq 'NOAZ') { Set-Look 'red' 'Azure CLI not found' "Install it once, then reopen this monitor:`n`n  winget install -e --id Microsoft.AzureCLI`n`nThen run  az login  and sign in with the account that owns the subscription." 'Koine Server: Azure CLI missing' }
-    elseif ($m -like 'NOLOGIN*') { Set-Look 'red' 'Not signed in to Azure' "Open a terminal and run:`n`n  az login`n`nThen click Refresh (or wait 30 seconds)." 'Koine Server: run az login' }
+    if ($m -eq 'NOCRED') { Set-Look 'red' 'Not set up yet' "Right-click the tray icon (or click Sign in) and paste the`nservice principal text from Azure Cloud Shell.`nSee README.md for the one command to run." 'Koine Server: not set up'; $btnSignin.Visible = $true }
+    elseif ($m -like 'SPFAIL*') { Set-Look 'red' 'Sign-in failed' "The saved service principal didn't work (secret expired or deleted?).`nClick Sign in to paste a new one.`n`n$($m.Substring(8))" 'Koine Server: sign-in failed'; $btnSignin.Visible = $true }
     else { Set-Look 'red' 'Cannot reach Azure' $m 'Koine Server: Azure error' }
     $script:State = 'unknown'; Set-Buttons; return
   }
+  $btnSignin.Visible = $false
   $script:State = $vm.Power
   if ($vm.Power -ne 'running') { $script:BootTime = $null }
   if ($vm.Power -eq 'running') {
@@ -289,6 +323,23 @@ function Start-Action([string]$action) {
   if ($action -eq 'stop') { Set-Look 'amber' 'Stopping...' 'Saving the world, then deallocating the VM.' 'Koine: stopping' }
   Set-Buttons
 }
+function Show-Signin {
+  $d = New-Object Windows.Forms.Form; $d.Text = 'Koine Server - sign in'; $d.ClientSize = New-Object Drawing.Size(460, 250)
+  $d.FormBorderStyle = 'FixedDialog'; $d.StartPosition = 'CenterParent'; $d.MaximizeBox = $false; $d.MinimizeBox = $false; $d.Font = $form.Font
+  $l = New-Object Windows.Forms.Label; $l.SetBounds(12, 10, 436, 40)
+  $l.Text = 'Paste the text that the Cloud Shell command printed (the block with appId, password and tenant). It is saved encrypted for your Windows account only.'
+  $t = New-Object Windows.Forms.TextBox; $t.Multiline = $true; $t.SetBounds(12, 54, 436, 140); $t.Font = New-Object Drawing.Font('Consolas', 9)
+  $ok = New-Object Windows.Forms.Button; $ok.Text = 'Save'; $ok.SetBounds(276, 206, 82, 30)
+  $cancel = New-Object Windows.Forms.Button; $cancel.Text = 'Cancel'; $cancel.SetBounds(366, 206, 82, 30); $cancel.DialogResult = 'Cancel'
+  $ok.Add_Click({
+    try { Save-Sp $t.Text; $d.DialogResult = 'OK'; $d.Close() }
+    catch { [Windows.Forms.MessageBox]::Show("That didn't work: $($_.Exception.Message)", 'Koine Server', 'OK', 'Warning') | Out-Null }
+  })
+  $d.Controls.AddRange(@($l, $t, $ok, $cancel)); $d.AcceptButton = $null; $d.CancelButton = $cancel
+  if ($d.ShowDialog($form) -eq 'OK') { $btnSignin.Visible = $false; $t.Text = ''; Log 'signed in'; Refresh-Status }
+  $d.Dispose()
+}
+$btnSignin.Add_Click({ Show-Signin }); $miSignin.Add_Click({ Show-Form; Show-Signin })
 $btnStart.Add_Click({ Start-Action 'start' }); $miStart.Add_Click({ Start-Action 'start' })
 $btnStop.Add_Click({
   $n = 0; if ($script:LastNames) { $n = $script:LastNames.Count }
