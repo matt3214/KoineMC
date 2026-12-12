@@ -72,7 +72,13 @@ echo "== starting server"
 systemctl start minecraft
 for i in $(seq 1 60); do
   sleep 5
-  if $ROOT/bin/rcon.py list >/dev/null 2>&1; then echo "server is up with $TAG"; exit 0; fi
+  if $ROOT/bin/rcon.py list >/dev/null 2>&1; then
+    echo "server is up with $TAG"
+    if [ -x $ROOT/bin/koine-geyser ] && [ "$(jq -r '.bedrock // empty' "$WORK/repo/server/pack.json")" != "" ]; then
+      $ROOT/bin/koine-geyser "$WORK/repo" || echo "geyser setup failed (Java players unaffected)"
+    fi
+    exit 0
+  fi
   systemctl is-active --quiet minecraft || { journalctl -u minecraft -n 60 --no-pager; echo "server failed to start"; exit 1; }
 done
 echo "server still starting after 5 min (first world generation can be slow); check: koine-ctl logs"

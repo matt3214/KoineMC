@@ -7,7 +7,7 @@ case "${1:-status}" in
   stats) $ROOT/bin/koine-stats ;;
   status)
     echo "pack: $(cat $ROOT/current-pack 2>/dev/null || echo none)"
-    echo "service: $(systemctl is-active minecraft)"
+    echo "service: $(systemctl is-active minecraft), bedrock (geyser): $(systemctl is-active geyser 2>/dev/null)"
     $ROOT/bin/rcon.py list 2>/dev/null || echo "(rcon not answering yet)"
     echo "idle auto-stop: $(grep -oP '^IDLE_MINUTES=\K.*' $ROOT/server.env) min"
     df -h --output=used,avail / | tail -1 | awk '{print "disk used " $1 ", free " $2}'

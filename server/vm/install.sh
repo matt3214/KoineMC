@@ -13,12 +13,12 @@ command -v java >/dev/null || { apt-get update -q; apt-get install -yq openjdk-2
 id minecraft >/dev/null 2>&1 || useradd --system --home $ROOT --shell /usr/sbin/nologin minecraft
 mkdir -p $ROOT/bin $ROOT/server $ROOT/backups
 
-for f in rcon.py koine-apply-pack koine-ctl koine-idle-stop koine-stats; do
+for f in rcon.py koine-apply-pack koine-ctl koine-idle-stop koine-stats koine-geyser; do
   curl -fsSL -o "$ROOT/bin/$f" "$RAW/$f"; chmod 755 "$ROOT/bin/$f"
 done
 ln -sf $ROOT/bin/koine-ctl /usr/local/bin/koine-ctl
 ln -sf $ROOT/bin/koine-apply-pack /usr/local/bin/koine-apply-pack
-for f in minecraft.service koine-idle.service koine-idle.timer; do
+for f in minecraft.service koine-idle.service koine-idle.timer geyser.service; do
   curl -fsSL -o "/etc/systemd/system/$f" "$RAW/$f"
 done
 echo "$REF" > $ROOT/scripts-ref

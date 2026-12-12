@@ -58,6 +58,32 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
           destinationPortRange: '25565'
         }
       }
+      {
+        name: 'bedrock-tcp'   // Geyser NetherNet signaling (Bedrock and console players)
+        properties: {
+          priority: 101
+          direction: 'Inbound'
+          access: 'Allow'
+          protocol: 'Tcp'
+          sourceAddressPrefix: '*'
+          sourcePortRange: '*'
+          destinationAddressPrefix: '*'
+          destinationPortRange: '19132'
+        }
+      }
+      {
+        name: 'bedrock-udp'   // Geyser NetherNet media
+        properties: {
+          priority: 102
+          direction: 'Inbound'
+          access: 'Allow'
+          protocol: 'Udp'
+          sourceAddressPrefix: '*'
+          sourcePortRange: '*'
+          destinationAddressPrefix: '*'
+          destinationPortRange: '19132'
+        }
+      }
     ], empty(sshSourceIp) ? [] : [
       {
         name: 'ssh-owner'
