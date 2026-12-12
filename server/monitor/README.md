@@ -6,7 +6,8 @@ Players (online now, last seen, play time and sessions over 14 days), History (e
 players and cost, hours per day chart), Server (pack, CPU, memory, disk, world size, backups),
 Console (live server log with chat highlighted; type /commands, or plain text to chat), Log.
 Buttons: Start, Stop (saves the world first), Refresh, Back up now, Copy address, A-/A+ zoom
-(or Ctrl +/-, Ctrl+0 to reset, Ctrl+mouse wheel; the zoom level is remembered).
+(or Ctrl +/-, Ctrl+0 to reset, Ctrl+mouse wheel). It keeps one text size for a small window and one for
+fullscreen, and blends between them as you resize; zooming changes whichever end the window is closer to.
 A pop-up when a friend joins, and an optional "Start monitor with Windows" in the tray menu.
 Server stats come from `koine-ctl stats` on the VM every 3 minutes and are cached for when it is off.
 

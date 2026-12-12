@@ -644,12 +644,14 @@ $form.Add_FormClosing({ param($s, $e)
 
 # ---------------------------------------------------------------- zoom (Ctrl +/-, Ctrl+0, Ctrl+wheel, A-/A+ buttons)
 $SettingsFile = Join-Path $CredDir 'settings.json'
-$script:Zoom = 1.0
+$script:Zoom = 1.0; $script:ZoomSmall = 1.0; $script:ZoomFull = 1.6; $script:Applied = 0
 $script:WinMax = $false; $script:WinBounds = $null
 try {
   if (Test-Path $SettingsFile) {
     $st = Get-Content $SettingsFile -Raw | ConvertFrom-Json
-    if ($st.zoom) { $script:Zoom = [double]$st.zoom }
+    if ($st.zoom) { $script:ZoomSmall = [double]$st.zoom }
+    if ($st.zoomSmall) { $script:ZoomSmall = [double]$st.zoomSmall }
+    if ($st.zoomFull) { $script:ZoomFull = [double]$st.zoomFull }
     $script:WinMax = [bool]$st.max
     if ($st.w -gt 200 -and $st.h -gt 150) {
       $r = New-Object Drawing.Rectangle -ArgumentList ([int]$st.x), ([int]$st.y), ([int]$st.w), ([int]$st.h)
@@ -659,7 +661,7 @@ try {
   }
 } catch { }
 function Save-Settings {
-  $o = @{ zoom = $script:Zoom; max = $script:WinMax }
+  $o = @{ zoomSmall = $script:ZoomSmall; zoomFull = $script:ZoomFull; max = $script:WinMax }
   if ($script:WinBounds) { $o.x = $script:WinBounds.X; $o.y = $script:WinBounds.Y; $o.w = $script:WinBounds.Width; $o.h = $script:WinBounds.Height }
   try { if (-not (Test-Path $CredDir)) { [void](New-Item -ItemType Directory $CredDir) }; Set-Content $SettingsFile ($o | ConvertTo-Json) } catch { }
 }
@@ -669,7 +671,7 @@ function Register-Scalable($c) {
   $info = @{ C = $c; F = [double]$c.Font.Size; X = $c.Left; Y = $c.Top; W = $c.Width; H = $c.Height; Cols = $null }
   if ($c -is [Windows.Forms.ListView]) { $info.Cols = @($c.Columns | ForEach-Object { $_.Width }) }
   [void]$script:Scal.Add($info)
-  $c.Add_MouseWheel({ param($s, $e) if ([Windows.Forms.Control]::ModifierKeys -eq 'Control') { if ($e.Delta -gt 0) { Set-Zoom ($script:Zoom + 0.1) } else { Set-Zoom ($script:Zoom - 0.1) } } })
+  $c.Add_MouseWheel({ param($s, $e) if ([Windows.Forms.Control]::ModifierKeys -eq 'Control') { if ($e.Delta -gt 0) { Change-Zoom 0.1 } else { Change-Zoom -0.1 } } })
   foreach ($k in $c.Controls) { Register-Scalable $k }
 }
 function Fit-LastColumn($lv) {
@@ -677,8 +679,33 @@ function Fit-LastColumn($lv) {
   $used = 0; for ($i = 0; $i -lt $lv.Columns.Count - 1; $i++) { $used += $lv.Columns[$i].Width }
   $w = $lv.ClientSize.Width - $used - 4; if ($w -gt 60) { $lv.Columns[$lv.Columns.Count - 1].Width = $w }
 }
+# Two zoom levels: one for the default small window, one for fullscreen; in between it blends by window size.
+function Get-SizeT {
+  $sc = [Windows.Forms.Screen]::FromControl($form).WorkingArea
+  $s0 = [math]::Sqrt(600 * 560); $s1 = [math]::Sqrt([double]$sc.Width * $sc.Height)
+  $s = [math]::Sqrt([double]$form.ClientSize.Width * $form.ClientSize.Height)
+  if ($form.WindowState -eq 'Maximized') { return 1.0 }
+  if ($s1 -le $s0) { return 0.0 }
+  return [math]::Max(0.0, [math]::Min(1.0, ($s - $s0) / ($s1 - $s0)))
+}
+function Update-Zoom([switch]$Force) {
+  if ($form.WindowState -eq 'Minimized') { return }
+  $t = Get-SizeT
+  $z = [math]::Round(($script:ZoomSmall + ($script:ZoomFull - $script:ZoomSmall) * $t) * 20) / 20   # steps of 0.05
+  if ($Force -or [math]::Abs($z - $script:Applied) -ge 0.049) { Set-Zoom $z }
+  $tip.SetToolTip($btnZoomIn, "Text size: small window $([int]($script:ZoomSmall * 100))%, fullscreen $([int]($script:ZoomFull * 100))%, now $([int]($script:Zoom * 100))%")
+  $tip.SetToolTip($btnZoomOut, $tip.GetToolTip($btnZoomIn))
+}
+function Change-Zoom([double]$d) {
+  # adjusts whichever end the window is closer to (fullscreen when maximized)
+  if ((Get-SizeT) -ge 0.5) { $script:ZoomFull = [math]::Max(0.8, [math]::Min(3.0, $script:ZoomFull + $d)) }
+  else { $script:ZoomSmall = [math]::Max(0.8, [math]::Min(3.0, $script:ZoomSmall + $d)) }
+  Update-Zoom -Force; Save-Settings
+}
+function Reset-Zoom { if ((Get-SizeT) -ge 0.5) { $script:ZoomFull = 1.6 } else { $script:ZoomSmall = 1.0 }; Update-Zoom -Force; Save-Settings }
+$tip = New-Object Windows.Forms.ToolTip
 function Set-Zoom([double]$z) {
-  $z = [math]::Round([math]::Max(0.8, [math]::Min(3.0, $z)), 1); $script:Zoom = $z
+  $z = [math]::Max(0.8, [math]::Min(3.0, $z)); $script:Zoom = $z; $script:Applied = $z
   $form.SuspendLayout()
   foreach ($i in $script:Scal) {
     $c = $i.C
@@ -695,18 +722,17 @@ function Set-Zoom([double]$z) {
   $form.ResumeLayout()
   try { $conOut.ZoomFactor = 1.0 } catch { }   # undo the console box's own Ctrl+wheel zoom so ours applies once
   foreach ($lv in @($lvOver, $lvSrv)) { Fit-LastColumn $lv }
-  Save-Settings
 }
 foreach ($c in @($form.Controls)) { Register-Scalable $c }
 $form.KeyPreview = $true
 $form.Add_KeyDown({ param($s, $e)
   if (-not $e.Control) { return }
-  if ($e.KeyCode -in 'Oemplus', 'Add') { Set-Zoom ($script:Zoom + 0.1); $e.SuppressKeyPress = $true }
-  elseif ($e.KeyCode -in 'OemMinus', 'Subtract') { Set-Zoom ($script:Zoom - 0.1); $e.SuppressKeyPress = $true }
-  elseif ($e.KeyCode -in 'D0', 'NumPad0') { Set-Zoom 1.0; $e.SuppressKeyPress = $true }
+  if ($e.KeyCode -in 'Oemplus', 'Add') { Change-Zoom 0.1; $e.SuppressKeyPress = $true }
+  elseif ($e.KeyCode -in 'OemMinus', 'Subtract') { Change-Zoom -0.1; $e.SuppressKeyPress = $true }
+  elseif ($e.KeyCode -in 'D0', 'NumPad0') { Reset-Zoom; $e.SuppressKeyPress = $true }
 })
-$btnZoomIn.Add_Click({ Set-Zoom ($script:Zoom + 0.1) }); $btnZoomOut.Add_Click({ Set-Zoom ($script:Zoom - 0.1) })
-$form.Add_Resize({ try { foreach ($lv in @($lvOver, $lvSrv)) { Fit-LastColumn $lv } } catch { } })
+$btnZoomIn.Add_Click({ Change-Zoom 0.1 }); $btnZoomOut.Add_Click({ Change-Zoom -0.1 })
+$form.Add_Resize({ try { Update-Zoom; foreach ($lv in @($lvOver, $lvSrv)) { Fit-LastColumn $lv } } catch { } })
 
 $poll = New-Object Windows.Forms.Timer; $poll.Interval = 30000
 $poll.Add_Tick({ Refresh-Status })
@@ -755,7 +781,7 @@ $conTimer.Add_Tick({   # live log while the Console tab is open
 $tabs.Add_SelectedIndexChanged({ if ($tabs.SelectedTab -eq $tabCon) { if ($script:State -eq 'running' -and -not $script:Job) { Start-Action 'console' }; $conIn.Focus() } })
 $minuteTimer = New-Object Windows.Forms.Timer; $minuteTimer.Interval = 60000
 $minuteTimer.Add_Tick({ try { Update-Tabs } catch { } })   # keeps countdowns current between polls
-$form.Add_Shown({ if ($script:WinMax -and -not $Minimized) { $form.WindowState = 'Maximized' }; Set-Zoom $script:Zoom; Refresh-Status; $poll.Start(); $jobTimer.Start(); $minuteTimer.Start(); $conTimer.Start() })
+$form.Add_Shown({ if ($script:WinMax -and -not $Minimized) { $form.WindowState = 'Maximized' }; Update-Zoom -Force; Refresh-Status; $poll.Start(); $jobTimer.Start(); $minuteTimer.Start(); $conTimer.Start() })
 
 if ($Minimized) {
   $form.WindowState = 'Minimized'; $form.ShowInTaskbar = $false
