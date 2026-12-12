@@ -56,3 +56,13 @@ the multiplayer list. The server has a whitelist: add friends with `command` →
 `/opt/minecraft/server` (world, `server.properties`, mods), `/opt/minecraft/backups`,
 `koine-ctl` (status, logs, cmd, backup, idle), `koine-apply-pack <ref>`, systemd units `minecraft`
 and `koine-idle.timer`. RCON listens on 25575 but the network only allows 25565 in.
+
+## Bedrock and console players (Xbox, PlayStation, Switch, phones, Windows Bedrock)
+Geyser standalone runs next to the Fabric server (`geyser.service`, /opt/geyser), always the latest build
+so new Bedrock versions keep working. It joins the 1.21.11 server through ViaVersion/ViaFabric, and Floodgate
+lets Bedrock players in without a Java account. Bedrock uses NetherNet: TCP **and** UDP 19132 are open.
+`koine-apply-pack` updates Geyser and copies `server/jars/*.mcpack` (the Koine Bedrock pack) to it.
+
+- Address: `koinemc.eastus.cloudapp.azure.com`, port `19132`.
+- Whitelist a Bedrock player by gamertag: `fwhitelist add <Gamertag>` (they show up in game as `.Gamertag`).
+- PlayStation/Xbox/Switch can't add servers: use BedrockConnect (console DNS) or a friend-list bot (MCXboxBroadcast).
