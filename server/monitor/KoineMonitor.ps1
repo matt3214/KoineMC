@@ -462,7 +462,15 @@ $miBoot.Add_Click({
 
 $script:QueuedNext = $null; $script:State = 'unknown'; $script:Job = $null; $script:JobName = ''; $script:LastNames = $null; $script:ReallyExit = $false
 $script:Stats = Load-Stats; $script:StatsAt = [datetime]::MinValue; $script:Vm = $null; $script:Mc = $null
-function Show-Form { $form.Show(); $form.WindowState = 'Normal'; $form.Activate() }
+function Show-Form {
+  $form.Show()
+  if ($script:WinMax) { $form.WindowState = 'Maximized' } elseif ($form.WindowState -eq 'Minimized') { $form.WindowState = 'Normal' }
+  $form.Activate()
+}
+function Remember-Window {   # called on move/resize/hide; ignores the minimized state
+  if ($form.WindowState -eq 'Maximized') { $script:WinMax = $true; $script:WinBounds = $form.RestoreBounds }
+  elseif ($form.WindowState -eq 'Normal' -and $form.Visible) { $script:WinMax = $false; $script:WinBounds = $form.Bounds }
+}
 function Set-Look([string]$color, [string]$head, [string]$tip) {
   $banner.BackColor = switch ($color) { 'green' { $Green } 'amber' { $Amber } 'red' { $Red } default { $Grey } }
   $title.Text = $head; $form.Icon = $Icons[$color]; $tray.Icon = $Icons[$color]
@@ -629,6 +637,7 @@ $btnCopy.Add_Click({ [Windows.Forms.Clipboard]::SetText($Cfg.Host); Log 'address
 $miOpen.Add_Click({ Show-Form }); $tray.Add_DoubleClick({ Show-Form })
 $miExit.Add_Click({ $script:ReallyExit = $true; $form.Close() })
 $form.Add_FormClosing({ param($s, $e)
+  try { Remember-Window; Save-Settings } catch { }
   if (-not $script:ReallyExit -and $e.CloseReason -eq 'UserClosing') { $e.Cancel = $true; $form.Hide(); return }
   $tray.Visible = $false
 })
@@ -636,7 +645,25 @@ $form.Add_FormClosing({ param($s, $e)
 # ---------------------------------------------------------------- zoom (Ctrl +/-, Ctrl+0, Ctrl+wheel, A-/A+ buttons)
 $SettingsFile = Join-Path $CredDir 'settings.json'
 $script:Zoom = 1.0
-try { if (Test-Path $SettingsFile) { $script:Zoom = [double](Get-Content $SettingsFile -Raw | ConvertFrom-Json).zoom } } catch { }
+$script:WinMax = $false; $script:WinBounds = $null
+try {
+  if (Test-Path $SettingsFile) {
+    $st = Get-Content $SettingsFile -Raw | ConvertFrom-Json
+    if ($st.zoom) { $script:Zoom = [double]$st.zoom }
+    $script:WinMax = [bool]$st.max
+    if ($st.w -gt 200 -and $st.h -gt 150) {
+      $r = New-Object Drawing.Rectangle -ArgumentList ([int]$st.x), ([int]$st.y), ([int]$st.w), ([int]$st.h)
+      $onScreen = $false; foreach ($sc in [Windows.Forms.Screen]::AllScreens) { if ($sc.WorkingArea.IntersectsWith($r)) { $onScreen = $true } }
+      if ($onScreen) { $script:WinBounds = $r; $form.StartPosition = 'Manual'; $form.Bounds = $r }
+    }
+  }
+} catch { }
+function Save-Settings {
+  $o = @{ zoom = $script:Zoom; max = $script:WinMax }
+  if ($script:WinBounds) { $o.x = $script:WinBounds.X; $o.y = $script:WinBounds.Y; $o.w = $script:WinBounds.Width; $o.h = $script:WinBounds.Height }
+  try { if (-not (Test-Path $CredDir)) { [void](New-Item -ItemType Directory $CredDir) }; Set-Content $SettingsFile ($o | ConvertTo-Json) } catch { }
+}
+$form.Add_ResizeEnd({ Remember-Window }); $form.Add_SizeChanged({ Remember-Window })
 $script:Scal = New-Object System.Collections.ArrayList
 function Register-Scalable($c) {
   $info = @{ C = $c; F = [double]$c.Font.Size; X = $c.Left; Y = $c.Top; W = $c.Width; H = $c.Height; Cols = $null }
@@ -668,7 +695,7 @@ function Set-Zoom([double]$z) {
   $form.ResumeLayout()
   try { $conOut.ZoomFactor = 1.0 } catch { }   # undo the console box's own Ctrl+wheel zoom so ours applies once
   foreach ($lv in @($lvOver, $lvSrv)) { Fit-LastColumn $lv }
-  try { if (-not (Test-Path $CredDir)) { [void](New-Item -ItemType Directory $CredDir) }; Set-Content $SettingsFile (@{ zoom = $z } | ConvertTo-Json) } catch { }
+  Save-Settings
 }
 foreach ($c in @($form.Controls)) { Register-Scalable $c }
 $form.KeyPreview = $true
@@ -728,7 +755,7 @@ $conTimer.Add_Tick({   # live log while the Console tab is open
 $tabs.Add_SelectedIndexChanged({ if ($tabs.SelectedTab -eq $tabCon) { if ($script:State -eq 'running' -and -not $script:Job) { Start-Action 'console' }; $conIn.Focus() } })
 $minuteTimer = New-Object Windows.Forms.Timer; $minuteTimer.Interval = 60000
 $minuteTimer.Add_Tick({ try { Update-Tabs } catch { } })   # keeps countdowns current between polls
-$form.Add_Shown({ Set-Zoom $script:Zoom; Refresh-Status; $poll.Start(); $jobTimer.Start(); $minuteTimer.Start(); $conTimer.Start() })
+$form.Add_Shown({ if ($script:WinMax -and -not $Minimized) { $form.WindowState = 'Maximized' }; Set-Zoom $script:Zoom; Refresh-Status; $poll.Start(); $jobTimer.Start(); $minuteTimer.Start(); $conTimer.Start() })
 
 if ($Minimized) {
   $form.WindowState = 'Minimized'; $form.ShowInTaskbar = $false
