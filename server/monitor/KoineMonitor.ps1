@@ -5,7 +5,8 @@
     green = running (shows players, version, ping, running time, rough cost)
   Tabs: Overview (players, auto-stop countdown, uptime, cost), Players, History (VM runs, hours per day), Server,
   Console (live server log and chat, type /commands or chat), Log.
-  Buttons: Start, Stop (saves the world, then deallocates), Refresh, Back up now, Copy address.
+  Buttons: Start, Stop (saves the world, then deallocates), Refresh, Back up now, Copy address, A-/A+ zoom
+  (also Ctrl +/-, Ctrl+0, Ctrl+mouse wheel; remembered in %APPDATA%\KoineMonitor\settings.json).
 
   Sign-in: its own limited service principal (role "KoineMC Monitor": read/start/stop/run status on this VM only).
   On first run, paste the output of the Cloud Shell command from README.md; it is saved DPAPI-encrypted under
@@ -347,6 +348,7 @@ $bar = New-Object Windows.Forms.FlowLayoutPanel; $bar.Dock = 'Top'; $bar.Height 
 function New-Btn($text, $w) { $b = New-Object Windows.Forms.Button; $b.Text = $text; $b.Width = $w; $b.Height = 32; $bar.Controls.Add($b); $b }
 $btnStart = New-Btn 'Start' 80; $btnStop = New-Btn 'Stop' 80; $btnRefresh = New-Btn 'Refresh' 80; $btnBackup = New-Btn 'Back up now' 100; $btnCopy = New-Btn 'Copy address' 105
 $btnSignin = New-Btn 'Sign in...' 85; $btnSignin.Visible = $false
+$btnZoomOut = New-Btn 'A-' 40; $btnZoomIn = New-Btn 'A+' 40
 
 $auth = New-Object Windows.Forms.LinkLabel; $auth.Dock = 'Bottom'; $auth.Height = 22; $auth.Padding = New-Object Windows.Forms.Padding -ArgumentList 10, 3, 0, 0
 $auth.Font = Font 'Segoe UI' 8.5; $auth.LinkColor = [Drawing.Color]::FromArgb(0, 102, 204)
@@ -631,6 +633,54 @@ $form.Add_FormClosing({ param($s, $e)
   $tray.Visible = $false
 })
 
+# ---------------------------------------------------------------- zoom (Ctrl +/-, Ctrl+0, Ctrl+wheel, A-/A+ buttons)
+$SettingsFile = Join-Path $CredDir 'settings.json'
+$script:Zoom = 1.0
+try { if (Test-Path $SettingsFile) { $script:Zoom = [double](Get-Content $SettingsFile -Raw | ConvertFrom-Json).zoom } } catch { }
+$script:Scal = New-Object System.Collections.ArrayList
+function Register-Scalable($c) {
+  $info = @{ C = $c; F = [double]$c.Font.Size; X = $c.Left; Y = $c.Top; W = $c.Width; H = $c.Height; Cols = $null }
+  if ($c -is [Windows.Forms.ListView]) { $info.Cols = @($c.Columns | ForEach-Object { $_.Width }) }
+  [void]$script:Scal.Add($info)
+  $c.Add_MouseWheel({ param($s, $e) if ([Windows.Forms.Control]::ModifierKeys -eq 'Control') { if ($e.Delta -gt 0) { Set-Zoom ($script:Zoom + 0.1) } else { Set-Zoom ($script:Zoom - 0.1) } } })
+  foreach ($k in $c.Controls) { Register-Scalable $k }
+}
+function Fit-LastColumn($lv) {
+  if ($lv.Columns.Count -lt 2) { return }
+  $used = 0; for ($i = 0; $i -lt $lv.Columns.Count - 1; $i++) { $used += $lv.Columns[$i].Width }
+  $w = $lv.ClientSize.Width - $used - 4; if ($w -gt 60) { $lv.Columns[$lv.Columns.Count - 1].Width = $w }
+}
+function Set-Zoom([double]$z) {
+  $z = [math]::Round([math]::Max(0.8, [math]::Min(3.0, $z)), 1); $script:Zoom = $z
+  $form.SuspendLayout()
+  foreach ($i in $script:Scal) {
+    $c = $i.C
+    try { $c.Font = New-Object Drawing.Font -ArgumentList $c.Font.FontFamily, ([float]($i.F * $z)), $c.Font.Style } catch { }
+    $dock = [string]$c.Dock
+    if ($c -eq $form -or $c -is [Windows.Forms.TabPage] -or $dock -eq 'Fill') { }
+    elseif ($dock -in 'Top', 'Bottom') { $c.Height = [int]($i.H * $z) }
+    elseif ($dock -in 'Left', 'Right') { $c.Width = [int]($i.W * $z) }
+    elseif ($c.Parent -is [Windows.Forms.FlowLayoutPanel]) { $c.Width = [int]($i.W * $z); $c.Height = [int]($i.H * $z) }
+    else { $c.SetBounds([int]($i.X * $z), [int]($i.Y * $z), [int]($i.W * $z), [int]($i.H * $z)) }
+    if ($i.Cols) { for ($k = 0; $k -lt $i.Cols.Count; $k++) { $c.Columns[$k].Width = [int]($i.Cols[$k] * $z) } }
+  }
+  if ($HaveChart) { try { $area.AxisX.LabelStyle.Font = Font 'Segoe UI' (7.5 * $z); $area.AxisY.LabelStyle.Font = Font 'Segoe UI' (8 * $z); $area.AxisY.TitleFont = Font 'Segoe UI' (8 * $z) } catch { } }
+  $form.ResumeLayout()
+  try { $conOut.ZoomFactor = 1.0 } catch { }   # undo the console box's own Ctrl+wheel zoom so ours applies once
+  foreach ($lv in @($lvOver, $lvSrv)) { Fit-LastColumn $lv }
+  try { if (-not (Test-Path $CredDir)) { [void](New-Item -ItemType Directory $CredDir) }; Set-Content $SettingsFile (@{ zoom = $z } | ConvertTo-Json) } catch { }
+}
+foreach ($c in @($form.Controls)) { Register-Scalable $c }
+$form.KeyPreview = $true
+$form.Add_KeyDown({ param($s, $e)
+  if (-not $e.Control) { return }
+  if ($e.KeyCode -in 'Oemplus', 'Add') { Set-Zoom ($script:Zoom + 0.1); $e.SuppressKeyPress = $true }
+  elseif ($e.KeyCode -in 'OemMinus', 'Subtract') { Set-Zoom ($script:Zoom - 0.1); $e.SuppressKeyPress = $true }
+  elseif ($e.KeyCode -in 'D0', 'NumPad0') { Set-Zoom 1.0; $e.SuppressKeyPress = $true }
+})
+$btnZoomIn.Add_Click({ Set-Zoom ($script:Zoom + 0.1) }); $btnZoomOut.Add_Click({ Set-Zoom ($script:Zoom - 0.1) })
+$form.Add_Resize({ try { foreach ($lv in @($lvOver, $lvSrv)) { Fit-LastColumn $lv } } catch { } })
+
 $poll = New-Object Windows.Forms.Timer; $poll.Interval = 30000
 $poll.Add_Tick({ Refresh-Status })
 $jobTimer = New-Object Windows.Forms.Timer; $jobTimer.Interval = 2000
@@ -678,7 +728,7 @@ $conTimer.Add_Tick({   # live log while the Console tab is open
 $tabs.Add_SelectedIndexChanged({ if ($tabs.SelectedTab -eq $tabCon) { if ($script:State -eq 'running' -and -not $script:Job) { Start-Action 'console' }; $conIn.Focus() } })
 $minuteTimer = New-Object Windows.Forms.Timer; $minuteTimer.Interval = 60000
 $minuteTimer.Add_Tick({ try { Update-Tabs } catch { } })   # keeps countdowns current between polls
-$form.Add_Shown({ Refresh-Status; $poll.Start(); $jobTimer.Start(); $minuteTimer.Start(); $conTimer.Start() })
+$form.Add_Shown({ Set-Zoom $script:Zoom; Refresh-Status; $poll.Start(); $jobTimer.Start(); $minuteTimer.Start(); $conTimer.Start() })
 
 if ($Minimized) {
   $form.WindowState = 'Minimized'; $form.ShowInTaskbar = $false
