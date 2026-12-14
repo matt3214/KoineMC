@@ -1,0 +1,58 @@
+#!/bin/bash
+# Install or update Geyser standalone for Bedrock/console players, and its Bedrock packs.
+# Usage: koine-geyser [repo checkout dir with server/jars/*.mcpack]
+set -euo pipefail
+G=/opt/geyser
+SRV=/opt/minecraft/server
+HOST=$(cat /opt/minecraft/public-host 2>/dev/null || echo koinemc.eastus.cloudapp.azure.com)
+mkdir -p $G/packs
+
+api=https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest
+build=$(curl -fsSL "$api" | jq -r '"\(.version)-b\(.build)"')
+if [ "$build" != "$(cat $G/.build 2>/dev/null)" ]; then
+  echo "== Geyser $build"
+  curl -fsSL -o $G/Geyser.jar.new "$api/downloads/standalone" && mv $G/Geyser.jar.new $G/Geyser.jar
+  echo "$build" > $G/.build
+fi
+
+if [ -n "${1:-}" ]; then
+  rm -f $G/packs/*.mcpack
+  cp "$1"/server/jars/*.mcpack $G/packs/ 2>/dev/null || true
+  echo "== Bedrock packs: $(ls $G/packs | tr '\n' ' ')"
+fi
+chown -R minecraft:minecraft $G
+
+if [ ! -f $G/config.yml ]; then
+  echo "== first run to write Geyser's default config"
+  systemctl start geyser
+  for i in $(seq 1 60); do [ -f $G/config.yml ] && break; sleep 2; done
+  sleep 5; systemctl stop geyser
+fi
+
+python3 - $G/config.yml "$HOST" "$SRV/config/floodgate/key.pem" <<'PY'
+import re, sys
+path, host, key = sys.argv[1:]
+s = open(path, encoding="utf-8").read()
+def put(key_re, value):
+    global s
+    s, n = re.subn(rf"(?m)^(\s*{key_re}:).*$", lambda m: f"{m.group(1)} {value}", s, count=1)
+    if not n:
+        print(f"warning: {key_re} not found in config.yml")
+put("transport", "nethernet")
+put("advertise-addresses", f"['{host}']")
+put("auth-type", "floodgate")
+put("floodgate-key-file", key)
+put("server-name", "KoineMC")
+put("passthrough-motd", "true")
+put("passthrough-player-counts", "true")
+put("force-resource-packs", "true")
+put("log-player-ip-addresses", "false")
+put("enable-metrics", "false")
+open(path, "w", encoding="utf-8").write(s)
+PY
+
+[ -f "$SRV/config/floodgate/key.pem" ] || echo "note: Floodgate key not there yet (it appears after the server's first start)"
+systemctl enable --now geyser >/dev/null 2>&1
+systemctl restart geyser
+sleep 20
+if systemctl is-active --quiet geyser; then echo "geyser is up ($build) on TCP+UDP 19132"; else journalctl -u geyser -n 40 --no-pager; fi

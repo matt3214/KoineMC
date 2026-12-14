@@ -1,0 +1,20 @@
+[Unit]
+Description=KoineMC Fabric server
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/opt/minecraft/server/fabric-server-launch.jar
+
+[Service]
+User=minecraft
+WorkingDirectory=/opt/minecraft/server
+EnvironmentFile=-/opt/minecraft/server.env
+ExecStartPre=+/bin/rm -f /opt/minecraft/idle-since
+ExecStart=/usr/bin/java -Xms1G -Xmx${MC_MEMORY_MB}M -XX:+UseG1GC -jar fabric-server-launch.jar nogui
+# Minecraft saves the world on SIGTERM
+KillSignal=SIGTERM
+TimeoutStopSec=120
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target
