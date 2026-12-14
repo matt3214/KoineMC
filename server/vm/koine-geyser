@@ -15,14 +15,6 @@ if [ "$build" != "$(cat $G/.build 2>/dev/null)" ]; then
   echo "$build" > $G/.build
 fi
 
-# Friend-list join for consoles (MCXboxBroadcast Geyser extension, latest from Modrinth)
-mkdir -p $G/extensions
-xb=$(curl -fsSL "https://api.modrinth.com/v2/project/mcxboxbroadcast/version" | jq -r '[.[]|select(.loaders|index("geyser"))][0] | "\(.version_number) \(.files[0].url)"')
-if [ -n "$xb" ] && [ "${xb%% *}" != "$(cat $G/.xbox-build 2>/dev/null)" ]; then
-  echo "== MCXboxBroadcast ${xb%% *}"
-  curl -fsSL -o $G/extensions/MCXboxBroadcastExtension.jar "${xb#* }" && echo "${xb%% *}" > $G/.xbox-build
-fi
-
 if [ -n "${1:-}" ]; then
   rm -f $G/packs/*.mcpack
   cp "$1"/server/jars/*.mcpack $G/packs/ 2>/dev/null || true
@@ -64,5 +56,3 @@ systemctl enable --now geyser >/dev/null 2>&1
 systemctl restart geyser
 sleep 20
 if systemctl is-active --quiet geyser; then echo "geyser is up ($build) on TCP+UDP 19132"; else journalctl -u geyser -n 40 --no-pager; fi
-# MCXboxBroadcast needs a one-time Microsoft sign-in: show the code if it is asking
-journalctl -u geyser --since "-2min" --no-pager -o cat | grep -iE "microsoft.com/link|code|sign in|authenticat|MCXboxBroadcast" | tail -6 || true
