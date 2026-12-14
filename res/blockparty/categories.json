@@ -1,0 +1,2638 @@
+{
+ "threshold": 0.5,
+ "model": "~typesafe/jev-latest",
+ "categories": [
+  {
+   "id": "white",
+   "group": "colour",
+   "koine": "Κύβος λευκός",
+   "english": "white",
+   "definition": "Its main colour is white or off-white.",
+   "blocks": 47
+  },
+  {
+   "id": "black",
+   "group": "colour",
+   "koine": "Κύβος μέλας",
+   "english": "black",
+   "definition": "Its main colour is black or very dark grey.",
+   "blocks": 37
+  },
+  {
+   "id": "red",
+   "group": "colour",
+   "koine": "Κύβος ἐρυθρός",
+   "english": "red",
+   "definition": "Its main colour is red (including dark red and crimson).",
+   "blocks": 27
+  },
+  {
+   "id": "orange",
+   "group": "colour",
+   "koine": "Κύβος κρόκινος",
+   "english": "orange",
+   "definition": "Its main colour is orange.",
+   "blocks": 30
+  },
+  {
+   "id": "yellow",
+   "group": "colour",
+   "koine": "Κύβος ξανθός",
+   "english": "yellow",
+   "definition": "Its main colour is yellow or gold-coloured.",
+   "blocks": 35
+  },
+  {
+   "id": "green",
+   "group": "colour",
+   "koine": "Κύβος χλωρός",
+   "english": "green",
+   "definition": "Its main colour is green (any shade, including lime and teal-green).",
+   "blocks": 68
+  },
+  {
+   "id": "blue",
+   "group": "colour",
+   "koine": "Κύβος κυάνεος",
+   "english": "blue",
+   "definition": "Its main colour is blue (any shade, including light blue and cyan).",
+   "blocks": 46
+  },
+  {
+   "id": "purple",
+   "group": "colour",
+   "koine": "Κύβος πορφυροῦς",
+   "english": "purple",
+   "definition": "Its main colour is purple, violet or magenta.",
+   "blocks": 17
+  },
+  {
+   "id": "pink",
+   "group": "colour",
+   "koine": "Κύβος ῥόδινος",
+   "english": "pink",
+   "definition": "Its main colour is pink.",
+   "blocks": 23
+  },
+  {
+   "id": "brown",
+   "group": "colour",
+   "koine": "Κύβος φαιός",
+   "english": "brown",
+   "definition": "Its main colour is brown (including tan and dark wood brown).",
+   "blocks": 86
+  },
+  {
+   "id": "grey",
+   "group": "colour",
+   "koine": "Κύβος πολιός",
+   "english": "grey",
+   "definition": "Its main colour is grey (light or medium grey, like stone).",
+   "blocks": 53
+  },
+  {
+   "id": "wood",
+   "group": "material",
+   "koine": "Κύβος ξύλινος",
+   "english": "made of wood",
+   "definition": "It is made of wood: logs, planks, stems, hyphae, bamboo or wooden crafted blocks.",
+   "blocks": 68
+  },
+  {
+   "id": "stone",
+   "group": "material",
+   "koine": "Κύβος λίθινος",
+   "english": "made of stone",
+   "definition": "It is stone or made of stone or rock: stone, cobblestone, deepslate, granite, sandstone, bricks of stone, blackstone, basalt, tuff and similar.",
+   "blocks": 85
+  },
+  {
+   "id": "metal",
+   "group": "material",
+   "koine": "Κύβος ἐκ μετάλλου",
+   "english": "made of metal",
+   "definition": "It is made of metal: iron, gold, copper, netherite or other metal (not ore still in rock).",
+   "blocks": 47
+  },
+  {
+   "id": "copper",
+   "group": "material",
+   "koine": "Κύβος χαλκοῦς",
+   "english": "made of copper",
+   "definition": "It is made of copper or contains copper (any oxidation stage, waxed or not), including copper ore.",
+   "blocks": 43
+  },
+  {
+   "id": "gold",
+   "group": "material",
+   "koine": "Κύβος χρυσοῦς",
+   "english": "made of gold",
+   "definition": "It is made of gold or contains gold, including gold ore.",
+   "blocks": 6
+  },
+  {
+   "id": "iron",
+   "group": "material",
+   "koine": "Κύβος σιδηροῦς",
+   "english": "made of iron",
+   "definition": "It is made of iron or contains iron, including iron ore.",
+   "blocks": 6
+  },
+  {
+   "id": "ore",
+   "group": "material",
+   "koine": "Μέταλλον ἐν λίθῳ",
+   "english": "ore in rock",
+   "definition": "It is an ore block: rock with a mineral or metal in it waiting to be mined.",
+   "blocks": 22
+  },
+  {
+   "id": "gem",
+   "group": "material",
+   "koine": "Κύβος λίθου τιμίου",
+   "english": "precious stone",
+   "definition": "It is made of or contains a precious stone or gem: diamond, emerald, lapis lazuli, amethyst, quartz.",
+   "blocks": 16
+  },
+  {
+   "id": "glass",
+   "group": "material",
+   "koine": "Κύβος ὑάλινος",
+   "english": "made of glass",
+   "definition": "It is glass of any kind (clear, stained or tinted).",
+   "blocks": 18
+  },
+  {
+   "id": "plant",
+   "group": "material",
+   "koine": "Κύβος ἐκ φυτῶν",
+   "english": "made of plants",
+   "definition": "It is made of plant matter: leaves, moss, hay, dried kelp, melon, pumpkin, wart, mushroom blocks, bamboo.",
+   "blocks": 29
+  },
+  {
+   "id": "earth",
+   "group": "material",
+   "koine": "Κύβος χοϊκός",
+   "english": "earth or soil",
+   "definition": "It is soil or earth: dirt, grass block, mud, clay, podzol, mycelium, farmland-like ground.",
+   "blocks": 13
+  },
+  {
+   "id": "clay",
+   "group": "material",
+   "koine": "Κύβος ὀστράκινος",
+   "english": "fired clay",
+   "definition": "It is fired clay or ceramic: terracotta (plain, coloured or glazed), bricks, or mud bricks.",
+   "blocks": 38
+  },
+  {
+   "id": "wool",
+   "group": "material",
+   "koine": "Κύβος ἐρεοῦς",
+   "english": "made of wool",
+   "definition": "It is wool or cloth.",
+   "blocks": 24
+  },
+  {
+   "id": "sand",
+   "group": "material",
+   "koine": "Κύβος ἐξ ἄμμου",
+   "english": "made of sand",
+   "definition": "It is made from sand: sandstone, red sandstone and their variants.",
+   "blocks": 9
+  },
+  {
+   "id": "light",
+   "group": "quality",
+   "koine": "Κύβος φωτίζων",
+   "english": "gives off light",
+   "definition": "It gives off light in the game (glowstone, sea lantern, shroomlight, froglight, lit lamps, jack o'lantern, magma, crying obsidian and similar).",
+   "blocks": 14
+  },
+  {
+   "id": "smooth",
+   "group": "quality",
+   "koine": "Κύβος λεῖος",
+   "english": "smooth",
+   "definition": "Its surface looks smooth and even, with little texture (polished, smooth or concrete blocks, glass, ice, metal blocks).",
+   "blocks": 58
+  },
+  {
+   "id": "rough",
+   "group": "quality",
+   "koine": "Κύβος τραχύς",
+   "english": "rough",
+   "definition": "Its surface looks rough, cracked, bumpy or rugged (cobblestone, cracked bricks, netherrack, basalt, raw ore blocks).",
+   "blocks": 73
+  },
+  {
+   "id": "crafted",
+   "group": "quality",
+   "koine": "Κύβος χειροποίητος",
+   "english": "made by hand",
+   "definition": "Players make it by crafting, smelting or cutting; it does not generate naturally as found in the world (planks, bricks, polished or chiseled blocks, concrete, glass, metal blocks).",
+   "blocks": 269
+  },
+  {
+   "id": "natural",
+   "group": "quality",
+   "koine": "Κύβος αὐτοφυής",
+   "english": "found in nature",
+   "definition": "It generates naturally in the world as it is, without crafting (stone, dirt, logs, ores, sand-free natural rock, netherrack, end stone).",
+   "blocks": 102
+  },
+  {
+   "id": "nether",
+   "group": "quality",
+   "koine": "Κύβος τῶν κατωτέρων",
+   "english": "from the Nether",
+   "definition": "It comes from the Nether dimension (netherrack, nether bricks, crimson and warped wood, soul soil, blackstone, basalt, glowstone, quartz, shroomlight, wart blocks).",
+   "blocks": 37
+  },
+  {
+   "id": "end",
+   "group": "quality",
+   "koine": "Κύβος ἐσχάτιος",
+   "english": "from the End",
+   "definition": "It comes from the End dimension (end stone, end stone bricks, purpur).",
+   "blocks": 5
+  },
+  {
+   "id": "sea",
+   "group": "quality",
+   "koine": "Κύβος θαλάσσιος",
+   "english": "from the sea",
+   "definition": "It comes from the ocean (prismarine, sea lantern, coral blocks, dried kelp, sponge).",
+   "blocks": 17
+  },
+  {
+   "id": "burns",
+   "group": "quality",
+   "koine": "Κύβος ὃς καίεται",
+   "english": "burns",
+   "definition": "It can catch fire and burn away (wood, planks, wool, leaves, hay, bookshelves and similar).",
+   "blocks": 114
+  },
+  {
+   "id": "cold",
+   "group": "quality",
+   "koine": "Κύβος ψυχρός",
+   "english": "cold",
+   "definition": "It is icy or snowy (ice, packed ice, blue ice, snow block).",
+   "blocks": 4
+  }
+ ],
+ "blocks": {
+  "acacia_leaves": [
+   "burns",
+   "green",
+   "plant"
+  ],
+  "acacia_log": [
+   "brown",
+   "burns",
+   "natural",
+   "wood"
+  ],
+  "acacia_planks": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "acacia_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "natural",
+   "wood"
+  ],
+  "amethyst_block": [
+   "crafted",
+   "gem",
+   "purple"
+  ],
+  "ancient_debris": [
+   "black",
+   "grey",
+   "natural",
+   "nether",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "andesite": [
+   "grey",
+   "natural",
+   "stone"
+  ],
+  "azalea_leaves": [
+   "burns",
+   "green",
+   "plant"
+  ],
+  "bamboo_block": [
+   "burns",
+   "crafted",
+   "green",
+   "plant",
+   "wood"
+  ],
+  "bamboo_mosaic": [
+   "brown",
+   "burns",
+   "crafted",
+   "plant",
+   "wood"
+  ],
+  "bamboo_planks": [
+   "brown",
+   "burns",
+   "crafted",
+   "plant",
+   "wood",
+   "yellow"
+  ],
+  "barrel": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "basalt": [
+   "black",
+   "natural",
+   "nether",
+   "rough",
+   "stone"
+  ],
+  "beacon": [
+   "crafted",
+   "light"
+  ],
+  "birch_leaves": [
+   "burns",
+   "green",
+   "natural",
+   "plant"
+  ],
+  "birch_log": [
+   "brown",
+   "burns",
+   "natural",
+   "white",
+   "wood"
+  ],
+  "birch_planks": [
+   "brown",
+   "burns",
+   "crafted",
+   "white",
+   "wood"
+  ],
+  "birch_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "natural",
+   "wood"
+  ],
+  "black_concrete": [
+   "black",
+   "crafted",
+   "smooth"
+  ],
+  "black_glazed_terracotta": [
+   "black",
+   "clay",
+   "crafted"
+  ],
+  "black_shulker_box": [
+   "black",
+   "crafted",
+   "wool"
+  ],
+  "black_stained_glass": [
+   "black",
+   "crafted",
+   "glass",
+   "smooth"
+  ],
+  "black_terracotta": [
+   "black",
+   "clay",
+   "crafted"
+  ],
+  "black_wool": [
+   "black",
+   "burns",
+   "crafted",
+   "wool"
+  ],
+  "blackstone": [
+   "black",
+   "natural",
+   "nether",
+   "rough",
+   "stone"
+  ],
+  "blast_furnace": [
+   "crafted",
+   "iron",
+   "metal"
+  ],
+  "blue_concrete": [
+   "blue",
+   "crafted",
+   "smooth"
+  ],
+  "blue_glazed_terracotta": [
+   "blue",
+   "clay",
+   "crafted"
+  ],
+  "blue_ice": [
+   "blue",
+   "cold",
+   "smooth"
+  ],
+  "blue_shulker_box": [
+   "blue",
+   "crafted",
+   "wool"
+  ],
+  "blue_stained_glass": [
+   "blue",
+   "crafted",
+   "glass",
+   "smooth"
+  ],
+  "blue_terracotta": [
+   "blue",
+   "clay",
+   "crafted"
+  ],
+  "blue_wool": [
+   "blue",
+   "burns",
+   "crafted",
+   "wool"
+  ],
+  "bone_block": [
+   "crafted",
+   "white"
+  ],
+  "bookshelf": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "brain_coral_block": [
+   "blue",
+   "natural",
+   "pink",
+   "rough",
+   "sea"
+  ],
+  "bricks": [
+   "clay",
+   "crafted",
+   "orange",
+   "red"
+  ],
+  "brown_concrete": [
+   "brown",
+   "crafted",
+   "smooth"
+  ],
+  "brown_glazed_terracotta": [
+   "brown",
+   "clay",
+   "crafted"
+  ],
+  "brown_mushroom_block": [
+   "brown",
+   "natural",
+   "plant"
+  ],
+  "brown_shulker_box": [
+   "brown",
+   "burns",
+   "crafted"
+  ],
+  "brown_stained_glass": [
+   "brown",
+   "crafted",
+   "glass",
+   "smooth"
+  ],
+  "brown_terracotta": [
+   "brown",
+   "clay",
+   "crafted"
+  ],
+  "brown_wool": [
+   "brown",
+   "burns",
+   "crafted",
+   "wool"
+  ],
+  "bubble_coral_block": [
+   "blue",
+   "natural",
+   "pink",
+   "sea"
+  ],
+  "calcite": [
+   "natural",
+   "stone",
+   "white"
+  ],
+  "cartography_table": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "carved_pumpkin": [
+   "burns",
+   "crafted",
+   "orange",
+   "plant",
+   "yellow"
+  ],
+  "cherry_leaves": [
+   "burns",
+   "pink",
+   "plant"
+  ],
+  "cherry_log": [
+   "brown",
+   "burns",
+   "natural",
+   "wood"
+  ],
+  "cherry_planks": [
+   "burns",
+   "crafted",
+   "pink",
+   "wood"
+  ],
+  "cherry_wood": [
+   "burns",
+   "crafted",
+   "natural",
+   "wood"
+  ],
+  "chiseled_bookshelf": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "chiseled_copper": [
+   "copper",
+   "crafted",
+   "green",
+   "metal",
+   "orange"
+  ],
+  "chiseled_deepslate": [
+   "black",
+   "crafted",
+   "grey",
+   "rough",
+   "stone"
+  ],
+  "chiseled_nether_bricks": [
+   "crafted",
+   "nether",
+   "rough",
+   "stone"
+  ],
+  "chiseled_polished_blackstone": [
+   "black",
+   "crafted",
+   "nether",
+   "rough",
+   "stone"
+  ],
+  "chiseled_quartz_block": [
+   "crafted",
+   "gem",
+   "stone",
+   "white"
+  ],
+  "chiseled_red_sandstone": [
+   "crafted",
+   "orange",
+   "red",
+   "rough",
+   "sand",
+   "stone"
+  ],
+  "chiseled_resin_bricks": [
+   "crafted",
+   "rough",
+   "yellow"
+  ],
+  "chiseled_sandstone": [
+   "brown",
+   "crafted",
+   "orange",
+   "rough",
+   "sand",
+   "stone",
+   "yellow"
+  ],
+  "chiseled_stone_bricks": [
+   "crafted",
+   "grey",
+   "rough",
+   "stone",
+   "white"
+  ],
+  "chiseled_tuff": [
+   "crafted",
+   "grey",
+   "rough",
+   "stone",
+   "white"
+  ],
+  "chiseled_tuff_bricks": [
+   "crafted",
+   "grey",
+   "rough",
+   "stone",
+   "white"
+  ],
+  "chorus_flower": [
+   "end",
+   "pink",
+   "purple"
+  ],
+  "clay": [
+   "earth",
+   "natural"
+  ],
+  "coal_block": [
+   "black",
+   "crafted"
+  ],
+  "coal_ore": [
+   "black",
+   "grey",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "coarse_dirt": [
+   "brown",
+   "earth",
+   "natural",
+   "rough"
+  ],
+  "cobbled_deepslate": [
+   "black",
+   "grey",
+   "natural",
+   "rough",
+   "stone"
+  ],
+  "cobblestone": [
+   "grey",
+   "natural",
+   "rough",
+   "stone"
+  ],
+  "copper_block": [
+   "copper",
+   "crafted",
+   "green",
+   "metal",
+   "orange",
+   "smooth"
+  ],
+  "copper_bulb": [
+   "copper",
+   "crafted",
+   "light",
+   "metal"
+  ],
+  "copper_grate": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "copper_ore": [
+   "copper",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "cracked_deepslate_bricks": [
+   "black",
+   "crafted",
+   "grey",
+   "rough",
+   "stone"
+  ],
+  "cracked_deepslate_tiles": [
+   "black",
+   "crafted",
+   "grey",
+   "rough",
+   "stone"
+  ],
+  "cracked_nether_bricks": [
+   "clay",
+   "crafted",
+   "nether",
+   "rough",
+   "stone"
+  ],
+  "cracked_polished_blackstone_bricks": [
+   "black",
+   "crafted",
+   "nether",
+   "rough",
+   "stone"
+  ],
+  "cracked_stone_bricks": [
+   "crafted",
+   "grey",
+   "rough",
+   "stone",
+   "white"
+  ],
+  "crafting_table": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "crimson_hyphae": [
+   "burns",
+   "natural",
+   "nether",
+   "pink",
+   "red",
+   "wood"
+  ],
+  "crimson_nylium": [
+   "earth",
+   "natural",
+   "nether",
+   "red",
+   "rough"
+  ],
+  "crimson_planks": [
+   "brown",
+   "burns",
+   "crafted",
+   "nether",
+   "red",
+   "wood"
+  ],
+  "crimson_stem": [
+   "burns",
+   "natural",
+   "nether",
+   "red",
+   "wood"
+  ],
+  "crying_obsidian": [
+   "black",
+   "light",
+   "natural",
+   "rough",
+   "stone"
+  ],
+  "cut_copper": [
+   "copper",
+   "crafted",
+   "green",
+   "metal",
+   "smooth",
+   "yellow"
+  ],
+  "cut_red_sandstone": [
+   "crafted",
+   "orange",
+   "red",
+   "sand",
+   "stone"
+  ],
+  "cut_sandstone": [
+   "brown",
+   "crafted",
+   "orange",
+   "sand",
+   "stone",
+   "yellow"
+  ],
+  "cyan_concrete": [
+   "blue",
+   "crafted",
+   "smooth"
+  ],
+  "cyan_glazed_terracotta": [
+   "blue",
+   "clay",
+   "crafted"
+  ],
+  "cyan_shulker_box": [
+   "blue",
+   "burns",
+   "crafted",
+   "wool"
+  ],
+  "cyan_stained_glass": [
+   "blue",
+   "crafted",
+   "glass",
+   "smooth"
+  ],
+  "cyan_terracotta": [
+   "blue",
+   "clay",
+   "crafted"
+  ],
+  "cyan_wool": [
+   "blue",
+   "burns",
+   "crafted",
+   "wool"
+  ],
+  "dark_oak_leaves": [
+   "burns",
+   "green",
+   "natural",
+   "plant"
+  ],
+  "dark_oak_log": [
+   "brown",
+   "burns",
+   "natural",
+   "wood"
+  ],
+  "dark_oak_planks": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "dark_oak_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "natural",
+   "wood"
+  ],
+  "dark_prismarine": [
+   "blue",
+   "crafted",
+   "green",
+   "sea",
+   "stone"
+  ],
+  "dead_brain_coral_block": [
+   "natural",
+   "rough",
+   "sea",
+   "white"
+  ],
+  "dead_bubble_coral_block": [
+   "blue",
+   "rough",
+   "sea",
+   "white"
+  ],
+  "dead_fire_coral_block": [
+   "orange",
+   "red",
+   "rough",
+   "sea"
+  ],
+  "dead_horn_coral_block": [
+   "natural",
+   "orange",
+   "rough",
+   "sea",
+   "white"
+  ],
+  "dead_tube_coral_block": [
+   "rough",
+   "sea",
+   "white"
+  ],
+  "deepslate": [
+   "black",
+   "grey",
+   "natural",
+   "rough",
+   "stone"
+  ],
+  "deepslate_bricks": [
+   "black",
+   "crafted",
+   "grey",
+   "stone"
+  ],
+  "deepslate_coal_ore": [
+   "black",
+   "grey",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "deepslate_copper_ore": [
+   "copper",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "deepslate_diamond_ore": [
+   "black",
+   "gem",
+   "grey",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "deepslate_emerald_ore": [
+   "gem",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "deepslate_gold_ore": [
+   "black",
+   "gold",
+   "grey",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "deepslate_iron_ore": [
+   "black",
+   "grey",
+   "iron",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "deepslate_lapis_ore": [
+   "gem",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "deepslate_redstone_ore": [
+   "black",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "deepslate_tiles": [
+   "black",
+   "crafted",
+   "grey",
+   "stone"
+  ],
+  "diamond_block": [
+   "blue",
+   "crafted",
+   "gem",
+   "smooth"
+  ],
+  "diamond_ore": [
+   "gem",
+   "grey",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "diorite": [
+   "grey",
+   "natural",
+   "stone",
+   "white"
+  ],
+  "dirt": [
+   "brown",
+   "earth",
+   "natural",
+   "rough"
+  ],
+  "dried_kelp_block": [
+   "brown",
+   "burns",
+   "crafted",
+   "plant",
+   "sea"
+  ],
+  "dripstone_block": [
+   "grey",
+   "natural",
+   "rough",
+   "stone",
+   "white"
+  ],
+  "emerald_block": [
+   "crafted",
+   "gem",
+   "green"
+  ],
+  "emerald_ore": [
+   "gem",
+   "green",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "end_stone": [
+   "end",
+   "grey",
+   "natural",
+   "rough",
+   "stone",
+   "white"
+  ],
+  "end_stone_bricks": [
+   "crafted",
+   "end",
+   "grey",
+   "rough",
+   "stone",
+   "white"
+  ],
+  "exposed_chiseled_copper": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "exposed_copper": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "exposed_copper_bulb": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "exposed_copper_grate": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "exposed_cut_copper": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "fire_coral_block": [
+   "natural",
+   "orange",
+   "red",
+   "rough",
+   "sea"
+  ],
+  "fletching_table": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "flowering_azalea_leaves": [
+   "burns",
+   "green",
+   "plant"
+  ],
+  "furnace": [
+   "crafted",
+   "grey",
+   "stone"
+  ],
+  "gilded_blackstone": [
+   "black",
+   "gold",
+   "natural",
+   "nether",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "glass": [
+   "crafted",
+   "glass",
+   "smooth"
+  ],
+  "glowstone": [
+   "light",
+   "natural",
+   "nether",
+   "yellow"
+  ],
+  "gold_block": [
+   "crafted",
+   "gold",
+   "metal",
+   "smooth",
+   "yellow"
+  ],
+  "gold_ore": [
+   "gold",
+   "natural",
+   "ore",
+   "rough",
+   "stone",
+   "yellow"
+  ],
+  "granite": [
+   "grey",
+   "natural",
+   "stone"
+  ],
+  "grass_block": [
+   "earth",
+   "green",
+   "natural"
+  ],
+  "gray_concrete": [
+   "crafted",
+   "grey",
+   "smooth"
+  ],
+  "gray_glazed_terracotta": [
+   "clay",
+   "crafted",
+   "grey"
+  ],
+  "gray_shulker_box": [
+   "burns",
+   "crafted",
+   "grey",
+   "wool"
+  ],
+  "gray_stained_glass": [
+   "crafted",
+   "glass",
+   "grey",
+   "smooth"
+  ],
+  "gray_terracotta": [
+   "clay",
+   "crafted",
+   "grey"
+  ],
+  "gray_wool": [
+   "burns",
+   "crafted",
+   "grey",
+   "wool"
+  ],
+  "green_concrete": [
+   "crafted",
+   "green",
+   "smooth"
+  ],
+  "green_glazed_terracotta": [
+   "clay",
+   "crafted",
+   "green"
+  ],
+  "green_shulker_box": [
+   "burns",
+   "crafted",
+   "green",
+   "wool"
+  ],
+  "green_stained_glass": [
+   "crafted",
+   "glass",
+   "green",
+   "smooth"
+  ],
+  "green_terracotta": [
+   "clay",
+   "crafted",
+   "green"
+  ],
+  "green_wool": [
+   "burns",
+   "crafted",
+   "green",
+   "wool"
+  ],
+  "hay_block": [
+   "brown",
+   "burns",
+   "crafted",
+   "orange",
+   "plant",
+   "yellow"
+  ],
+  "honeycomb_block": [
+   "brown",
+   "burns",
+   "crafted",
+   "orange",
+   "yellow"
+  ],
+  "horn_coral_block": [
+   "orange",
+   "pink",
+   "sea"
+  ],
+  "ice": [
+   "blue",
+   "cold",
+   "natural",
+   "smooth"
+  ],
+  "iron_block": [
+   "crafted",
+   "grey",
+   "iron",
+   "metal",
+   "smooth"
+  ],
+  "iron_ore": [
+   "iron",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "jack_o_lantern": [
+   "crafted",
+   "light",
+   "orange",
+   "plant",
+   "yellow"
+  ],
+  "jukebox": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "jungle_leaves": [
+   "burns",
+   "green",
+   "natural",
+   "plant"
+  ],
+  "jungle_log": [
+   "brown",
+   "burns",
+   "natural",
+   "wood"
+  ],
+  "jungle_planks": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood",
+   "yellow"
+  ],
+  "jungle_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "natural",
+   "wood"
+  ],
+  "lapis_block": [
+   "blue",
+   "crafted",
+   "gem"
+  ],
+  "lapis_ore": [
+   "blue",
+   "gem",
+   "natural",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "light_blue_concrete": [
+   "blue",
+   "crafted",
+   "smooth"
+  ],
+  "light_blue_glazed_terracotta": [
+   "blue",
+   "clay",
+   "crafted"
+  ],
+  "light_blue_shulker_box": [
+   "blue",
+   "burns",
+   "crafted"
+  ],
+  "light_blue_stained_glass": [
+   "blue",
+   "crafted",
+   "glass",
+   "smooth"
+  ],
+  "light_blue_terracotta": [
+   "blue",
+   "clay",
+   "crafted"
+  ],
+  "light_blue_wool": [
+   "blue",
+   "burns",
+   "crafted",
+   "wool"
+  ],
+  "light_gray_concrete": [
+   "crafted",
+   "grey",
+   "smooth",
+   "white"
+  ],
+  "light_gray_glazed_terracotta": [
+   "clay",
+   "crafted",
+   "grey",
+   "white"
+  ],
+  "light_gray_shulker_box": [
+   "burns",
+   "crafted",
+   "grey",
+   "white",
+   "wool"
+  ],
+  "light_gray_stained_glass": [
+   "crafted",
+   "glass",
+   "grey",
+   "smooth",
+   "white"
+  ],
+  "light_gray_terracotta": [
+   "clay",
+   "crafted",
+   "grey"
+  ],
+  "light_gray_wool": [
+   "burns",
+   "crafted",
+   "grey",
+   "white",
+   "wool"
+  ],
+  "lime_concrete": [
+   "crafted",
+   "green",
+   "smooth"
+  ],
+  "lime_glazed_terracotta": [
+   "clay",
+   "crafted",
+   "green",
+   "smooth"
+  ],
+  "lime_shulker_box": [
+   "burns",
+   "crafted",
+   "green"
+  ],
+  "lime_stained_glass": [
+   "crafted",
+   "glass",
+   "green",
+   "smooth"
+  ],
+  "lime_terracotta": [
+   "clay",
+   "crafted",
+   "green"
+  ],
+  "lime_wool": [
+   "burns",
+   "crafted",
+   "green",
+   "wool"
+  ],
+  "lodestone": [
+   "crafted",
+   "grey",
+   "iron",
+   "stone"
+  ],
+  "loom": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "magenta_concrete": [
+   "crafted",
+   "pink",
+   "purple",
+   "smooth"
+  ],
+  "magenta_glazed_terracotta": [
+   "clay",
+   "crafted",
+   "pink",
+   "purple"
+  ],
+  "magenta_shulker_box": [
+   "burns",
+   "crafted",
+   "pink",
+   "purple"
+  ],
+  "magenta_stained_glass": [
+   "crafted",
+   "glass",
+   "pink",
+   "purple",
+   "smooth"
+  ],
+  "magenta_terracotta": [
+   "clay",
+   "crafted",
+   "pink",
+   "purple"
+  ],
+  "magenta_wool": [
+   "burns",
+   "crafted",
+   "pink",
+   "purple",
+   "wool"
+  ],
+  "mangrove_leaves": [
+   "burns",
+   "green",
+   "natural",
+   "plant"
+  ],
+  "mangrove_log": [
+   "brown",
+   "burns",
+   "natural",
+   "wood"
+  ],
+  "mangrove_planks": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "mangrove_roots": [
+   "brown",
+   "burns",
+   "natural",
+   "rough"
+  ],
+  "mangrove_wood": [
+   "brown",
+   "burns",
+   "natural",
+   "wood"
+  ],
+  "melon": [
+   "green",
+   "plant"
+  ],
+  "moss_block": [
+   "earth",
+   "green",
+   "natural",
+   "plant"
+  ],
+  "mossy_cobblestone": [
+   "grey",
+   "natural",
+   "rough",
+   "stone"
+  ],
+  "mossy_stone_bricks": [
+   "grey",
+   "rough",
+   "stone"
+  ],
+  "mud_bricks": [
+   "brown",
+   "clay",
+   "crafted",
+   "rough"
+  ],
+  "muddy_mangrove_roots": [
+   "brown",
+   "earth",
+   "natural",
+   "rough"
+  ],
+  "mushroom_stem": [
+   "brown",
+   "natural",
+   "plant",
+   "white",
+   "wood"
+  ],
+  "mycelium": [
+   "earth",
+   "natural"
+  ],
+  "nether_bricks": [
+   "clay",
+   "crafted",
+   "nether",
+   "rough",
+   "stone"
+  ],
+  "nether_gold_ore": [
+   "gold",
+   "natural",
+   "nether",
+   "ore",
+   "rough",
+   "stone",
+   "yellow"
+  ],
+  "nether_quartz_ore": [
+   "gem",
+   "natural",
+   "nether",
+   "ore",
+   "rough",
+   "stone"
+  ],
+  "nether_wart_block": [
+   "crafted",
+   "nether",
+   "plant",
+   "rough"
+  ],
+  "netherite_block": [
+   "black",
+   "crafted",
+   "metal",
+   "smooth"
+  ],
+  "netherrack": [
+   "natural",
+   "nether",
+   "red",
+   "rough",
+   "stone"
+  ],
+  "note_block": [
+   "brown",
+   "burns",
+   "crafted"
+  ],
+  "oak_leaves": [
+   "burns",
+   "green",
+   "natural",
+   "plant"
+  ],
+  "oak_log": [
+   "brown",
+   "burns",
+   "natural",
+   "rough",
+   "wood"
+  ],
+  "oak_planks": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood",
+   "yellow"
+  ],
+  "oak_wood": [
+   "brown",
+   "burns",
+   "natural",
+   "wood"
+  ],
+  "obsidian": [
+   "black",
+   "natural",
+   "stone"
+  ],
+  "ochre_froglight": [
+   "light",
+   "orange",
+   "yellow"
+  ],
+  "orange_concrete": [
+   "crafted",
+   "orange",
+   "smooth"
+  ],
+  "orange_glazed_terracotta": [
+   "clay",
+   "crafted",
+   "orange"
+  ],
+  "orange_shulker_box": [
+   "burns",
+   "crafted",
+   "orange",
+   "wool"
+  ],
+  "orange_stained_glass": [
+   "crafted",
+   "glass",
+   "orange",
+   "smooth"
+  ],
+  "orange_terracotta": [
+   "clay",
+   "crafted",
+   "orange"
+  ],
+  "orange_wool": [
+   "burns",
+   "crafted",
+   "orange",
+   "wool"
+  ],
+  "oxidized_chiseled_copper": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "oxidized_copper": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "oxidized_copper_bulb": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "oxidized_copper_grate": [
+   "copper",
+   "green",
+   "metal"
+  ],
+  "oxidized_cut_copper": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "packed_ice": [
+   "blue",
+   "cold",
+   "natural",
+   "smooth",
+   "white"
+  ],
+  "packed_mud": [
+   "brown",
+   "crafted",
+   "earth",
+   "rough"
+  ],
+  "pale_moss_block": [
+   "burns",
+   "plant",
+   "white"
+  ],
+  "pale_oak_leaves": [
+   "burns",
+   "green",
+   "natural",
+   "plant"
+  ],
+  "pale_oak_log": [
+   "brown",
+   "burns",
+   "natural",
+   "white",
+   "wood"
+  ],
+  "pale_oak_planks": [
+   "brown",
+   "burns",
+   "crafted",
+   "white",
+   "wood"
+  ],
+  "pale_oak_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "natural",
+   "white",
+   "wood"
+  ],
+  "pearlescent_froglight": [
+   "light"
+  ],
+  "pink_concrete": [
+   "crafted",
+   "pink",
+   "smooth"
+  ],
+  "pink_glazed_terracotta": [
+   "clay",
+   "crafted",
+   "pink"
+  ],
+  "pink_shulker_box": [
+   "crafted",
+   "pink"
+  ],
+  "pink_stained_glass": [
+   "crafted",
+   "glass",
+   "pink",
+   "smooth"
+  ],
+  "pink_terracotta": [
+   "clay",
+   "crafted",
+   "pink"
+  ],
+  "pink_wool": [
+   "burns",
+   "crafted",
+   "pink",
+   "wool"
+  ],
+  "podzol": [
+   "brown",
+   "earth",
+   "natural"
+  ],
+  "polished_andesite": [
+   "crafted",
+   "grey",
+   "smooth",
+   "stone"
+  ],
+  "polished_basalt": [
+   "black",
+   "crafted",
+   "nether",
+   "smooth",
+   "stone"
+  ],
+  "polished_blackstone": [
+   "black",
+   "crafted",
+   "natural",
+   "nether",
+   "smooth",
+   "stone"
+  ],
+  "polished_blackstone_bricks": [
+   "black",
+   "crafted",
+   "nether",
+   "stone"
+  ],
+  "polished_deepslate": [
+   "black",
+   "crafted",
+   "grey",
+   "smooth",
+   "stone"
+  ],
+  "polished_diorite": [
+   "crafted",
+   "smooth",
+   "stone",
+   "white"
+  ],
+  "polished_granite": [
+   "crafted",
+   "pink",
+   "smooth",
+   "stone"
+  ],
+  "polished_tuff": [
+   "crafted",
+   "grey",
+   "smooth",
+   "stone",
+   "white"
+  ],
+  "prismarine": [
+   "blue",
+   "green",
+   "natural",
+   "sea",
+   "stone"
+  ],
+  "prismarine_bricks": [
+   "blue",
+   "crafted",
+   "green",
+   "sea",
+   "stone"
+  ],
+  "pumpkin": [
+   "orange",
+   "plant",
+   "yellow"
+  ],
+  "purple_concrete": [
+   "crafted",
+   "purple",
+   "smooth"
+  ],
+  "purple_glazed_terracotta": [
+   "clay",
+   "crafted",
+   "purple"
+  ],
+  "purple_shulker_box": [
+   "burns",
+   "crafted",
+   "purple"
+  ],
+  "purple_stained_glass": [
+   "crafted",
+   "glass",
+   "purple",
+   "smooth"
+  ],
+  "purple_terracotta": [
+   "clay",
+   "crafted",
+   "purple"
+  ],
+  "purple_wool": [
+   "burns",
+   "crafted",
+   "purple",
+   "wool"
+  ],
+  "purpur_block": [
+   "crafted",
+   "end",
+   "purple"
+  ],
+  "purpur_pillar": [
+   "end",
+   "purple",
+   "stone"
+  ],
+  "quartz_block": [
+   "crafted",
+   "gem",
+   "nether",
+   "smooth",
+   "stone",
+   "white"
+  ],
+  "quartz_bricks": [
+   "crafted",
+   "gem",
+   "nether",
+   "stone",
+   "white"
+  ],
+  "quartz_pillar": [
+   "crafted",
+   "gem",
+   "stone",
+   "white"
+  ],
+  "raw_copper_block": [
+   "copper",
+   "crafted",
+   "metal",
+   "orange",
+   "ore",
+   "pink",
+   "red",
+   "rough"
+  ],
+  "raw_gold_block": [
+   "crafted",
+   "gold",
+   "metal",
+   "ore",
+   "rough",
+   "yellow"
+  ],
+  "raw_iron_block": [
+   "crafted",
+   "grey",
+   "iron",
+   "metal",
+   "rough"
+  ],
+  "red_concrete": [
+   "crafted",
+   "red",
+   "smooth"
+  ],
+  "red_glazed_terracotta": [
+   "clay",
+   "crafted",
+   "red"
+  ],
+  "red_mushroom_block": [
+   "natural",
+   "plant",
+   "red"
+  ],
+  "red_nether_bricks": [
+   "clay",
+   "crafted",
+   "nether",
+   "red",
+   "rough",
+   "stone"
+  ],
+  "red_sandstone": [
+   "natural",
+   "red",
+   "sand",
+   "stone"
+  ],
+  "red_shulker_box": [
+   "crafted",
+   "red"
+  ],
+  "red_stained_glass": [
+   "crafted",
+   "glass",
+   "red",
+   "smooth"
+  ],
+  "red_terracotta": [
+   "clay",
+   "crafted",
+   "red"
+  ],
+  "red_wool": [
+   "burns",
+   "crafted",
+   "red",
+   "wool"
+  ],
+  "redstone_block": [
+   "crafted",
+   "red"
+  ],
+  "redstone_lamp": [
+   "crafted",
+   "light"
+  ],
+  "redstone_ore": [
+   "natural",
+   "ore",
+   "red",
+   "rough",
+   "stone"
+  ],
+  "resin_block": [
+   "crafted",
+   "orange",
+   "yellow"
+  ],
+  "resin_bricks": [
+   "crafted"
+  ],
+  "rooted_dirt": [
+   "brown",
+   "earth",
+   "natural",
+   "rough"
+  ],
+  "sandstone": [
+   "brown",
+   "natural",
+   "orange",
+   "sand",
+   "stone",
+   "yellow"
+  ],
+  "sculk": [
+   "black",
+   "natural"
+  ],
+  "sea_lantern": [
+   "blue",
+   "green",
+   "light",
+   "natural",
+   "sea"
+  ],
+  "shroomlight": [
+   "light",
+   "natural",
+   "nether",
+   "orange",
+   "plant",
+   "red"
+  ],
+  "shulker_box": [
+   "burns",
+   "crafted",
+   "purple",
+   "white",
+   "wool"
+  ],
+  "smithing_table": [
+   "brown",
+   "crafted"
+  ],
+  "smoker": [
+   "brown",
+   "crafted"
+  ],
+  "smooth_basalt": [
+   "black",
+   "crafted",
+   "grey",
+   "natural",
+   "nether",
+   "smooth",
+   "stone"
+  ],
+  "smooth_quartz": [
+   "crafted",
+   "gem",
+   "nether",
+   "smooth",
+   "stone",
+   "white"
+  ],
+  "smooth_red_sandstone": [
+   "crafted",
+   "red",
+   "sand",
+   "smooth",
+   "stone"
+  ],
+  "smooth_sandstone": [
+   "brown",
+   "crafted",
+   "sand",
+   "smooth",
+   "stone",
+   "yellow"
+  ],
+  "smooth_stone": [
+   "crafted",
+   "grey",
+   "smooth",
+   "stone",
+   "white"
+  ],
+  "snow_block": [
+   "cold",
+   "crafted",
+   "white"
+  ],
+  "soul_soil": [
+   "black",
+   "earth",
+   "natural",
+   "nether",
+   "rough"
+  ],
+  "sponge": [
+   "burns",
+   "sea",
+   "yellow"
+  ],
+  "spruce_leaves": [
+   "burns",
+   "green",
+   "natural",
+   "plant"
+  ],
+  "spruce_log": [
+   "brown",
+   "burns",
+   "natural",
+   "wood"
+  ],
+  "spruce_planks": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "spruce_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "natural",
+   "wood"
+  ],
+  "stone": [
+   "grey",
+   "natural",
+   "stone"
+  ],
+  "stone_bricks": [
+   "crafted",
+   "grey",
+   "stone"
+  ],
+  "stripped_acacia_log": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood",
+   "yellow"
+  ],
+  "stripped_acacia_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "stripped_bamboo_block": [
+   "brown",
+   "burns",
+   "crafted",
+   "plant",
+   "wood",
+   "yellow"
+  ],
+  "stripped_birch_log": [
+   "brown",
+   "burns",
+   "crafted",
+   "white",
+   "wood",
+   "yellow"
+  ],
+  "stripped_birch_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "white",
+   "wood"
+  ],
+  "stripped_cherry_log": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "stripped_cherry_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "stripped_crimson_hyphae": [
+   "brown",
+   "burns",
+   "crafted",
+   "nether",
+   "red",
+   "wood"
+  ],
+  "stripped_crimson_stem": [
+   "burns",
+   "crafted",
+   "nether",
+   "pink",
+   "red",
+   "wood"
+  ],
+  "stripped_dark_oak_log": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "stripped_dark_oak_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "stripped_jungle_log": [
+   "brown",
+   "burns",
+   "wood"
+  ],
+  "stripped_jungle_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "stripped_mangrove_log": [
+   "brown",
+   "burns",
+   "crafted",
+   "natural",
+   "wood"
+  ],
+  "stripped_mangrove_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "stripped_oak_log": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "stripped_oak_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood",
+   "yellow"
+  ],
+  "stripped_pale_oak_log": [
+   "brown",
+   "burns",
+   "crafted",
+   "white",
+   "wood"
+  ],
+  "stripped_pale_oak_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "white",
+   "wood"
+  ],
+  "stripped_spruce_log": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "stripped_spruce_wood": [
+   "brown",
+   "burns",
+   "crafted",
+   "wood"
+  ],
+  "stripped_warped_hyphae": [
+   "burns",
+   "crafted",
+   "nether",
+   "wood"
+  ],
+  "stripped_warped_stem": [
+   "brown",
+   "burns",
+   "crafted",
+   "nether",
+   "wood"
+  ],
+  "suspicious_gravel": [
+   "brown",
+   "grey",
+   "natural",
+   "rough",
+   "yellow"
+  ],
+  "suspicious_sand": [
+   "brown",
+   "natural",
+   "sand",
+   "yellow"
+  ],
+  "target": [
+   "crafted"
+  ],
+  "terracotta": [
+   "brown",
+   "clay",
+   "crafted",
+   "orange",
+   "red"
+  ],
+  "tinted_glass": [
+   "black",
+   "crafted",
+   "glass",
+   "smooth"
+  ],
+  "tube_coral_block": [
+   "blue",
+   "orange",
+   "pink",
+   "sea"
+  ],
+  "tuff": [
+   "grey",
+   "natural",
+   "rough",
+   "stone"
+  ],
+  "tuff_bricks": [
+   "crafted",
+   "grey",
+   "stone"
+  ],
+  "verdant_froglight": [
+   "green",
+   "light"
+  ],
+  "warped_hyphae": [
+   "burns",
+   "natural",
+   "nether",
+   "wood"
+  ],
+  "warped_nylium": [
+   "earth",
+   "natural",
+   "nether",
+   "rough"
+  ],
+  "warped_planks": [
+   "burns",
+   "crafted",
+   "nether",
+   "wood"
+  ],
+  "warped_stem": [
+   "burns",
+   "natural",
+   "nether",
+   "wood"
+  ],
+  "warped_wart_block": [
+   "crafted",
+   "natural",
+   "nether",
+   "plant",
+   "rough"
+  ],
+  "waxed_chiseled_copper": [
+   "copper",
+   "crafted",
+   "metal"
+  ],
+  "waxed_copper_block": [
+   "copper",
+   "crafted",
+   "metal",
+   "smooth"
+  ],
+  "waxed_copper_bulb": [
+   "copper",
+   "crafted",
+   "green",
+   "light",
+   "metal"
+  ],
+  "waxed_copper_grate": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_cut_copper": [
+   "copper",
+   "crafted",
+   "metal",
+   "orange",
+   "yellow"
+  ],
+  "waxed_exposed_chiseled_copper": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_exposed_copper": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_exposed_copper_bulb": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_exposed_copper_grate": [
+   "copper",
+   "crafted",
+   "metal"
+  ],
+  "waxed_exposed_cut_copper": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_oxidized_chiseled_copper": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_oxidized_copper": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_oxidized_copper_bulb": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_oxidized_copper_grate": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_oxidized_cut_copper": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_weathered_chiseled_copper": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_weathered_copper": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_weathered_copper_bulb": [
+   "copper",
+   "crafted",
+   "green",
+   "light",
+   "metal"
+  ],
+  "waxed_weathered_copper_grate": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "waxed_weathered_cut_copper": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "weathered_chiseled_copper": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "weathered_copper": [
+   "blue",
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "weathered_copper_bulb": [
+   "copper",
+   "crafted",
+   "green",
+   "light",
+   "metal"
+  ],
+  "weathered_copper_grate": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "weathered_cut_copper": [
+   "copper",
+   "crafted",
+   "green",
+   "metal"
+  ],
+  "wet_sponge": [
+   "crafted",
+   "sea"
+  ],
+  "white_concrete": [
+   "crafted",
+   "smooth",
+   "white"
+  ],
+  "white_glazed_terracotta": [
+   "clay",
+   "crafted",
+   "white"
+  ],
+  "white_shulker_box": [
+   "crafted",
+   "white"
+  ],
+  "white_stained_glass": [
+   "crafted",
+   "glass",
+   "smooth",
+   "white"
+  ],
+  "white_terracotta": [
+   "clay",
+   "crafted",
+   "white"
+  ],
+  "white_wool": [
+   "burns",
+   "crafted",
+   "white",
+   "wool"
+  ],
+  "yellow_concrete": [
+   "crafted",
+   "smooth",
+   "yellow"
+  ],
+  "yellow_glazed_terracotta": [
+   "clay",
+   "crafted",
+   "yellow"
+  ],
+  "yellow_shulker_box": [
+   "burns",
+   "crafted",
+   "yellow"
+  ],
+  "yellow_stained_glass": [
+   "crafted",
+   "glass",
+   "smooth",
+   "yellow"
+  ],
+  "yellow_terracotta": [
+   "clay",
+   "crafted",
+   "yellow"
+  ],
+  "yellow_wool": [
+   "burns",
+   "crafted",
+   "wool",
+   "yellow"
+  ]
+ }
+}
