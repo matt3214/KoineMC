@@ -400,7 +400,7 @@ public final class KoineVoiceClient implements ClientModInitializer {
         Transcript.countSlips(english.stream().filter(w -> !w.startsWith(UNNAMED)).toList());
         VoiceHud.caught(shown, hearts, c.damage && !serverHasMod);
         if (c.buzzer && mc.getSoundManager() != null) {
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 0.6f, 1.0f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 0.6f, (float) Math.max(0, Math.min(1, c.buzzerVolume))));
         }
         if (charge) ClientPlayNetworking.send(new EnglishPayload(words.stream().map(w -> w.startsWith(UNNAMED) ? "?" : w).toList(), (float) c.heartsPerWord));
         if (c.saveClips) saveClip(samples);

@@ -155,6 +155,13 @@ public final class VoiceConfig {
     public double wordScale = 3.0;
     /** Seconds the big word stays on screen. */
     public double wordSeconds = 2.5;
+    /**
+     * How a catch shows on screen: "subtle" = one small line under the microphone light that
+     * fades out; "big" = the big red word in the middle of the screen (for recordings).
+     */
+    public String caughtStyle = "subtle";
+    /** Buzzer volume, 0-1. */
+    public double buzzerVolume = 0.25;
     /** Play a buzzer when caught. */
     public boolean buzzer = true;
     /** Small microphone meter in the corner. */

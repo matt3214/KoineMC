@@ -37,6 +37,7 @@ public final class VoiceHud {
         int w = g.guiWidth();
         int h = g.guiHeight();
 
+        int ty = 16;
         // Microphone light + status.
         if (c.meter || !KoineVoiceClient.status().isEmpty()) {
             Microphone mic = KoineVoiceClient.mic();
@@ -54,7 +55,7 @@ public final class VoiceHud {
                 g.fill(x + 9, y + 2, x + 9 + bar, y + 4, mic.speaking() ? 0xFF60FF60 : 0xFF9ACD9A);
             }
             String st = KoineVoiceClient.status();
-            int ty = y + 10;
+            ty = y + 10;
             if (!st.isEmpty()) { g.drawString(font, st, x, ty, 0xFFFF8080, true); ty += 10; }
             if (Transcript.sessionTotal() > 0) {
                 g.drawString(font, Component.translatable("koinevoice.hud.slips", Transcript.sessionDistinct(), Transcript.sessionTotal()), x, ty, 0xFFFFB0B0, true);
@@ -77,6 +78,13 @@ public final class VoiceHud {
         if (age > life) { word = ""; return; }
         float alpha = age > life - 0.5f ? (life - age) / 0.5f : 1f;
         int a = Math.max(8, Math.round(alpha * 255)) << 24;
+        if (!"big".equalsIgnoreCase(c.caughtStyle)) {
+            // Subtle: one small fading line under the microphone light.
+            String words = word.length() > 40 ? word.substring(0, 40) + "…" : word;
+            String cost = noServer ? "" : hearts > 0 ? "  −" + fmt(hearts) + " ❤" : "";
+            g.drawString(font, Component.translatable("koinevoice.hud.caught").getString() + " " + words + cost, 6, ty, a | 0xFF8080, true);
+            return;
+        }
         // A quick pop: start 30% larger, settle in 0.15 s.
         float pop = age < 0.15f ? 1.3f - 2f * age : 1f;
 

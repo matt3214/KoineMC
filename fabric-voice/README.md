@@ -171,7 +171,8 @@ The light shows the download progress. On Linux/macOS build whisper.cpp yourself
 | `fast` | true | short Whisper context (≈4× faster) |
 | `showTranscript` | false | tuning overlay |
 | `wordScale`, `wordSeconds` | 3.0, 2.5 | size and time of the big word |
-| `buzzer` | true | buzzer sound when caught |
+| `caughtStyle` | subtle | `subtle` = one small fading line under the mic light; `big` = the big red word mid-screen |
+| `buzzer`, `buzzerVolume` | true, 0.25 | buzzer sound when caught, and how loud |
 | `log` | true | `.minecraft/koinevoice/log2.csv`: every sentence, score, Whisper, detector and judge words, hearts, both transcripts, audio file |
 | `keepAudio` | true | keep every sentence's .wav in `koinevoice/audio/` (≈115 MB per hour of talking) |
 | `saveClips` | false | keep a .wav of every sentence that cost hearts |
