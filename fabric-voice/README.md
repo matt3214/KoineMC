@@ -8,6 +8,17 @@ your microphone and takes a heart for every English word you say, so you have to
 
 ## How it works
 
+Since 0.5.0 a **jury** decides: Whisper (sentence is English), the voice detector (score ≥ 0.5),
+the fast judge (names 3+ English words) and the audio transcript (3+ English words in Latin
+letters) each vote, and hearts are taken only when 3 of 4 agree. Measured on 372 clips of
+Matthew's real play against a careful reference transcription: 89 of 112 English sentences
+caught, 0 of 237 Greek sentences flagged (Whisper alone flagged 31, the detector 31, the judge
+24, the transcript 10). It lands about 1.5 s after the sentence.
+
+Since 0.4.2 the rule is forgiving: a sentence costs hearts only when at least `minEnglishWords`
+(3) English words are heard in it, so a stray English word, or one misheard, is free. Once a
+sentence reaches that, every English word in it costs a heart.
+
 1. The microphone is cut into sentences: speech louder than the room's background noise,
    ended by a 0.6 s pause.
 2. Each sentence first goes to [whisper.cpp](https://github.com/ggml-org/whisper.cpp) running **on
@@ -139,6 +150,8 @@ The light shows the download progress. On Linux/macOS build whisper.cpp yourself
 | `enabled` | true | listen at all |
 | `damage` | true | false = practice |
 | `heartsPerWord` | 1.0 | hearts per English word |
+| `jury`, `juryVotes`, `juryDetector` | true, 3, 0.5 | the 4-check jury and how many votes it needs |
+| `minEnglishWords` | 3 | a sentence costs hearts only once it has this many English words (a phrase or whole sentence); one or two English words in Greek are free. 1 = every word counts |
 | `maxHeartsPerSentence` | 0 | cap per sentence (0 = none) |
 | `englishThreshold` | 0.5 | English score needed (sentences ≥ 2 s) |
 | `mediumThreshold` | 0.7 | for 1-2 s sentences |

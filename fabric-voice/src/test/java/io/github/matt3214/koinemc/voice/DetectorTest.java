@@ -59,4 +59,13 @@ class DetectorTest {
             }
         }
     }
+
+    @Test
+    void transcriptEnglishWords() {
+        VoiceConfig c = new VoiceConfig();
+        assertEquals(List.of("so", "i", "wanna", "make", "sure"), AudioJudge.englishInTranscript("So, I wanna make sure!", c));
+        assertTrue(AudioJudge.englishInTranscript("ὁ δὲ ποιῶν τὸ θέλημα τοῦ Θεοῦ.", c).isEmpty());
+        assertEquals(List.of("creeper"), AudioJudge.englishInTranscript("ἰδοὺ ὁ creeper ἔρχεται, um", c));
+        assertEquals(List.of("minutes", "later"), AudioJudge.englishInTranscript("10 minutes later", c));
+    }
 }

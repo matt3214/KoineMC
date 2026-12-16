@@ -25,6 +25,25 @@ public final class VoiceConfig {
     public boolean damage = true;
     /** Hearts lost per English word (1 heart = 2 health points). */
     public double heartsPerWord = 1.0;
+    /**
+     * Forgiveness: a sentence costs hearts only once this many English words are heard in it
+     * (a whole English sentence or phrase). One or two English words in a Greek sentence are
+     * free, and so is a single word Whisper or the detector gets wrong. 1 = every word counts.
+     */
+    public int minEnglishWords = 3;
+    /**
+     * The jury (0.5.0): four checks vote on every sentence: Whisper says the sentence is English;
+     * the voice detector's top score reaches juryDetector; the judge names minEnglishWords+
+     * English words; the audio transcript has minEnglishWords+ English (Latin-letter) words.
+     * Hearts are taken only when juryVotes of them agree. On 372 clips of Matthew's real play:
+     * 3 of 4 caught 89 of 112 English sentences and flagged 0 of 237 Greek ones (each check
+     * alone flagged 10-31). Needs the OpenRouter key; without it the old rule applies.
+     */
+    public boolean jury = true;
+    /** Votes needed out of 4. */
+    public int juryVotes = 3;
+    /** Detector score that counts as its vote. */
+    public double juryDetector = 0.5;
     /** Most hearts one sentence can cost (0 = no limit). */
     public double maxHeartsPerSentence = 0;
 
@@ -56,7 +75,7 @@ public final class VoiceConfig {
      * typesafe/jev-router alone 34 caught, 0 flagged, ~7 s, ~$0.013 a sentence;
      * google/gemini-3.5-flash-lite alone 27 caught, 1 flagged, ~1.5 s, ~$0.0002 a sentence.
      */
-    public String judgeModel = "google/gemini-3.5-flash-lite,typesafe/jev-router";
+    public String judgeModel = "google/gemini-3.5-flash-lite";
     /**
      * Voice detector: a small model trained on your own voice (your Greek with your English words
      * spliced in) that marks English moment by moment, on this computer, in about 0.1 s.

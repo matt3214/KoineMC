@@ -100,6 +100,21 @@ public final class AudioJudge {
         return ask(VoiceConfig.get().transcriptModel, TRANSCRIPT_PROMPT, samples, 60).strip();
     }
 
+    /** English words in a transcript: Latin-script words (Greek is written in Greek letters), minus fillers and allowed names. */
+    static List<String> englishInTranscript(String text, VoiceConfig c) {
+        Set<String> ignore = new LinkedHashSet<>();
+        for (String w : c.ignoreWords) ignore.add(w.toLowerCase(Locale.ROOT));
+        for (String w : c.allowWords) ignore.add(w.toLowerCase(Locale.ROOT));
+        List<String> out = new ArrayList<>();
+        if (text == null) return out;
+        for (String part : text.split("[\\s,.;:!?\"()\\[\\]]+")) {
+            if (part.isEmpty() || !Judge.latinOnly(part)) continue;
+            String w = Judge.clean(part);
+            if (w.length() >= 1 && w.chars().anyMatch(Character::isLetter) && !ignore.contains(w)) out.add(w);
+        }
+        return out;
+    }
+
     /** Reads {"english": [...]} out of the reply (which may be wrapped in ```json fences). */
     static List<String> parseEnglish(String answer, VoiceConfig c) {
         int a = answer.indexOf('{');

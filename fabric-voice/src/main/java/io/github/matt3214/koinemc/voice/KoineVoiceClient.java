@@ -179,7 +179,7 @@ public final class KoineVoiceClient implements ClientModInitializer {
                 Minecraft.getInstance().execute(() -> {
                     overlay(v.caught() ? "§c✗" : "§a✓", String.format(Locale.ROOT, "%.2f/%.2f %.1fs %s §7%s",
                         h.english(), v.threshold(), s.seconds(), shortLang(h.language()), h.text()));
-                    if (v.caught() && s.chargeable()) charge(v.english(), s.samples());
+                    if (!juryOn() && whole(v) && s.chargeable()) charge(v.english(), s.samples());
                 });
                 followUp(s, h, v, d);
             } catch (Exception e) {
@@ -192,6 +192,16 @@ public final class KoineVoiceClient implements ClientModInitializer {
         }
     }
 
+    /** Whisper heard an English sentence long enough to cost hearts (minEnglishWords). */
+    private static boolean whole(Judge.Verdict v) {
+        return v.caught() && v.english().size() >= Math.max(1, VoiceConfig.get().minEnglishWords);
+    }
+
+    /** Words a detector stretch stands for, guessed from its length (~0.4 s a word). */
+    private static int wordsIn(VoiceDetector.Span x) {
+        return Math.max(1, (int) Math.round((x.end() - x.start()) / 0.4));
+    }
+
     /** What the detector said about one sentence (peak -1 = not run). */
     private record Detected(List<VoiceDetector.Span> spans, float peak, long millis) {
         static final Detected NONE = new Detected(List.of(), -1, 0);
@@ -199,7 +209,7 @@ public final class KoineVoiceClient implements ClientModInitializer {
 
     /** Voice detector on a sentence Whisper let pass: English stretches, or none. */
     private static Detected detect(Sentence s, Judge.Verdict v) {
-        if (v.caught() || !VoiceDetector.ready()) return Detected.NONE;
+        if ((v.caught() && !juryOn()) || !VoiceDetector.ready()) return Detected.NONE;
         try {
             long t = System.nanoTime();
             float[] p = VoiceDetector.scores(s.samples());
@@ -222,23 +232,86 @@ public final class KoineVoiceClient implements ClientModInitializer {
      * Several judges race: each one's new words are charged as soon as it answers, so a fast
      * model's catch lands in ~1.5 s and a slower model can still add what it missed.
      */
+    /** Jury mode: all four checks vote (needs the judge and its key). */
+    static boolean juryOn() {
+        return VoiceConfig.get().jury && AudioJudge.available();
+    }
+
+    /**
+     * The jury: Whisper, the detector, the first judge to answer and the audio transcript each
+     * vote; hearts only when juryVotes agree. Lands ~1.5 s after the sentence (the judge call).
+     */
+    private static void jury(Sentence s, WhisperEngine.Heard h, Judge.Verdict v, Detected d) {
+        VoiceConfig c = VoiceConfig.get();
+        int need = Math.max(1, c.minEnglishWords);
+        List<String> models = AudioJudge.models();
+        CompletableFuture<List<String>> judged = new CompletableFuture<>();
+        java.util.concurrent.atomic.AtomicInteger failed = new java.util.concurrent.atomic.AtomicInteger();
+        for (String model : models) {
+            CompletableFuture.runAsync(() -> {
+                try {
+                    judged.complete(AudioJudge.englishWords(model, s.samples()));
+                    judgeError = "";
+                } catch (Exception e) {
+                    judgeError = "Judge: " + e.getMessage();
+                    KoineVoice.LOG.warn("Judge {} failed", model, e);
+                    if (failed.incrementAndGet() == models.size()) judged.complete(null);
+                }
+            }, POOL);
+        }
+        judged.completeOnTimeout(null, 15, java.util.concurrent.TimeUnit.SECONDS);
+        CompletableFuture<String> written = CompletableFuture.supplyAsync(() -> {
+            try { return AudioJudge.transcript(s.samples()); }
+            catch (Exception e) { KoineVoice.LOG.warn("Transcript failed", e); return ""; }
+        }, POOL).completeOnTimeout("", 15, java.util.concurrent.TimeUnit.SECONDS);
+        judged.thenCombine(written, (words, text) -> new Object[] {words, text}).thenAccept(o -> Minecraft.getInstance().execute(() -> {
+            @SuppressWarnings("unchecked") List<String> words = (List<String>) o[0];
+            String text = (String) o[1];
+            List<String> inText = AudioJudge.englishInTranscript(text, c);
+            boolean w = v.caught(), det = d.peak() >= c.juryDetector;
+            boolean j = words != null && words.size() >= need, t = inText.size() >= need;
+            int votes = (w ? 1 : 0) + (det ? 1 : 0) + (j ? 1 : 0) + (t ? 1 : 0);
+            boolean guilty = votes >= Math.max(1, c.juryVotes);
+            overlay(guilty ? "§c✗" : "§a✓", String.format(Locale.ROOT, "jury %d/4: whisper %s, detector %s, judge %s, transcript %s",
+                votes, w ? "§cEN§r" : "gr", det ? "§cEN§r" : "gr", j ? "§cEN§r" : "gr", t ? "§cEN§r" : "gr"));
+            List<String> english = j ? words : t ? inText : v.english().size() >= need ? v.english() : inText;
+            double hearts = 0;
+            if (guilty && s.chargeable() && listeningAllowed && !english.isEmpty()) hearts = charge(english, s.samples());
+            String best = text.isBlank() ? h.text() : text;
+            List<String> shown = guilty ? english : List.of();
+            if (c.transcript) Transcript.write(s.at(), best, shown, hearts, s.chargeable());
+            if (c.log) log(s, h, v, d, words == null ? List.of() : words, hearts, text, votes);
+        }));
+    }
+
     private static void followUp(Sentence s, WhisperEngine.Heard h, Judge.Verdict v, Detected d) {
+        if (juryOn()) { jury(s, h, v, d); return; }
         List<VoiceDetector.Span> spans = d.spans();
         VoiceConfig c = VoiceConfig.get();
         // With the detector running, judges only hear sentences where it sensed some English.
         boolean gated = d.peak() >= 0 && d.peak() < c.judgeGate;
         boolean judge = !v.caught() && s.chargeable() && AudioJudge.available() && !gated;
         boolean ai = c.transcript && c.aiTranscript && !AudioJudge.key().isEmpty();
+        // counted = English words heard in this sentence so far (detector stretches as "?" marks,
+        // then judge words). Nothing is charged until there are minEnglishWords of them; from
+        // then on every counted word is charged, including the first ones.
         java.util.Set<String> charged = java.util.Collections.synchronizedSet(new java.util.LinkedHashSet<>());
+        List<String> unpaid = new java.util.ArrayList<>();
         List<String> named = java.util.Collections.synchronizedList(new java.util.ArrayList<>());
         double[] hearts = {0};
-        // The detector charges at once (it can't spell the word: "?" until a judge names it).
-        // Its stretches count as charged words, so a judge only adds words beyond them.
+        int need = Math.max(1, c.minEnglishWords);
+        Runnable pay = () -> {
+            if (charged.size() >= need && !unpaid.isEmpty() && listeningAllowed) {
+                List<String> now = new java.util.ArrayList<>(unpaid);
+                unpaid.clear();
+                hearts[0] += charge(now, s.samples());
+            }
+        };
         if (!spans.isEmpty() && s.chargeable()) {
             List<String> marks = new java.util.ArrayList<>();
-            for (int i = 0; i < spans.size(); i++) marks.add(UNNAMED + (i + 1));
+            for (VoiceDetector.Span x : spans) for (int i = 0; i < wordsIn(x); i++) marks.add(UNNAMED + (marks.size() + 1));
             charged.addAll(marks);
-            Minecraft.getInstance().execute(() -> { if (listeningAllowed) hearts[0] += charge(marks, s.samples()); });
+            Minecraft.getInstance().execute(() -> { unpaid.addAll(marks); pay.run(); });
         }
         List<CompletableFuture<Void>> judges = new java.util.ArrayList<>();
         if (judge) {
@@ -250,13 +323,15 @@ public final class KoineVoiceClient implements ClientModInitializer {
                     String name = model.contains("/") ? model.substring(model.indexOf('/') + 1) : model;
                     overlay(words.isEmpty() ? "§a✓" : "§c✗", name + ": " + (words.isEmpty() ? "no English" : String.join(", ", words)));
                     // Judges spell the same slip differently ("better" / "verb, bear"): a later
-                    // judge only adds words beyond the count already charged for this sentence.
+                    // judge only adds words beyond the count already heard in this sentence.
                     for (String w : words) if (!named.contains(w)) named.add(w);
                     int room = words.size() - charged.size();
                     List<String> fresh = new java.util.ArrayList<>();
                     for (String w : words) if (fresh.size() < room && !charged.contains(w)) fresh.add(w);
                     charged.addAll(fresh);
-                    if (!fresh.isEmpty() && listeningAllowed) { judgeError = ""; hearts[0] += charge(fresh, s.samples()); }
+                    unpaid.addAll(fresh);
+                    judgeError = "";
+                    pay.run();
                 })));
             }
         }
@@ -274,11 +349,11 @@ public final class KoineVoiceClient implements ClientModInitializer {
                 List<String> slips = new java.util.ArrayList<>();
                 for (String w : charged) slips.add(!w.startsWith(UNNAMED) ? w : spare.isEmpty() ? "?" : spare.remove(0));
                 double total = hearts[0];
-                if (v.caught() && s.chargeable()) total = heartsFor(v.english().size());
+                if (whole(v) && s.chargeable()) total = heartsFor(v.english().size());
                 List<String> english = v.caught() ? v.english() : slips;
                 String best = text.isBlank() ? h.text() : text;
                 if (c.transcript) Transcript.write(s.at(), best, english, total, s.chargeable());
-                if (c.log) log(s, h, v, d, slips, total, text);
+                if (c.log) log(s, h, v, d, slips, total, text, -1);
             }));
     }
 
@@ -331,21 +406,21 @@ public final class KoineVoiceClient implements ClientModInitializer {
 
     private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
-    private static void log(Sentence s, WhisperEngine.Heard h, Judge.Verdict v, Detected d, List<String> slips, double hearts, String aiText) {
+    private static void log(Sentence s, WhisperEngine.Heard h, Judge.Verdict v, Detected d, List<String> slips, double hearts, String aiText, int votes) {
         try {
-            // log2.csv: 0.4.0 added the detector columns (old log.csv keeps its own header).
-            Path f = VoiceConfig.dir().resolve("log2.csv");
+            // log3.csv: 0.5.0 added jury_votes (older logs keep their own headers).
+            Path f = VoiceConfig.dir().resolve("log3.csv");
             Files.createDirectories(f.getParent());
             boolean fresh = !Files.exists(f);
             try (Writer w = Files.newBufferedWriter(f, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
-                if (fresh) w.write("time,seconds,check_ms,language,english_score,whisper_english,detector_peak,detector_spans,judge_english,hearts,charged,whisper_text,ai_text,audio\n");
+                if (fresh) w.write("time,seconds,check_ms,language,english_score,whisper_english,detector_peak,detector_spans,judge_english,hearts,charged,whisper_text,ai_text,audio,jury_votes\n");
                 w.write(String.join(",", s.at().format(STAMP),
                     String.format(Locale.ROOT, "%.2f", s.seconds()), Long.toString(h.millis()), csv(h.language()),
                     String.format(Locale.ROOT, "%.3f", h.english()), csv(String.join(" ", v.english())),
                     String.format(Locale.ROOT, "%.3f", d.peak()), csv(spanText(d.spans())),
                     csv(String.join(" ", slips)), String.format(Locale.ROOT, "%.1f", hearts),
                     Boolean.toString(s.chargeable()), csv(h.text()), csv(aiText),
-                    csv(VoiceConfig.get().keepAudio ? audioName(s) : "")) + "\n");
+                    csv(VoiceConfig.get().keepAudio ? audioName(s) : ""), Integer.toString(votes)) + "\n");
             }
         } catch (Exception e) {
             KoineVoice.LOG.warn("Could not write koinevoice/log.csv", e);
