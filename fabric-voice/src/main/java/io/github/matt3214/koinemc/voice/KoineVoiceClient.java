@@ -244,8 +244,14 @@ public final class KoineVoiceClient implements ClientModInitializer {
     private static void jury(Sentence s, WhisperEngine.Heard h, Judge.Verdict v, Detected d) {
         VoiceConfig c = VoiceConfig.get();
         int need = Math.max(1, c.minEnglishWords);
-        List<String> models = AudioJudge.models();
+        // Free votes first: if Whisper and the detector both hear Greek, the judge and transcript
+        // can bring at most 2 votes, so asking the judge can't change the verdict. Skip it (saves
+        // about half the judge calls; same verdicts).
+        int local = (v.caught() ? 1 : 0) + (d.peak() >= c.juryDetector ? 1 : 0);
+        boolean askJudge = local + 2 >= Math.max(1, c.juryVotes);
+        List<String> models = askJudge ? AudioJudge.models() : List.of();
         CompletableFuture<List<String>> judged = new CompletableFuture<>();
+        if (models.isEmpty()) judged.complete(null);
         java.util.concurrent.atomic.AtomicInteger failed = new java.util.concurrent.atomic.AtomicInteger();
         for (String model : models) {
             CompletableFuture.runAsync(() -> {
@@ -260,7 +266,8 @@ public final class KoineVoiceClient implements ClientModInitializer {
             }, POOL);
         }
         judged.completeOnTimeout(null, 15, java.util.concurrent.TimeUnit.SECONDS);
-        CompletableFuture<String> written = CompletableFuture.supplyAsync(() -> {
+        boolean needText = askJudge || (c.transcript && c.aiTranscript);
+        CompletableFuture<String> written = !needText ? CompletableFuture.completedFuture("") : CompletableFuture.supplyAsync(() -> {
             try { return AudioJudge.transcript(s.samples()); }
             catch (Exception e) { KoineVoice.LOG.warn("Transcript failed", e); return ""; }
         }, POOL).completeOnTimeout("", 15, java.util.concurrent.TimeUnit.SECONDS);
